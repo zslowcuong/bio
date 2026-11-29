@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Cổng Lấy Key VIP 30 Giờ • Flowly Engine</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
     <style>
         :root {
             --bg: #030712;
@@ -14,7 +16,15 @@
             --green: #10b981;
             --gold: #f59e0b;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         body {
             background: var(--bg);
             background-image:
@@ -27,6 +37,7 @@
             justify-content: center;
             padding: 20px 14px;
         }
+
         .container {
             width: 100%;
             max-width: 470px;
@@ -40,22 +51,28 @@
             position: relative;
             overflow: hidden;
         }
+
         .container::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0; height: 3.5px;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3.5px;
             background: linear-gradient(90deg, #38bdf8, #818cf8, #f59e0b);
         }
+
         .app-tabs {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(5, 1fr);
             gap: 6px;
             margin-bottom: 18px;
         }
+
         .app-tab {
             padding: 8px 3px;
             border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             background: rgba(30, 41, 59, 0.7);
             color: #94a3b8;
             font-size: 10px;
@@ -67,20 +84,33 @@
             text-overflow: ellipsis;
             text-align: center;
         }
+
         .app-tab.active {
             border-color: #38bdf8;
             background: rgba(56, 189, 248, 0.18);
             color: #fff;
             box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
         }
+
         .logo-wrap {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 64px; height: 64px; border-radius: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
             background: rgba(56, 189, 248, 0.12);
             border: 1px solid rgba(56, 189, 248, 0.35);
             margin-bottom: 12px;
         }
-        .logo-wrap img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; }
+
+        .logo-wrap img {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
         .badge-prefix {
             display: inline-block;
             background: rgba(56, 189, 248, 0.15);
@@ -92,8 +122,20 @@
             border-radius: 99px;
             margin-bottom: 10px;
         }
-        h1 { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
-        .sub { font-size: 12.5px; color: #94a3b8; margin-bottom: 18px; line-height: 1.5; }
+
+        h1 {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .sub {
+            font-size: 12.5px;
+            color: #94a3b8;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
         .hwid-card {
             background: rgba(30, 41, 59, 0.72);
             border: 1px dashed rgba(56, 189, 248, 0.45);
@@ -102,7 +144,18 @@
             margin-bottom: 16px;
             text-align: left;
         }
-        .hwid-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #38bdf8; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+
+        .hwid-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #38bdf8;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
         .hwid-input {
             width: 100%;
             font-family: monospace;
@@ -116,7 +169,11 @@
             outline: none;
             text-transform: uppercase;
         }
-        .hwid-input:focus { border-color: #38bdf8; }
+
+        .hwid-input:focus {
+            border-color: #38bdf8;
+        }
+
         .tier-note {
             background: rgba(245, 158, 11, 0.1);
             border: 1px solid rgba(245, 158, 11, 0.35);
@@ -128,6 +185,7 @@
             color: #fde68a;
             line-height: 1.55;
         }
+
         .steps-box {
             background: rgba(15, 23, 42, 0.55);
             border-radius: 16px;
@@ -136,50 +194,99 @@
             text-align: left;
             border: 1px solid rgba(255, 255, 255, 0.06);
         }
-        .step-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
-        .step-item:last-child { margin-bottom: 0; }
-        .step-num {
-            min-width: 22px; height: 22px; border-radius: 50%;
-            background: linear-gradient(135deg, #0284c7, #38bdf8);
-            color: #fff; font-size: 11px; font-weight: 800;
-            display: flex; align-items: center; justify-content: center;
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 12.5px;
+            color: #cbd5e1;
+            line-height: 1.45;
         }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-num {
+            min-width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .btn-start {
             width: 100%;
             background: linear-gradient(135deg, #0284c7, #38bdf8);
-            color: #fff; font-size: 14px; font-weight: 900;
-            padding: 15px; border-radius: 14px; border: none; cursor: pointer;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 900;
+            padding: 15px;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
             box-shadow: 0 8px 28px rgba(2, 132, 199, 0.45);
-            display: flex; align-items: center; justify-content: center; gap: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             transition: all 0.2s ease;
         }
-        .btn-start:active { transform: scale(0.98); }
+
+        .btn-start:active {
+            transform: scale(0.98);
+        }
+
         .btn-shop {
             margin-top: 10px;
             width: 100%;
             background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.16));
             border: 1px solid rgba(245, 158, 11, 0.5);
             color: #fbbf24;
-            font-size: 13px; font-weight: 800;
-            padding: 13px; border-radius: 14px;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 13px;
+            border-radius: 14px;
             text-decoration: none;
-            display: flex; align-items: center; justify-content: center; gap: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
+
         .footer {
-            margin-top: 18px; padding-top: 14px;
+            margin-top: 18px;
+            padding-top: 14px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: 11.5px; color: #94a3b8;
+            font-size: 11.5px;
+            color: #94a3b8;
         }
-        .footer a { color: #38bdf8; text-decoration: none; font-weight: 700; }
+
+        .footer a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 700;
+        }
     </style>
 </head>
+
 <body>
     <div class="container">
         <div class="app-tabs" id="appTabs">
             <button type="button" class="app-tab" data-app="flowz" onclick="selectApp('flowz')">🎯 FlowZ</button>
-            <button type="button" class="app-tab" data-app="flowoptimize" onclick="selectApp('flowoptimize')">🌸 FlowOp</button>
+            <button type="button" class="app-tab" data-app="flowoptimize" onclick="selectApp('flowoptimize')">🌸
+                FlowOp</button>
             <button type="button" class="app-tab" data-app="flowmax" onclick="selectApp('flowmax')">⚡ FlowMax</button>
             <button type="button" class="app-tab" data-app="flows" onclick="selectApp('flows')">⚡ FlowS</button>
+            <button type="button" class="app-tab" data-app="flowkey" onclick="selectApp('flowkey')">🖱️ FlowKey
+                PC</button>
         </div>
 
         <div class="logo-wrap">
@@ -187,23 +294,30 @@
         </div>
         <div><span class="badge-prefix" id="appPrefixBadge">APP RIÊNG BIỆT • FLOWOP-VIP</span></div>
         <h1 id="pageTitle">LẤY KEY VIP 30 GIỜ • FLOWOPTIMIZE</h1>
-        <p class="sub">Key VIP miễn phí sau khi vượt cổng bảo mật sẽ <b>khóa cứng 1-1</b> theo đúng ứng dụng &amp; thiết bị này trong <b>30 giờ</b> (có thể gia hạn tiếp).</p>
+        <p class="sub">Key VIP miễn phí sau khi vượt cổng bảo mật sẽ <b>khóa cứng 1-1</b> theo đúng ứng dụng &amp; thiết
+            bị này trong <b>30 giờ</b> (có thể gia hạn tiếp).</p>
 
         <div class="hwid-card">
             <div class="hwid-label">
                 <span>📱 Mã Thiết Bị (HWID)</span>
-                <span id="hwidLockTag" style="font-size:10px;background:rgba(16,185,129,0.18);color:#34d399;padding:2px 8px;border-radius:6px;">KHÓA 1 MÁY</span>
+                <span id="hwidLockTag"
+                    style="font-size:10px;background:rgba(16,185,129,0.18);color:#34d399;padding:2px 8px;border-radius:6px;">KHÓA
+                    1 MÁY</span>
             </div>
-            <input id="hwidInput" class="hwid-input" placeholder="DÁN MÃ HWID TỪ TRONG APP VÀO ĐÂY..." oninput="updateGatewayLink()" />
+            <input id="hwidInput" class="hwid-input" placeholder="DÁN MÃ HWID TỪ TRONG APP VÀO ĐÂY..."
+                oninput="updateGatewayLink()" />
             <div style="font-size: 11px; color: #94a3b8; margin-top: 6px;">
-                *Mở app ➔ bấm <b>Sao chép HWID</b> hoặc bấm trực tiếp <b>Vượt Link Lấy Key VIP</b> từ trong app để tự điền chuẩn 100%.
+                *Mở app ➔ bấm <b>Sao chép HWID</b> hoặc bấm trực tiếp <b>Vượt Link Lấy Key VIP</b> từ trong app để tự
+                điền chuẩn 100%.
             </div>
         </div>
 
         <div class="tier-note">
             <b>⚠️ Lưu ý phân quyền ĐƠN APP vs FULL APP PRO:</b><br>
-            • <b>Key Gia Hạn (VIP 30 Giờ Miễn Phí):</b> Chỉ cấp và hoạt động cho <b>ĐÚNG 1 ỨNG DỤNG</b> đang chọn phía trên (FlowZ chỉ dùng FlowZ, FlowS chỉ dùng FlowS, FlowOp chỉ dùng FlowOp, FlowMax chỉ dùng FlowMax).<br>
-            • <b>Key PRO Combo (Mua trên Web Shop):</b> Mới là Key mở khóa <b>FULL TẤT CẢ 4+ APP</b> (FlowZ + FlowS + FlowOptimize + FlowMax + FlowCore) bằng 1 mã duy nhất <code>FLOWALL-PRO-...</code>!
+            • <b>Key Gia Hạn (VIP 30 Giờ Miễn Phí):</b> Chỉ cấp và hoạt động cho <b>ĐÚNG 1 ỨNG DỤNG</b> đang chọn phía
+            trên (FlowZ chỉ dùng FlowZ, FlowS chỉ dùng FlowS, FlowOp chỉ dùng FlowOp, FlowMax chỉ dùng FlowMax).<br>
+            • <b>Key PRO Combo (Mua trên Web Shop):</b> Mới là Key mở khóa <b>FULL TẤT CẢ 4+ APP</b> (FlowZ + FlowS +
+            FlowOptimize + FlowMax + FlowCore) bằng 1 mã duy nhất <code>FLOWALL-PRO-...</code>!
         </div>
 
         <div class="steps-box">
@@ -225,6 +339,8 @@
             <span>🎵 XÁC MINH TIKTOK ĐỂ LẤY KEY VIP 30H</span>
         </button>
 
+        <div id="gwStatusMsg" style="display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.3);font-size:12px;line-height:1.5;color:#cbd5e1;"></div>
+
         <a id="shopCtaLink" href="shop.html" class="btn-shop">
             <span>💎 Mua Key PRO Full 5 App (1 Ngày 3K / 7 Ngày 15K / 30 Ngày 75K / 90 Ngày 200K) ➔</span>
         </a>
@@ -242,20 +358,77 @@
         }
 
         const APPS = {
-            flowz:        { id: 'flowz',        name: 'FlowZ',        prefix: 'FLOWZ-VIP',   logo: 'flowz_logo.png' },
-            flowoptimize: { id: 'flowoptimize', name: 'FlowOptimize', prefix: 'FLOWOP-VIP',  logo: 'app_logo.png' },
-            flows:        { id: 'flows',        name: 'FlowS',        prefix: 'FLOWS-VIP',   logo: 'flows_logo.png' },
-            flowmax:      { id: 'flowmax',      name: 'FlowMax',      prefix: 'FLOWMAX-VIP', logo: 'flowmax_logo.png' },
-            flowcore:     { id: 'flowcore',     name: 'FlowCore',     prefix: 'FLOWCORE-VIP',logo: 'app_logo.png' }
+            flowz: { id: 'flowz', name: 'FlowZ', prefix: 'FLOWZ-VIP', logo: 'flowz_logo.png' },
+            flowoptimize: { id: 'flowoptimize', name: 'FlowOptimize', prefix: 'FLOWOP-VIP', logo: 'app_logo.png' },
+            flows: { id: 'flows', name: 'FlowS', prefix: 'FLOWS-VIP', logo: 'flows_logo.png' },
+            flowmax: { id: 'flowmax', name: 'FlowMax', prefix: 'FLOWMAX-VIP', logo: 'flowmax_logo.png' },
+            flowcore: { id: 'flowcore', name: 'FlowCore', prefix: 'FLOWCORE-VIP', logo: 'app_logo.png' },
+            flowkey: { id: 'flowkey', name: 'FlowKey PC', prefix: 'FLOWKEY-VIP', logo: 'icon_keymapper.png' }
         };
 
         let gatewayTicket = '';
         let gatewayTicketApp = '';
         let gatewayTicketHwid = '';
+        let gatewayTicketIssuedAt = 0;
+        let ticketInflightPromise = null;
+        let ticketInflightKey = '';
+        let lastTicketError = '';
+        let prefetchTimer = null;
+        let navWatchdogTimer = null;
+        let activeCountdownSync = null;
+
+        function setGwStatus(html, tone = 'info') {
+            const box = document.getElementById('gwStatusMsg');
+            if (!box) return;
+            if (!html) {
+                box.style.display = 'none';
+                box.innerHTML = '';
+                return;
+            }
+            box.style.display = 'block';
+            box.style.borderColor = tone === 'error'
+                ? 'rgba(239,68,68,0.45)'
+                : (tone === 'success' ? 'rgba(16,185,129,0.45)' : 'rgba(56,189,248,0.35)');
+            box.style.color = tone === 'error' ? '#fca5a5' : (tone === 'success' ? '#a7f3d0' : '#cbd5e1');
+            box.innerHTML = html;
+        }
+
+        function setBtnReadyState(verified) {
+            const btn = document.getElementById('btnBypassLink');
+            if (!btn) return;
+            btn.disabled = false;
+            btn.style.opacity = '1';
+            btn.style.pointerEvents = 'auto';
+            if (verified) {
+                btn.style.background = 'linear-gradient(135deg, #059669, #10b981)';
+                btn.innerHTML = '<span>🚀 MỞ CỔNG NHẬN KEY VIP 30H NGAY ➔</span>';
+            } else {
+                btn.style.background = 'linear-gradient(135deg, #0284c7, #38bdf8)';
+                btn.innerHTML = '<span>🎵 XÁC MINH TIKTOK ĐỂ LẤY KEY VIP 30H</span>';
+            }
+        }
+
+        function hasFreshTicket(appId, hwid) {
+            return Boolean(
+                gatewayTicket &&
+                gatewayTicketApp === appId &&
+                gatewayTicketHwid === hwid &&
+                Date.now() - gatewayTicketIssuedAt < 20 * 60 * 1000
+            );
+        }
+
+        function scheduleTicketPrefetch() {
+            if (prefetchTimer) { clearTimeout(prefetchTimer); prefetchTimer = null; }
+            const hwid = getCleanHwid();
+            if (!hwid || hwid.length < 5 || hasFreshTicket(currentAppId, hwid)) return;
+            prefetchTimer = setTimeout(() => {
+                requestGatewayTicket(currentAppId, hwid, 2).catch(() => {});
+            }, 400);
+        }
 
         function parseRobustParams() {
             let raw = window.location.search || '';
-            try { raw = decodeURIComponent(raw); } catch (_) {}
+            try { raw = decodeURIComponent(raw); } catch (_) { }
             raw = raw.replace(/&amp;/gi, '&');
             const p = new URLSearchParams(raw.startsWith('?') ? raw : '?' + raw);
             const packed = (p.get('p') || '').trim();
@@ -276,17 +449,18 @@
         if (currentAppId === 'flowultra' || currentAppId === 'com.flows.flowultra' || currentAppId === 'flowextra' || currentAppId === 'com.flowextra.optimizer' || currentAppId === 'flowmax' || currentAppId === 'com.flowmax.suite') currentAppId = 'flowmax';
         if (currentAppId === 'flowz' || currentAppId === 'com.flows.flowz' || currentAppId === 'com.nebula.hnx') currentAppId = 'flowz';
         if (currentAppId === 'flowcore' || currentAppId === 'com.flowcore.brain' || currentAppId === 'com.flowengine.core') currentAppId = 'flowcore';
+        if (currentAppId === 'flowkey' || currentAppId === 'flowkeypc' || currentAppId === 'keymapper' || currentAppId === 'com.flowly.flowkey.pc') currentAppId = 'flowkey';
         if (!APPS[currentAppId]) currentAppId = 'flowz';
 
         const rawHwidParam = (parsedQ.hwid || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
         if (rawHwidParam) {
             document.getElementById('hwidInput').value = rawHwidParam;
-            try { sessionStorage.setItem('flow_getkey_hwid', rawHwidParam); } catch (_) {}
+            try { sessionStorage.setItem('flow_getkey_hwid', rawHwidParam); } catch (_) { }
         } else {
             try {
                 const cached = sessionStorage.getItem('flow_getkey_hwid') || '';
                 if (cached) document.getElementById('hwidInput').value = cached;
-            } catch (_) {}
+            } catch (_) { }
         }
 
         let isTiktokVerified = false;
@@ -306,7 +480,7 @@
                 if (hwid) {
                     localStorage.setItem('flow_last_getkey', JSON.stringify({ app: currentAppId, hwid, ts: Date.now() }));
                 }
-            } catch (_) {}
+            } catch (_) { }
             updateGatewayLink();
         }
 
@@ -318,7 +492,7 @@
             const token = '6ae77b1c1473a714b32b2a3a';
             try {
                 localStorage.setItem('flow_last_getkey', JSON.stringify({ app: currentAppId, hwid, tk: tk || '', ts: Date.now() }));
-            } catch (_) {}
+            } catch (_) { }
             // Single query parameter (no '&') so Link4M & TikTok in-app browser never truncate or scramble app/hwid/ticket
             const packedVal = tk ? `${currentAppId}.${hwid}.${tk}` : `${currentAppId}.${hwid}`;
             const dest = `https://zslowcuong.github.io/bio/showkey.html?p=${encodeURIComponent(packedVal)}`;
@@ -330,22 +504,75 @@
             const hwid = getCleanHwid();
             if (hwid !== gatewayTicketHwid || currentAppId !== gatewayTicketApp) {
                 gatewayTicket = '';
+                gatewayTicketIssuedAt = 0;
             }
             document.getElementById('shopCtaLink').href = `shop.html?app=${encodeURIComponent(currentAppId)}${hwid ? '&hwid=' + encodeURIComponent(hwid) : ''}`;
+            scheduleTicketPrefetch();
         }
 
-        async function requestGatewayTicket(appId, hwid) {
+        async function fetchJsonWithTimeout(url, timeoutMs = 8000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
             try {
-                const res = await fetch(`https://bio-seven-nu.vercel.app/api/license?action=init_gateway&app=${encodeURIComponent(appId)}&hwid=${encodeURIComponent(hwid)}&_t=${Date.now()}`, { cache: 'no-store' });
+                const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
                 const data = await res.json().catch(() => null);
-                if (res.ok && data && data.success && data.ticket) {
-                    gatewayTicket = data.ticket;
-                    gatewayTicketApp = appId;
-                    gatewayTicketHwid = hwid;
-                    return data.ticket;
+                return { res, data };
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        async function requestGatewayTicket(appId, hwid, retries = 2, onProgress = null) {
+            if (hasFreshTicket(appId, hwid)) {
+                return gatewayTicket;
+            }
+            const reqKey = `${appId}|${hwid}`;
+            if (ticketInflightPromise && ticketInflightKey === reqKey) {
+                return ticketInflightPromise;
+            }
+            lastTicketError = '';
+            ticketInflightKey = reqKey;
+            ticketInflightPromise = (async () => {
+                for (let attempt = 1; attempt <= retries; attempt++) {
+                    if (onProgress && attempt > 1) {
+                        onProgress(attempt, retries);
+                    }
+                    try {
+                        const url = `https://bio-seven-nu.vercel.app/api/license?action=init_gateway&app=${encodeURIComponent(appId)}&hwid=${encodeURIComponent(hwid)}&_t=${Date.now()}`;
+                        const { res, data } = await fetchJsonWithTimeout(url, 8000);
+                        if (res.ok && data && data.success && data.ticket) {
+                            gatewayTicket = data.ticket;
+                            gatewayTicketApp = appId;
+                            gatewayTicketHwid = hwid;
+                            gatewayTicketIssuedAt = Date.now();
+                            lastTicketError = '';
+                            return data.ticket;
+                        }
+                        if (data && (data.reason || data.message || data.error)) {
+                            lastTicketError = String(data.reason || data.message || data.error);
+                        } else if (!res.ok) {
+                            lastTicketError = `Máy chủ phản hồi lỗi HTTP ${res.status}`;
+                        }
+                        if (res.status >= 400 && res.status < 500 && res.status !== 429) {
+                            break;
+                        }
+                    } catch (err) {
+                        lastTicketError = (err && err.name === 'AbortError')
+                            ? 'Kết nối máy chủ bị quá thời gian (timeout 8s).'
+                            : 'Không kết nối được máy chủ cấp vé bảo mật.';
+                    }
+                    if (attempt < retries) {
+                        await new Promise(r => setTimeout(r, 1000));
+                    }
                 }
-            } catch (_) {}
-            return '';
+                return '';
+            })();
+            try {
+                return await ticketInflightPromise;
+            } finally {
+                ticketInflightPromise = null;
+                ticketInflightKey = '';
+            }
         }
 
         async function handleTiktokKeyVerification() {
@@ -357,26 +584,48 @@
             }
 
             const btn = document.getElementById('btnBypassLink');
+            if (navWatchdogTimer) { clearTimeout(navWatchdogTimer); navWatchdogTimer = null; }
+
             if (isTiktokVerified) {
                 btn.disabled = true;
+                btn.style.opacity = '0.85';
+                btn.style.pointerEvents = 'none';
                 btn.innerHTML = '<span>⏳ ĐANG KHỞI TẠO CỔNG BẢO MẬT...</span>';
-                let tk = (gatewayTicket && gatewayTicketApp === currentAppId && gatewayTicketHwid === hwid) ? gatewayTicket : '';
+                setGwStatus('⏳ Đang xác nhận vé bảo mật với máy chủ...', 'info');
+
+                let tk = hasFreshTicket(currentAppId, hwid) ? gatewayTicket : '';
                 if (!tk) {
-                    tk = await requestGatewayTicket(currentAppId, hwid);
+                    tk = await requestGatewayTicket(currentAppId, hwid, 2, (attempt, total) => {
+                        setGwStatus(`⏳ Đang kết nối máy chủ bảo mật (lần ${attempt}/${total})...`, 'info');
+                    });
                 }
                 if (!tk) {
-                    btn.disabled = false;
-                    btn.innerHTML = '<span>🚀 MỞ CỔNG NHẬN KEY VIP 30H NGAY ➔</span>';
-                    alert('⚠️ Không kết nối được máy chủ cấp vé bảo mật. Vui lòng kiểm tra mạng và thử lại!');
+                    setBtnReadyState(true);
+                    const errText = lastTicketError || 'Không kết nối được máy chủ cấp vé bảo mật. Vui lòng kiểm tra mạng và thử lại!';
+                    setGwStatus(`⚠️ ${errText} Hãy bấm nút xanh phía trên để thử lại.`, 'error');
                     return;
                 }
+
+                const gwUrl = buildGatewayUrl(hwid, tk);
                 btn.innerHTML = '<span>⏳ ĐANG CHUYỂN ĐẾN CỔNG NHẬN KEY VIP...</span>';
-                window.location.href = buildGatewayUrl(hwid, tk);
+                setGwStatus('⏳ Đang chuyển hướng sang cổng Link4M... Nếu mạng chậm vui lòng đợi vài giây.', 'info');
+
+                navWatchdogTimer = setTimeout(() => {
+                    setBtnReadyState(true);
+                    setGwStatus(
+                        `⚠️ Trình duyệt chuyển trang hơi chậm hoặc bị chặn tự động chuyển.<br>` +
+                        `<a href="${gwUrl}" style="color:#38bdf8;font-weight:800;text-decoration:underline;">Bấm vào đây để mở cổng Link4M thủ công ➔</a>`,
+                        'info'
+                    );
+                }, 6000);
+
+                window.location.href = gwUrl;
                 return;
             }
 
-            // Issue signed server ticket right as the 8-second TikTok verification starts
-            requestGatewayTicket(currentAppId, hwid);
+            // Issue/ensure signed server ticket BEFORE opening TikTok so it keeps aging cleanly
+            setGwStatus('', 'info');
+            requestGatewayTicket(currentAppId, hwid, 2).catch(() => {});
             window.open('https://www.tiktok.com/@xxd5974', '_blank', 'noopener,noreferrer');
             btn.disabled = true;
             btn.style.opacity = '0.82';
@@ -388,20 +637,36 @@
                     btn.innerHTML = `<span>⏳ ĐANG XÁC MINH TIKTOK... (${leftSec}s)</span>`;
                 } else {
                     if (gatewayTimer) { clearInterval(gatewayTimer); gatewayTimer = null; }
+                    if (activeCountdownSync) {
+                        document.removeEventListener('visibilitychange', activeCountdownSync);
+                        window.removeEventListener('focus', activeCountdownSync);
+                        activeCountdownSync = null;
+                    }
                     isTiktokVerified = true;
-                    btn.disabled = false;
-                    btn.style.opacity = '1';
-                    btn.style.pointerEvents = 'auto';
-                    btn.style.background = 'linear-gradient(135deg, #059669, #10b981)';
-                    btn.innerHTML = '<span>🚀 MỞ CỔNG NHẬN KEY VIP 30H NGAY ➔</span>';
+                    setBtnReadyState(true);
                 }
             };
+            activeCountdownSync = () => {
+                if (!document.hidden) updateWaitText();
+            };
+            document.addEventListener('visibilitychange', activeCountdownSync);
+            window.addEventListener('focus', activeCountdownSync);
+
             updateWaitText();
             if (gatewayTimer) clearInterval(gatewayTimer);
             gatewayTimer = setInterval(updateWaitText, 500);
         }
 
+        window.addEventListener('pageshow', () => {
+            if (navWatchdogTimer) { clearTimeout(navWatchdogTimer); navWatchdogTimer = null; }
+            if (activeCountdownSync) activeCountdownSync();
+            if (!gatewayTimer) {
+                setBtnReadyState(isTiktokVerified);
+            }
+        });
+
         selectApp(currentAppId);
     </script>
 </body>
+
 </html>

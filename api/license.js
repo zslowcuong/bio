@@ -52,7 +52,7 @@ export default async function handler(req, res) {
     if (action === 'init_gateway') {
       const rawAppParam = String(req.query?.appId || req.query?.app || body.appId || body.app || '').trim();
       const targetAppId = normalizeAppId(rawAppParam.toLowerCase());
-      const validSingleApps = ['flowoptimize', 'flows', 'flowmax', 'flowz', 'flowcore'];
+      const validSingleApps = ['flowoptimize', 'flows', 'flowmax', 'flowz', 'flowcore', 'flowkey'];
       if (!rawAppParam || !targetAppId || !validSingleApps.includes(targetAppId)) {
         return res.status(400).json({
           success: false,
@@ -70,7 +70,7 @@ export default async function handler(req, res) {
           serverNowUtc,
         });
       }
-      const rl = await checkRateLimit(`gw_init:${clientIp}`, 25, 3600);
+      const rl = await checkRateLimit(`gw_init:${clientIp}`, 60, 3600);
       if (!rl.allowed) {
         return res.status(429).json({
           success: false,
@@ -96,13 +96,13 @@ export default async function handler(req, res) {
         return res.status(400).json({
           success: false,
           error: 'MISSING_APP_ID',
-          message: 'Thiếu mã ứng dụng (FlowZ / FlowOptimize / FlowMax / FlowS / FlowCore)!',
+          message: 'Thiếu mã ứng dụng (FlowZ / FlowOptimize / FlowMax / FlowS / FlowCore / FlowKey PC)!',
           serverNowUtc,
         });
       }
       const normalizedRawApp = rawAppParam.toLowerCase();
       const targetAppId = normalizeAppId(normalizedRawApp);
-      const validSingleApps = ['flowoptimize', 'flows', 'flowmax', 'flowz', 'flowcore'];
+      const validSingleApps = ['flowoptimize', 'flows', 'flowmax', 'flowz', 'flowcore', 'flowkey'];
       if (!targetAppId || !validSingleApps.includes(targetAppId)) {
         return res.status(400).json({
           success: false,
@@ -149,6 +149,7 @@ export default async function handler(req, res) {
         return res.status(403).json({
           success: false,
           error: 'INVALID_GATEWAY_TICKET',
+          waitRemainingSec: tkCheck.waitRemainingSec || 0,
           message: tkCheck.reason,
           serverNowUtc,
         });
@@ -164,7 +165,10 @@ export default async function handler(req, res) {
         });
       }
 
-      const rlIp = await checkRateLimit(`mint_ip:${clientIp}`, 15, 86400);
+      const [rlIp, rlHw] = await Promise.all([
+        checkRateLimit(`mint_ip:${clientIp}`, 60, 86400),
+        checkRateLimit(`mint_hw:${targetAppId}:${targetHwid}`, 6, 86400),
+      ]);
       if (!rlIp.allowed) {
         return res.status(429).json({
           success: false,
@@ -173,7 +177,6 @@ export default async function handler(req, res) {
           serverNowUtc,
         });
       }
-      const rlHw = await checkRateLimit(`mint_hw:${targetAppId}:${targetHwid}`, 6, 86400);
       if (!rlHw.allowed) {
         return res.status(429).json({
           success: false,
@@ -690,12 +693,12 @@ export default async function handler(req, res) {
         const durText = verified.plan === 'LIFE'
           ? 'Vĩnh Viễn Trọn Đời'
           : (verified.plan === '1Y' || verified.plan === '365D'
-              ? '12 Tháng (365 Ngày)'
-              : (verified.plan === '90D'
-                  ? '3 Tháng (90 Ngày)'
-                  : (verified.plan === '30D'
-                      ? '30 Ngày (1 Tháng)'
-                      : (verified.plan === '1D' ? '1 Ngày (24 Giờ)' : '7 Ngày'))));
+            ? '12 Tháng (365 Ngày)'
+            : (verified.plan === '90D'
+              ? '3 Tháng (90 Ngày)'
+              : (verified.plan === '30D'
+                ? '30 Ngày (1 Tháng)'
+                : (verified.plan === '1D' ? '1 Ngày (24 Giờ)' : '7 Ngày'))));
         issuedKeys.unshift({
           key,
           appId: isLifeComboSave ? 'all' : appId,
@@ -754,8 +757,8 @@ export default async function handler(req, res) {
         const singleLabel = verified.plan === 'LIFE'
           ? 'Vĩnh Viễn'
           : ((verified.plan === '365D' || verified.plan === '1Y')
-              ? '12 Tháng'
-              : (verified.plan === '90D' ? '3 Tháng' : (verified.plan === '30D' ? '1 Tháng' : '7 Ngày')));
+            ? '12 Tháng'
+            : (verified.plan === '90D' ? '3 Tháng' : (verified.plan === '30D' ? '1 Tháng' : '7 Ngày')));
         activatedMsg = `Kích hoạt thành công Key ${singleLabel} Đơn App (${APPS[appId].name})!`;
       }
 

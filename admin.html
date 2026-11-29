@@ -123,6 +123,7 @@
                     <option value="flowmax">FlowMax</option>
                     <option value="flowz">FlowZ</option>
                     <option value="flowcore">FlowCore Brain AI</option>
+                    <option value="flowkey">FlowKey PC</option>
                 </select>
             </div>
 
@@ -160,6 +161,7 @@
                         <option value="flowmax">FlowMax (FLOWMAX-PRO-...)</option>
                         <option value="flowz">FlowZ (FLOWZ-PRO-...)</option>
                         <option value="flowcore">FlowCore Brain AI (FLOWCORE-PRO-...)</option>
+                        <option value="flowkey">FlowKey PC (FLOWKEY-PRO-...)</option>
                     </select>
                 </div>
                 <div class="field">
@@ -243,6 +245,7 @@
                             <option value="flowmax">🚀 Chỉ FlowMax</option>
                             <option value="flowz">🎯 Chỉ FlowZ</option>
                             <option value="flowcore">🧠 Chỉ FlowCore Brain AI</option>
+                            <option value="flowkey">🖱️ Chỉ FlowKey PC</option>
                         </select>
                     </div>
                     <div class="field">
@@ -287,6 +290,7 @@
                             <option value="flowmax">🚀 Chỉ FlowMax</option>
                             <option value="flowz">🎯 Chỉ FlowZ</option>
                             <option value="flowcore">🧠 Chỉ FlowCore Brain AI</option>
+                            <option value="flowkey">🖱️ Chỉ FlowKey PC</option>
                         </select>
                     </div>
                     <div class="field">
@@ -401,7 +405,8 @@
             { id: 'flowextra',    name: 'FlowExtra (Legacy)',prefix: 'FLOWEXTRA' },
             { id: 'flowultra',    name: 'FlowUltra (Legacy)',prefix: 'FLOWULTRA' },
             { id: 'flowz',        name: 'FlowZ',            prefix: 'FLOWZ' },
-            { id: 'flowcore',     name: 'FlowCore Brain AI',prefix: 'FLOWCORE' }
+            { id: 'flowcore',     name: 'FlowCore Brain AI',prefix: 'FLOWCORE' },
+            { id: 'flowkey',      name: 'FlowKey PC',       prefix: 'FLOWKEY' }
         ];
 
         let adminPin = sessionStorage.getItem('flow_admin_pin') || '';
@@ -916,6 +921,15 @@ const MAINT_APP_DEFS = {
     defaultNotice: 'FlowCore Brain AI đang nâng cấp hệ thống điều phối 5 app chống xung đột và tối ưu pin ColorOS/HyperOS. Vui lòng cập nhật ngay:',
     defaultVip: 'https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowCore.apk',
     defaultPro: 'https://zslowcuong.github.io/bio/FlowCore.apk'
+  },
+  flowkey: {
+    name: 'FlowKey PC Keymapper',
+    icon: '🖱️',
+    package: 'com.flowly.flowkey.pc',
+    defaultTitle: '🛑 THÔNG BÁO BẢO TRÌ & NÂNG CẤP FLOWKEY PC',
+    defaultNotice: 'FlowKey PC đang bảo trì nâng cấp hệ thống điều khiển USB 0ms. Vui lòng tải bản mới nhất:',
+    defaultVip: 'https://zslowcuong.github.io/bio/getkey.html?app=flowkey',
+    defaultPro: 'https://zslowcuong.github.io/bio/'
   }
 };
 

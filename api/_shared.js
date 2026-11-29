@@ -112,6 +112,14 @@ export const APPS = {
     package: 'com.flowcore.brain',
     scheme: 'flowcore',
   },
+  flowkey: {
+    id: 'flowkey',
+    name: 'FlowKey PC',
+    prefix: 'FLOWKEY',
+    salt: 'FLOWLY_2026_FLOWKEY_PC_SALT_39E5',
+    package: 'com.flowly.flowkey.pc',
+    scheme: 'flowkey',
+  },
 };
 
 export function normalizeAppId(raw) {
@@ -122,6 +130,7 @@ export function normalizeAppId(raw) {
   if (s === 'flowmax' || s === 'flowextra' || s === 'flowultra' || s === 'com.flowextra.optimizer' || s === 'com.flows.flowultra') return 'flowmax';
   if (s === 'flowz' || s === 'com.flows.flowz' || s === 'com.nebula.hnx') return 'flowz';
   if (s === 'flowcore' || s === 'com.flowcore.brain' || s === 'com.flowengine.core') return 'flowcore';
+  if (s === 'flowkey' || s === 'flowkeypc' || s === 'keymapper' || s === 'com.flowly.flowkey.pc') return 'flowkey';
   return 'all';
 }
 
@@ -196,7 +205,11 @@ export function verifyGatewayTicket(ticketStr, appId, hwid, nowMs = Date.now(), 
   const nowSec = Math.floor(nowMs / 1000);
   const elapsed = nowSec - issuedSec;
   if (elapsed < minWaitSec) {
-    return { valid: false, reason: `Vui lòng hoàn thành xác minh TikTok đủ ${minWaitSec} giây trước khi nhận Key!` };
+    return {
+      valid: false,
+      waitRemainingSec: Math.max(1, minWaitSec - elapsed),
+      reason: `Vui lòng hoàn thành xác minh TikTok đủ ${minWaitSec} giây trước khi nhận Key!`
+    };
   }
   if (elapsed > maxAgeSec) {
     return { valid: false, reason: 'Phiên lấy Key đã hết hạn (>30 phút), vui lòng quay lại lấy link mới!' };
@@ -421,17 +434,24 @@ export function getBackendStatus() {
 async function kvCommand(cmdArray) {
   const kv = getKvCredentials();
   if (!kv) return null;
-  const r = await fetch(kv.url, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${kv.token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(cmdArray),
-  });
-  if (!r.ok) throw new Error(`KV HTTP ${r.status}`);
-  const data = await r.json();
-  return data?.result ?? null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
+  try {
+    const r = await fetch(kv.url, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${kv.token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(cmdArray),
+      signal: controller.signal,
+    });
+    if (!r.ok) throw new Error(`KV HTTP ${r.status}`);
+    const data = await r.json();
+    return data?.result ?? null;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function dbHsetJson(hashKey, field, val) {
