@@ -447,6 +447,7 @@
         </a>
         <div class="nav-links">
             <a href="index.html">Trang Chủ</a>
+            <a href="event2k.html" style="color:#fbbf24;">🎉 Event 2K</a>
             <a href="shop.html">Cửa Hàng</a>
             <a href="getkey.html">Vượt Link</a>
         </div>
@@ -768,7 +769,9 @@
                 document.getElementById('vKey').innerText = data.key || 'PRO VIP';
                 document.getElementById('vPlan').innerText = data.planName || (data.isLifetime ? 'Vĩnh Viễn Full 4 App' : 'Gói PRO');
                 document.getElementById('vHwid').innerText = data.hwid || 'Đã liên kết';
-                document.getElementById('vHwidChanges').innerText = data.hwidChanges === 0 ? 'Còn 1 lượt ĐỔI MIỄN PHÍ' : `Đã đổi ${data.hwidChanges} lần (Lần sau 5.000đ)`;
+                document.getElementById('vHwidChanges').innerText = (data.isEvent2k || data.noHwidChange)
+                    ? '🎁 Key Event 2000 Follower • Khóa cố định 1 thiết bị'
+                    : (data.hwidChanges === 0 ? 'Còn 1 lượt ĐỔI MIỄN PHÍ' : `Đã đổi ${data.hwidChanges} lần (Lần sau 5.000đ)`);
 
                 if (data.phone) {
                     document.getElementById('rowPhone').style.display = 'flex';

@@ -215,6 +215,47 @@
                 </div>
             </div>
 
+            <!-- SECTION 0: 2000-FOLLOWER EVENT (60 RANDOM PRO KEYS 1 WEEK - 2 MONTHS • 1-DEVICE LOCK) -->
+            <div class="event-card" style="border: 2px solid rgba(251, 191, 36, 0.55); background: linear-gradient(145deg, rgba(120, 53, 15, 0.24), rgba(15, 23, 42, 0.92)); margin-bottom: 18px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                    <div>
+                        <h3 style="font-size:16px;font-weight:900;color:#fbbf24;">🎉 SỰ KIỆN 2.000 FOLLOWER • 60 KEY PRO RANDOM (1 TUẦN – 2 THÁNG • KHÓA 1 THIẾT BỊ)</h3>
+                        <p style="font-size:12px;color:#e2e8f0;margin-top:4px;line-height:1.5;">
+                            Mỗi mã <b>FLOW2K-XXXX-XXXX</b> random từ <b>7 ngày (1 tuần) → 60 ngày (2 tháng)</b>, chỉ nhập &amp; khóa cứng trên <b>1 thiết bị duy nhất</b>. Người trúng nhận Full quyền <b>KEY PRO</b>: mở Full 5 App + Tải trực tiếp tại Cổng VIP + giữ nguyên quyền PRO cho mọi bản Update về sau.
+                        </p>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                        <span id="ev2kBadgeStatus" class="pill pending">ĐANG TẢI...</span>
+                        <span id="ev2kBadgeCount" class="pill warn">0 / 60 ĐÃ NHẬN</span>
+                        <a href="event2k.html" target="_blank" class="btn ghost" style="padding:7px 12px;font-size:11.5px;text-decoration:none;">🌐 Mở Trang Event 2K</a>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                    <button type="button" class="btn green" onclick="toggleEvent2k(true)">🟢 Mở Sự Kiện 2K</button>
+                    <button type="button" class="btn red" onclick="toggleEvent2k(false)">🔴 Tạm Đóng Sự Kiện</button>
+                    <button type="button" class="btn primary" onclick="copyUnusedEvent2kKeys()">📋 Copy Key Chưa Dùng (Phát Live/Telegram)</button>
+                    <button type="button" class="btn gold" onclick="resetEvent2kPool()">🎲 Tạo Lại 60 Key Mới (Reset Pool)</button>
+                </div>
+                <div style="max-height:310px;overflow:auto;border:1px solid rgba(255,255,255,0.1);border-radius:12px;background:rgba(2,6,23,0.65);">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Mã Key PRO Event</th>
+                                <th>Thời Hạn Random</th>
+                                <th>Trạng Thái</th>
+                                <th>HWID Đã Khóa</th>
+                                <th>Hết Hạn</th>
+                                <th>Thao Tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ev2kTableBody">
+                            <tr><td colspan="7" class="muted">Đang tải danh sách 60 Key...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
             <!-- SECTION A: BULK / MANUAL MULTI-DEVICE EVENT KEY -->
             <div class="event-card" style="border-color: rgba(16,185,129,0.45); background: rgba(6, 78, 59, 0.16); margin-bottom: 16px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
@@ -471,6 +512,7 @@
                 document.getElementById('stKeys').textContent = `${(data.issuedKeys || []).length} / ${(data.revokedKeys || []).length}`;
                 renderTables();
                 renderEventCards();
+                renderEvent2kPanel();
                 renderResetStatus();
                 const stText = document.getElementById('trialMasterStatusText');
                 if (stText) {
@@ -842,6 +884,118 @@
             const dur = Number(document.getElementById('evDur_' + appId).value || 72);
             const tag = dur >= 720 ? '1M' : (dur >= 168 ? Math.round(dur / 168) + 'W' : Math.round(dur / 24) + 'D');
             document.getElementById('evKey_' + appId).value = `${prefix}-EVT-${tag}-${rand}`;
+        }
+
+        function fmtEv2kDur(days) {
+            const d = Number(days || 7);
+            if (d === 7) return '1 Tuần (7 Ngày)';
+            if (d === 14) return '2 Tuần (14 Ngày)';
+            if (d === 30) return '1 Tháng (30 Ngày)';
+            if (d === 60) return '2 Tháng (60 Ngày)';
+            return `${d} Ngày`;
+        }
+
+        function renderEvent2kPanel() {
+            const pool = dashData.event2kPool || {};
+            const keys = Array.isArray(pool.keys) ? pool.keys : [];
+            const claimed = keys.filter(k => k && k.claimed).length;
+            const remaining = keys.filter(k => k && !k.claimed && !k.revoked).length;
+
+            const stEl = document.getElementById('ev2kBadgeStatus');
+            const cntEl = document.getElementById('ev2kBadgeCount');
+            if (stEl) {
+                stEl.className = 'pill ' + (pool.active ? 'ok' : 'revoked');
+                stEl.textContent = pool.active ? '🟢 ĐANG MỞ EVENT 2K' : '🔴 ĐANG ĐÓNG';
+            }
+            if (cntEl) {
+                cntEl.className = 'pill ' + (remaining > 0 ? 'warn' : 'revoked');
+                cntEl.textContent = `CÒN ${remaining} / ${keys.length} KEY`;
+            }
+
+            const tbody = document.getElementById('ev2kTableBody');
+            if (!tbody) return;
+            if (!keys.length) {
+                tbody.innerHTML = '<tr><td colspan="7" class="muted">Chưa có dữ liệu 60 Key Event 2000 Follower.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = keys.map(k => {
+                const durTxt = fmtEv2kDur(k.durationDays);
+                const statusBadge = k.revoked
+                    ? '<span class="pill revoked">Thu Hồi</span>'
+                    : (k.claimed ? '<span class="pill ok">Đã Nhận (' + escapeHtml(k.claimChannel || 'WEB') + ')</span>' : '<span class="pill pending">Chưa Dùng</span>');
+                const expTxt = k.expiryUtcMs ? new Date(Number(k.expiryUtcMs)).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) : 'Tính từ lúc kích hoạt';
+                return `<tr>
+                    <td>#${k.slot}</td>
+                    <td><code style="font-size:11.5px;color:#fbbf24;">${escapeHtml(k.code)}</code></td>
+                    <td><b style="color:${Number(k.durationDays)>=30?'#fbbf24':'#38bdf8'};">${durTxt}</b></td>
+                    <td>${statusBadge}</td>
+                    <td><code>${escapeHtml(k.boundHwid || '-')}</code></td>
+                    <td style="font-size:11px;">${expTxt}</td>
+                    <td style="white-space:nowrap;">
+                        <button type="button" class="btn ghost" style="padding:3px 7px;font-size:10.5px;" onclick="copyOneEv2kKey('${escapeHtml(k.code)}')">📋</button>
+                        <button type="button" class="btn ${k.revoked ? 'green' : 'red'}" style="padding:3px 7px;font-size:10.5px;" onclick="revokeEvent2kKey('${escapeHtml(k.code)}', ${!k.revoked})">${k.revoked ? 'Khôi phục' : 'Khóa'}</button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function copyOneEv2kKey(code) {
+            navigator.clipboard.writeText(code).then(() => alert('📋 Đã copy: ' + code)).catch(() => prompt('Copy Key:', code));
+        }
+
+        function copyUnusedEvent2kKeys() {
+            const keys = (dashData.event2kPool?.keys || []).filter(k => k && !k.claimed && !k.revoked);
+            if (!keys.length) return alert('⚠️ Đã hết Key chưa sử dụng!');
+            const text = keys.map(k => `#${k.slot} | ${k.code} | ${fmtEv2kDur(k.durationDays)}`).join('\n');
+            navigator.clipboard.writeText(text).then(() => alert(`📋 Đã copy ${keys.length} Key Event 2000 Follower chưa dùng!`)).catch(() => prompt('Copy danh sách:', text));
+        }
+
+        async function toggleEvent2k(active) {
+            const res = await fetch(`${API_BASE}/api/admin?action=event2k_toggle`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': adminPin },
+                body: JSON.stringify({ active })
+            });
+            const data = await res.json();
+            if (data.success) {
+                dashData.event2kPool = data.event2kPool;
+                renderEvent2kPanel();
+                alert(data.message || '✅ Đã cập nhật trạng thái Event 2K!');
+            } else {
+                alert('❌ Lỗi: ' + (data.error || 'Thất bại'));
+            }
+        }
+
+        async function resetEvent2kPool() {
+            if (!confirm('Tạo mới bộ 60 Key Random (1 Tuần - 2 Tháng)? Toàn bộ danh sách 60 slot chưa dùng/cũ trên bảng Event 2K sẽ được làm mới hoàn toàn!')) return;
+            const res = await fetch(`${API_BASE}/api/admin?action=event2k_reset`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': adminPin },
+                body: JSON.stringify({ total: 60, active: true })
+            });
+            const data = await res.json();
+            if (data.success) {
+                dashData.event2kPool = data.event2kPool;
+                renderEvent2kPanel();
+                alert(data.message || '✅ Đã tạo mới 60 Key Event 2K!');
+            } else {
+                alert('❌ Lỗi: ' + (data.error || 'Thất bại'));
+            }
+        }
+
+        async function revokeEvent2kKey(code, revokeState) {
+            if (!confirm(`${revokeState ? 'Thu hồi' : 'Khôi phục'} Key ${code}?`)) return;
+            const res = await fetch(`${API_BASE}/api/admin?action=event2k_revoke`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': adminPin },
+                body: JSON.stringify({ code, revoked: revokeState })
+            });
+            const data = await res.json();
+            if (data.success) {
+                await refreshDashboard();
+            } else {
+                alert('❌ Lỗi: ' + (data.error || 'Thất bại'));
+            }
         }
 
         async function saveAppEvent(appId, appName) {

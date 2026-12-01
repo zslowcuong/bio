@@ -291,8 +291,17 @@ export function verifySignedKeyFormat(keyStr, expectedAppId, expectedHwid, optio
         };
       }
 
-      // Tất cả các gói (7D, 30D, LIFE) của mã Combo FLOWALL đều mở khóa trọn bộ 5 app (bao gồm FlowZ VIP)
-      const plan = PLANS[planCode] || { hours: 168 };
+      // Tất cả các gói (7D, 30D, LIFE, hoặc random ND) của mã Combo FLOWALL đều mở khóa trọn bộ 5 app (bao gồm FlowZ VIP)
+      let plan = PLANS[planCode];
+      if (!plan) {
+        const dm = /^(\d{1,3})D$/.exec(planCode);
+        if (dm) {
+          const days = Math.max(1, Math.min(365, Number(dm[1])));
+          plan = { code: planCode, days, hours: days * 24 };
+        } else {
+          plan = { hours: 168 };
+        }
+      }
       const isLifetime = planCode === 'LIFE';
       const expiryUtcMs = isLifetime ? 4102444800000 : Date.now() + plan.hours * 3600 * 1000;
 
@@ -416,6 +425,7 @@ function getMemoryStore() {
       claimedTxIds: {},
       eventKeys: null,
       globalResets: null,
+      kv: {},
     };
   }
   return globalThis.__FLOWLY_MEM_DB__;
@@ -586,7 +596,8 @@ export async function dbGetJson(key, defaultVal = null) {
   if (key === 'flowly:claimed_tx') return mem.claimedTxIds;
   if (key === 'flowly:event_keys') return mem.eventKeys ?? defaultVal;
   if (key === 'flowly:global_resets') return mem.globalResets ?? defaultVal;
-  return defaultVal;
+  if (!mem.kv) mem.kv = {};
+  return key in mem.kv ? mem.kv[key] : defaultVal;
 }
 
 export async function dbSetJson(key, val) {
@@ -603,6 +614,10 @@ export async function dbSetJson(key, val) {
   else if (key === 'flowly:claimed_tx') mem.claimedTxIds = val;
   else if (key === 'flowly:event_keys') mem.eventKeys = val;
   else if (key === 'flowly:global_resets') mem.globalResets = val;
+  else {
+    if (!mem.kv) mem.kv = {};
+    mem.kv[key] = val;
+  }
   return false;
 }
 
@@ -1011,3 +1026,99 @@ export async function getLifetimePricingTier() {
 }
 
 export const getYearlyPricingTier = getLifetimePricingTier;
+
+// =========================================================================
+// 🎉 SỰ KIỆN TRI ÂN 2.000 FOLLOWER: 60 KEY PRO NGẪU NHIÊN (1 TUẦN – 2 THÁNG)
+// =========================================================================
+export const EVENT_2K_KEY = 'flowly:event_2k_pool';
+const EVENT_2K_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+export function formatEvent2kDuration(days) {
+  const d = Math.max(1, Number(days || 7));
+  if (d === 7) return '1 Tuần (7 Ngày)';
+  if (d === 14) return '2 Tuần (14 Ngày)';
+  if (d === 21) return '3 Tuần (21 Ngày)';
+  if (d === 30) return '1 Tháng (30 Ngày)';
+  if (d === 45) return '1.5 Tháng (45 Ngày)';
+  if (d === 60) return '2 Tháng (60 Ngày)';
+  return `${d} Ngày`;
+}
+
+function randomEvent2kSegment(len = 4) {
+  let out = '';
+  for (let i = 0; i < len; i++) {
+    out += EVENT_2K_ALPHABET[crypto.randomInt(0, EVENT_2K_ALPHABET.length)];
+  }
+  return out;
+}
+
+export function generateEvent2kPool(total = 60, active = true) {
+  const count = Math.max(1, Math.min(200, Number(total || 60)));
+  const nowUtc = Date.now();
+  const baseDurations = [];
+
+  if (count === 60) {
+    // 18 slots: 7..13d, 16 slots: 14..21d, 12 slots: 22..35d, 9 slots: 36..50d, 5 slots: 51..60d (2 guaranteed 60d jackpot)
+    for (let i = 0; i < 18; i++) baseDurations.push(crypto.randomInt(7, 14));
+    for (let i = 0; i < 16; i++) baseDurations.push(crypto.randomInt(14, 22));
+    for (let i = 0; i < 12; i++) baseDurations.push(crypto.randomInt(22, 36));
+    for (let i = 0; i < 9; i++) baseDurations.push(crypto.randomInt(36, 51));
+    baseDurations.push(60, 60);
+    for (let i = 0; i < 3; i++) baseDurations.push(crypto.randomInt(51, 61));
+  } else {
+    for (let i = 0; i < count; i++) {
+      baseDurations.push(i === 0 ? 60 : crypto.randomInt(7, 61));
+    }
+  }
+
+  for (let i = baseDurations.length - 1; i > 0; i--) {
+    const j = crypto.randomInt(0, i + 1);
+    const tmp = baseDurations[i];
+    baseDurations[i] = baseDurations[j];
+    baseDurations[j] = tmp;
+  }
+
+  const seen = new Set();
+  const keys = [];
+  for (let i = 0; i < count; i++) {
+    let code = '';
+    do {
+      code = `FLOW2K-${randomEvent2kSegment(4)}-${randomEvent2kSegment(4)}`;
+    } while (seen.has(code));
+    seen.add(code);
+    keys.push({
+      slot: i + 1,
+      code,
+      durationDays: baseDurations[i],
+      claimed: false,
+      boundHwid: '',
+      boundWidevineHash: '',
+      claimedAtUtc: 0,
+      expiryUtcMs: 0,
+      revoked: false,
+      claimChannel: '',
+    });
+  }
+
+  return {
+    eventId: 'EVENT_2000_FOLLOWER',
+    title: '🎉 Sự Kiện Tri Ân 2.000 Follower • Tặng 60 Key PRO (1 Tuần – 2 Tháng)',
+    active: Boolean(active),
+    total: count,
+    minDays: 7,
+    maxDays: 60,
+    createdAtUtc: nowUtc,
+    updatedAtUtc: nowUtc,
+    keys,
+  };
+}
+
+export async function getOrInitEvent2kPool() {
+  const existing = await dbGetJson(EVENT_2K_KEY, null);
+  if (existing && Array.isArray(existing.keys) && existing.keys.length > 0) {
+    return existing;
+  }
+  const fresh = generateEvent2kPool(60, true);
+  await dbSetJson(EVENT_2K_KEY, fresh);
+  return fresh;
+}

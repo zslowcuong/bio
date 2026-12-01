@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import {
   APPS,
   BANK_CONFIG,
+  EVENT_2K_KEY,
   TRIAL_DURATION_MS,
   getTrialEnabled,
   buildVietQrUrl,
@@ -14,10 +15,12 @@ import {
   dbSetJsonEx,
   dbHsetJson,
   dbSetNx,
+  formatEvent2kDuration,
   getBackendStatus,
   getClientIp,
   getEventKeysMap,
   getGlobalResetsMap,
+  getOrInitEvent2kPool,
   getRevokedKeysList,
   handlePreflight,
   loadStaticConfig,
@@ -222,6 +225,252 @@ export default async function handler(req, res) {
         serverNowUtc,
         iso: new Date(serverNowUtc).toISOString(),
         ...status,
+      });
+    }
+
+    if (action === 'event2k_status') {
+      const pool = await getOrInitEvent2kPool();
+      const queryHwid = normalizeHwid(req.query?.hwid || body.hwid || '');
+      const queryWdv = String(req.query?.widevineHash || body.widevineHash || '').trim().toUpperCase();
+      const allKeys = Array.isArray(pool.keys) ? pool.keys : [];
+      const claimedCount = allKeys.filter((k) => k && k.claimed).length;
+      const remainingCount = allKeys.filter((k) => k && !k.claimed && !k.revoked).length;
+
+      let myClaim = null;
+      if (queryHwid && queryHwid.length >= 4) {
+        const own = allKeys.find((k) => k && k.claimed && !k.revoked && (
+          normalizeHwid(k.boundHwid) === queryHwid ||
+          (queryWdv && queryWdv.length >= 8 && k.boundWidevineHash === queryWdv)
+        ));
+        if (own) {
+          myClaim = {
+            slot: own.slot,
+            key: own.code,
+            durationDays: own.durationDays,
+            durationLabel: formatEvent2kDuration(own.durationDays),
+            claimedAtUtc: own.claimedAtUtc,
+            expiryUtcMs: own.expiryUtcMs,
+            vipUrl: `https://zslowcuong.github.io/bio/vip.html?q=${encodeURIComponent(own.code)}`,
+          };
+        }
+      }
+
+      const recentWinners = allKeys
+        .filter((k) => k && k.claimed && !k.revoked)
+        .sort((a, b) => Number(b.claimedAtUtc || 0) - Number(a.claimedAtUtc || 0))
+        .slice(0, 10)
+        .map((k) => {
+          const hw = String(k.boundHwid || '');
+          const masked = hw.length > 5 ? `${hw.slice(0, 5)}***${hw.slice(-2)}` : `${hw.slice(0, 2)}***`;
+          return {
+            slot: k.slot,
+            maskedHwid: masked,
+            durationDays: k.durationDays,
+            durationLabel: formatEvent2kDuration(k.durationDays),
+            claimedAtUtc: k.claimedAtUtc,
+          };
+        });
+
+      return res.status(200).json({
+        success: true,
+        eventId: pool.eventId || 'EVENT_2000_FOLLOWER',
+        active: Boolean(pool.active),
+        title: pool.title || '🎉 Sự Kiện Tri Ân 2.000 Follower • Tặng 60 Key PRO (1 Tuần – 2 Tháng)',
+        total: allKeys.length,
+        claimedCount,
+        remainingCount,
+        minDays: Number(pool.minDays || 7),
+        maxDays: Number(pool.maxDays || 60),
+        recentWinners,
+        myClaim,
+        serverNowUtc,
+        ...status,
+      });
+    }
+
+    if (action === 'event2k_claim') {
+      const hwid = normalizeHwid(req.query?.hwid || body.hwid || '');
+      const wdv = String(req.query?.widevineHash || body.widevineHash || '').trim().toUpperCase();
+      const badPlaceholders = new Set(['TEST', '1234', '12345', 'NONE', 'NULL', 'UNKNOWN', 'ADMIN', 'GUEST', 'DEMO']);
+      if (!hwid || hwid.length < 4 || badPlaceholders.has(hwid)) {
+        return res.status(400).json({
+          success: false,
+          error: 'INVALID_HWID',
+          reason: 'Vui lòng nhập đúng Mã HWID thiết bị thật (lấy ở mục Cài đặt / Bản quyền trong App FlowZ, FlowOptimize, FlowS hoặc FlowMax)!',
+          serverNowUtc,
+        });
+      }
+
+      const reqRl = await checkRateLimit(`ev2k_req:${clientIp}`, 20, 3600);
+      if (!reqRl.allowed) {
+        return res.status(429).json({
+          success: false,
+          error: 'RATE_LIMITED',
+          reason: `Thao tác quá nhanh! Vui lòng thử lại sau ${reqRl.retryAfterSec}s.`,
+          serverNowUtc,
+        });
+      }
+
+      let pool = await getOrInitEvent2kPool();
+      let allKeys = Array.isArray(pool.keys) ? pool.keys : [];
+      const alreadyEntry = allKeys.find((k) => k && k.claimed && (
+        normalizeHwid(k.boundHwid) === hwid ||
+        (wdv && wdv.length >= 8 && k.boundWidevineHash === wdv)
+      ));
+
+      if (alreadyEntry) {
+        if (alreadyEntry.revoked) {
+          return res.status(403).json({
+            success: false,
+            reason: 'Mã Key Sự Kiện của thiết bị này đã bị Admin thu hồi!',
+            serverNowUtc,
+          });
+        }
+        const remainingCount = allKeys.filter((k) => k && !k.claimed && !k.revoked).length;
+        const durationLabel = formatEvent2kDuration(alreadyEntry.durationDays);
+        return res.status(200).json({
+          success: true,
+          alreadyClaimed: true,
+          slot: alreadyEntry.slot,
+          key: alreadyEntry.code,
+          planCode: `${alreadyEntry.durationDays}D`,
+          durationDays: alreadyEntry.durationDays,
+          durationLabel,
+          expiryUtcMs: alreadyEntry.expiryUtcMs,
+          hwid: alreadyEntry.boundHwid,
+          remainingCount,
+          total: allKeys.length,
+          vipUrl: `https://zslowcuong.github.io/bio/vip.html?q=${encodeURIComponent(alreadyEntry.code)}`,
+          serverNowUtc,
+          message: `🎁 Thiết bị ${hwid} đã nhận Key PRO Sự Kiện (${durationLabel}) trước đó! Mỗi thiết bị chỉ nhận & kích hoạt 1 lần duy nhất.`,
+        });
+      }
+
+      if (!pool.active) {
+        return res.status(403).json({
+          success: false,
+          error: 'EVENT_CLOSED',
+          reason: '🎉 Sự kiện Tri Ân 2.000 Follower hiện đang tạm đóng hoặc đã kết thúc!',
+          serverNowUtc,
+        });
+      }
+
+      const ipWinRl = await checkRateLimit(`ev2k_win_ip:${clientIp}`, 2, 86400 * 60);
+      if (!ipWinRl.allowed) {
+        return res.status(429).json({
+          success: false,
+          error: 'IP_CLAIM_LIMIT',
+          reason: 'Mỗi mạng/IP chỉ được nhận tối đa 2 suất Key PRO Sự Kiện 2.000 Follower để nhường cơ hội cho mọi người!',
+          serverNowUtc,
+        });
+      }
+
+      const mutexOk = await dbSetNx('flowly:ev2k:mutex', clientIp, 6);
+      if (!mutexOk) {
+        return res.status(429).json({
+          success: false,
+          error: 'BUSY',
+          reason: 'Hệ thống đang phát key cho người chơi khác, vui lòng bấm Rút Key lại sau 2 giây!',
+          serverNowUtc,
+        });
+      }
+
+      pool = await getOrInitEvent2kPool();
+      allKeys = Array.isArray(pool.keys) ? pool.keys : [];
+      const availIdx = allKeys.findIndex((k) => k && !k.claimed && !k.revoked);
+      if (availIdx < 0) {
+        return res.status(200).json({
+          success: false,
+          soldOut: true,
+          remainingCount: 0,
+          total: allKeys.length,
+          reason: '🔥 Đã hết 60/60 suất Key PRO Sự Kiện 2.000 Follower! Cảm ơn bạn đã ủng hộ FlowEngine.',
+          serverNowUtc,
+        });
+      }
+
+      const entry = allKeys[availIdx];
+      const devLockOk = await dbSetNx(`flowly:ev2k:dev:${hwid}`, entry.code, 86400 * 365);
+      const keyLockOk = await dbSetNx(`flowly:ev2k:key:${entry.code}`, hwid, 86400 * 365);
+      if (!devLockOk || !keyLockOk) {
+        return res.status(409).json({
+          success: false,
+          reason: 'Thiết bị hoặc suất Key này vừa được nhận, vui lòng bấm kiểm tra lại!',
+          serverNowUtc,
+        });
+      }
+
+      const durationDays = Math.max(7, Math.min(60, Number(entry.durationDays || 7)));
+      const expiryUtcMs = serverNowUtc + durationDays * 86400 * 1000;
+      const nonce4 = crypto.randomBytes(2).toString('hex').toUpperCase();
+      const proKey = signProKey('all', hwid, `${durationDays}D`, nonce4);
+      const durationLabel = formatEvent2kDuration(durationDays);
+
+      entry.claimed = true;
+      entry.boundHwid = hwid;
+      entry.boundWidevineHash = wdv || '';
+      entry.claimedAtUtc = serverNowUtc;
+      entry.expiryUtcMs = expiryUtcMs;
+      entry.claimChannel = 'WEB_GACHA';
+      allKeys[availIdx] = entry;
+      pool.keys = allKeys;
+      pool.updatedAtUtc = serverNowUtc;
+      await dbSetJson(EVENT_2K_KEY, pool);
+
+      const issuedRecord = {
+        key: entry.code,
+        proKey,
+        oldKeys: [proKey],
+        appId: 'all',
+        allApps: true,
+        hwid,
+        hwids: [hwid],
+        widevineHash: wdv || undefined,
+        widevineHashes: wdv ? [wdv] : undefined,
+        planCode: `${durationDays}D`,
+        planName: `🎁 Event 2000 Follower PRO (${durationLabel} • Full 5 App)`,
+        phone: 'Event 2000 Follower',
+        price: 0,
+        orderCode: `EV2K_${String(entry.slot).padStart(2, '0')}`,
+        source: 'EVENT_2000_FOLLOWER',
+        eventId: 'EVENT_2000_FOLLOWER',
+        durationDays,
+        noHwidChange: true,
+        hwidChanges: 1,
+        createdAtUtc: serverNowUtc,
+        expiryUtcMs,
+        revoked: false,
+      };
+      const issuedKeys = (await dbGetJson('flowly:issued_keys', [])) || [];
+      issuedKeys.unshift(issuedRecord);
+      await dbSetJson('flowly:issued_keys', issuedKeys.slice(0, 800));
+      await dbHsetJson('flowly:keys_map', entry.code, issuedRecord);
+
+      const remainingCount = allKeys.filter((k) => k && !k.claimed && !k.revoked).length;
+      await sendTelegram(
+        `🎉 <b>[EVENT 2000 FOLLOWER • PHÁT KEY #${entry.slot}/${allKeys.length}]</b>\n\n` +
+        `🔑 <b>Mã Key:</b> <code>${entry.code}</code>\n` +
+        `⏳ <b>Thời hạn Random:</b> <b>${durationLabel}</b>\n` +
+        `🆔 <b>Khóa cứng HWID:</b> <code>${hwid}</code>\n` +
+        `📦 <b>Còn lại:</b> ${remainingCount}/${allKeys.length} suất`
+      );
+
+      return res.status(200).json({
+        success: true,
+        alreadyClaimed: false,
+        slot: entry.slot,
+        key: entry.code,
+        proKey,
+        planCode: `${durationDays}D`,
+        durationDays,
+        durationLabel,
+        expiryUtcMs,
+        hwid,
+        remainingCount,
+        total: allKeys.length,
+        vipUrl: `https://zslowcuong.github.io/bio/vip.html?q=${encodeURIComponent(entry.code)}`,
+        serverNowUtc,
+        message: `🎉 CHÚC MỪNG! Bạn đã rút trúng Key PRO ${durationLabel} (Suất #${entry.slot}/${allKeys.length}). Đã khóa cố định cho thiết bị ${hwid} — Dùng Full 5 App & Tải Trực Tiếp!`,
       });
     }
 
@@ -614,6 +863,192 @@ export default async function handler(req, res) {
         return res.status(400).json({ success: false, error: 'Thiếu HWID thiết bị', reason: 'Thiếu HWID thiết bị', serverNowUtc });
       }
 
+      // 1B) Check 2000-Follower Random PRO Event Pool (FLOW2K-XXXX-XXXX) -> 1-Device Strict Full PRO!
+      if (key.startsWith('FLOW2K-')) {
+        const pool = await getOrInitEvent2kPool();
+        const allKeys = Array.isArray(pool.keys) ? pool.keys : [];
+        const idx = allKeys.findIndex((k) => k && String(k.code || '').toUpperCase() === key);
+        if (idx < 0) {
+          return res.status(400).json({ success: false, reason: 'Mã Key Sự Kiện 2000 Follower không tồn tại!', serverNowUtc });
+        }
+        const entry = allKeys[idx];
+        if (entry.revoked) {
+          return res.status(403).json({ success: false, reason: 'Mã Key này đã bị Admin thu hồi!', revoked: true, serverNowUtc });
+        }
+
+        const durationDays = Math.max(7, Math.min(60, Number(entry.durationDays || 7)));
+        const durationLabel = formatEvent2kDuration(durationDays);
+        const evPlan = `${durationDays}D`;
+
+        if (entry.claimed) {
+          const sameDev = (
+            normalizeHwid(entry.boundHwid) === hwid ||
+            (widevineHash && widevineHash.length >= 8 && entry.boundWidevineHash === widevineHash)
+          );
+          if (!sameDev) {
+            return res.status(403).json({
+              success: false,
+              reason: `❌ Mã Key Sự Kiện 2000 Follower này đã được nhập và khóa cứng trên thiết bị khác (${entry.boundHwid})! Mỗi key chỉ dùng duy nhất cho 1 thiết bị.`,
+              serverNowUtc,
+            });
+          }
+          const finalExp = Number(entry.expiryUtcMs || 0);
+          if (finalExp <= serverNowUtc) {
+            return res.status(400).json({ success: false, reason: `Mã Key Sự Kiện 2000 Follower (${durationLabel}) này đã hết hạn!`, serverNowUtc });
+          }
+
+          let poolDirty = false;
+          if (widevineHash && widevineHash.length >= 8 && !entry.boundWidevineHash) {
+            entry.boundWidevineHash = widevineHash;
+            allKeys[idx] = entry;
+            pool.keys = allKeys;
+            poolDirty = true;
+          }
+          if (poolDirty) {
+            await dbSetJson(EVENT_2K_KEY, pool);
+          }
+
+          const issuedKeys = (await dbGetJson('flowly:issued_keys', [])) || [];
+          const recIdx = issuedKeys.findIndex((k) => k && String(k.key || '').toUpperCase() === key);
+          if (recIdx >= 0) {
+            const rec = issuedKeys[recIdx];
+            if (!Array.isArray(rec.hwids)) rec.hwids = [rec.hwid].filter(Boolean);
+            if (!rec.hwids.some((h) => normalizeHwid(h) === hwid)) rec.hwids.push(hwid);
+            if (widevineHash && widevineHash.length >= 8) {
+              if (!rec.widevineHash) rec.widevineHash = widevineHash;
+              if (!Array.isArray(rec.widevineHashes)) rec.widevineHashes = [];
+              if (!rec.widevineHashes.includes(widevineHash)) rec.widevineHashes.push(widevineHash);
+            }
+            rec.lastActivatedAtUtc = serverNowUtc;
+            issuedKeys[recIdx] = rec;
+            await dbSetJson('flowly:issued_keys', issuedKeys.slice(0, 800));
+            await dbHsetJson('flowly:keys_map', key, rec);
+          }
+
+          const actSig = signActivateResponse({
+            appId: 'all',
+            hwid,
+            serverNowUtc,
+            clientNonce,
+            tier: 'PRO_SHOP',
+            key: entry.code,
+            plan: evPlan,
+            expiryUtcMs: finalExp,
+            isAllApps: true,
+          });
+          return res.status(200).json({
+            success: true,
+            tier: 'PRO_SHOP',
+            appId: 'all',
+            isAllApps: true,
+            hwid,
+            key: entry.code,
+            plan: evPlan,
+            expiryUtcMs: finalExp,
+            serverNowUtc,
+            clientNonce,
+            respSig: actSig,
+            message: `👑 Khôi phục Key PRO Sự Kiện 2000 Follower (${durationLabel} • Full 5 App & Bản Update Sau) thành công trên thiết bị ${hwid}!`,
+          });
+        }
+
+        // First-time direct claim inside App
+        if (!pool.active) {
+          return res.status(403).json({ success: false, reason: '🎉 Sự kiện 2000 Follower hiện đang tạm đóng!', serverNowUtc });
+        }
+        const alreadyOther = allKeys.find((k) => k && k.claimed && (
+          normalizeHwid(k.boundHwid) === hwid ||
+          (widevineHash && widevineHash.length >= 8 && k.boundWidevineHash === widevineHash)
+        ));
+        if (alreadyOther) {
+          return res.status(403).json({
+            success: false,
+            reason: `⚠️ Thiết bị ${hwid} đã kích hoạt 1 Key Sự Kiện 2000 Follower (${alreadyOther.code}) trước đó rồi! Mỗi thiết bị chỉ được nhập 1 key sự kiện.`,
+            serverNowUtc,
+          });
+        }
+
+        const keyLockOk = await dbSetNx(`flowly:ev2k:key:${entry.code}`, hwid, 86400 * 365);
+        if (!keyLockOk) {
+          return res.status(403).json({
+            success: false,
+            reason: '❌ Mã Key Sự Kiện 2000 Follower này vừa được thiết bị khác sử dụng!',
+            serverNowUtc,
+          });
+        }
+        await dbSetNx(`flowly:ev2k:dev:${hwid}`, entry.code, 86400 * 365);
+
+        const expiryUtcMs = serverNowUtc + durationDays * 86400 * 1000;
+        const nonce4 = crypto.randomBytes(2).toString('hex').toUpperCase();
+        const proKey = signProKey('all', hwid, evPlan, nonce4);
+
+        entry.claimed = true;
+        entry.boundHwid = hwid;
+        entry.boundWidevineHash = widevineHash || '';
+        entry.claimedAtUtc = serverNowUtc;
+        entry.expiryUtcMs = expiryUtcMs;
+        entry.claimChannel = 'APP_DIRECT';
+        allKeys[idx] = entry;
+        pool.keys = allKeys;
+        pool.updatedAtUtc = serverNowUtc;
+        await dbSetJson(EVENT_2K_KEY, pool);
+
+        const issuedRecord = {
+          key: entry.code,
+          proKey,
+          oldKeys: [proKey],
+          appId: 'all',
+          allApps: true,
+          hwid,
+          hwids: [hwid],
+          widevineHash: widevineHash || undefined,
+          widevineHashes: widevineHash ? [widevineHash] : undefined,
+          planCode: evPlan,
+          planName: `🎁 Event 2000 Follower PRO (${durationLabel} • Full 5 App)`,
+          phone: 'Event 2000 Follower',
+          price: 0,
+          orderCode: `EV2K_${String(entry.slot).padStart(2, '0')}`,
+          source: 'EVENT_2000_FOLLOWER',
+          eventId: 'EVENT_2000_FOLLOWER',
+          durationDays,
+          noHwidChange: true,
+          hwidChanges: 1,
+          createdAtUtc: serverNowUtc,
+          expiryUtcMs,
+          revoked: false,
+        };
+        const issuedKeys = (await dbGetJson('flowly:issued_keys', [])) || [];
+        issuedKeys.unshift(issuedRecord);
+        await dbSetJson('flowly:issued_keys', issuedKeys.slice(0, 800));
+        await dbHsetJson('flowly:keys_map', entry.code, issuedRecord);
+
+        const actSig = signActivateResponse({
+          appId: 'all',
+          hwid,
+          serverNowUtc,
+          clientNonce,
+          tier: 'PRO_SHOP',
+          key: entry.code,
+          plan: evPlan,
+          expiryUtcMs,
+          isAllApps: true,
+        });
+        return res.status(200).json({
+          success: true,
+          tier: 'PRO_SHOP',
+          appId: 'all',
+          isAllApps: true,
+          hwid,
+          key: entry.code,
+          plan: evPlan,
+          expiryUtcMs,
+          serverNowUtc,
+          clientNonce,
+          respSig: actSig,
+          message: `🎉 Chúc mừng! Kích hoạt thành công Key PRO Sự Kiện 2000 Follower (${durationLabel} • Full 5 App & Tải Trực Tiếp) khóa cố định cho thiết bị ${hwid}!`,
+        });
+      }
+
       // 2) Check cryptographically signed VIP / PRO key (allow migrated HWID verification via issued_keys)
       const verified = verifySignedKeyFormat(key, appId, hwid, { ignoreHwidMismatch: true });
       if (!verified.valid) {
@@ -919,6 +1354,8 @@ export default async function handler(req, res) {
           hwid: foundRecord.hwid,
           phone: foundRecord.phone || '',
           hwidChanges: Number(foundRecord.hwidChanges || 0),
+          isEvent2k: foundRecord.source === 'EVENT_2000_FOLLOWER',
+          noHwidChange: Boolean(foundRecord.noHwidChange || foundRecord.source === 'EVENT_2000_FOLLOWER'),
           isLifetime: isLife,
           expiresAtUtc: Number(foundRecord.expiryUtcMs || 4102444800000),
           serverNowUtc,
@@ -1068,6 +1505,12 @@ export default async function handler(req, res) {
       const record = issuedKeys[targetIdx];
       if (record.revoked) {
         return res.status(403).json({ success: false, reason: 'Mã Key này đã bị Admin thu hồi!' });
+      }
+      if (record.noHwidChange || record.source === 'EVENT_2000_FOLLOWER') {
+        return res.status(403).json({
+          success: false,
+          reason: '🎁 Key Sự Kiện 2000 Follower chỉ sử dụng cố định duy nhất trên 1 thiết bị đầu tiên, không hỗ trợ chuyển sang thiết bị thứ hai!',
+        });
       }
       // Anti-hijack ownership verification if record has bound phone or orderCode
       const recPhoneDigits = String(record.phone || '').replace(/[^0-9]/g, '');

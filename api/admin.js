@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import {
   APPS,
+  EVENT_2K_KEY,
   PLANS,
   SINGLE_PLANS,
   checkRateLimit,
@@ -9,10 +10,12 @@ import {
   dbGetJson,
   dbSetJson,
   dbHsetJson,
+  generateEvent2kPool,
   getBackendStatus,
   getClientIp,
   getEventKeysMap,
   getGlobalResetsMap,
+  getOrInitEvent2kPool,
   getTrialEnabled,
   getRevokedKeysList,
   handlePreflight,
@@ -72,6 +75,7 @@ export default async function handler(req, res) {
       const globalResets = await getGlobalResetsMap();
       const trialEnabled = await getTrialEnabled();
       const maintenance = (await dbGetJson('flowly:maintenance', {})) || {};
+      const event2kPool = await getOrInitEvent2kPool();
       return res.status(200).json({
         success: true,
         orders,
@@ -82,6 +86,7 @@ export default async function handler(req, res) {
         globalResets,
         trialEnabled,
         maintenance,
+        event2kPool,
         ...backendStatus,
       });
     }
@@ -527,6 +532,51 @@ export default async function handler(req, res) {
         eventKeys: currentEvents,
         message: 'Đã tắt toàn bộ Key Event, Dùng Thử & Reset Day trên tất cả ứng dụng!'
       });
+    }
+
+    if (action === 'event2k_toggle') {
+      const pool = await getOrInitEvent2kPool();
+      pool.active = Boolean(body.active);
+      if (body.title) pool.title = String(body.title).trim();
+      pool.updatedAtUtc = Date.now();
+      await dbSetJson(EVENT_2K_KEY, pool);
+      return res.status(200).json({ success: true, event2kPool: pool, message: pool.active ? 'Đã MỞ Sự Kiện 2000 Follower!' : 'Đã ĐÓNG Sự Kiện 2000 Follower!' });
+    }
+
+    if (action === 'event2k_reset') {
+      const total = Math.max(1, Math.min(200, Number(body.total || 60)));
+      const active = body.active !== undefined ? Boolean(body.active) : true;
+      const freshPool = generateEvent2kPool(total, active);
+      await dbSetJson(EVENT_2K_KEY, freshPool);
+      return res.status(200).json({ success: true, event2kPool: freshPool, message: `Đã tạo mới bộ ${total} Key Event 2000 Follower (Random 7–60 ngày)!` });
+    }
+
+    if (action === 'event2k_revoke') {
+      const targetCode = sanitizeKeyInput(body.code || body.key || '');
+      const shouldRevoke = body.revoked !== undefined ? Boolean(body.revoked) : true;
+      if (!targetCode) return res.status(400).json({ success: false, error: 'Thiếu mã key Event 2K' });
+      const pool = await getOrInitEvent2kPool();
+      const idx = (pool.keys || []).findIndex((k) => k && String(k.code || '').toUpperCase() === targetCode);
+      if (idx < 0) return res.status(404).json({ success: false, error: 'Không tìm thấy key Event 2K này' });
+      pool.keys[idx].revoked = shouldRevoke;
+      pool.updatedAtUtc = Date.now();
+      await dbSetJson(EVENT_2K_KEY, pool);
+
+      let revokedList = (await dbGetJson('flowly:revoked_keys', [])) || [];
+      revokedList = revokedList.map((k) => String(k).trim().toUpperCase()).filter(Boolean);
+      if (shouldRevoke) {
+        if (!revokedList.includes(targetCode)) revokedList.push(targetCode);
+      } else {
+        revokedList = revokedList.filter((k) => k !== targetCode);
+      }
+      await dbSetJson('flowly:revoked_keys', revokedList);
+
+      const issuedKeys = (await dbGetJson('flowly:issued_keys', [])) || [];
+      const updatedIssued = issuedKeys.map((item) =>
+        String(item.key || '').toUpperCase() === targetCode ? { ...item, revoked: shouldRevoke } : item
+      );
+      await dbSetJson('flowly:issued_keys', updatedIssued);
+      return res.status(200).json({ success: true, event2kPool: pool, revokedKeys: revokedList, code: targetCode, revoked: shouldRevoke });
     }
 
     return res.status(400).json({ success: false, error: 'UNKNOWN_ACTION' });
