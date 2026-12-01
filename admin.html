@@ -905,11 +905,12 @@
             const cntEl = document.getElementById('ev2kBadgeCount');
             if (stEl) {
                 stEl.className = 'pill ' + (pool.active ? 'ok' : 'revoked');
-                stEl.textContent = pool.active ? '🟢 ĐANG MỞ EVENT 2K' : '🔴 ĐANG ĐÓNG';
+                stEl.textContent = pool.active ? '🟢 ĐANG MỞ EVENT 2K' : '🔴 ĐÃ KẾT THÚC';
             }
             if (cntEl) {
-                cntEl.className = 'pill ' + (remaining > 0 ? 'warn' : 'revoked');
-                cntEl.textContent = `CÒN ${remaining} / ${keys.length} KEY`;
+                const displayRemain = pool.active ? remaining : 0;
+                cntEl.className = 'pill ' + (displayRemain > 0 ? 'warn' : 'revoked');
+                cntEl.textContent = `${displayRemain} / ${keys.length} LƯỢT RANDOM`;
             }
 
             const tbody = document.getElementById('ev2kTableBody');

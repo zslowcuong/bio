@@ -21,6 +21,7 @@ import {
   getEventKeysMap,
   getGlobalResetsMap,
   getOrInitEvent2kPool,
+  isEvent2kActive,
   getRevokedKeysList,
   handlePreflight,
   loadStaticConfig,
@@ -233,8 +234,9 @@ export default async function handler(req, res) {
       const queryHwid = normalizeHwid(req.query?.hwid || body.hwid || '');
       const queryWdv = String(req.query?.widevineHash || body.widevineHash || '').trim().toUpperCase();
       const allKeys = Array.isArray(pool.keys) ? pool.keys : [];
+      const effectiveActive = isEvent2kActive(pool);
       const claimedCount = allKeys.filter((k) => k && k.claimed).length;
-      const remainingCount = allKeys.filter((k) => k && !k.claimed && !k.revoked).length;
+      const remainingCount = effectiveActive ? allKeys.filter((k) => k && !k.claimed && !k.revoked).length : 0;
 
       let myClaim = null;
       if (queryHwid && queryHwid.length >= 4) {
@@ -274,7 +276,8 @@ export default async function handler(req, res) {
       return res.status(200).json({
         success: true,
         eventId: pool.eventId || 'EVENT_2000_FOLLOWER',
-        active: Boolean(pool.active),
+        active: effectiveActive,
+        ended: !effectiveActive,
         title: pool.title || '🎉 Sự Kiện Tri Ân 2.000 Follower • Tặng 60 Key PRO (1 Tuần – 2 Tháng)',
         total: allKeys.length,
         claimedCount,
@@ -326,7 +329,7 @@ export default async function handler(req, res) {
             serverNowUtc,
           });
         }
-        const remainingCount = allKeys.filter((k) => k && !k.claimed && !k.revoked).length;
+        const remainingCount = isEvent2kActive(pool) ? allKeys.filter((k) => k && !k.claimed && !k.revoked).length : 0;
         const durationLabel = formatEvent2kDuration(alreadyEntry.durationDays);
         return res.status(200).json({
           success: true,
@@ -346,11 +349,15 @@ export default async function handler(req, res) {
         });
       }
 
-      if (!pool.active) {
+      if (!isEvent2kActive(pool)) {
         return res.status(403).json({
           success: false,
+          ended: true,
+          soldOut: true,
+          remainingCount: 0,
+          total: allKeys.length,
           error: 'EVENT_CLOSED',
-          reason: '🎉 Sự kiện Tri Ân 2.000 Follower hiện đang tạm đóng hoặc đã kết thúc!',
+          reason: '🔥 Sự Kiện 2.000 Follower đã kết thúc (0/60 lượt random)! Cảm ơn các bạn đã ủng hộ FlowEngine.',
           serverNowUtc,
         });
       }
@@ -953,8 +960,8 @@ export default async function handler(req, res) {
         }
 
         // First-time direct claim inside App
-        if (!pool.active) {
-          return res.status(403).json({ success: false, reason: '🎉 Sự kiện 2000 Follower hiện đang tạm đóng!', serverNowUtc });
+        if (!isEvent2kActive(pool)) {
+          return res.status(403).json({ success: false, reason: '🔥 Sự Kiện 2.000 Follower đã kết thúc (0/60 lượt random)!', serverNowUtc });
         }
         const alreadyOther = allKeys.find((k) => k && k.claimed && (
           normalizeHwid(k.boundHwid) === hwid ||

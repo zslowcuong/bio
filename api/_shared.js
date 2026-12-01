@@ -1031,6 +1031,13 @@ export const getYearlyPricingTier = getLifetimePricingTier;
 // 🎉 SỰ KIỆN TRI ÂN 2.000 FOLLOWER: 60 KEY PRO NGẪU NHIÊN (1 TUẦN – 2 THÁNG)
 // =========================================================================
 export const EVENT_2K_KEY = 'flowly:event_2k_pool';
+export const EVENT_2K_ENDED = true;
+
+export function isEvent2kActive(pool) {
+  if (!pool || !pool.active) return false;
+  if (EVENT_2K_ENDED && !pool.reopenedAfterEnd) return false;
+  return true;
+}
 const EVENT_2K_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 export function formatEvent2kDuration(days) {
@@ -1118,7 +1125,7 @@ export async function getOrInitEvent2kPool() {
   if (existing && Array.isArray(existing.keys) && existing.keys.length > 0) {
     return existing;
   }
-  const fresh = generateEvent2kPool(60, true);
+  const fresh = generateEvent2kPool(60, !EVENT_2K_ENDED);
   await dbSetJson(EVENT_2K_KEY, fresh);
   return fresh;
 }

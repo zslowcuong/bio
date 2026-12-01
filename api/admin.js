@@ -16,6 +16,7 @@ import {
   getEventKeysMap,
   getGlobalResetsMap,
   getOrInitEvent2kPool,
+  isEvent2kActive,
   getTrialEnabled,
   getRevokedKeysList,
   handlePreflight,
@@ -75,7 +76,8 @@ export default async function handler(req, res) {
       const globalResets = await getGlobalResetsMap();
       const trialEnabled = await getTrialEnabled();
       const maintenance = (await dbGetJson('flowly:maintenance', {})) || {};
-      const event2kPool = await getOrInitEvent2kPool();
+      const rawEvent2kPool = await getOrInitEvent2kPool();
+      const event2kPool = { ...rawEvent2kPool, active: isEvent2kActive(rawEvent2kPool) };
       return res.status(200).json({
         success: true,
         orders,
@@ -537,6 +539,7 @@ export default async function handler(req, res) {
     if (action === 'event2k_toggle') {
       const pool = await getOrInitEvent2kPool();
       pool.active = Boolean(body.active);
+      pool.reopenedAfterEnd = pool.active;
       if (body.title) pool.title = String(body.title).trim();
       pool.updatedAtUtc = Date.now();
       await dbSetJson(EVENT_2K_KEY, pool);
@@ -547,6 +550,7 @@ export default async function handler(req, res) {
       const total = Math.max(1, Math.min(200, Number(body.total || 60)));
       const active = body.active !== undefined ? Boolean(body.active) : true;
       const freshPool = generateEvent2kPool(total, active);
+      freshPool.reopenedAfterEnd = active;
       await dbSetJson(EVENT_2K_KEY, freshPool);
       return res.status(200).json({ success: true, event2kPool: freshPool, message: `Đã tạo mới bộ ${total} Key Event 2000 Follower (Random 7–60 ngày)!` });
     }
