@@ -156,8 +156,8 @@
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
     "package": "com.example.gameoptimizer",
     "changelog": "Bản cập nhật v2.5.2: Đồng bộ HWID chung 4 app bền vững qua cài lại, khóa chuẩn GetKey VIP đơn app & chỉ Key PRO Web Shop mới dùng Full 4 App, chống bypass thời gian & ký xác thực API.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=252",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D252",
     "direct_apk": "FlowOptimize.apk"
   },
   "flows": {
@@ -172,13 +172,13 @@
     "download_url": "https://zslowcuong.github.io/bio/?dl=flows#download",
     "package": "com.flows.gaming",
     "changelog": "Bản cập nhật v2.5.1: Đồng bộ HWID chung 4 app bền vững qua cài lại, bảo mật Key PRO vs VIP đơn app, chữ ký phản hồi HMAC chống bypass.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowS.apk",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowS.apk",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowS.apk?v=251",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowS.apk%3Fv%3D251",
     "direct_apk": "FlowS.apk"
   },
   "flowz": {
     "name": "FlowZ",
-    "version": "v3.3.1",
+    "version": "v3.3.2",
     "version_code": 109,
     "min_version_code": 1,
     "force_update": false,
@@ -187,9 +187,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
     "package": "com.nebula.hnx",
-    "changelog": "Bản cập nhật v3.3.1: 7 chế độ Macro Free Fire + kéo tâm siêu mượt + tự động quét độ phân giải gốc máy (wm size Physical), đồng bộ HWID & GetKey 30h đơn app, tương thích mọi thiết bị Shizuku.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk",
+    "changelog": "Bản cập nhật v3.3.2: Nhận diện chuẩn 3 bản Free Fire (FF VN com.garena.ffvn, FF MAX, FF thường), tương thích an toàn đa hãng Android, 7 chế độ Macro + kéo tâm mượt & đồng bộ HWID cố định.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=332",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D332",
     "direct_apk": "FlowZ.apk"
   },
   "flowcore": {
@@ -204,8 +204,8 @@
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowcore#download",
     "package": "com.flowcore.brain",
     "changelog": "FlowCore Brain AI v3.0.1: Điều phối trung tâm 5 app chống xung đột, đồng bộ Key PRO và tối ưu hệ thống.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowCore.apk",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowCore.apk",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowCore.apk?v=301",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowCore.apk%3Fv%3D301",
     "direct_apk": "FlowCore.apk"
   },
   "flowkey": {
@@ -298,8 +298,8 @@
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowmax#download",
     "package": "com.flowextra.optimizer",
     "changelog": "Bản cập nhật V3.0.2: Đồng bộ HWID chung 4 app bền vững qua cài lại, chuẩn hóa GetKey FLOWMAX-VIP đơn app, tắt trial mặc định, bảo mật chống bypass.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=302",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D302",
     "direct_apk": "FlowMax.apk"
   },
   "global_maintenance": {
@@ -388,8 +388,8 @@
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowmax#download",
     "package": "com.flowextra.optimizer",
     "changelog": "Bản cập nhật V3.0.2: Đồng bộ HWID chung 4 app bền vững qua cài lại, chuẩn hóa GetKey FLOWMAX-VIP đơn app, bảo mật chống bypass.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=302",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D302",
     "direct_apk": "FlowMax.apk"
   }
 }

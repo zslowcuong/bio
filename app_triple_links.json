@@ -336,25 +336,25 @@
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fgofile.io%2Fd%2F2gc6ZgYP"
   },
   "flowoptimize": {
-    "name": "FlowOptimize v1.6.0 (Miễn Phí)",
-    "dest": "https://gofile.io/d/Vr3bEORd",
-    "gofile": "https://gofile.io/d/Vr3bEORd",
+    "name": "FlowOptimize v2.5.2 (Miễn Phí)",
+    "dest": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=252",
+    "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=252",
     "direct_apk": "FlowOptimize.apk",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fgofile.io%2Fd%2FVr3bEORd"
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D252"
   },
   "flows": {
-    "name": "FlowS v1.2.0 (Miễn Phí)",
-    "dest": "https://gofile.io/d/kzDVlE2G",
-    "gofile": "https://gofile.io/d/kzDVlE2G",
+    "name": "FlowS v2.5.1 (Miễn Phí)",
+    "dest": "https://zslowcuong.github.io/bio/FlowS.apk?v=251",
+    "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=251",
     "direct_apk": "FlowS.apk",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fgofile.io%2Fd%2FkzDVlE2G"
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowS.apk%3Fv%3D251"
   },
   "flowz": {
-    "name": "FlowZ VIP Headshot & Sensitivity Pro (Miễn Phí)",
-    "dest": "https://zslowcuong.github.io/bio/FlowZ.apk",
-    "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk",
+    "name": "FlowZ v3.3.2 — Anime UI & HyperBoost Pro",
+    "dest": "https://zslowcuong.github.io/bio/FlowZ.apk?v=332",
+    "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=332",
     "direct_apk": "FlowZ.apk",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk"
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D332"
   },
   "voidadb": {
     "name": "VOID ADB VIE (Mod By FlowEngine)",
@@ -371,9 +371,17 @@
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FSetEdit%2B%2B.apk"
   },
   "flowmax": {
-    "name": "FlowMax v3.0.1 Unified Hardware Suite (Miễn Phí)",
-    "dest": "https://zslowcuong.github.io/bio/FlowMax.apk",
+    "name": "FlowMax v3.0.2 Unified Hardware Suite (Miễn Phí)",
+    "dest": "https://zslowcuong.github.io/bio/FlowMax.apk?v=302",
+    "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=302",
     "direct_apk": "FlowMax.apk",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk"
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D302"
+  },
+  "flowcore": {
+    "name": "FlowCore Brain AI v3.0.1 (Miễn Phí)",
+    "dest": "https://zslowcuong.github.io/bio/FlowCore.apk?v=301",
+    "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowCore.apk?v=301",
+    "direct_apk": "FlowCore.apk",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowCore.apk%3Fv%3D301"
   }
 }
