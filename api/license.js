@@ -483,6 +483,7 @@ export default async function handler(req, res) {
 
     const appId = normalizeAppId(req.query?.appId || req.query?.app || body.appId || body.app);
     const hwid = normalizeHwid(req.query?.hwid || body.hwid);
+    const legacyHwid = normalizeHwid(req.query?.legacyHwid || body.legacyHwid);
     const widevineHash = String(req.query?.widevineHash || body.widevineHash || '').trim().toUpperCase();
     const activeKey = sanitizeKeyInput(req.query?.activeKey || body.activeKey || body.key || '');
     const appVersionCode = Number(req.query?.versionCode || body.versionCode || 0);
@@ -566,7 +567,7 @@ export default async function handler(req, res) {
         error: isKnownCrack ? 'CRACK_MOD_BLOCKED' : 'OUTDATED_VERSION_BLOCKED',
         reason: isKnownCrack
           ? '⚠️ PHÁT HIỆN BẢN CRACK TRÁI PHÉP ("SIKIBIDI MOD") ĐÃ BỊ VÔ HIỆU HÓA HOÀN TOÀN!\nToàn bộ quyền truy cập và tính năng tối ưu Shizuku đã bị khóa vĩnh viễn.\nVui lòng gỡ bỏ bản crack và tải bản chính thức miễn phí tại: https://zslowcuong.github.io/bio/'
-          : `⚠️ BẢN CŨ ĐÃ HẾT HẠN - BẮT BUỘC CẬP NHẬT!\nPhiên bản bạn đang sử dụng (${appVersionCode ? 'v' + appVersionCode : 'bản cũ'}) đã bị đóng để bảo vệ an toàn hệ thống.\nVui lòng cập nhật lên ${appCfg.name || 'bản mới'} (${appCfg.version || 'mới nhất'}) để tiếp tục sử dụng miễn phí!`,
+          : `⚠️ BẢN CŨ ĐÃ HẾT HẠN - BẮT BUỘC CẬP NHẬT!\nPhiên bản bạn đang sử dụng (${appVersionCode ? 'v' + appVersionCode : 'bản cũ'}) đã bị đóng để bảo vệ an toàn hệ thống.\nVui lòng cập nhật lên ${appCfg.name || 'bản mới'} (${appCfg.version || 'mới nhất'}) tại:\n${updateInfo.vipUpdateUrl || 'https://zslowcuong.github.io/bio/'}\n(Khách PRO: ${updateInfo.proUpdateUrl || 'https://zslowcuong.github.io/bio/vip.html'})`,
         updateInfo: {
           ...updateInfo,
           forceUpdate: true,
@@ -596,18 +597,21 @@ export default async function handler(req, res) {
       const masterSlot = widevineHash && widevineHash.length >= 8 ? widevineHash : hwid;
       const masterTrialKey = `flowly:master_trial:${masterSlot}`;
       const masterRecord = await dbGetJson(masterTrialKey, null);
+      const legacyRecord = (legacyHwid && legacyHwid !== hwid)
+        ? await dbGetJson(`flowly:trial:${appId}:${legacyHwid}`, null)
+        : null;
 
       const trialEnabled = await getTrialEnabled();
       const trialDurationMs = trialEnabled ? (TRIAL_DURATION_MS || (72 * 3600 * 1000)) : 0;
 
       if (!record) {
         let inheritedStart = trialEnabled
-          ? (masterRecord?.trialStartUtc ? Number(masterRecord.trialStartUtc) : (wdvRecord?.trialStartUtc ? Number(wdvRecord.trialStartUtc) : serverNowUtc))
+          ? (masterRecord?.trialStartUtc ? Number(masterRecord.trialStartUtc) : (wdvRecord?.trialStartUtc ? Number(wdvRecord.trialStartUtc) : (legacyRecord?.trialStartUtc ? Number(legacyRecord.trialStartUtc) : serverNowUtc)))
           : 0;
         let inheritedEnd = trialEnabled
-          ? (masterRecord?.trialEndUtc ? Number(masterRecord.trialEndUtc) : (wdvRecord?.trialEndUtc ? Number(wdvRecord.trialEndUtc) : (inheritedStart + trialDurationMs)))
+          ? (masterRecord?.trialEndUtc ? Number(masterRecord.trialEndUtc) : (wdvRecord?.trialEndUtc ? Number(wdvRecord.trialEndUtc) : (legacyRecord?.trialEndUtc ? Number(legacyRecord.trialEndUtc) : (inheritedStart + trialDurationMs))))
           : 0;
-        if (trialEnabled && !masterRecord && !wdvRecord && validClientStart > 0) {
+        if (trialEnabled && !masterRecord && !wdvRecord && !legacyRecord && validClientStart > 0) {
           inheritedStart = Math.min(inheritedStart, validClientStart);
           inheritedEnd = inheritedStart + trialDurationMs;
         }
@@ -720,7 +724,8 @@ export default async function handler(req, res) {
             k.allApps === true) &&
           (
             normalizeHwid(k.hwid) === hwid ||
-            (Array.isArray(k.hwids) && k.hwids.some((h) => normalizeHwid(h) === hwid)) ||
+            (legacyHwid && normalizeHwid(k.hwid) === legacyHwid) ||
+            (Array.isArray(k.hwids) && k.hwids.some((h) => normalizeHwid(h) === hwid || (legacyHwid && normalizeHwid(h) === legacyHwid))) ||
             (widevineHash && widevineHash.length >= 8 && (
               k.widevineHash === widevineHash ||
               (Array.isArray(k.widevineHashes) && k.widevineHashes.includes(widevineHash))
@@ -731,7 +736,7 @@ export default async function handler(req, res) {
           (!k.expiryUtcMs || Number(k.expiryUtcMs) > serverNowUtc)
       );
 
-      // Auto-link same physical device (widevineHash <-> hwid across different app versions)
+      // Auto-link same physical device (widevineHash <-> hwid / legacyHwid across different app versions)
       if (matchingPro) {
         let proDirty = false;
         if (widevineHash && widevineHash.length >= 8) {
@@ -749,6 +754,13 @@ export default async function handler(req, res) {
           if (!Array.isArray(matchingPro.hwids)) matchingPro.hwids = [matchingPro.hwid].filter(Boolean);
           if (!matchingPro.hwids.some((h) => normalizeHwid(h) === hwid)) {
             matchingPro.hwids.push(hwid);
+            proDirty = true;
+          }
+        }
+        if (legacyHwid) {
+          if (!Array.isArray(matchingPro.hwids)) matchingPro.hwids = [matchingPro.hwid].filter(Boolean);
+          if (!matchingPro.hwids.some((h) => normalizeHwid(h) === legacyHwid)) {
+            matchingPro.hwids.push(legacyHwid);
             proDirty = true;
           }
         }
@@ -1075,16 +1087,22 @@ export default async function handler(req, res) {
         return res.status(403).json({ success: false, reason: 'Mã Key này đã bị Admin thu hồi!', revoked: true, serverNowUtc });
       }
 
-      // If key string HWID != current app HWID, allow if server DB already migrated to this HWID or matches same physical widevineHash
+      // If key string HWID != current app HWID, allow if legacyHwid matches origin, or server DB already migrated to this HWID or matches same physical widevineHash
       if (verified.hwidMatched === false) {
+        const legacyMatchedOrigin = Boolean(
+          legacyHwid && verified.keyOriginHwid && normalizeHwid(verified.keyOriginHwid) === legacyHwid
+        );
         const dbAuthorizesHwid = Boolean(
-          foundIssued && (
-            normalizeHwid(foundIssued.hwid) === hwid ||
-            (Array.isArray(foundIssued.hwids) && foundIssued.hwids.some((h) => normalizeHwid(h) === hwid)) ||
-            (widevineHash && widevineHash.length >= 8 && (
-              foundIssued.widevineHash === widevineHash ||
-              (Array.isArray(foundIssued.widevineHashes) && foundIssued.widevineHashes.includes(widevineHash))
-            ))
+          legacyMatchedOrigin || (
+            foundIssued && (
+              normalizeHwid(foundIssued.hwid) === hwid ||
+              (legacyHwid && normalizeHwid(foundIssued.hwid) === legacyHwid) ||
+              (Array.isArray(foundIssued.hwids) && foundIssued.hwids.some((h) => normalizeHwid(h) === hwid || (legacyHwid && normalizeHwid(h) === legacyHwid))) ||
+              (widevineHash && widevineHash.length >= 8 && (
+                foundIssued.widevineHash === widevineHash ||
+                (Array.isArray(foundIssued.widevineHashes) && foundIssued.widevineHashes.includes(widevineHash))
+              ))
+            )
           )
         );
         if (!dbAuthorizesHwid) {
@@ -1115,6 +1133,10 @@ export default async function handler(req, res) {
           foundIssued.hwids.push(hwid);
           dirty = true;
         }
+        if (legacyHwid && !foundIssued.hwids.some((h) => normalizeHwid(h) === legacyHwid)) {
+          foundIssued.hwids.push(legacyHwid);
+          dirty = true;
+        }
         if (widevineHash && widevineHash.length >= 8) {
           if (!foundIssued.widevineHash) {
             foundIssued.widevineHash = widevineHash;
@@ -1141,12 +1163,13 @@ export default async function handler(req, res) {
               : (verified.plan === '30D'
                 ? '30 Ngày (1 Tháng)'
                 : (verified.plan === '1D' ? '1 Ngày (24 Giờ)' : '7 Ngày'))));
+        const initHwids = Array.from(new Set([hwid, legacyHwid, verified.keyOriginHwid].filter(Boolean)));
         issuedKeys.unshift({
           key,
           appId: isLifeComboSave ? 'all' : appId,
           allApps: isLifeComboSave,
           hwid,
-          hwids: [hwid, verified.keyOriginHwid].filter(Boolean),
+          hwids: initHwids,
           widevineHash: widevineHash || undefined,
           widevineHashes: widevineHash ? [widevineHash] : undefined,
           planCode: verified.plan,
@@ -1368,30 +1391,30 @@ export default async function handler(req, res) {
           serverNowUtc,
           directDownloads: {
             flowz: {
-              name: 'FlowZ VIP Headshot & Sensitivity Pro (v3.3.2 • Quà tặng kèm PRO)',
-              directApk: 'https://zslowcuong.github.io/bio/FlowZ.apk?v=332',
-              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=332',
+              name: 'FlowZ VIP Headshot & Sensitivity Pro (v3.3.3 • Quà tặng kèm PRO)',
+              directApk: 'https://zslowcuong.github.io/bio/FlowZ.apk?v=333',
+              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=333',
               giftNotice: '🎁 Tặng kèm miễn phí dành riêng cho khách hàng mua KEY PRO!'
             },
             flowoptimize: {
-              name: 'FlowOptimize Anime Edition (v2.5.2 PRO Suite)',
-              directApk: 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=252',
-              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=252',
+              name: 'FlowOptimize Anime Edition (v2.5.3 PRO Suite)',
+              directApk: 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=253',
+              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=253',
             },
             flows: {
-              name: 'FlowS Gamer Tuner Edition (v2.5.1 PRO)',
-              directApk: 'https://zslowcuong.github.io/bio/FlowS.apk?v=251',
-              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=251',
+              name: 'FlowS Gamer Tuner Edition (v2.5.2 PRO)',
+              directApk: 'https://zslowcuong.github.io/bio/FlowS.apk?v=252',
+              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=252',
             },
             flowmax: {
-              name: 'FlowMax Unified Hardware Suite (v3.0.2 PRO Edition)',
-              directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=302',
-              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=302',
+              name: 'FlowMax Unified Hardware Suite (v3.0.3 PRO Edition)',
+              directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=303',
+              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=303',
             },
             flowextra: {
-              name: 'FlowMax Unified Hardware Suite (v3.0.2 PRO Edition)',
-              directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=302',
-              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=302',
+              name: 'FlowMax Unified Hardware Suite (v3.0.3 PRO Edition)',
+              directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=303',
+              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=303',
             },
             flowcore: {
               name: 'FlowCore Brain AI (v3.0.1 PRO)',
@@ -1424,11 +1447,11 @@ export default async function handler(req, res) {
           expiresAtUtc: cryptInfo.expiryUtcMs || 4102444800000,
           serverNowUtc,
           directDownloads: {
-            flowz: { name: 'FlowZ VIP Headshot & Sensitivity Pro (v3.3.2 • Quà tặng kèm PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowZ.apk?v=332', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=332', giftNotice: '🎁 Tặng kèm miễn phí dành riêng cho khách hàng mua KEY PRO!' },
-            flowoptimize: { name: 'FlowOptimize Anime Edition (v2.5.2 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=252', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=252' },
-            flows: { name: 'FlowS Gamer Tuner Edition (v2.5.1 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowS.apk?v=251', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=251' },
-            flowmax: { name: 'FlowMax Unified Hardware Suite (v3.0.2 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=302', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=302' },
-            flowextra: { name: 'FlowMax Unified Hardware Suite (v3.0.2 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=302', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=302' },
+            flowz: { name: 'FlowZ VIP Headshot & Sensitivity Pro (v3.3.3 • Quà tặng kèm PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowZ.apk?v=333', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=333', giftNotice: '🎁 Tặng kèm miễn phí dành riêng cho khách hàng mua KEY PRO!' },
+            flowoptimize: { name: 'FlowOptimize Anime Edition (v2.5.3 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=253', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=253' },
+            flows: { name: 'FlowS Gamer Tuner Edition (v2.5.2 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowS.apk?v=252', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=252' },
+            flowmax: { name: 'FlowMax Unified Hardware Suite (v3.0.3 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=303', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=303' },
+            flowextra: { name: 'FlowMax Unified Hardware Suite (v3.0.3 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=303', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=303' },
             flowcore: { name: 'FlowCore Brain AI (v3.0.1 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowCore.apk?v=301', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowCore.apk?v=301' },
           },
           message: '👑 Xác thực thành viên PRO thành công! Đã mở khóa link tải trực tiếp trọn bộ 5 app không cần vượt link (tặng kèm FlowZ VIP).',
