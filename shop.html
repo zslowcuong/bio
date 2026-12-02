@@ -1593,6 +1593,71 @@
                 }
             }
 
+            const lookupOrderCache = {};
+
+            function escapeHtml(str) {
+                return String(str == null ? '' : str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function showOwnedKeyBanner(key, hwid) {
+                if (!key) return;
+                try {
+                    localStorage.setItem('flow_my_pro_key', key);
+                    if (hwid) localStorage.setItem('flow_my_pro_hwid', hwid);
+                } catch (_) { }
+                const banner = document.getElementById('ownedKeyBanner');
+                const keyTxt = document.getElementById('ownedKeyText');
+                const vipLink = banner ? banner.querySelector('a') : null;
+                if (keyTxt) keyTxt.textContent = key;
+                if (vipLink) vipLink.href = `vip.html?q=${encodeURIComponent(key)}`;
+                if (banner) banner.style.display = 'block';
+            }
+
+            function openPayModalByCode(code) {
+                const ord = lookupOrderCache[code];
+                if (ord) openPayModal(ord);
+            }
+
+            function renderPaidSuccessInModal(order, customSubText) {
+                if (!order || !order.key) return;
+                currentOrder = order;
+                if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+                try {
+                    localStorage.removeItem('flow_active_order');
+                    if (order.phone) localStorage.setItem('flow_shop_phone', order.phone);
+                } catch (_) { }
+                showOwnedKeyBanner(order.key, order.hwid);
+
+                const box = document.getElementById('modalStatusBox');
+                box.className = 'status-box paid';
+                box.innerHTML = `<span style="font-size:24px;">✅</span><div><b style="color:#34d399;">XÁC NHẬN THANH TOÁN THÀNH CÔNG!</b><br><span style="font-size:11.5px;color:#a7f3d0;">${escapeHtml(customSubText || 'Giao dịch đã khớp SePay TPBank. Key PRO của bạn đã được cấp bên dưới:')}</span></div>`;
+
+                document.getElementById('modalPendingBtns').style.display = 'none';
+                document.getElementById('modalKeySuccess').style.display = 'block';
+                document.getElementById('issuedKeyBox').textContent = order.key;
+
+                const isComboAllPaid = order.allApps === true || order.appId === 'all' || String(order.key || '').startsWith('FLOWALL-');
+                const noteEl = document.getElementById('issuedKeyNote');
+                if (noteEl) {
+                    if (isComboAllPaid) {
+                        noteEl.innerHTML = '<span style="color:#34d399;font-weight:700;">👑 Key Combo Full 5 App: Kích hoạt chung trên 1 máy cho cả 5 App (FlowZ, FlowOptimize, FlowS, FlowMax, FlowCore)!</span>';
+                    } else {
+                        const sName = APPS[order.appId]?.name || order.appName || order.appId;
+                        noteEl.innerHTML = `<span style="color:#c084fc;font-weight:700;">🎯 Key Đơn App (${escapeHtml(sName)}): Chỉ kích hoạt riêng cho duy nhất app ${escapeHtml(sName)} trên thiết bị này!</span>`;
+                    }
+                }
+                const openBtn = document.getElementById('openAppWithKeyBtn');
+                if (openBtn) {
+                    openBtn.href = `vip.html?q=${encodeURIComponent(order.key)}`;
+                    openBtn.textContent = '👑 Mở Cổng VIP & Tải Full 5 App (Không Vượt Link)';
+                }
+            }
+
             let isCreatingOrder = false;
 
             async function createShopOrder(planCode, targetAppId = 'all') {
@@ -1612,6 +1677,29 @@
                     document.getElementById('phoneInput').focus();
                     return;
                 }
+
+                // Check if an active order for the same HWID + plan within 20 minutes is already PAID
+                try {
+                    const savedRaw = localStorage.getItem('flow_active_order');
+                    if (savedRaw) {
+                        const saved = JSON.parse(savedRaw);
+                        const ageMs = Date.now() - Number(saved?.savedAt || 0);
+                        if (saved && saved.orderCode && saved.hwid === hwid && saved.planCode === planCode && ageMs >= 0 && ageMs < 20 * 60 * 1000) {
+                            const chkRes = await fetch(`${API_BASE}/api/shop?action=check_order&orderCode=${encodeURIComponent(saved.orderCode)}`, { cache: 'no-store' });
+                            if (chkRes.ok) {
+                                const chkData = await chkRes.json();
+                                if (chkData.paid && chkData.order?.key) {
+                                    openPayModal(chkData.order);
+                                    return;
+                                }
+                                if (chkData.recentPaidOrder?.key) {
+                                    openPayModal(chkData.recentPaidOrder);
+                                    return;
+                                }
+                            }
+                        }
+                    }
+                } catch (_) { }
 
                 isCreatingOrder = true;
                 const buyBtns = document.querySelectorAll('.btn-plan-action, .btn-buy');
@@ -1640,18 +1728,34 @@
             function openPayModal(order) {
                 currentOrder = order;
                 document.getElementById('modalOrderSubtitle').textContent = `${order.appName} • ${order.planName} • HWID: ${order.hwid} • Đơn: ${order.orderCode}`;
-                document.getElementById('qrImg').src = order.qrUrl;
+                document.getElementById('qrImg').src = order.qrUrl || '';
                 document.getElementById('modalPrice').textContent = Number(order.price).toLocaleString('vi-VN') + 'đ';
-                document.getElementById('modalMemo').textContent = order.memo;
+                document.getElementById('modalMemo').textContent = order.memo || '';
+                document.getElementById('payModal').classList.add('show');
+
+                if (order.status === 'COMPLETED' && order.key) {
+                    renderPaidSuccessInModal(order);
+                    return;
+                }
+
+                try {
+                    localStorage.setItem('flow_active_order', JSON.stringify({
+                        orderCode: order.orderCode,
+                        memo: order.memo,
+                        hwid: order.hwid,
+                        planCode: order.planCode,
+                        savedAt: Date.now()
+                    }));
+                } catch (_) { }
+
                 document.getElementById('modalKeySuccess').style.display = 'none';
                 document.getElementById('modalPendingBtns').style.display = 'grid';
                 const box = document.getElementById('modalStatusBox');
                 box.className = 'status-box';
                 box.innerHTML = '<span style="font-size:22px;">⚡</span><div><b>Quét mã thanh toán để nhận Key tự động:</b><br><span style="font-size:11.5px;color:#cbd5e1;">Hệ thống sẽ tự động duyệt và hiện tích xanh thành công ngay sau khi nhận tiền.</span></div>';
-                document.getElementById('payModal').classList.add('show');
 
                 if (pollTimer) clearInterval(pollTimer);
-                pollTimer = setInterval(() => checkCurrentOrder(false), 5000);
+                pollTimer = setInterval(() => checkCurrentOrder(false), 4000);
             }
 
             function closePayModal() {
@@ -1682,43 +1786,31 @@
                     if (data.order) currentOrder = data.order;
                     const box = document.getElementById('modalStatusBox');
                     if (data.paid && currentOrder.key) {
-                        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
-                        try {
-                            localStorage.setItem('flow_my_pro_key', currentOrder.key);
-                            localStorage.setItem('flow_my_pro_hwid', currentOrder.hwid);
-                            if (currentOrder.phone) localStorage.setItem('flow_shop_phone', currentOrder.phone);
-                        } catch (_) { }
-                        box.className = 'status-box paid';
-                        box.innerHTML = '<span style="font-size:24px;">✅</span><div><b style="color:#34d399;">XÁC NHẬN THANH TOÁN THÀNH CÔNG!</b><br><span style="font-size:11.5px;color:#a7f3d0;">Giao dịch đã khớp SePay TPBank. Key PRO của bạn đã được cấp bên dưới:</span></div>';
-                        document.getElementById('modalPendingBtns').style.display = 'none';
-                        document.getElementById('modalKeySuccess').style.display = 'block';
-                        const isComboAllPaid = currentOrder.allApps === true || currentOrder.appId === 'all' || String(currentOrder.key || '').startsWith('FLOWALL-');
-                        const scheme = isComboAllPaid ? 'flowoptimize' : (APPS[currentOrder.appId]?.scheme || 'flowz');
-                        setTimeout(() => {
-                            const k = currentOrder?.key || '';
-                            if (k) {
-                                window.location.href = `${scheme}://unlock?key=${encodeURIComponent(k)}`;
-                            }
-                        }, 1500);
-                        document.getElementById('issuedKeyBox').textContent = currentOrder.key;
-                        const noteEl = document.getElementById('issuedKeyNote');
-                        if (noteEl) {
-                            if (isComboAllPaid) {
-                                noteEl.innerHTML = '<span style="color:#34d399;font-weight:700;">👑 Key Combo Full 5 App: Kích hoạt chung trên 1 máy cho cả 5 App (FlowZ, FlowOptimize, FlowS, FlowMax, FlowCore)!</span>';
-                            } else {
-                                const sName = APPS[currentOrder.appId]?.name || currentOrder.appName || currentOrder.appId;
-                                noteEl.innerHTML = `<span style="color:#c084fc;font-weight:700;">🎯 Key Đơn App (${sName}): Chỉ kích hoạt riêng cho duy nhất app ${sName} trên thiết bị này!</span>`;
-                            }
-                        }
-                        document.getElementById('openAppWithKeyBtn').href = `${scheme}://unlock?key=${encodeURIComponent(currentOrder.key)}`;
+                        renderPaidSuccessInModal(currentOrder);
+                    } else if (data.recentPaidOrder && data.recentPaidOrder.key) {
+                        renderPaidSuccessInModal(
+                            data.recentPaidOrder,
+                            `Đã phát hiện thanh toán thành công gần đây cho thiết bị ${data.recentPaidOrder.hwid}. Key PRO của bạn:`
+                        );
                     } else if (manualClick) {
                         box.className = 'status-box';
-                        box.innerHTML = `<span style="font-size:20px;">🔍</span><div><b>Chưa phát hiện giao dịch khớp:</b><br><span style="font-size:11.5px;color:#cbd5e1;">${data.message || 'Vui lòng hoàn tất chuyển khoản đúng số tiền và nội dung CK.'}</span></div>`;
+                        box.innerHTML = `<span style="font-size:20px;">🔍</span><div><b>Chưa phát hiện giao dịch khớp:</b><br><span style="font-size:11.5px;color:#cbd5e1;">${escapeHtml(data.message || 'Vui lòng hoàn tất chuyển khoản đúng số tiền và nội dung CK.')}</span></div>`;
                     }
                 } catch (e) {
                     if (manualClick) alert('❌ Lỗi kiểm tra đơn: ' + e.message);
                 }
             }
+
+            function triggerForegroundOrderCheck() {
+                const modal = document.getElementById('payModal');
+                if (modal && modal.classList.contains('show') && currentOrder && !currentOrder.key) {
+                    checkCurrentOrder(false);
+                }
+            }
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') triggerForegroundOrderCheck();
+            });
+            window.addEventListener('focus', triggerForegroundOrderCheck);
 
             async function sendSupportMessage() {
                 const input = document.getElementById('supportMsgInput');
@@ -1830,18 +1922,23 @@
                         out.innerHTML = '<span style="color:#94a3b8;">Không tìm thấy đơn hàng nào khớp từ khóa này.</span>';
                         return;
                     }
-                    out.innerHTML = list.map(o => `
+                    out.innerHTML = list.map(o => {
+                        if (o && o.orderCode) lookupOrderCache[o.orderCode] = o;
+                        const safeKey = escapeHtml(o.key || '');
+                        const safeOrderCode = escapeHtml(o.orderCode || '');
+                        return `
                     <div style="background:rgba(30,41,59,0.75);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px;margin-bottom:8px;">
                         <div style="display:flex;justify-content:space-between;font-weight:800;">
-                            <span>${o.appName} • ${o.planName}</span>
+                            <span>${escapeHtml(o.appName)} • ${escapeHtml(o.planName)}</span>
                             <span style="color:${o.status === 'COMPLETED' ? '#34d399' : '#fbbf24'}">${o.status === 'COMPLETED' ? 'ĐÃ CẤP KEY' : 'CHỜ THANH TOÁN'}</span>
                         </div>
-                        <div style="color:#94a3b8;font-size:11.5px;margin-top:4px;">Đơn: ${o.orderCode} • CK: ${o.memo} • HWID: ${o.hwid}</div>
-                        ${o.key ? `<div class="key-display" style="margin:8px 0 6px;">${o.key}</div><button class="copy-mini" onclick="copyStr('${o.key}')">📋 Copy Key</button>` : `<button class="copy-mini" style="margin-top:8px;" onclick='openPayModal(${JSON.stringify(o)})'>🏦 Mở Lại QR Thanh Toán</button>`}
+                        <div style="color:#94a3b8;font-size:11.5px;margin-top:4px;">Đơn: ${safeOrderCode} • CK: ${escapeHtml(o.memo)} • HWID: ${escapeHtml(o.hwid)}</div>
+                        ${o.key ? `<div class="key-display" style="margin:8px 0 6px;">${safeKey}</div><button type="button" class="copy-mini" onclick="copyStr('${safeKey}')">📋 Copy Key</button>` : `<button type="button" class="copy-mini" style="margin-top:8px;" onclick="openPayModalByCode('${safeOrderCode}')">🏦 Mở Lại QR Thanh Toán</button>`}
                     </div>
-                `).join('');
+                `;
+                    }).join('');
                 } catch (e) {
-                    out.innerHTML = `<span style="color:#f87171;">Lỗi tra cứu: ${e.message}</span>`;
+                    out.innerHTML = `<span style="color:#f87171;">Lỗi tra cứu: ${escapeHtml(e.message)}</span>`;
                 }
             }
 
@@ -1854,16 +1951,55 @@
             syncDynamicPricing();
             // Flash Sale countdown removed per user request
 
-            try {
-                const savedProKey = localStorage.getItem('flow_my_pro_key');
-                if (savedProKey) {
-                    const banner = document.getElementById('ownedKeyBanner');
-                    if (banner) {
-                        banner.style.display = 'block';
-                        document.getElementById('ownedKeyText').textContent = savedProKey;
+            (async function recoverPendingOrOwnedKeyOnLoad() {
+                try {
+                    const savedProKey = localStorage.getItem('flow_my_pro_key');
+                    const savedProHwid = localStorage.getItem('flow_my_pro_hwid') || '';
+                    if (savedProKey) {
+                        showOwnedKeyBanner(savedProKey, savedProHwid);
                     }
-                }
-            } catch (_) { }
+                } catch (_) { }
+
+                try {
+                    const activeRaw = localStorage.getItem('flow_active_order');
+                    if (activeRaw) {
+                        const active = JSON.parse(activeRaw);
+                        const ageMs = Date.now() - Number(active?.savedAt || 0);
+                        if (active && active.orderCode && ageMs >= 0 && ageMs < 2 * 3600 * 1000) {
+                            const res = await fetch(`${API_BASE}/api/shop?action=check_order&orderCode=${encodeURIComponent(active.orderCode)}`, { cache: 'no-store' });
+                            if (res.ok) {
+                                const data = await res.json();
+                                if (data.paid && data.order?.key) {
+                                    openPayModal(data.order);
+                                    return;
+                                }
+                                if (data.recentPaidOrder?.key) {
+                                    openPayModal(data.recentPaidOrder);
+                                    return;
+                                }
+                            }
+                        } else {
+                            localStorage.removeItem('flow_active_order');
+                        }
+                    }
+                } catch (_) { }
+
+                try {
+                    const curHwid = (document.getElementById('hwidInput')?.value || '').trim().toUpperCase();
+                    if (curHwid && curHwid.length >= 4) {
+                        const res = await fetch(`${API_BASE}/api/shop?action=lookup&q=${encodeURIComponent(curHwid)}`, { cache: 'no-store' });
+                        if (res.ok) {
+                            const data = await res.json();
+                            const validPaid = (data.orders || []).find(o =>
+                                o && o.status === 'COMPLETED' && o.key && (!Number(o.expiryUtcMs) || Number(o.expiryUtcMs) > Date.now())
+                            );
+                            if (validPaid) {
+                                showOwnedKeyBanner(validPaid.key, validPaid.hwid);
+                            }
+                        }
+                    }
+                } catch (_) { }
+            })();
         </script>
 </body>
 

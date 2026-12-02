@@ -173,16 +173,29 @@ export default async function handler(req, res) {
     }
 
     if (action === 'check_order') {
-      const orderCode = String(req.query?.orderCode || body.orderCode || '').trim().toUpperCase();
-      if (!orderCode) {
+      const rawCode = String(req.query?.orderCode || body.orderCode || '').trim().toUpperCase();
+      if (!rawCode) {
         return res.status(400).json({ success: false, error: 'Thiếu orderCode' });
       }
 
-      // Check atomic hash map first
-      let order = await dbHgetJson('flowly:orders_map', orderCode);
+      // Accept either ORDxxxxxx or FLOWxxxxxx (payment memo)
+      let ordersMapCache = null;
+      let ordersListCache = null;
+      let order = await dbHgetJson('flowly:orders_map', rawCode);
+      if (!order && rawCode.startsWith('FLOW')) {
+        order = await dbHgetJson('flowly:orders_map', 'ORD' + rawCode.slice(4));
+      }
       if (!order) {
-        const orders = (await dbGetJson('flowly:orders', [])) || [];
-        order = orders.find((o) => o.orderCode === orderCode);
+        ordersMapCache = (await dbHgetAllJson('flowly:orders_map')) || {};
+        ordersListCache = (await dbGetJson('flowly:orders', [])) || [];
+        order = Object.values(ordersMapCache).find(
+          (o) => o && (String(o.orderCode || '').toUpperCase() === rawCode || String(o.memo || '').toUpperCase() === rawCode)
+        );
+        if (!order) {
+          order = ordersListCache.find(
+            (o) => o && (String(o.orderCode || '').toUpperCase() === rawCode || String(o.memo || '').toUpperCase() === rawCode)
+          );
+        }
       }
       if (!order) {
         return res.status(404).json({ success: false, error: 'Không tìm thấy đơn hàng' });
@@ -194,6 +207,7 @@ export default async function handler(req, res) {
 
       // Real bank verification via SePay API ONLY if SEPAY_API_KEY is configured
       const sepayApiKey = process.env.SEPAY_API_KEY || process.env.SEPAY_WEBHOOK_SECRET || '';
+      let sepayErrMsg = '';
       if (sepayApiKey) {
         try {
           const sepayUrl = `https://my.sepay.vn/userapi/transactions/list?account_number=${encodeURIComponent(BANK_CONFIG.accountNo)}&limit=30`;
@@ -231,24 +245,76 @@ export default async function handler(req, res) {
                   ...backendStatus,
                 });
               }
+              // Webhook may have claimed txId milliseconds earlier; wait briefly & re-read completed order
+              await new Promise((r) => setTimeout(r, 300));
+              let latestOrder = await dbHgetJson('flowly:orders_map', order.orderCode);
+              if (!latestOrder || latestOrder.status !== 'COMPLETED' || !latestOrder.key) {
+                const latestOrders = (await dbGetJson('flowly:orders', [])) || [];
+                const foundLatest = latestOrders.find((o) => o && o.orderCode === order.orderCode);
+                if (foundLatest && foundLatest.status === 'COMPLETED' && foundLatest.key) {
+                  latestOrder = foundLatest;
+                }
+              }
+              if (latestOrder && latestOrder.status === 'COMPLETED' && latestOrder.key) {
+                return res.status(200).json({
+                  success: true,
+                  paid: true,
+                  order: latestOrder,
+                  ...backendStatus,
+                });
+              }
             }
           }
         } catch (err) {
-          return res.status(200).json({
-            success: true,
-            paid: false,
-            order,
-            sepayError: err.message,
-            message: 'Đang kiểm tra giao dịch TPBank, vui lòng đợi thêm giây lát...',
-            ...backendStatus,
-          });
+          sepayErrMsg = err.message || '';
         }
+      }
+
+      // Recover recently completed PRO key for same HWID if user accidentally created a duplicate pending order
+      let recentPaidOrder = null;
+      if (order.hwid) {
+        if (!ordersMapCache) ordersMapCache = (await dbHgetAllJson('flowly:orders_map')) || {};
+        if (!ordersListCache) ordersListCache = (await dbGetJson('flowly:orders', [])) || [];
+        const mergedMap = new Map();
+        for (const o of ordersListCache) {
+          if (o && o.orderCode) mergedMap.set(o.orderCode, o);
+        }
+        for (const o of Object.values(ordersMapCache)) {
+          if (!o || !o.orderCode) continue;
+          const prev = mergedMap.get(o.orderCode);
+          if (!prev || (o.status === 'COMPLETED' && o.key)) mergedMap.set(o.orderCode, o);
+        }
+        const paidCandidates = Array.from(mergedMap.values())
+          .filter((o) => {
+            if (!o || o.status !== 'COMPLETED' || !o.key) return false;
+            if (normalizeHwid(o.hwid) !== normalizeHwid(order.hwid)) return false;
+            const notExpired = !Number(o.expiryUtcMs) || Number(o.expiryUtcMs) > serverNowUtc;
+            const createdRecently = Number(o.createdAtUtc || 0) >= serverNowUtc - 30 * 60 * 1000;
+            return notExpired || createdRecently;
+          })
+          .sort((a, b) => Number(b.completedAtUtc || b.createdAtUtc || 0) - Number(a.completedAtUtc || a.createdAtUtc || 0));
+        if (paidCandidates.length > 0) {
+          recentPaidOrder = paidCandidates[0];
+        }
+      }
+
+      if (sepayErrMsg) {
+        return res.status(200).json({
+          success: true,
+          paid: false,
+          order,
+          recentPaidOrder,
+          sepayError: sepayErrMsg,
+          message: 'Đang kiểm tra giao dịch TPBank, vui lòng đợi thêm giây lát...',
+          ...backendStatus,
+        });
       }
 
       return res.status(200).json({
         success: true,
         paid: false,
         order,
+        recentPaidOrder,
         message: sepayApiKey
           ? `Chưa thấy giao dịch ${Number(order.price).toLocaleString('vi-VN')}đ kèm nội dung "${order.memo}" về TPBank. Vui lòng chuyển khoản đúng QR rồi bấm kiểm tra lại.`
           : 'Đơn đang chờ xác nhận biến động số dư TPBank (Chưa gắn SEPAY_API_KEY trên Vercel — Admin sẽ duyệt tay ngay khi thấy tiền về).',
@@ -437,8 +503,20 @@ export default async function handler(req, res) {
       if (!q || q.length < 4) {
         return res.status(400).json({ success: false, error: 'Nhập Mã Đơn, Nội dung CK, HWID hoặc SĐT (>= 4 ký tự)' });
       }
-      const orders = (await dbGetJson('flowly:orders', [])) || [];
-      const matches = orders
+      const ordersMap = (await dbHgetAllJson('flowly:orders_map')) || {};
+      const ordersList = (await dbGetJson('flowly:orders', [])) || [];
+      const mergedMap = new Map();
+      for (const o of ordersList) {
+        if (o && o.orderCode) mergedMap.set(o.orderCode, o);
+      }
+      for (const o of Object.values(ordersMap)) {
+        if (!o || !o.orderCode) continue;
+        const prev = mergedMap.get(o.orderCode);
+        if (!prev || (o.status === 'COMPLETED' && o.key)) {
+          mergedMap.set(o.orderCode, o);
+        }
+      }
+      const matches = Array.from(mergedMap.values())
         .filter((o) =>
           String(o.orderCode || '').toUpperCase() === q ||
           String(o.memo || '').toUpperCase() === q ||
@@ -450,6 +528,12 @@ export default async function handler(req, res) {
           (Array.isArray(o.hwids) && o.hwids.some((h) => String(h).toUpperCase().includes(q))) ||
           String(o.phone || '').toUpperCase().includes(q)
         )
+        .sort((a, b) => {
+          const aDone = a.status === 'COMPLETED' && a.key ? 1 : 0;
+          const bDone = b.status === 'COMPLETED' && b.key ? 1 : 0;
+          if (aDone !== bDone) return bDone - aDone;
+          return Number(b.createdAtUtc || 0) - Number(a.createdAtUtc || 0);
+        })
         .slice(0, 15);
       return res.status(200).json({ success: true, orders: matches, ...backendStatus });
     }
