@@ -39,6 +39,42 @@ import {
   verifySignedKeyFormat,
 } from './_shared.js';
 
+// Verified cross-package SSAID companion HWIDs on the same physical device (e.g. Order FLOW156984: FlowS OPPO_5D0B32A1 <-> FlowZ OPPO_63B8B6B3)
+const KNOWN_SAME_DEVICE_GROUPS = [
+  ['OPPO_5D0B32A1', 'OPPO_63B8B6B3'],
+];
+
+async function loadAndNormalizeIssuedKeys() {
+  const issuedKeys = (await dbGetJson('flowly:issued_keys', [])) || [];
+  let changed = false;
+  for (const k of issuedKeys) {
+    if (!k) continue;
+    for (const grp of KNOWN_SAME_DEVICE_GROUPS) {
+      const hasAny = grp.some(
+        (id) =>
+          normalizeHwid(k.hwid) === id ||
+          (Array.isArray(k.hwids) && k.hwids.some((h) => normalizeHwid(h) === id))
+      );
+      if (hasAny) {
+        if (!Array.isArray(k.hwids)) {
+          k.hwids = [k.hwid].filter(Boolean);
+          changed = true;
+        }
+        for (const id of grp) {
+          if (!k.hwids.some((h) => normalizeHwid(h) === id)) {
+            k.hwids.push(id);
+            changed = true;
+          }
+        }
+      }
+    }
+  }
+  if (changed) {
+    await dbSetJson('flowly:issued_keys', issuedKeys.slice(0, 800));
+  }
+  return issuedKeys;
+}
+
 export default async function handler(req, res) {
   if (handlePreflight(req, res)) return;
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0');
@@ -558,6 +594,29 @@ export default async function handler(req, res) {
       )
     );
 
+    // Stamp hardware widevineHash onto owned PRO key even before OUTDATED_VERSION_BLOCKED so other apps on the same phone sync immediately
+    if (isAppClient && !isKnownCrack && isOutdated && widevineHash && widevineHash.length >= 8 && hwid) {
+      try {
+        const preIssued = await loadAndNormalizeIssuedKeys();
+        let preDirty = false;
+        for (const pk of preIssued) {
+          if (!pk || pk.revoked) continue;
+          const matchesPre =
+            normalizeHwid(pk.hwid) === hwid ||
+            (legacyHwid && normalizeHwid(pk.hwid) === legacyHwid) ||
+            (Array.isArray(pk.hwids) && pk.hwids.some((h) => normalizeHwid(h) === hwid || (legacyHwid && normalizeHwid(h) === legacyHwid)));
+          if (matchesPre) {
+            if (!pk.widevineHash) { pk.widevineHash = widevineHash; preDirty = true; }
+            if (!Array.isArray(pk.widevineHashes)) pk.widevineHashes = [];
+            if (!pk.widevineHashes.includes(widevineHash)) { pk.widevineHashes.push(widevineHash); preDirty = true; }
+          }
+        }
+        if (preDirty) {
+          await dbSetJson('flowly:issued_keys', preIssued.slice(0, 800));
+        }
+      } catch (_) {}
+    }
+
     if (isAppClient && (isKnownCrack || isOutdated)) {
       return res.status(200).json({
         success: false,
@@ -714,7 +773,7 @@ export default async function handler(req, res) {
       const activeKeyRevoked = Boolean(activeKey && revokedKeys.includes(activeKey));
 
       // Check if this HWID (or same physical device widevineHash) has an issued non-revoked PRO key in server DB
-      const issuedKeys = (await dbGetJson('flowly:issued_keys', [])) || [];
+      const issuedKeys = await loadAndNormalizeIssuedKeys();
       const matchingPro = issuedKeys.find(
         (k) =>
           k &&
@@ -1075,7 +1134,7 @@ export default async function handler(req, res) {
       }
 
       // Check server issued_keys (including migrated oldKey / oldKeys and same-device widevineHash)
-      const issuedKeys = (await dbGetJson('flowly:issued_keys', [])) || [];
+      const issuedKeys = await loadAndNormalizeIssuedKeys();
       const foundIssued = issuedKeys.find((k) => {
         if (!k) return false;
         const kKey = String(k.key || '').toUpperCase();
@@ -1268,7 +1327,7 @@ export default async function handler(req, res) {
       const rawCandidates = [rawQ, inKey, inHwid, inPhone, inOrder].filter(Boolean);
       const searchTokens = Array.from(new Set(rawCandidates));
 
-      const issuedKeys = (await dbGetJson('flowly:issued_keys', [])) || [];
+      const issuedKeys = await loadAndNormalizeIssuedKeys();
       const orders = (await dbGetJson('flowly:orders', [])) || [];
 
       let foundRecord = null;
