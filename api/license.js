@@ -1450,9 +1450,9 @@ export default async function handler(req, res) {
           serverNowUtc,
           directDownloads: {
             flowz: {
-              name: 'FlowZ VIP Headshot & Sensitivity Pro (v3.3.3 • Quà tặng kèm PRO)',
-              directApk: 'https://zslowcuong.github.io/bio/FlowZ.apk?v=333',
-              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=333',
+              name: 'FlowZ VIP Your Name Space & Headshot Pro (v3.4.0 • Quà tặng kèm PRO)',
+              directApk: 'https://zslowcuong.github.io/bio/FlowZ.apk?v=340',
+              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=340',
               giftNotice: '🎁 Tặng kèm miễn phí dành riêng cho khách hàng mua KEY PRO!'
             },
             flowoptimize: {
@@ -1506,7 +1506,7 @@ export default async function handler(req, res) {
           expiresAtUtc: cryptInfo.expiryUtcMs || 4102444800000,
           serverNowUtc,
           directDownloads: {
-            flowz: { name: 'FlowZ VIP Headshot & Sensitivity Pro (v3.3.3 • Quà tặng kèm PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowZ.apk?v=333', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=333', giftNotice: '🎁 Tặng kèm miễn phí dành riêng cho khách hàng mua KEY PRO!' },
+            flowz: { name: 'FlowZ VIP Your Name Space & Headshot Pro (v3.4.0 • Quà tặng kèm PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowZ.apk?v=340', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=340', giftNotice: '🎁 Tặng kèm miễn phí dành riêng cho khách hàng mua KEY PRO!' },
             flowoptimize: { name: 'FlowOptimize Anime Edition (v2.5.3 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=253', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=253' },
             flows: { name: 'FlowS Gamer Tuner Edition (v2.5.2 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowS.apk?v=252', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=252' },
             flowmax: { name: 'FlowMax Unified Hardware Suite (v3.0.3 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=303', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=303' },

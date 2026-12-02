@@ -178,7 +178,7 @@
   },
   "flowz": {
     "name": "FlowZ",
-    "version": "v3.3.3",
+    "version": "v3.4.0",
     "version_code": 109,
     "min_version_code": 1,
     "force_update": false,
@@ -187,9 +187,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
     "package": "com.nebula.hnx",
-    "changelog": "Bản cập nhật v3.3.3: Cố định HWID phần cứng Widevine đồng bộ chung 4 app qua cài lại & tự liên kết legacyHwid AID cũ, nhận diện chuẩn 3 bản Free Fire (FF VN/MAX/Thường), 7 chế độ Macro + kéo tâm mượt.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=333",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D333",
+    "changelog": "Bản cập nhật v3.4.0 Your Name Space: Giao diện Cosmic Space Kimi no Na wa & 15 Theme Anime siêu mượt, Font Playfair Display + Aptos Serif đồng bộ, 2 dạng Macro AWM (Đè Nút Bắn & Vùng Thực Thi Macro riêng), Auto Keo Tròn 360° nhả tay tự tắt, Phá khóa ngực & kéo tâm đỏ liên hoàn, giữ cố định 100% HWID.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=340",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D340",
     "direct_apk": "FlowZ.apk"
   },
   "flowcore": {
