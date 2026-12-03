@@ -146,8 +146,8 @@
   },
   "flowoptimize": {
     "name": "FlowOptimize Anime Edition",
-    "version": "v2.6.0",
-    "version_code": 14,
+    "version": "v2.7.0",
+    "version_code": 15,
     "min_version_code": 13,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
@@ -156,14 +156,14 @@
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
     "package": "com.example.gameoptimizer",
     "changelog": "Bản cập nhật v2.6.0: Nâng cấp BrotX v10 (78 Flags) tối ưu Shizuku không Root, tặng 24h trải nghiệm miễn phí lần đầu cài app, cập nhật bảng giá Key 25k/99k/199k.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=260",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=270",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D260",
     "direct_apk": "FlowOptimize.apk"
   },
   "flows": {
     "name": "FlowS Gamer Tuner Edition",
-    "version": "v2.6.0",
-    "version_code": 9,
+    "version": "v2.7.0",
+    "version_code": 10,
     "min_version_code": 8,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flows#download",
@@ -172,14 +172,14 @@
     "download_url": "https://zslowcuong.github.io/bio/?dl=flows#download",
     "package": "com.flows.gaming",
     "changelog": "Bản cập nhật v2.6.0: Tích hợp BrotX v10 (78 Flags) tối ưu hệ thống sâu qua Shizuku, tặng 24h trải nghiệm miễn phí lần đầu cài app, cập nhật bảng giá Key 25k/99k/199k.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowS.apk?v=260",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowS.apk?v=270",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowS.apk%3Fv%3D260",
     "direct_apk": "FlowS.apk"
   },
   "flowz": {
     "name": "FlowZ",
-    "version": "v3.5.0",
-    "version_code": 110,
+    "version": "v3.6.0",
+    "version_code": 111,
     "min_version_code": 1,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
@@ -188,7 +188,7 @@
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
     "package": "com.nebula.hnx",
     "changelog": "Bản cập nhật v3.5.0 HyperBoost OEM: Giao diện chuẩn OPPO Game Space không sticker + Intro FlowEngine 3D + Thanh ngang nổi cạnh màn hình, Font Esports Chakra Petch/Be Vietnam Pro/Oxanium, Fix triệt để ngắt nhịp bắn khi kéo tâm, Macro mới Bắn Tỉa Tự Động Lặp (Auto Bật Ngắm - Bắn Liên Tục), tặng 24h trải nghiệm miễn phí lần đầu cài app.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=350",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=360",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D350",
     "direct_apk": "FlowZ.apk"
   },
@@ -288,8 +288,8 @@
   },
   "flowmax": {
     "name": "FlowMax Ultra Hardware Suite",
-    "version": "v3.1.0",
-    "version_code": 15,
+    "version": "v3.2.0",
+    "version_code": 16,
     "min_version_code": 14,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowmax#download",
@@ -298,7 +298,7 @@
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowmax#download",
     "package": "com.flowextra.optimizer",
     "changelog": "Bản cập nhật v3.1.0: Tặng 24h trải nghiệm miễn phí lần đầu cài app không cần vượt link, cập nhật bảng giá Key 25k/99k/199k.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=310",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=320",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D310",
     "direct_apk": "FlowMax.apk"
   },
@@ -378,8 +378,8 @@
   },
   "flowextra": {
     "name": "FlowMax Ultra Hardware Suite",
-    "version": "v3.1.0",
-    "version_code": 15,
+    "version": "v3.2.0",
+    "version_code": 16,
     "min_version_code": 14,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowmax#download",
@@ -388,7 +388,7 @@
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowmax#download",
     "package": "com.flowextra.optimizer",
     "changelog": "Bản cập nhật v3.1.0: Tặng 24h trải nghiệm miễn phí lần đầu cài app không cần vượt link, cập nhật bảng giá Key 25k/99k/199k.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=310",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=320",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D310",
     "direct_apk": "FlowMax.apk"
   }
