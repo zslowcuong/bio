@@ -268,6 +268,7 @@ export default async function handler(req, res) {
     if (action === 'event2k_status') {
       const pool = await getOrInitEvent2kPool();
       const queryHwid = normalizeHwid(req.query?.hwid || body.hwid || '');
+      const queryLegacyHwid = normalizeHwid(req.query?.legacyHwid || body.legacyHwid || '');
       const queryWdv = String(req.query?.widevineHash || body.widevineHash || '').trim().toUpperCase();
       const allKeys = Array.isArray(pool.keys) ? pool.keys : [];
       const effectiveActive = isEvent2kActive(pool);
@@ -275,9 +276,11 @@ export default async function handler(req, res) {
       const remainingCount = effectiveActive ? allKeys.filter((k) => k && !k.claimed && !k.revoked).length : 0;
 
       let myClaim = null;
-      if (queryHwid && queryHwid.length >= 4) {
+      if ((queryHwid && queryHwid.length >= 4) || (queryLegacyHwid && queryLegacyHwid.length >= 4)) {
         const own = allKeys.find((k) => k && k.claimed && !k.revoked && (
-          normalizeHwid(k.boundHwid) === queryHwid ||
+          (queryHwid && normalizeHwid(k.boundHwid) === queryHwid) ||
+          (queryLegacyHwid && normalizeHwid(k.boundHwid) === queryLegacyHwid) ||
+          (Array.isArray(k.boundHwids) && k.boundHwids.some((h) => (queryHwid && normalizeHwid(h) === queryHwid) || (queryLegacyHwid && normalizeHwid(h) === queryLegacyHwid))) ||
           (queryWdv && queryWdv.length >= 8 && k.boundWidevineHash === queryWdv)
         ));
         if (own) {
@@ -329,13 +332,17 @@ export default async function handler(req, res) {
 
     if (action === 'event2k_claim') {
       const hwid = normalizeHwid(req.query?.hwid || body.hwid || '');
+      const claimLegacyHwid = normalizeHwid(req.query?.legacyHwid || body.legacyHwid || '');
       const wdv = String(req.query?.widevineHash || body.widevineHash || '').trim().toUpperCase();
-      const badPlaceholders = new Set(['TEST', '1234', '12345', 'NONE', 'NULL', 'UNKNOWN', 'ADMIN', 'GUEST', 'DEMO']);
-      if (!hwid || hwid.length < 4 || badPlaceholders.has(hwid)) {
+      const badPlaceholders = new Set([
+        'TEST', '1234', '12345', 'NONE', 'NULL', 'UNKNOWN', 'ADMIN', 'GUEST', 'DEMO',
+        'FLOWOPTIMIZE', 'FLOWOP', 'FLOWZ', 'FLOWS', 'FLOWMAX', 'FLOWCORE', 'FLOWEXTRA', 'FLOWULTRA', 'FLOWENGINE'
+      ]);
+      if (!hwid || hwid.length < 4 || badPlaceholders.has(hwid) || !hwid.includes('_')) {
         return res.status(400).json({
           success: false,
           error: 'INVALID_HWID',
-          reason: 'Vui lòng nhập đúng Mã HWID thiết bị thật (lấy ở mục Cài đặt / Bản quyền trong App FlowZ, FlowOptimize, FlowS hoặc FlowMax)!',
+          reason: 'Vui lòng nhập đúng Mã HWID thiết bị thật (VD: OPPO_XXXXXXXX, lấy ở mục Bản quyền trong App FlowZ, FlowOptimize, FlowS hoặc FlowMax)!',
           serverNowUtc,
         });
       }
@@ -354,6 +361,8 @@ export default async function handler(req, res) {
       let allKeys = Array.isArray(pool.keys) ? pool.keys : [];
       const alreadyEntry = allKeys.find((k) => k && k.claimed && (
         normalizeHwid(k.boundHwid) === hwid ||
+        (claimLegacyHwid && normalizeHwid(k.boundHwid) === claimLegacyHwid) ||
+        (Array.isArray(k.boundHwids) && k.boundHwids.some((h) => normalizeHwid(h) === hwid || (claimLegacyHwid && normalizeHwid(h) === claimLegacyHwid))) ||
         (wdv && wdv.length >= 8 && k.boundWidevineHash === wdv)
       ));
 
@@ -784,9 +793,9 @@ export default async function handler(req, res) {
 
       const activeKeyRevoked = Boolean(activeKey && revokedKeys.includes(activeKey));
 
-      // Check if this HWID (or same physical device widevineHash) has an issued non-revoked PRO key in server DB
+      // Check if this HWID (or legacyHwid, same physical device widevineHash, or already-held valid PRO activeKey) has an issued non-revoked PRO key in server DB
       const issuedKeys = await loadAndNormalizeIssuedKeys();
-      const matchingPro = issuedKeys.find(
+      let matchingPro = issuedKeys.find(
         (k) =>
           k &&
           ((k.appId === appId) ||
@@ -806,6 +815,91 @@ export default async function handler(req, res) {
           !revokedKeys.includes(String(k.key || '').toUpperCase()) &&
           (!k.expiryUtcMs || Number(k.expiryUtcMs) > serverNowUtc)
       );
+
+      // Fallback 1: If client already holds a valid non-revoked activeKey (e.g. after updating from v12 -> v2.6.0), auto-migrate it to the new HWID + widevineHash
+      if (!matchingPro && activeKey && !activeKeyRevoked) {
+        const byActiveKey = issuedKeys.find((k) => {
+          if (!k || k.revoked) return false;
+          const kKey = String(k.key || '').toUpperCase();
+          const kOld = String(k.oldKey || '').toUpperCase();
+          const kOlds = Array.isArray(k.oldKeys) ? k.oldKeys.map((x) => String(x || '').toUpperCase()) : [];
+          return (kKey === activeKey || kOld === activeKey || kOlds.includes(activeKey)) &&
+            (!k.expiryUtcMs || Number(k.expiryUtcMs) > serverNowUtc);
+        });
+        if (byActiveKey) {
+          const sameOrigin = (
+            normalizeHwid(byActiveKey.hwid) === hwid ||
+            (legacyHwid && normalizeHwid(byActiveKey.hwid) === legacyHwid) ||
+            (Array.isArray(byActiveKey.hwids) && byActiveKey.hwids.some((h) => normalizeHwid(h) === hwid || (legacyHwid && normalizeHwid(h) === legacyHwid))) ||
+            (widevineHash && widevineHash.length >= 8 && (byActiveKey.widevineHash === widevineHash || (Array.isArray(byActiveKey.widevineHashes) && byActiveKey.widevineHashes.includes(widevineHash))))
+          );
+          if (sameOrigin) {
+            matchingPro = byActiveKey;
+          }
+        } else {
+          // Offline-minted PRO key already saved on device before update: verify signature against hwid or legacyHwid
+          const verCur = verifySignedKeyFormat(activeKey, appId, hwid, { ignoreHwidMismatch: true });
+          if (verCur.valid && verCur.tier === 'PRO_SHOP' && (!verCur.expiryUtcMs || verCur.expiryUtcMs > serverNowUtc)) {
+            const originMatches = verCur.hwidMatched || (legacyHwid && verCur.keyOriginHwid && normalizeHwid(verCur.keyOriginHwid) === legacyHwid);
+            if (originMatches) {
+              const migratedRec = {
+                key: activeKey,
+                appId: verCur.isAllApps ? 'all' : appId,
+                allApps: Boolean(verCur.isAllApps),
+                hwid,
+                hwids: Array.from(new Set([hwid, legacyHwid, verCur.keyOriginHwid].filter(Boolean))),
+                widevineHash: widevineHash && widevineHash.length >= 8 ? widevineHash : undefined,
+                widevineHashes: widevineHash && widevineHash.length >= 8 ? [widevineHash] : undefined,
+                planCode: verCur.plan,
+                planName: `Auto-Migrated PRO (${verCur.plan})`,
+                source: 'AUTO_MIGRATE_ON_UPDATE',
+                createdAtUtc: serverNowUtc,
+                expiryUtcMs: verCur.expiryUtcMs,
+                revoked: false,
+              };
+              issuedKeys.unshift(migratedRec);
+              await dbSetJson('flowly:issued_keys', issuedKeys.slice(0, 800));
+              await dbHsetJson('flowly:keys_map', activeKey, migratedRec);
+              matchingPro = migratedRec;
+            }
+          }
+        }
+      }
+
+      // Fallback 2: Check Event 2000 Follower Pool (FLOW2K-) by hwid, legacyHwid, or widevineHash
+      if (!matchingPro) {
+        try {
+          const evPool = await getOrInitEvent2kPool();
+          const evKeys = Array.isArray(evPool?.keys) ? evPool.keys : [];
+          const evIdx = evKeys.findIndex((e) => e && e.claimed && !e.revoked && Number(e.expiryUtcMs || 0) > serverNowUtc && (
+            normalizeHwid(e.boundHwid) === hwid ||
+            (legacyHwid && normalizeHwid(e.boundHwid) === legacyHwid) ||
+            (Array.isArray(e.boundHwids) && e.boundHwids.some((h) => normalizeHwid(h) === hwid || (legacyHwid && normalizeHwid(h) === legacyHwid))) ||
+            (widevineHash && widevineHash.length >= 8 && e.boundWidevineHash === widevineHash)
+          ));
+          if (evIdx >= 0) {
+            const evEntry = evKeys[evIdx];
+            let evDirty = false;
+            if (!Array.isArray(evEntry.boundHwids)) evEntry.boundHwids = [evEntry.boundHwid].filter(Boolean);
+            if (hwid && !evEntry.boundHwids.some((h) => normalizeHwid(h) === hwid)) { evEntry.boundHwids.push(hwid); evDirty = true; }
+            if (legacyHwid && !evEntry.boundHwids.some((h) => normalizeHwid(h) === legacyHwid)) { evEntry.boundHwids.push(legacyHwid); evDirty = true; }
+            if (widevineHash && widevineHash.length >= 8 && !evEntry.boundWidevineHash) { evEntry.boundWidevineHash = widevineHash; evDirty = true; }
+            if (evDirty) {
+              evKeys[evIdx] = evEntry;
+              evPool.keys = evKeys;
+              await dbSetJson(EVENT_2K_KEY, evPool);
+            }
+            matchingPro = {
+              key: evEntry.code,
+              planCode: `${Number(evEntry.durationDays || 7)}D`,
+              expiryUtcMs: Number(evEntry.expiryUtcMs),
+              hwid,
+              hwids: evEntry.boundHwids,
+              widevineHash: evEntry.boundWidevineHash || widevineHash || undefined,
+            };
+          }
+        } catch (_) {}
+      }
 
       // Auto-link same physical device (widevineHash <-> hwid / legacyHwid across different app versions)
       if (matchingPro) {
@@ -837,6 +931,9 @@ export default async function handler(req, res) {
         }
         if (proDirty) {
           await dbSetJson('flowly:issued_keys', issuedKeys.slice(0, 800));
+          if (matchingPro.key) {
+            await dbHsetJson('flowly:keys_map', String(matchingPro.key).toUpperCase(), matchingPro);
+          }
         }
       }
 
@@ -971,8 +1068,17 @@ export default async function handler(req, res) {
         const evPlan = `${durationDays}D`;
 
         if (entry.claimed) {
+          const badBoundPlaceholders = new Set([
+            'FLOWOPTIMIZE', 'FLOWOP', 'FLOWZ', 'FLOWS', 'FLOWMAX', 'FLOWCORE', 'FLOWEXTRA', 'FLOWULTRA', 'FLOWENGINE',
+            'TEST', '1234', '12345', 'NONE', 'NULL', 'UNKNOWN', 'ADMIN', 'GUEST', 'DEMO'
+          ]);
+          const boundNorm = normalizeHwid(entry.boundHwid);
+          const isPlaceholderBound = !boundNorm || badBoundPlaceholders.has(boundNorm) || !boundNorm.includes('_');
           const sameDev = (
-            normalizeHwid(entry.boundHwid) === hwid ||
+            isPlaceholderBound ||
+            boundNorm === hwid ||
+            (legacyHwid && boundNorm === legacyHwid) ||
+            (Array.isArray(entry.boundHwids) && entry.boundHwids.some((h) => normalizeHwid(h) === hwid || (legacyHwid && normalizeHwid(h) === legacyHwid))) ||
             (widevineHash && widevineHash.length >= 8 && entry.boundWidevineHash === widevineHash)
           );
           if (!sameDev) {
@@ -988,13 +1094,29 @@ export default async function handler(req, res) {
           }
 
           let poolDirty = false;
+          if (isPlaceholderBound && hwid && hwid.includes('_')) {
+            entry.boundHwid = hwid;
+            poolDirty = true;
+          }
+          if (!Array.isArray(entry.boundHwids)) {
+            entry.boundHwids = [entry.boundHwid].filter(Boolean);
+            poolDirty = true;
+          }
+          if (hwid && !entry.boundHwids.some((h) => normalizeHwid(h) === hwid)) {
+            entry.boundHwids.push(hwid);
+            poolDirty = true;
+          }
+          if (legacyHwid && !entry.boundHwids.some((h) => normalizeHwid(h) === legacyHwid)) {
+            entry.boundHwids.push(legacyHwid);
+            poolDirty = true;
+          }
           if (widevineHash && widevineHash.length >= 8 && !entry.boundWidevineHash) {
             entry.boundWidevineHash = widevineHash;
-            allKeys[idx] = entry;
-            pool.keys = allKeys;
             poolDirty = true;
           }
           if (poolDirty) {
+            allKeys[idx] = entry;
+            pool.keys = allKeys;
             await dbSetJson(EVENT_2K_KEY, pool);
           }
 
@@ -1002,8 +1124,10 @@ export default async function handler(req, res) {
           const recIdx = issuedKeys.findIndex((k) => k && String(k.key || '').toUpperCase() === key);
           if (recIdx >= 0) {
             const rec = issuedKeys[recIdx];
+            if (isPlaceholderBound && hwid && hwid.includes('_')) rec.hwid = hwid;
             if (!Array.isArray(rec.hwids)) rec.hwids = [rec.hwid].filter(Boolean);
             if (!rec.hwids.some((h) => normalizeHwid(h) === hwid)) rec.hwids.push(hwid);
+            if (legacyHwid && !rec.hwids.some((h) => normalizeHwid(h) === legacyHwid)) rec.hwids.push(legacyHwid);
             if (widevineHash && widevineHash.length >= 8) {
               if (!rec.widevineHash) rec.widevineHash = widevineHash;
               if (!Array.isArray(rec.widevineHashes)) rec.widevineHashes = [];
