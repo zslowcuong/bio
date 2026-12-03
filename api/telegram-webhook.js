@@ -100,9 +100,9 @@ function getFaqContent(topic) {
         text:
           `🛒 <b>BẢNG GIÁ KEY PRO TRỌN BỘ HỆ SINH THÁI FLOW</b>\n\n` +
           `Duy nhất 1 Mã Key PRO kích hoạt dùng được <b>TRỌN BỘ 5 APP</b> (FlowOptimize, FlowS Gamer, FlowUltra, FlowExtra & FlowZ VIP):\n\n` +
-          `💎 <b>Gói Tuần (7 Ngày):</b> <code>29.000đ</code>\n` +
-          `💎 <b>Gói Tháng (30 Ngày):</b> <code>59.000đ</code>\n` +
-          `👑 <b>Gói Vĩnh Viễn (LifeTime):</b> <code>149.000đ</code>\n` +
+          `💎 <b>Gói 1 Tuần (7 Ngày):</b> <code>25.000đ</code>\n` +
+          `💎 <b>Gói 1 Tháng (30 Ngày):</b> <code>99.000đ</code>\n` +
+          `👑 <b>Gói Vĩnh Viễn (LifeTime):</b> <code>199.000đ</code>\n` +
           `<i>(Đặc quyền Gói Vĩnh Viễn: Dùng full 5 app vĩnh viễn, miễn phí 2 lần đổi máy HWID tự động).</i>\n\n` +
           `⚡ <b>HỆ THỐNG DUYỆT TIỀN & CẤP KEY TỰ ĐỘNG 24/7 (SEPAY):</b>\n` +
           `1. Truy cập Shop: ${SHOP_URL}\n` +

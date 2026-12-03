@@ -661,16 +661,20 @@ export default async function handler(req, res) {
         : null;
 
       const trialEnabled = await getTrialEnabled();
-      const trialDurationMs = trialEnabled ? (TRIAL_DURATION_MS || (72 * 3600 * 1000)) : 0;
+      const trialDurationMs = trialEnabled ? (TRIAL_DURATION_MS || (24 * 3600 * 1000)) : 0;
 
       if (!record) {
+        const masterEnd = Number(masterRecord?.trialEndUtc || 0);
+        const wdvEnd = Number(wdvRecord?.trialEndUtc || 0);
+        const legacyEnd = Number(legacyRecord?.trialEndUtc || 0);
+        const hasInheritedTrial = (masterEnd > 0) || (wdvEnd > 0) || (legacyEnd > 0);
         let inheritedStart = trialEnabled
-          ? (masterRecord?.trialStartUtc ? Number(masterRecord.trialStartUtc) : (wdvRecord?.trialStartUtc ? Number(wdvRecord.trialStartUtc) : (legacyRecord?.trialStartUtc ? Number(legacyRecord.trialStartUtc) : serverNowUtc)))
+          ? (masterEnd > 0 ? Number(masterRecord.trialStartUtc) : (wdvEnd > 0 ? Number(wdvRecord.trialStartUtc) : (legacyEnd > 0 ? Number(legacyRecord.trialStartUtc) : serverNowUtc)))
           : 0;
         let inheritedEnd = trialEnabled
-          ? (masterRecord?.trialEndUtc ? Number(masterRecord.trialEndUtc) : (wdvRecord?.trialEndUtc ? Number(wdvRecord.trialEndUtc) : (legacyRecord?.trialEndUtc ? Number(legacyRecord.trialEndUtc) : (inheritedStart + trialDurationMs))))
+          ? (masterEnd > 0 ? masterEnd : (wdvEnd > 0 ? wdvEnd : (legacyEnd > 0 ? legacyEnd : (inheritedStart + trialDurationMs))))
           : 0;
-        if (trialEnabled && !masterRecord && !wdvRecord && !legacyRecord && validClientStart > 0) {
+        if (trialEnabled && !hasInheritedTrial && validClientStart > 0) {
           inheritedStart = Math.min(inheritedStart, validClientStart);
           inheritedEnd = inheritedStart + trialDurationMs;
         }
@@ -683,6 +687,7 @@ export default async function handler(req, res) {
           lastVersionCode: appVersionCode || 1,
           trialStartUtc: inheritedStart,
           trialEndUtc: inheritedEnd,
+          first24hGranted: trialEnabled,
           lastResetId: masterRecord?.lastResetId || wdvRecord?.lastResetId || '',
           lastResetAtUtc: Number(masterRecord?.lastResetAtUtc || wdvRecord?.lastResetAtUtc || 0),
           appliedResetIds: Array.isArray(masterRecord?.appliedResetIds) ? [...masterRecord.appliedResetIds] : (Array.isArray(wdvRecord?.appliedResetIds) ? [...wdvRecord.appliedResetIds] : []),
@@ -698,8 +703,14 @@ export default async function handler(req, res) {
           ...(Array.isArray(wdvRecord?.appliedResetIds) ? wdvRecord.appliedResetIds : []),
         ]));
 
-        let resolvedStart = Number(record.trialStartUtc || serverNowUtc);
-        let resolvedEnd = Number(record.trialEndUtc || (resolvedStart + TRIAL_DURATION_MS));
+        let resolvedStart = Number(record.trialStartUtc || 0);
+        let resolvedEnd = Number(record.trialEndUtc || 0);
+        let first24hGranted = Boolean(record.first24hGranted || wdvRecord?.first24hGranted || masterRecord?.first24hGranted);
+        if (trialEnabled && resolvedStart === 0 && resolvedEnd === 0 && !first24hGranted) {
+          resolvedStart = serverNowUtc;
+          resolvedEnd = serverNowUtc + trialDurationMs;
+          first24hGranted = true;
+        }
         let resolvedResetId = record.lastResetId || '';
         let resolvedResetAt = recResetAt;
 
@@ -709,13 +720,13 @@ export default async function handler(req, res) {
           resolvedResetId = wdvRecord.lastResetId || resolvedResetId;
           resolvedResetAt = wdvResetAt;
         } else if (mergedResetIds.length === 0) {
-          if (wdvRecord?.trialStartUtc && Number(wdvRecord.trialStartUtc) < resolvedStart) {
+          if (wdvRecord?.trialStartUtc && Number(wdvRecord.trialStartUtc) > 0 && (resolvedStart === 0 || Number(wdvRecord.trialStartUtc) < resolvedStart)) {
             resolvedStart = Number(wdvRecord.trialStartUtc);
-            resolvedEnd = Number(wdvRecord.trialEndUtc || (resolvedStart + TRIAL_DURATION_MS));
+            resolvedEnd = Number(wdvRecord.trialEndUtc || (resolvedStart + trialDurationMs));
           }
-          if (validClientStart > 0 && validClientStart < resolvedStart) {
+          if (validClientStart > 0 && resolvedStart > 0 && validClientStart < resolvedStart) {
             resolvedStart = validClientStart;
-            resolvedEnd = validClientStart + TRIAL_DURATION_MS;
+            resolvedEnd = validClientStart + trialDurationMs;
           }
         }
 
@@ -723,6 +734,7 @@ export default async function handler(req, res) {
           ...record,
           trialStartUtc: resolvedStart,
           trialEndUtc: resolvedEnd,
+          first24hGranted,
           lastResetId: resolvedResetId,
           lastResetAtUtc: resolvedResetAt,
           appliedResetIds: mergedResetIds,

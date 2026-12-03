@@ -5,12 +5,12 @@ import path from 'node:path';
 export const ADMIN_HASH = process.env.ADMIN_PIN_HASH || '246942076e3359c83467555088158cca0cff87e60f95b6cd85a6aacabf0b5ac0';
 export const RESP_SIGN_SECRET = process.env.RESP_SIGN_SECRET || 'FLOWENGINE_RESP_HMAC_2026_V3_9F4C';
 export const GATEWAY_SECRET = process.env.GATEWAY_SECRET || 'FLOWLY_GW_TICKET_2026_X9A7';
-export const TRIAL_DURATION_MS = 0; // Trial event ended -> Default 0h (VIP maintained via getkey 30h)
-export const DEFAULT_TRIAL_HOURS = 0;
+export const TRIAL_DURATION_MS = 24 * 3600 * 1000; // 24 hours free trial on first install (anti-reinstall hardware locked)
+export const DEFAULT_TRIAL_HOURS = 24;
 
 export async function getTrialEnabled() {
   const staticCfg = loadStaticConfig();
-  const staticEnabled = Boolean(staticCfg.trial_enabled ?? false);
+  const staticEnabled = Boolean(staticCfg.trial_enabled ?? true);
   const kvTrial = await dbGetJson('flowly:trial_enabled', null);
   if (kvTrial !== null && typeof kvTrial !== 'undefined') {
     return Boolean(kvTrial);
@@ -27,24 +27,24 @@ export const BANK_CONFIG = {
 };
 
 export const PLANS = {
-  '1D': { code: '1D', name: 'Gói 1 Ngày Full 5 App (24 Giờ)', days: 1, hours: 24, price: 6000, origPrice: 10000 },
-  '2D': { code: '2D', name: 'Gói Trải Nghiệm (2 Ngày / 48H)', days: 2, hours: 48, price: 10000, origPrice: 15000 },
-  '3D': { code: '3D', name: 'Gói Trải Nghiệm (2 Ngày / 48H)', days: 2, hours: 48, price: 10000, origPrice: 15000 },
-  '7D': { code: '7D', name: 'Gói 1 Tuần Full 5 App (7 Ngày)', days: 7, hours: 168, price: 15000, origPrice: 29000 },
-  '30D': { code: '30D', name: 'Gói 1 Tháng Full 5 App (30 Ngày)', days: 30, hours: 720, price: 150000, origPrice: 220000 },
-  '90D': { code: '90D', name: 'Gói 3 Tháng Full 5 App (90 Ngày)', days: 90, hours: 2160, price: 300000, origPrice: 450000 },
-  '365D': { code: '365D', name: 'Gói 1 Năm Full 5 App (365 Ngày)', days: 365, hours: 8760, price: 899000, origPrice: 1499000 },
-  '1Y': { code: '1Y', name: 'Gói 1 Năm Full 5 App (365 Ngày)', days: 365, hours: 8760, price: 899000, origPrice: 1499000 },
-  'LIFE': { code: 'LIFE', name: 'Gói Vĩnh Viễn Full 5 App Trọn Đời', days: 36500, hours: 876000, price: 99000, origPrice: 249000 },
+  '1D': { code: '1D', name: 'Gói 1 Ngày Full App (24 Giờ)', days: 1, hours: 24, price: 10000, origPrice: 15000 },
+  '2D': { code: '2D', name: 'Gói Trải Nghiệm (2 Ngày / 48H)', days: 2, hours: 48, price: 15000, origPrice: 25000 },
+  '3D': { code: '3D', name: 'Gói Trải Nghiệm (3 Ngày / 72H)', days: 3, hours: 72, price: 19000, origPrice: 29000 },
+  '7D': { code: '7D', name: 'Gói 1 Tuần Full App (7 Ngày)', days: 7, hours: 168, price: 25000, origPrice: 39000 },
+  '30D': { code: '30D', name: 'Gói 1 Tháng Full App (30 Ngày)', days: 30, hours: 720, price: 99000, origPrice: 149000 },
+  '90D': { code: '90D', name: 'Gói 3 Tháng Full App (90 Ngày)', days: 90, hours: 2160, price: 169000, origPrice: 249000 },
+  '365D': { code: '365D', name: 'Gói 1 Năm Full App (365 Ngày)', days: 365, hours: 8760, price: 199000, origPrice: 299000 },
+  '1Y': { code: '1Y', name: 'Gói 1 Năm Full App (365 Ngày)', days: 365, hours: 8760, price: 199000, origPrice: 299000 },
+  'LIFE': { code: 'LIFE', name: 'Gói Vĩnh Viễn Full App Trọn Đời', days: 36500, hours: 876000, price: 199000, origPrice: 249000 },
 };
 
 export const SINGLE_PLANS = {
-  '7D': { code: '7D', name: 'Gói 7 Ngày Đơn App', days: 7, hours: 168, price: 10000, origPrice: 19000 },
-  '30D': { code: '30D', name: 'Gói 1 Tháng Đơn App (30 Ngày)', days: 30, hours: 720, price: 25000, origPrice: 39000 },
-  '90D': { code: '90D', name: 'Gói 3 Tháng Đơn App (90 Ngày)', days: 90, hours: 2160, price: 59000, origPrice: 99000 },
-  '365D': { code: '365D', name: 'Gói 12 Tháng Đơn App (365 Ngày)', days: 365, hours: 8760, price: 149000, origPrice: 299000 },
-  '1Y': { code: '1Y', name: 'Gói 12 Tháng Đơn App (365 Ngày)', days: 365, hours: 8760, price: 149000, origPrice: 299000 },
-  'LIFE': { code: 'LIFE', name: 'Gói Vĩnh Viễn Đơn App (Trọn Đời)', days: 36500, hours: 876000, price: 59000, origPrice: 129000 },
+  '7D': { code: '7D', name: 'Gói 1 Tuần (7 Ngày)', days: 7, hours: 168, price: 25000, origPrice: 39000 },
+  '30D': { code: '30D', name: 'Gói 1 Tháng (30 Ngày)', days: 30, hours: 720, price: 99000, origPrice: 149000 },
+  '90D': { code: '90D', name: 'Gói 3 Tháng (90 Ngày)', days: 90, hours: 2160, price: 169000, origPrice: 249000 },
+  '365D': { code: '365D', name: 'Gói 12 Tháng (365 Ngày)', days: 365, hours: 8760, price: 199000, origPrice: 299000 },
+  '1Y': { code: '1Y', name: 'Gói 12 Tháng (365 Ngày)', days: 365, hours: 8760, price: 199000, origPrice: 299000 },
+  'LIFE': { code: 'LIFE', name: 'Gói Vĩnh Viễn (Trọn Đời)', days: 36500, hours: 876000, price: 199000, origPrice: 249000 },
 };
 
 export const APPS = {
@@ -959,69 +959,21 @@ export async function completeHwidChangeRequest(changeReq, txId = null, source =
 
 export async function getLifetimePricingTier() {
   const issuedKeys = (await dbGetJson('flowly:issued_keys', [])) || [];
-  
-  // Tính số lượng key LIFE mới bán ra từ mốc khuyến mãi mới
-  const PROMO_START_UTC = 1795418000000; // Mốc chiến dịch 23/11/2026
-  const newLifeCount = Array.isArray(issuedKeys)
-    ? issuedKeys.filter(k => (Number(k.createdAtUtc || 0) >= PROMO_START_UTC) && (k.planCode === 'LIFE' || k.plan === 'LIFE' || (k.key && k.key.includes('-LIFE-'))) && (k.appId === 'all' || k.allApps === true || (k.key && k.key.startsWith('FLOWALL-')))).length
+  const lifeCount = Array.isArray(issuedKeys)
+    ? issuedKeys.filter(k => (k.planCode === 'LIFE' || k.plan === 'LIFE' || (k.key && k.key.includes('-LIFE-')))).length
     : 0;
 
-  // Khởi điểm đã có 2 lượt, còn chính xác 13/15 suất cho đợt 1 giá 99.000đ
-  const INITIAL_SOLD = 2;
-  const effectiveCount = INITIAL_SOLD + newLifeCount;
-
-  const TIER_SIZE = 15;
-  let tierNumber = 1;
-  let currentPrice = 99000;
-  let nextTierPrice = 149000;
-  let slotsLeft = 13;
-  let soldInTier = 2;
-
-  if (effectiveCount < 15) {
-    tierNumber = 1;
-    currentPrice = 99000;
-    nextTierPrice = 149000;
-    slotsLeft = 15 - effectiveCount;
-    soldInTier = effectiveCount;
-  } else if (effectiveCount < 30) {
-    tierNumber = 2;
-    currentPrice = 149000;
-    nextTierPrice = 199000;
-    slotsLeft = 30 - effectiveCount;
-    soldInTier = effectiveCount - 15;
-  } else if (effectiveCount < 45) {
-    tierNumber = 3;
-    currentPrice = 199000;
-    nextTierPrice = 249000;
-    slotsLeft = 45 - effectiveCount;
-    soldInTier = effectiveCount - 30;
-  } else {
-    tierNumber = 4;
-    currentPrice = 249000;
-    nextTierPrice = 249000;
-    slotsLeft = 0;
-    soldInTier = 15;
-  }
-
-  const tierBadge = tierNumber === 1
-    ? `👑 VĨNH VIỄN • ĐỢT 1 (99K)`
-    : (tierNumber === 2 ? `👑 VĨNH VIỄN • ĐỢT 2 (149K)` : (tierNumber === 3 ? `👑 VĨNH VIỄN • ĐỢT 3 (199K)` : `👑 VĨNH VIỄN • GIÁ GỐC (249K)`));
-
-  const tierHint = tierNumber < 4
-    ? `Còn ${slotsLeft}/15 suất ưu đãi ${currentPrice.toLocaleString('vi-VN')}đ, hết lượt sẽ tăng lên ${nextTierPrice.toLocaleString('vi-VN')}đ cho đến giá gốc 249.000đ!`
-    : 'Đã về giá niêm yết gốc 249.000đ trọn đời!';
-
   return {
-    lifeCount: effectiveCount,
-    tierNumber,
-    currentPrice,
-    nextTierPrice,
-    slotsLeft,
-    totalSlotsInTier: TIER_SIZE,
-    soldInTier,
+    lifeCount,
+    tierNumber: 3,
+    currentPrice: 199000,
+    nextTierPrice: 199000,
+    slotsLeft: 0,
+    totalSlotsInTier: 15,
+    soldInTier: 15,
     originalPrice: 249000,
-    tierBadge,
-    tierHint,
+    tierBadge: 'VĨNH VIỄN • 199K TRỌN ĐỜI',
+    tierHint: 'Bảng giá chính thức: 1 Tuần 25.000đ • 1 Tháng 99.000đ • Vĩnh Viễn 199.000đ trọn đời!',
   };
 }
 
