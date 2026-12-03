@@ -1980,6 +1980,164 @@ export default async function handler(req, res) {
       });
     }
 
+    // 6) Action: save_preset & load_preset (Đồng bộ Cloud Preset theo HWID + Widevine)
+    if (action === 'save_preset' || action === 'load_preset') {
+      const pAppId = normalizeAppId(String(req.query?.appId || body.appId || 'flowz').toLowerCase()) || 'flowz';
+      const pHwid = normalizeHwid(req.query?.hwid || body.hwid || '');
+      const pLegacy = normalizeHwid(req.query?.legacyHwid || body.legacyHwid || '');
+      const pWdv = String(req.query?.widevineHash || body.widevineHash || '').trim().toUpperCase();
+      if (!pHwid || pHwid.length < 4) {
+        return res.status(400).json({ success: false, reason: 'Thiếu mã HWID thiết bị!', serverNowUtc });
+      }
+      const primaryKey = `flowly:preset:${pAppId}:${pHwid}`;
+      const wdvKey = pWdv && pWdv.length >= 8 ? `flowly:preset_wdv:${pAppId}:${pWdv}` : null;
+      const legacyKey = pLegacy && pLegacy.length >= 4 ? `flowly:preset:${pAppId}:${pLegacy}` : null;
+
+      if (action === 'save_preset') {
+        const presetData = body.preset || req.query?.preset || {};
+        const payloadStr = typeof presetData === 'string' ? presetData.slice(0, 16384) : JSON.stringify(presetData).slice(0, 16384);
+        const savedObj = {
+          appId: pAppId,
+          hwid: pHwid,
+          widevineHash: pWdv || '',
+          presetJson: payloadStr,
+          updatedAtUtc: serverNowUtc,
+        };
+        await dbSetJson(primaryKey, savedObj);
+        if (wdvKey) await dbSetJson(wdvKey, savedObj);
+        return res.status(200).json({
+          success: true,
+          appId: pAppId,
+          hwid: pHwid,
+          updatedAtUtc: serverNowUtc,
+          message: 'Đã lưu cấu hình Cloud Preset theo HWID lên đám mây thành công!',
+          serverNowUtc,
+        });
+      }
+
+      let foundPreset = await dbGetJson(primaryKey, null);
+      if (!foundPreset && wdvKey) foundPreset = await dbGetJson(wdvKey, null);
+      if (!foundPreset && legacyKey) foundPreset = await dbGetJson(legacyKey, null);
+      if (!foundPreset || !foundPreset.presetJson) {
+        return res.status(404).json({
+          success: false,
+          reason: 'Chưa có bản lưu Cloud Preset nào cho thiết bị này!',
+          serverNowUtc,
+        });
+      }
+      return res.status(200).json({
+        success: true,
+        appId: pAppId,
+        hwid: pHwid,
+        presetJson: foundPreset.presetJson,
+        updatedAtUtc: foundPreset.updatedAtUtc || serverNowUtc,
+        message: 'Đã tải và khôi phục cấu hình Cloud Preset theo HWID thành công!',
+        serverNowUtc,
+      });
+    }
+
+    // 7) Action: claim_vip_feature_24h (Dùng Thử Tính Năng VIP 24 Giờ Trong Trận -> hết 24h hiện nâng cấp 25k/99k/199k)
+    if (action === 'claim_vip_feature_24h') {
+      const vAppId = normalizeAppId(String(req.query?.appId || body.appId || 'flowz').toLowerCase()) || 'flowz';
+      const vHwid = normalizeHwid(req.query?.hwid || body.hwid || '');
+      const vLegacy = normalizeHwid(req.query?.legacyHwid || body.legacyHwid || '');
+      const vWdv = String(req.query?.widevineHash || body.widevineHash || '').trim().toUpperCase();
+      const featureName = String(req.query?.feature || body.feature || 'VIP_IN_GAME').trim().slice(0, 64);
+      if (!vHwid || vHwid.length < 4 || !vHwid.includes('_')) {
+        return res.status(400).json({ success: false, reason: 'Mã HWID thiết bị không hợp lệ!', serverNowUtc });
+      }
+      const slotId = vWdv && vWdv.length >= 8 ? vWdv : vHwid;
+      const storeKey = `flowly:viptrial24h:${vAppId}:${slotId}`;
+      const hwidKey = `flowly:viptrial24h:${vAppId}:${vHwid}`;
+      const legKey = vLegacy ? `flowly:viptrial24h:${vAppId}:${vLegacy}` : null;
+
+      let existing = (await dbGetJson(storeKey, null)) || (await dbGetJson(hwidKey, null)) || (legKey ? await dbGetJson(legKey, null) : null);
+      const VIP_TRIAL_24H_MS = 24 * 3600 * 1000;
+
+      if (existing && existing.expiryUtcMs) {
+        const expMs = Number(existing.expiryUtcMs);
+        if (expMs <= serverNowUtc) {
+          return res.status(200).json({
+            success: false,
+            alreadyUsed: true,
+            upgradeRequired: true,
+            pricingHint: '25k (1 Tuần) / 99k (1 Tháng) / 199k (Vĩnh Viễn)',
+            shopUrl: `https://zslowcuong.github.io/bio/shop.html?app=${encodeURIComponent(vAppId)}&hwid=${encodeURIComponent(vHwid)}`,
+            reason: 'Thiết bị của bạn đã hết 24 giờ Dùng Thử Tính Năng VIP Trong Trận! Nâng cấp Key PRO ngay chỉ 25k / 99k / 199k để mở khóa vĩnh viễn.',
+            serverNowUtc,
+          });
+        }
+        const actSig = signActivateResponse({
+          appId: vAppId,
+          hwid: vHwid,
+          serverNowUtc,
+          clientNonce,
+          tier: 'VIP_FREE',
+          key: existing.key || `VIP24H-${vHwid}`,
+          plan: 'VIP_24H_TRIAL',
+          expiryUtcMs: expMs,
+          isAllApps: false,
+        });
+        return res.status(200).json({
+          success: true,
+          alreadyActive: true,
+          tier: 'VIP_FREE',
+          appId: vAppId,
+          hwid: vHwid,
+          key: existing.key || `VIP24H-${vHwid}`,
+          plan: 'VIP_24H_TRIAL',
+          feature: existing.feature || featureName,
+          expiryUtcMs: expMs,
+          remainingMs: Math.max(0, expMs - serverNowUtc),
+          respSig: actSig,
+          shopUrl: `https://zslowcuong.github.io/bio/shop.html?app=${encodeURIComponent(vAppId)}&hwid=${encodeURIComponent(vHwid)}`,
+          message: 'Đang kích hoạt Dùng Thử Tính Năng VIP 24 Giờ Trong Trận! Hết 24h có thể nâng cấp Key PRO 25k / 99k / 199k.',
+          serverNowUtc,
+        });
+      }
+
+      const newExp = serverNowUtc + VIP_TRIAL_24H_MS;
+      const trialPassKey = `VIP24H-${vAppId.toUpperCase()}-${vHwid}`;
+      const newRec = {
+        appId: vAppId,
+        hwid: vHwid,
+        widevineHash: vWdv || '',
+        feature: featureName,
+        key: trialPassKey,
+        startedAtUtc: serverNowUtc,
+        expiryUtcMs: newExp,
+      };
+      await dbSetJson(storeKey, newRec);
+      await dbSetJson(hwidKey, newRec);
+
+      const actSig = signActivateResponse({
+        appId: vAppId,
+        hwid: vHwid,
+        serverNowUtc,
+        clientNonce,
+        tier: 'VIP_FREE',
+        key: trialPassKey,
+        plan: 'VIP_24H_TRIAL',
+        expiryUtcMs: newExp,
+        isAllApps: false,
+      });
+      return res.status(200).json({
+        success: true,
+        tier: 'VIP_FREE',
+        appId: vAppId,
+        hwid: vHwid,
+        key: trialPassKey,
+        plan: 'VIP_24H_TRIAL',
+        feature: featureName,
+        expiryUtcMs: newExp,
+        remainingMs: VIP_TRIAL_24H_MS,
+        respSig: actSig,
+        shopUrl: `https://zslowcuong.github.io/bio/shop.html?app=${encodeURIComponent(vAppId)}&hwid=${encodeURIComponent(vHwid)}`,
+        message: 'Đã mở khóa Dùng Thử Tính Năng VIP 24 Giờ Trong Trận! Trải nghiệm thực tế 24h — nâng cấp Key PRO 25k / 99k / 199k bất cứ lúc nào.',
+        serverNowUtc,
+      });
+    }
+
     return res.status(400).json({ success: false, error: 'UNKNOWN_ACTION', serverNowUtc });
   } catch (e) {
     return res.status(500).json({ success: false, error: e.message });
