@@ -74,12 +74,13 @@ export default async function handler(req, res) {
       if (!rlOrd.allowed) {
         return res.status(429).json({ success: false, error: `Tạo đơn quá nhanh! Vui lòng thử lại sau ${rlOrd.retryAfterSec}s.` });
       }
-      const appId = 'all';
+      const rawRequestedApp = String(body.appId || body.app || 'all').trim().toLowerCase();
+      const appId = normalizeAppId(rawRequestedApp) || 'all';
       const hwid = normalizeHwid(body.hwid);
       const planCode = String(body.planCode || body.plan || '7D').trim().toUpperCase();
       const phone = String(body.phone || '').trim().slice(0, 32);
-      const isComboAll = true;
-      const selectedPlan = PLANS[planCode];
+      const isComboAll = appId === 'all';
+      const selectedPlan = isComboAll ? PLANS[planCode] : (SINGLE_PLANS[planCode] || PLANS[planCode]);
 
       if (!selectedPlan) {
         return res.status(400).json({ success: false, error: 'Gói thời hạn không hợp lệ' });
@@ -99,22 +100,15 @@ export default async function handler(req, res) {
       const qrUrl = buildVietQrUrl(finalPrice, memo);
       const nowUtc = Date.now();
 
-      const finalAppId = 'all';
-      const appDisplayName = 'Combo Full 5 App (FlowZ, FlowOptimize, FlowS, FlowMax, FlowCore)';
+      const finalAppId = isComboAll ? 'all' : appId;
+      const singleAppTitle = APPS[finalAppId]?.name || finalAppId;
+      const appDisplayName = isComboAll
+        ? 'Combo All-Access Full 5 App (FlowZ, FlowOptimize, FlowS, FlowMax, FlowCore)'
+        : `${singleAppTitle} (Gói Lẻ Đơn App)`;
       const priceTagK = `${Math.round(finalPrice / 1000)}K`;
-      const planTitle = planCode === '1D'
-        ? `Gói 1 Ngày (24 Giờ) Full 5 App (${priceTagK})`
-        : (planCode === '7D'
-            ? `Gói 7 Ngày Full 5 App (${priceTagK})`
-            : (planCode === '30D'
-                ? `Gói 30 Ngày Full 5 App (${priceTagK})`
-                : (planCode === '90D'
-                    ? `Gói 90 Ngày (3 Tháng) Full 5 App (${priceTagK})`
-                    : ((planCode === '365D' || planCode === '1Y')
-                        ? `Gói 12 Tháng (365 Ngày) Full 5 App (${priceTagK})`
-                        : (planCode === 'LIFE'
-                            ? `Gói Vĩnh Viễn Full 5 App (${priceTagK})`
-                            : `${selectedPlan.name} (${priceTagK})`)))));
+      const planTitle = isComboAll
+        ? `${selectedPlan.name} (${priceTagK})`
+        : `${selectedPlan.name} • ${singleAppTitle} (${priceTagK})`;
 
       const order = {
         orderCode,
@@ -142,7 +136,7 @@ export default async function handler(req, res) {
       await dbSetJson('flowly:orders', orders.slice(0, 500));
 
       const tgTitle = `🔔 [FLOW SHOP] ĐƠN HÀNG MỚI (${planTitle})`;
-      const tgAppName = 'Full 5 App: FlowZ + FlowOptimize + FlowS + FlowMax + FlowCore';
+      const tgAppName = isComboAll ? 'Combo Full 5 App: FlowZ + FlowOptimize + FlowS + FlowMax + FlowCore' : `${singleAppTitle} (Đơn App)`;
       const tgPlanName = planTitle;
 
       await sendTelegram(
@@ -401,8 +395,25 @@ export default async function handler(req, res) {
         maxFreeChanges = isComboAllOrder ? 3 : 2;
       } else if (planCode === '90D') {
         maxFreeChanges = 2;
+      } else if (planCode === '3D' || planCode === '1D' || planCode === '2D') {
+        maxFreeChanges = 0;
       } else {
         maxFreeChanges = 1;
+      }
+
+      const lastChangedUtc = Math.max(
+        Number(targetOrder?.lastChangedAtUtc || 0),
+        Number(targetKeyRec?.lastChangedAtUtc || 0)
+      );
+      const cooldownMs = 30 * 86400 * 1000;
+      if (lastChangedUtc > 0 && (Date.now() - lastChangedUtc) < cooldownMs) {
+        const waitDays = Math.max(1, Math.ceil((cooldownMs - (Date.now() - lastChangedUtc)) / 86400000));
+        return res.status(429).json({
+          success: false,
+          cooldown: true,
+          waitDays,
+          message: `Key này vừa mới chuyển thiết bị gần đây! Để chống dùng chung nhiều máy, mỗi lần tự đổi máy cách nhau tối thiểu 30 ngày (còn ${waitDays} ngày nữa, hoặc nhắn Admin Telegram @zslowcuong nếu máy hỏng đột xuất).`
+        });
       }
 
       if (changeCount >= maxFreeChanges) {
@@ -412,21 +423,33 @@ export default async function handler(req, res) {
           changeCount,
           maxFreeChanges,
           fee: 10000,
-          message: `Bạn đã sử dụng hết ${maxFreeChanges} lần đổi thiết bị miễn phí (${changeCount}/${maxFreeChanges}). Phí đổi máy từ lượt tiếp theo là 10.000đ/lượt. Vui lòng liên hệ Admin Telegram @zslowcuong để được hỗ trợ chuyển máy nhanh chóng!`
+          message: maxFreeChanges === 0
+            ? 'Gói ngắn hạn (1–3 ngày) gắn cố định trên 1 thiết bị, không hỗ trợ tự chuyển máy. Hãy nâng cấp gói Tháng / Vĩnh Viễn để được tặng lượt đổi máy miễn phí!'
+            : `Bạn đã sử dụng hết ${maxFreeChanges} lần đổi thiết bị miễn phí (${changeCount}/${maxFreeChanges}). Phí đổi máy từ lượt tiếp theo là 10.000đ/lượt. Vui lòng liên hệ Admin Telegram @zslowcuong để được hỗ trợ chuyển máy nhanh chóng!`
         });
       }
 
-      // Free transfer (1st or 2nd time)
+      // Free transfer (strictly unbind old device + revoke old key to prevent multi-device key sharing)
       changeCount += 1;
       const nonce4 = crypto.randomBytes(2).toString('hex').toUpperCase();
       const newKey = signProKey(appId, newHwidInput, planCode, nonce4);
 
+      if (currentKey && currentKey !== newKey) {
+        const revList = (await dbGetJson('flowly:revoked_keys', [])) || [];
+        if (!revList.includes(currentKey)) {
+          revList.push(currentKey);
+          await dbSetJson('flowly:revoked_keys', revList);
+        }
+      }
+
       if (targetOrder) {
         targetOrder.oldHwid = currentHwid;
         targetOrder.oldKey = currentKey;
-        if (!Array.isArray(targetOrder.hwids)) targetOrder.hwids = [currentHwid].filter(Boolean);
-        if (currentHwid && !targetOrder.hwids.includes(currentHwid)) targetOrder.hwids.push(currentHwid);
-        if (!targetOrder.hwids.includes(newHwidInput)) targetOrder.hwids.push(newHwidInput);
+        if (!Array.isArray(targetOrder.transferredFromHwids)) targetOrder.transferredFromHwids = [];
+        if (currentHwid && !targetOrder.transferredFromHwids.includes(currentHwid)) targetOrder.transferredFromHwids.push(currentHwid);
+        targetOrder.hwids = [newHwidInput];
+        targetOrder.widevineHash = '';
+        targetOrder.widevineHashes = [];
         if (!Array.isArray(targetOrder.oldKeys)) targetOrder.oldKeys = [];
         if (currentKey && !targetOrder.oldKeys.includes(currentKey)) targetOrder.oldKeys.push(currentKey);
         if (keyInput && !targetOrder.oldKeys.includes(keyInput)) targetOrder.oldKeys.push(keyInput);
@@ -441,9 +464,11 @@ export default async function handler(req, res) {
       if (targetKeyRec) {
         targetKeyRec.oldHwid = currentHwid;
         targetKeyRec.oldKey = currentKey;
-        if (!Array.isArray(targetKeyRec.hwids)) targetKeyRec.hwids = [currentHwid].filter(Boolean);
-        if (currentHwid && !targetKeyRec.hwids.includes(currentHwid)) targetKeyRec.hwids.push(currentHwid);
-        if (!targetKeyRec.hwids.includes(newHwidInput)) targetKeyRec.hwids.push(newHwidInput);
+        if (!Array.isArray(targetKeyRec.transferredFromHwids)) targetKeyRec.transferredFromHwids = [];
+        if (currentHwid && !targetKeyRec.transferredFromHwids.includes(currentHwid)) targetKeyRec.transferredFromHwids.push(currentHwid);
+        targetKeyRec.hwids = [newHwidInput];
+        targetKeyRec.widevineHash = '';
+        targetKeyRec.widevineHashes = [];
         if (!Array.isArray(targetKeyRec.oldKeys)) targetKeyRec.oldKeys = [];
         if (currentKey && !targetKeyRec.oldKeys.includes(currentKey)) targetKeyRec.oldKeys.push(currentKey);
         if (keyInput && !targetKeyRec.oldKeys.includes(keyInput)) targetKeyRec.oldKeys.push(keyInput);
