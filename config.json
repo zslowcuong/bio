@@ -146,8 +146,8 @@
   },
   "flowoptimize": {
     "name": "FlowOptimize HyperCore",
-    "version": "v2.9.5",
-    "version_code": 18,
+    "version": "v3.0.0",
+    "version_code": 19,
     "min_version_code": 13,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
@@ -155,8 +155,8 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowoptimize",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
     "package": "com.example.gameoptimizer",
-    "changelog": "FlowOptimize v2.9.5: UAD Safe Debloater 3.001 gói rác OEM (không Root), Khóa CH Play chống tự update giữa trận, Chặn WakeLock MXH + Báo cáo sau trận + DNS Gaming.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=295",
+    "changelog": "FlowOptimize v3.0.0 Zero-Heat Reborn: 11 công tắc lạnh máy (ARCTIC MODE, Zero-Blur GPU, Silent Kernel, Cắt nhiệt Modem, Khóa mạng nền, AOSP Strict Guard, Khóa CH Play, Chặn WakeLock, UAD 3.001 gói, Múa Flo 1500ms, Cool-Charge) + ICE-COOL METER + Sửa loạn cảm ứng & Rollback 100%.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=300",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D290",
     "direct_apk": "FlowOptimize.apk"
   },
