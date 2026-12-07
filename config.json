@@ -178,8 +178,8 @@
   },
   "flowz": {
     "name": "FlowZ",
-    "version": "v3.8.5",
-    "version_code": 114,
+    "version": "v3.8.6",
+    "version_code": 115,
     "min_version_code": 1,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
@@ -187,9 +187,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
     "package": "com.nebula.hnx",
-    "changelog": "FlowZ v3.8.5: Tự chặn mạng nền chống gai Ping 999ms khi vào trận, hủy bg-dexopt, Doze Whitelist + Tâm Ảo Pro 8 kiểu + Đồ thị FPS Mini + Preset tự động theo game.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=385",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D380",
+    "changelog": "FlowZ v3.8.6 (Chống Văng Toàn Diện): Vá 100% lỗi văng khi bấm nút trong Menu Nổi (BadTokenException), lỗi Foreground Service trên Android 14/15/16 (AdbPairingService & MainForegroundService), lỗi updateViewLayout thanh nổi, lỗi xoay màn hình/cửa sổ nổi (5 vị trí), chống đơ ANR khi kích hoạt Key và bỏ tự thoát app khi Wi-Fi chập chờn.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=386",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D386",
     "direct_apk": "FlowZ.apk"
   },
   "flowcore": {
