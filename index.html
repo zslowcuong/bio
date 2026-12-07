@@ -3862,6 +3862,370 @@
             }
         }
     
+        /* ==================== ECOSYSTEM TAB SWITCHER & FMOD LIÊN QUÂN HUB ==================== */
+        .bio-hub-switcher {
+            max-width: 960px;
+            margin: 18px auto 12px auto;
+            padding: 7px;
+            border-radius: 20px;
+            background: rgba(15, 23, 42, 0.84);
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            backdrop-filter: blur(14px);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+        .bio-hub-tab-btn {
+            border: 1px solid transparent;
+            border-radius: 14px;
+            padding: 13px 14px;
+            background: transparent;
+            color: #94a3b8;
+            font-weight: 800;
+            font-size: 13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.22s ease;
+            text-align: center;
+            line-height: 1.25;
+        }
+        .bio-hub-tab-btn:hover {
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .bio-hub-tab-btn.active.tab-flowengine {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(168, 85, 247, 0.32));
+            border-color: rgba(56, 189, 248, 0.6);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.24);
+        }
+        .bio-hub-tab-btn.active.tab-fmod {
+            color: #fffbeb;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(239, 68, 68, 0.32));
+            border-color: rgba(251, 191, 36, 0.65);
+            box-shadow: 0 6px 22px rgba(245, 158, 11, 0.26);
+        }
+        .bio-hub-pill-new {
+            font-size: 10px;
+            font-weight: 900;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            color: #fff;
+            letter-spacing: 0.4px;
+        }
+
+        .fmod-hub-panel {
+            display: none;
+            max-width: 1120px;
+            margin: 16px auto 48px auto;
+            animation: fmodFadeIn 0.28s ease;
+        }
+        .fmod-hub-panel.active {
+            display: block;
+        }
+        @keyframes fmodFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fmod-banner {
+            border-radius: 24px;
+            padding: 24px 22px;
+            background: linear-gradient(145deg, rgba(30, 17, 48, 0.94) 0%, rgba(15, 23, 42, 0.96) 55%, rgba(46, 22, 12, 0.9) 100%);
+            border: 1px solid rgba(251, 191, 36, 0.42);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+            margin-bottom: 18px;
+        }
+        .fmod-banner-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .fmod-brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.7px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.5);
+            color: #fde68a;
+            margin-bottom: 10px;
+        }
+        .fmod-banner h2 {
+            margin: 0 0 6px 0;
+            font-size: clamp(22px, 4vw, 30px);
+            font-weight: 900;
+            background: linear-gradient(90deg, #fef08a, #f59e0b, #fb7185);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .fmod-banner p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 13.5px;
+            line-height: 1.55;
+            max-width: 740px;
+        }
+        .fmod-channel-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .fmod-channel-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(15, 23, 42, 0.72);
+            color: #f8fafc;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+        .fmod-channel-btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(251, 191, 36, 0.6);
+        }
+        .fmod-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .fmod-filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .fmod-filter-pill {
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: rgba(15, 23, 42, 0.75);
+            color: #cbd5e1;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .fmod-filter-pill:hover {
+            border-color: rgba(251, 191, 36, 0.55);
+            color: #fff;
+        }
+        .fmod-filter-pill.active {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+        }
+        .fmod-search-input {
+            flex: 1;
+            min-width: 220px;
+            max-width: 340px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            background: rgba(15, 23, 42, 0.86);
+            color: #f8fafc;
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+        }
+        .fmod-search-input:focus {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.16);
+        }
+        .fmod-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 16px;
+        }
+        .fmod-card {
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(165deg, rgba(17, 24, 39, 0.94) 0%, rgba(10, 15, 30, 0.98) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .fmod-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(251, 191, 36, 0.55);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+        }
+        .fmod-thumb-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #7c2d12 100%);
+            overflow: hidden;
+        }
+        .fmod-thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .fmod-card:hover .fmod-thumb-img {
+            transform: scale(1.04);
+        }
+        .fmod-thumb-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: rgba(254, 243, 199, 0.85);
+            font-weight: 800;
+            font-size: 13px;
+            text-align: center;
+            padding: 12px;
+        }
+        .fmod-thumb-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 900;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            color: #fde68a;
+            backdrop-filter: blur(8px);
+        }
+        .fmod-thumb-season {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+            background: rgba(16, 185, 129, 0.22);
+            border: 1px solid rgba(52, 211, 153, 0.48);
+            color: #a7f3d0;
+            backdrop-filter: blur(8px);
+        }
+        .fmod-card-body {
+            padding: 15px 16px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 8px;
+        }
+        .fmod-card-title {
+            font-size: 15.5px;
+            font-weight: 900;
+            color: #f8fafc;
+            line-height: 1.35;
+        }
+        .fmod-card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #94a3b8;
+        }
+        .fmod-card-desc {
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: #cbd5e1;
+            flex: 1;
+        }
+        .fmod-safety-box {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 7px 10px;
+            border-radius: 10px;
+            line-height: 1.4;
+        }
+        .fmod-safety-box.safe {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            color: #a7f3d0;
+        }
+        .fmod-safety-box.warn {
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fde68a;
+        }
+        .fmod-dl-btn {
+            width: 100%;
+            margin-top: 4px;
+            border: none;
+            border-radius: 13px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.34);
+            transition: transform 0.18s ease, opacity 0.18s ease;
+        }
+        .fmod-dl-btn:hover {
+            transform: translateY(-1px);
+        }
+        .fmod-dl-btn.pending {
+            background: rgba(51, 65, 85, 0.85);
+            color: #cbd5e1;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+        .fmod-guide-card {
+            margin-top: 24px;
+            border-radius: 20px;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.86);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+        }
+        .fmod-guide-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            font-weight: 900;
+            color: #7dd3fc;
+        }
+        .fmod-guide-card ol {
+            margin: 0;
+            padding-left: 18px;
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.65;
+        }
+        @media (max-width: 640px) {
+            .bio-hub-switcher {
+                grid-template-columns: 1fr;
+            }
+            .fmod-search-input {
+                max-width: 100%;
+            }
+        }
     </style>
 
 </head>
@@ -3892,7 +4256,9 @@
 
             <li><a href="#about">Trang Chủ</a></li>
 
-            <li><a href="#download">Tải 5 App</a></li>
+            <li><a href="#download" onclick="switchBioTab('flowengine')">Tải 5 App</a></li>
+
+            <li><a href="#fmod" onclick="switchBioTab('fmod'); return false;" style="color: #fbbf24; font-weight: 900;">⚔️ FMod Liên Quân</a></li>
 
             <li><a href="#preview">Xem Preview</a></li>
 
@@ -3994,7 +4360,74 @@
 
         </header>
 
+        <!-- ==================== ECOSYSTEM HUB SWITCHER (FLOWENGINE vs FMOD LIÊN QUÂN) ==================== -->
+        <div class="bio-hub-switcher" id="bioHubSwitcher" role="tablist" aria-label="Chuyển khu vực tải">
+            <button type="button" id="bioTabBtnFlowEngine" class="bio-hub-tab-btn tab-flowengine active" role="tab" aria-selected="true" onclick="switchBioTab('flowengine')">
+                <span>⚡</span>
+                <span>FlowEngine • Tối Ưu &amp; 5 App</span>
+            </button>
+            <button type="button" id="bioTabBtnFMod" class="bio-hub-tab-btn tab-fmod" role="tab" aria-selected="false" onclick="switchBioTab('fmod')">
+                <span>⚔️</span>
+                <span>FMod — Liên Quân (Skin • Map • Fix Lag)</span>
+                <span class="bio-hub-pill-new">MỚI</span>
+            </button>
+        </div>
 
+        <!-- ==================== FMOD LIÊN QUÂN HUB PANEL ==================== -->
+        <section class="fmod-hub-panel" id="fmodHubPanel" aria-label="Kho FMod Liên Quân Mobile">
+            <div class="fmod-banner">
+                <div class="fmod-banner-top">
+                    <div>
+                        <span class="fmod-brand-badge">⚔️ FMOD OFFICIAL • LIÊN QUÂN MOBILE</span>
+                        <h2 id="fmodBrandHeading">FMod • Kho Mod Skin, Resource &amp; Fix Lag Liên Quân</h2>
+                        <p id="fmodBrandSub">Tổng hợp Mod Skin Full Hiệu Ứng, File Resource Mới, Mod Map, Cam Xa và File Fix Lag Liên Quân chuẩn mùa mới — tải nhanh miễn phí kèm App FMod Installer cài 1 chạm Android 7–16.</p>
+                    </div>
+                </div>
+                <div class="fmod-channel-row">
+                    <a id="fmodBtnTiktok" href="https://www.tiktok.com/@xxd5974" target="_blank" rel="noopener noreferrer" class="fmod-channel-btn">
+                        <span>🎵</span><span>TikTok FMod</span>
+                    </a>
+                    <a id="fmodBtnYoutube" href="#" target="_blank" rel="noopener noreferrer" class="fmod-channel-btn" style="display:none;">
+                        <span>▶️</span><span>YouTube FMod</span>
+                    </a>
+                    <a id="fmodBtnTelegram" href="https://t.me/+dtVBEzwuN2Q4NmI9" target="_blank" rel="noopener noreferrer" class="fmod-channel-btn">
+                        <span>✈️</span><span>Nhóm Telegram Cập Nhật</span>
+                    </a>
+                    <button type="button" class="fmod-channel-btn" style="cursor:pointer; border-color: rgba(251, 191, 36, 0.55); background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(239, 68, 68, 0.25)); color: #fef08a;" onclick="openUnlockModal('fmodinstaller')">
+                        <span>📲</span><span>Tải App FMod Installer (Cài 1 Chạm)</span>
+                    </button>
+                    <button type="button" class="fmod-channel-btn" style="cursor:pointer; border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc;" onclick="switchBioTab('flowengine'); document.getElementById('download').scrollIntoView({behavior:'smooth'});">
+                        <span>⚡</span><span>Tải FlowOptimize / Shizuku Chống Lag</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="fmod-controls">
+                <div class="fmod-filter-row" id="fmodFilterRow">
+                    <button type="button" class="fmod-filter-pill active" data-cat="all" onclick="filterFModCategory('all')">✨ Tất Cả</button>
+                    <button type="button" class="fmod-filter-pill" data-cat="modskin" onclick="filterFModCategory('modskin')">🎭 Mod Skin</button>
+                    <button type="button" class="fmod-filter-pill" data-cat="resource" onclick="filterFModCategory('resource')">📦 Resource Mới</button>
+                    <button type="button" class="fmod-filter-pill" data-cat="modmap" onclick="filterFModCategory('modmap')">🗺️ Mod Map</button>
+                    <button type="button" class="fmod-filter-pill" data-cat="camxa" onclick="filterFModCategory('camxa')">🔭 Cam Xa</button>
+                    <button type="button" class="fmod-filter-pill" data-cat="fixlag" onclick="filterFModCategory('fixlag')">⚡ Fix Lag LQ</button>
+                </div>
+                <input type="search" id="fmodSearchInput" class="fmod-search-input" placeholder="🔍 Tìm tên tướng, skin, map, fix lag..." oninput="renderFModCards()">
+            </div>
+
+            <div class="fmod-grid" id="fmodCardsGrid"></div>
+
+            <div class="fmod-guide-card">
+                <h3>📖 Hướng Dẫn Cài File Liên Quân Trên Android 11 – 16 (An Toàn &amp; Dễ Khôi Phục)</h3>
+                <ol>
+                    <li><b>Tải file ZIP</b> từ thẻ bên trên (hoặc cài trực tiếp 1 chạm bằng <b>App FMod Installer</b>). Nếu cài thủ công trên Android 13–16, mở <b>ZArchiver</b> &gt; Cài đặt &gt; ROOT &gt; chọn <b>Shizuku</b> để mở khóa thư mục <code>Android/data</code>.</li>
+                    <li><b>Sao lưu trước khi cài:</b> Copy thư mục gốc trong <code>Android/data/com.garena.game.kgvn/files/Resources/</code> ra thư mục dự phòng để lúc cần có thể trả về mặc định trong 5 giây.</li>
+                    <li><b>Giải nén &amp; dán đè:</b> Giải nén gói vừa tải, dán thư mục <code>files</code> vào <code>Android/data/com.garena.game.kgvn/</code> → chọn <b>Áp dụng cho tất cả tệp</b> → <b>Thay thế</b>.</li>
+                    <li><b>Kết hợp tối ưu mát máy:</b> Mở tab <b>FlowEngine</b> tải thêm <b>FlowOptimize</b> để hạ nhiệt &amp; giữ FPS ổn định khi giao tranh tổng 5v5.</li>
+                </ol>
+            </div>
+        </section>
+
+        <div id="flowEngineHubPanel">
 
                         <!-- ==================== 2. FAST DOWNLOAD CARDS (ALWAYS VISIBLE) ==================== -->
 
@@ -7502,6 +7935,8 @@ settings put secure multi_press_timeout 200</code></pre>
 
 
 
+        </div><!-- /#flowEngineHubPanel -->
+
         <!-- ==================== 10. SITE FOOTER ==================== -->
 
         <footer class="site-footer" id="community">
@@ -7844,7 +8279,39 @@ settings put secure multi_press_timeout 200</code></pre>
         }
 
         function getAnyAppDownloadMeta(appKey) {
-            const key = String(appKey || 'flowoptimize').toLowerCase().trim();
+            const rawKey = String(appKey || 'flowoptimize').trim();
+            const key = rawKey.toLowerCase();
+            if (key === 'fmodinstaller') {
+                return {
+                    key: 'fmodinstaller',
+                    icon: 'app_logo.png',
+                    title: 'FMod Installer v2.0 (Cài Mod Skin 1 Chạm)',
+                    sub: 'Hỗ trợ Android 7–16 (Direct / SAF / Shizuku) • Sao lưu & Khôi phục gốc',
+                    dest: 'https://zslowcuong.github.io/bio/FModInstaller.apk?v=200',
+                    prebuiltGateway: '',
+                    btnLabel: '📲 TẢI FMOD INSTALLER APK →',
+                    bg: 'linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)',
+                    color: '#fff'
+                };
+            }
+            if (key.startsWith('fmod:')) {
+                const modId = rawKey.slice(5).trim();
+                const found = (fmodLqState.items || []).find(it => String(it.id || '').toLowerCase() === modId.toLowerCase());
+                if (found) {
+                    const fallbackDest = found.dest || found.direct_url || '';
+                    return {
+                        key: 'fmod:' + found.id,
+                        icon: found.image || 'app_logo.png',
+                        title: found.title || 'FMod Liên Quân',
+                        sub: [found.badge, found.season, found.size].filter(Boolean).join(' • ') || 'FMod Liên Quân Mobile • Miễn Phí',
+                        dest: fallbackDest,
+                        prebuiltGateway: found.link4m || '',
+                        btnLabel: '⚔️ TẢI FILE NGAY (MIỄN PHÍ) →',
+                        bg: 'linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)',
+                        color: '#fff'
+                    };
+                }
+            }
             if (key === 'flows') {
                 return {
                     key,
@@ -9806,11 +10273,145 @@ settings put secure multi_press_timeout 200</code></pre>
             }
         });
 
+        const fmodLqState = {
+            loaded: false,
+            activeCategory: 'all',
+            data: null,
+            items: []
+        };
+
+        async function fetchFModData() {
+            try {
+                const res = await fetch('fmod_lq.json?v=' + Date.now());
+                if (res.ok) {
+                    const data = await res.json();
+                    fmodLqState.data = data;
+                    fmodLqState.items = Array.isArray(data.items) ? data.items : [];
+                    fmodLqState.loaded = true;
+                    const subEl = document.getElementById('fmodBrandSub');
+                    if (subEl && data.subtitle) subEl.textContent = data.subtitle;
+                    const tkEl = document.getElementById('fmodBtnTiktok');
+                    if (tkEl && data.tiktok_fmod) tkEl.href = data.tiktok_fmod;
+                    const ytEl = document.getElementById('fmodBtnYoutube');
+                    if (ytEl) {
+                        if (data.youtube_fmod) {
+                            ytEl.href = data.youtube_fmod;
+                            ytEl.style.display = 'inline-flex';
+                        } else {
+                            ytEl.style.display = 'none';
+                        }
+                    }
+                    const tgEl = document.getElementById('fmodBtnTelegram');
+                    if (tgEl && data.telegram) tgEl.href = data.telegram;
+                }
+            } catch (e) {
+                console.log('FMod config fallback', e);
+            }
+            renderFModCards();
+        }
+
+        function switchBioTab(tabName) {
+            const isFMod = String(tabName || '').toLowerCase() === 'fmod';
+            const flowPanel = document.getElementById('flowEngineHubPanel');
+            const fmodPanel = document.getElementById('fmodHubPanel');
+            const btnFlow = document.getElementById('bioTabBtnFlowEngine');
+            const btnFMod = document.getElementById('bioTabBtnFMod');
+
+            if (flowPanel) flowPanel.style.display = isFMod ? 'none' : 'block';
+            if (fmodPanel) fmodPanel.classList.toggle('active', isFMod);
+            if (btnFlow) {
+                btnFlow.classList.toggle('active', !isFMod);
+                btnFlow.setAttribute('aria-selected', String(!isFMod));
+            }
+            if (btnFMod) {
+                btnFMod.classList.toggle('active', isFMod);
+                btnFMod.setAttribute('aria-selected', String(isFMod));
+            }
+            if (isFMod) {
+                if (!fmodLqState.loaded) fetchFModData();
+                else renderFModCards();
+            }
+        }
+
+        function filterFModCategory(cat) {
+            fmodLqState.activeCategory = cat || 'all';
+            document.querySelectorAll('#fmodFilterRow .fmod-filter-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-cat') === fmodLqState.activeCategory);
+            });
+            renderFModCards();
+        }
+
+        function openFModDownload(itemId) {
+            const item = (fmodLqState.items || []).find(it => String(it.id) === String(itemId));
+            if (!item || item.coming_soon || (!item.dest && !item.link4m)) {
+                return;
+            }
+            openUnlockModal('fmod:' + item.id);
+        }
+
+        function renderFModCards() {
+            const grid = document.getElementById('fmodCardsGrid');
+            if (!grid) return;
+            const searchEl = document.getElementById('fmodSearchInput');
+            const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+            const cat = fmodLqState.activeCategory || 'all';
+
+            const filtered = (fmodLqState.items || []).filter(item => {
+                if (cat !== 'all' && String(item.category || '').toLowerCase() !== cat) return false;
+                if (!q) return true;
+                const hay = [item.title, item.hero, item.badge, item.description, item.season].join(' ').toLowerCase();
+                return hay.includes(q);
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:34px 16px; border-radius:18px; background:rgba(15,23,42,0.72); border:1px dashed rgba(148,163,184,0.3); color:#94a3b8; font-weight:700;">Chưa có gói nào khớp bộ lọc. Bạn thử chọn mục khác hoặc xóa từ khóa tìm kiếm nhé!</div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const isPending = Boolean(item.coming_soon || (!item.dest && !item.link4m));
+                const thumbHtml = item.image
+                    ? `<img src="${escHtml(item.image)}" alt="${escHtml(item.title)}" class="fmod-thumb-img" loading="lazy" decoding="async">`
+                    : `<div class="fmod-thumb-placeholder"><span style="font-size:28px;">🎨</span><span>Ảnh AI sẽ hiển thị tại đây</span></div>`;
+                const safetyCls = item.safety_level === 'warn' ? 'warn' : 'safe';
+                const safetyIcon = item.safety_level === 'warn' ? '⚠️' : '🛡️';
+                const btnHtml = isPending
+                    ? `<button type="button" class="fmod-dl-btn pending" disabled>⏳ ĐANG CHUẨN BỊ FILE &amp; ẢNH AI</button>`
+                    : `<button type="button" class="fmod-dl-btn" onclick="openFModDownload('${escHtml(item.id)}')"><span>⚔️</span><span>TẢI NGAY (MIỄN PHÍ)</span><span>➔</span></button>`;
+
+                return `
+                    <article class="fmod-card">
+                        <div class="fmod-thumb-wrap">
+                            ${thumbHtml}
+                            <span class="fmod-thumb-badge">${escHtml(item.badge || 'FMOD LQ')}</span>
+                            ${item.season ? `<span class="fmod-thumb-season">${escHtml(item.season)}</span>` : ''}
+                        </div>
+                        <div class="fmod-card-body">
+                            <div class="fmod-card-title">${escHtml(item.title)}</div>
+                            <div class="fmod-card-meta">
+                                ${item.hero ? `<span>🎯 ${escHtml(item.hero)}</span>` : ''}
+                                ${item.size ? `<span>📦 ${escHtml(item.size)}</span>` : ''}
+                            </div>
+                            <div class="fmod-card-desc">${escHtml(item.description || '')}</div>
+                            ${item.safety_note ? `<div class="fmod-safety-box ${safetyCls}">${safetyIcon} ${escHtml(item.safety_note)}</div>` : ''}
+                            ${btnHtml}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
         document.addEventListener('DOMContentLoaded', async () => {
             await fetchConfig();
+            await fetchFModData();
             const params = new URLSearchParams(window.location.search);
+            const tabParam = (params.get('tab') || '').trim().toLowerCase();
+            if (tabParam === 'fmod' || tabParam === 'lq' || window.location.hash.toLowerCase() === '#fmod') {
+                switchBioTab('fmod');
+            }
             const dl = (params.get('dl') || params.get('app') || '').trim().toLowerCase();
-            if (dl && (['flowz', 'flowcore', 'flowbrain', 'flows', 'flowoptimize', 'flowop', 'flowmax', 'flowextra', 'flowultra', 'brotx', 'voidadb', 'setedit', 'shizukunext', 'shizuku'].includes(dl) || (typeof APP_TRIPLE_LINKS !== 'undefined' && APP_TRIPLE_LINKS[dl]))) {
+            if (dl && (dl.startsWith('fmod:') || ['flowz', 'flowcore', 'flowbrain', 'flows', 'flowoptimize', 'flowop', 'flowmax', 'flowextra', 'flowultra', 'brotx', 'voidadb', 'setedit', 'shizukunext', 'shizuku'].includes(dl) || (typeof APP_TRIPLE_LINKS !== 'undefined' && APP_TRIPLE_LINKS[dl]))) {
+                if (dl.startsWith('fmod:')) switchBioTab('fmod');
                 openUnlockModal(dl);
             }
         });
