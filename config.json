@@ -146,8 +146,8 @@
   },
   "flowoptimize": {
     "name": "FlowOptimize HyperCore",
-    "version": "v3.1.0",
-    "version_code": 20,
+    "version": "v3.1.2",
+    "version_code": 22,
     "min_version_code": 13,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
@@ -155,9 +155,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowoptimize",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
     "package": "com.example.gameoptimizer",
-    "changelog": "FlowOptimize v3.1.0 Dynamic Island & Zero-Heat: Tai Thỏ iPhone Thông Minh hiển thị Nhiệt độ + RAM, tự động hạ nhiệt (>=41°C) & hạ RAM thông minh bảo vệ 100% cuộc gọi Zalo/Messenger & TikTok đang lướt, gợi ý giảm lag tự động khi vào Game (Mát Máy / Cân Bằng / Cực Mượt + Luôn chọn cho lần sau), bỏ 4 theme anime cũ + 11 công tắc Zero-Heat lạnh máy & Sửa loạn cảm ứng 100%.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=310",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D310",
+    "changelog": "FlowOptimize v3.1.2: Thêm AI Quét & Chọn API Đồ Họa (Vulkan / ANGLE / OpenGL ES 3.2) tự nhận diện GPU thật & tối ưu Free Fire/Liên Quân/PUBG, tự động lưu toàn bộ cấu hình khi thoát app (SharedPreferences), fix khựng lúc kiểm tra Key & chống văng Android 14–16 / ROM nội địa TQ.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=312",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D312",
     "direct_apk": "FlowOptimize.apk"
   },
   "flows": {
@@ -171,8 +171,8 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flows",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flows#download",
     "package": "com.flows.gaming",
-    "changelog": "FlowS v2.9.5: Tự nhận diện hãng OEM bật cờ ẩn (GT Mode / Xiaomi Speed Mode / Samsung Enhanced CPU), AOSP SurfaceFlinger & tắt Jank + Scale % + Set Limit FPS + Vulkan/SkiaGL + Thermal Guard.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowS.apk?v=295",
+    "changelog": "FlowS v2.9.5+: Tích hợp AI Quét & Chọn API Đồ Họa (Vulkan / ANGLE / OpenGL ES 3.2) theo giới hạn GPU thật của từng máy, tối ưu Free Fire/Liên Quân/PUBG, bọc an toàn Foreground Service Android 14–16 & ROM nội địa TQ, giữ nguyên 100% HWID.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowS.apk?v=296",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowS.apk%3Fv%3D290",
     "direct_apk": "FlowS.apk"
   },
@@ -187,9 +187,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
     "package": "com.nebula.hnx",
-    "changelog": "FlowZ v3.8.6 (Chống Văng Toàn Diện): Vá 100% lỗi văng khi bấm nút trong Menu Nổi (BadTokenException), lỗi Foreground Service trên Android 14/15/16 (AdbPairingService & MainForegroundService), lỗi updateViewLayout thanh nổi, lỗi xoay màn hình/cửa sổ nổi (5 vị trí), chống đơ ANR khi kích hoạt Key và bỏ tự thoát app khi Wi-Fi chập chờn.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=386",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D386",
+    "changelog": "FlowZ v3.8.6+: Thêm AI Quét & Chọn API Đồ Họa (Vulkan / ANGLE / OpenGL ES 3.2) ngay trong tab Hiệu suất của Menu Nổi Hyper Boost, hộp thoại thông báo Cập Nhật rõ ràng, tương thích mọi dòng Android & ROM nội địa TQ, giữ nguyên 100% HWID & Key PRO.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=387",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D387",
     "direct_apk": "FlowZ.apk"
   },
   "flowcore": {
