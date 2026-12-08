@@ -9,13 +9,8 @@ export const TRIAL_DURATION_MS = 24 * 3600 * 1000; // 24 hours free trial on fir
 export const DEFAULT_TRIAL_HOURS = 24;
 
 export async function getTrialEnabled() {
-  const staticCfg = loadStaticConfig();
-  const staticEnabled = Boolean(staticCfg.trial_enabled ?? true);
-  const kvTrial = await dbGetJson('flowly:trial_enabled', null);
-  if (kvTrial !== null && typeof kvTrial !== 'undefined') {
-    return Boolean(kvTrial);
-  }
-  return staticEnabled;
+  // Trial 24h đã tắt toàn hệ thống: buộc người dùng chưa mua Key PRO phải vượt link lấy Key VIP 30h
+  return false;
 }
 export const VIP_DURATION_MS = 30 * 3600 * 1000;   // 30 hours free VIP
 

@@ -768,6 +768,11 @@ export default async function handler(req, res) {
         resetAppliedNow = true;
       }
 
+      if (!trialEnabled && !sanitizedReset.active) {
+        record.trialStartUtc = 0;
+        record.trialEndUtc = 0;
+      }
+
       await dbSetJson(trialKey, record);
       await dbSetJson(masterTrialKey, {
         trialStartUtc: record.trialStartUtc,
@@ -2036,8 +2041,20 @@ export default async function handler(req, res) {
       });
     }
 
-    // 7) Action: claim_vip_feature_24h (Dùng Thử Tính Năng VIP 24 Giờ Trong Trận -> hết 24h hiện nâng cấp 25k/99k/199k)
+    // 7) Action: claim_vip_feature_24h — ĐÃ TẮT (buộc vượt link lấy Key VIP 30h hoặc mua Key PRO)
     if (action === 'claim_vip_feature_24h') {
+      const vAppId = normalizeAppId(String(req.query?.appId || body.appId || 'flowz').toLowerCase()) || 'flowz';
+      const vHwid = normalizeHwid(req.query?.hwid || body.hwid || '');
+      return res.status(200).json({
+        success: false,
+        disabled: true,
+        reason: 'Chế độ Dùng thử 24h đã tắt! Vui lòng Vượt Link lấy Key VIP 30 Giờ miễn phí hoặc Mua Key PRO.',
+        shopUrl: `https://zslowcuong.github.io/bio/shop.html?app=${vAppId}&hwid=${encodeURIComponent(vHwid)}`,
+        serverNowUtc,
+      });
+    }
+
+    if (false && action === 'claim_vip_feature_24h_legacy') {
       const vAppId = normalizeAppId(String(req.query?.appId || body.appId || 'flowz').toLowerCase()) || 'flowz';
       const vHwid = normalizeHwid(req.query?.hwid || body.hwid || '');
       const vLegacy = normalizeHwid(req.query?.legacyHwid || body.legacyHwid || '');

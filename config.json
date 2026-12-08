@@ -292,8 +292,8 @@
       "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FSetEdit%2B%2B.apk"
     }
   },
-  "trial_enabled": true,
-  "trial_duration_hours": 24,
+  "trial_enabled": false,
+  "trial_duration_hours": 0,
   "setedit": {
     "name": "SetEdit++ (Settings Database Editor)",
     "version": "v1.0.0",
