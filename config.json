@@ -178,8 +178,8 @@
   },
   "flowz": {
     "name": "FlowZ",
-    "version": "v3.8.6",
-    "version_code": 115,
+    "version": "v3.8.7",
+    "version_code": 116,
     "min_version_code": 1,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
@@ -187,9 +187,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
     "package": "com.nebula.hnx",
-    "changelog": "FlowZ v3.8.6+: Thêm AI Quét & Chọn API Đồ Họa (Vulkan / ANGLE / OpenGL ES 3.2) ngay trong tab Hiệu suất của Menu Nổi Hyper Boost, hộp thoại thông báo Cập Nhật rõ ràng, tương thích mọi dòng Android & ROM nội địa TQ, giữ nguyên 100% HWID & Key PRO.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=387",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D387",
+    "changelog": "FlowZ v3.8.7: Vá triệt để lỗi văng app ('tiếp tục dừng') khi mở trên Xiaomi MIUI / HyperOS & Android 14-16 (căn chỉnh 16KB page-size cho thư viện .so, hoãn auto-start FGS sau intro, chống crash toàn bộ khởi động & báo lỗi 1 chạm), giữ nguyên 100% HWID & Key PRO/VIP.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=388",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D388",
     "direct_apk": "FlowZ.apk"
   },
   "flowcore": {
