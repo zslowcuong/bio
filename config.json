@@ -146,8 +146,8 @@
   },
   "flowoptimize": {
     "name": "FlowOptimize HyperCore",
-    "version": "v3.1.3",
-    "version_code": 23,
+    "version": "v3.1.4",
+    "version_code": 24,
     "min_version_code": 13,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
@@ -155,9 +155,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowoptimize",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
     "package": "com.example.gameoptimizer",
-    "changelog": "FlowOptimize v3.1.3: Ra mắt AI Tự Động Chẩn Đoán & Hạ Nhiệt 24/7 (tự chạy ngầm không cần bấm kích hoạt — khi máy >=40.5°C tự tìm tiến trình ăn CPU / sạc nóng / Mali skiavk / RAM thấp rồi tự hạ nhiệt + xả lag liên tục, bảo vệ 100% cuộc gọi Zalo/Messenger & Game), cập nhật AI Graphics API mát máy cho GPU Mali/MediaTek.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=313",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D313",
+    "changelog": "FlowOptimize v3.1.4: Fix triệt để 100% lỗi đứng pin / sạc không lên % (chặn cứng lệnh dumpsys battery unplug ẩn khi kích hoạt, tự động reset pin thật khi mở app, tách riêng công tắc Chế Độ Pin Ảo luôn TẮT mặc định kèm cảnh báo rõ ràng + nút Sửa Lỗi Đứng Pin Ngay).",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=314",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D314",
     "direct_apk": "FlowOptimize.apk"
   },
   "flows": {
