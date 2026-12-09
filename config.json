@@ -187,9 +187,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
     "package": "com.nebula.hnx",
-    "changelog": "FlowZ v3.8.7: Vá lỗi văng app UnknownFormatConversionException khi máy bật trên 24h ở tiếng Việt (Android 14–17 / Xiaomi HyperOS), nâng cấp UX 5-trong-1 (1-Tap DeepLink từ Web & đồng bộ FLOWALL, nút 🛡️ Cứu Hộ Về Gốc 1 chạm, 2 chế độ 1-Chạm An Toàn/Chuyên Sâu, Trợ lý quyền Xiaomi/OPPO/Samsung, Flow Dock + Smart Handoff), giữ nguyên 100% HWID & Key PRO/VIP.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=390",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D390",
+    "changelog": "FlowZ v3.8.7: Bổ sung bộ Kéo Tâm Chuyên Sâu FF (SEN-BRAKE ADAPTIVE phanh tâm chống bay đầu, Bộ lọc Không Rung Tâm One-Euro, Khóa Trục Dọc X-Lock, Tùy chỉnh độc lập Độ nhạy X/Y từng 0.05x, Vùng Tập Trung Nút Bắn, Hỗ trợ kéo chữ J & 4 Profile Vũ Khí FF), vá crash Android 17 & UX 5-trong-1, giữ nguyên 100% HWID & Key PRO/VIP.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=391",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D391",
     "direct_apk": "FlowZ.apk"
   },
   "flowcore": {
