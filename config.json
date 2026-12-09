@@ -155,9 +155,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowoptimize",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
     "package": "com.example.gameoptimizer",
-    "changelog": "FlowOptimize v3.1.4: Fix triệt để 100% lỗi đứng pin / sạc không lên % (chặn cứng lệnh dumpsys battery unplug ẩn khi kích hoạt, tự động reset pin thật khi mở app, tách riêng công tắc Chế Độ Pin Ảo luôn TẮT mặc định kèm cảnh báo rõ ràng + nút Sửa Lỗi Đứng Pin Ngay).",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=314",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D314",
+    "changelog": "FlowOptimize v3.1.4: Nâng cấp UX 5-trong-1 (1-Tap DeepLink từ Web & đồng bộ FLOWALL, nút 🛡️ Cứu Hộ Về Gốc 1 chạm, 2 chế độ 1-Chạm An Toàn/Chuyên Sâu, Trợ lý cấp quyền chuẩn OEM, Flow Dock + Smart Handoff) & ĐÃ GỠ BỎ HOÀN TOÀN tính năng gỡ/đóng băng 3.000+ app hệ thống hãng để bảo vệ máy an toàn 100%, giữ nguyên HWID & Key.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=315",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D315",
     "direct_apk": "FlowOptimize.apk"
   },
   "flows": {
@@ -171,9 +171,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flows",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flows#download",
     "package": "com.flows.gaming",
-    "changelog": "FlowS v2.9.5+: Tích hợp AI Quét & Chọn API Đồ Họa (Vulkan / ANGLE / OpenGL ES 3.2) theo giới hạn GPU thật của từng máy, tối ưu Free Fire/Liên Quân/PUBG, bọc an toàn Foreground Service Android 14–16 & ROM nội địa TQ, giữ nguyên 100% HWID.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowS.apk?v=296",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowS.apk%3Fv%3D290",
+    "changelog": "FlowS v2.9.5+: Nâng cấp UX 5-trong-1 (1-Tap DeepLink từ Web & đồng bộ FLOWALL 4 app, 🛡️ Cứu Hộ Về Gốc 1 chạm, 2 chế độ 1-Chạm An Toàn/Chuyên Sâu, Trợ lý quyền OEM, Flow Dock + Smart Handoff) & AI Chọn API Đồ Họa, giữ nguyên 100% HWID & Key PRO/VIP.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowS.apk?v=297",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowS.apk%3Fv%3D297",
     "direct_apk": "FlowS.apk"
   },
   "flowz": {
@@ -187,9 +187,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
     "package": "com.nebula.hnx",
-    "changelog": "FlowZ v3.8.7: Vá triệt để lỗi văng app ('tiếp tục dừng') khi mở trên Xiaomi MIUI / HyperOS & Android 14-16 (căn chỉnh 16KB page-size cho thư viện .so, hoãn auto-start FGS sau intro, chống crash toàn bộ khởi động & báo lỗi 1 chạm), giữ nguyên 100% HWID & Key PRO/VIP.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=388",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D388",
+    "changelog": "FlowZ v3.8.7: Nâng cấp UX 5-trong-1 (1-Tap DeepLink kích hoạt thẳng từ Web & đồng bộ FLOWALL, nút 🛡️ Cứu Hộ Về Gốc 1 chạm, 2 chế độ 1-Chạm An Toàn/Chuyên Sâu, Trợ lý quyền Xiaomi/OPPO/Samsung, Flow Dock + Smart Handoff) & chống crash MIUI/HyperOS Android 14–16, giữ nguyên 100% HWID & Key PRO/VIP.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=389",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D389",
     "direct_apk": "FlowZ.apk"
   },
   "flowcore": {
@@ -312,9 +312,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowmax",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowmax#download",
     "package": "com.flowextra.optimizer",
-    "changelog": "FlowMax v3.4.5: Kho Script AOSP device_config & Shizuku 8 module, 3 cấp độ Fix Lag (Eco/Turbo/Titan), Aggressive Doze, Eco Thermal & Khôi phục cài đặt gốc 100%.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=345",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D330",
+    "changelog": "FlowMax v3.4.5: Nâng cấp UX 5-trong-1 (1-Tap DeepLink từ Web & đồng bộ FLOWALL 4 app, 🛡️ Cứu Hộ Về Gốc 1 chạm, 2 chế độ 1-Chạm An Toàn/Chuyên Sâu, Trợ lý quyền OEM, Flow Dock + Smart Handoff) cùng Script AOSP Eco/Turbo/Titan, giữ nguyên 100% HWID & Key PRO/VIP.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=346",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D346",
     "direct_apk": "FlowMax.apk"
   },
   "global_maintenance": {
@@ -402,9 +402,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowmax",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowmax#download",
     "package": "com.flowextra.optimizer",
-    "changelog": "FlowMax v3.4.5: Kho Script AOSP device_config & Shizuku 8 module, 3 cấp độ Fix Lag (Eco/Turbo/Titan), Aggressive Doze, Eco Thermal & Khôi phục cài đặt gốc 100%.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=345",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D330",
+    "changelog": "FlowMax v3.4.5: Nâng cấp UX 5-trong-1 (1-Tap DeepLink từ Web & đồng bộ FLOWALL 4 app, 🛡️ Cứu Hộ Về Gốc 1 chạm, 2 chế độ 1-Chạm An Toàn/Chuyên Sâu, Trợ lý quyền OEM, Flow Dock + Smart Handoff) cùng Script AOSP Eco/Turbo/Titan, giữ nguyên 100% HWID & Key PRO/VIP.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=346",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D346",
     "direct_apk": "FlowMax.apk"
   }
 }

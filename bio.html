@@ -514,20 +514,6 @@
         }
         .btn-bento-mini:hover { background: rgba(56, 189, 248, 0.16); color: #fff; border-color: #38bdf8; }
 
-        /* Sync Banner 1 HWID = 4 Apps */
-        .sync-4app-strip {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            background: linear-gradient(90deg, rgba(168, 85, 247, 0.14), rgba(56, 189, 248, 0.14), rgba(16, 185, 129, 0.14));
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: 14px;
-            padding: 10px 14px;
-            margin-bottom: 16px;
-        }
-
         /* Compact Companion Tools Strip */
         .companion-box {
             background: rgba(10, 17, 32, 0.78);
@@ -4359,7 +4345,7 @@
                             ❄️ Dọn Rác &amp; AI Hạ Nhiệt 24/7
                         </div>
                         <div class="bento-points">
-                            • <b>Gỡ 3.001 rác hãng</b> &amp; đóng băng ngầm.<br>
+                            • <b>AI Tự Hạ Nhiệt 24/7</b> &amp; dọn RAM an toàn.<br>
                             • <b>Dynamic Island</b> tự làm mát &amp; DNS Ping.
                         </div>
                     </div>
@@ -4432,17 +4418,6 @@
                     </div>
                 </div>
 
-            </div>
-
-            <!-- Unified HWID & FLOWALL Combo Callout -->
-            <div class="sync-4app-strip">
-                <div style="font-size:12px;color:#e2e8f0;line-height:1.45;">
-                    👑 <b>Đồng bộ 1 Mã HWID duy nhất:</b> Chỉ cần 1 mã <b>Key FLOWALL PRO</b> (hoặc vượt link lấy <b>Key VIP 30h</b> miễn phí) để trải nghiệm mượt mà không xung đột!
-                </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <a href="shop.html" style="text-decoration:none;font-size:11.5px;font-weight:800;padding:7px 13px;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;">🛒 Xem Bảng Giá PRO Gọn Mới (Từ 15K)</a>
-                    <a href="getkey.html" style="text-decoration:none;font-size:11.5px;font-weight:800;padding:7px 13px;border-radius:99px;background:rgba(16,185,129,0.16);border:1px solid #10b981;color:#6ee7b7;">🔑 Lấy Key Free 30h</a>
-                </div>
             </div>
 
             <!-- Compact Companion Tools Strip (Shizuku + Free Mod Apps) -->
@@ -7921,7 +7896,7 @@ settings put secure multi_press_timeout 200</code></pre>
                 dlLabel: '⬇️ Tải FlowOp',
                 dlBg: 'linear-gradient(135deg,#ec4899,#db2777)',
                 showThemes: true,
-                hint: '❄️ <b>FlowOptimize (FlowOp):</b> Hợp máy hay nóng &amp; nhiều app rác hãng — có <b>AI Tự Hạ Nhiệt 24/7, Gỡ 3.001 Gói Rác OEM, Dynamic Island &amp; Chế Độ Pin Ảo an toàn</b>.'
+                hint: '❄️ <b>FlowOptimize (FlowOp):</b> Hợp máy hay nóng &amp; hay tụt FPS — có <b>AI Tự Hạ Nhiệt 24/7, Dynamic Island, Chặn WakeLock &amp; Chế Độ Pin Ảo an toàn</b>.'
             },
             flows: {
                 tabId: 'tabBtnFlowS',
@@ -8882,20 +8857,20 @@ settings put secure multi_press_timeout 200</code></pre>
     "flowoptimize": {
         "name": "FlowOptimize (FlowOp) v3.1.4",
         "icon": "app_logo.png",
-        "tag": "❄️ AI HẠ NHIỆT 24/7 & DEBLOAT AN TOÀN",
+        "tag": "❄️ AI HẠ NHIỆT 24/7 & DỌN RAM AN TOÀN",
         "tagClass": "pill-tag-hot",
         "required": "⚡ Yêu cầu: Shizuku (UID 2000) • 100% No Root",
         "source": "FlowEngine Official Ecosystem",
         "features": [
             "<b>AI Tự Động Hạ Nhiệt 24/7 (Autonomous Thermal Guard):</b> Tự phát hiện máy nóng khi lướt TikTok/chơi game để hạ xung nền mà không cần bấm tay.",
-            "<b>UAD Safe Debloater (3.001 Gói Rác Hãng):</b> Đóng băng app rác Xiaomi/OPPO/Samsung an toàn 0% treo logo, khôi phục 1 chạm.",
+            "<b>An Toàn Hệ Thống 100% (Không Gỡ App Hãng):</b> Chỉ dọn cache &amp; chặn WakeLock nền, tuyệt đối không xóa/vô hiệu hóa gói hệ thống OEM gây lỗi máy.",
             "<b>Dynamic Island Thông Minh:</b> Theo dõi nhiệt độ &amp; RAM trực quan, bảo vệ 100% cuộc gọi Zalo/Messenger.",
             "<b>Tách Riêng Chế Độ Pin Ảo An Toàn:</b> Luôn mặc định TẮT kèm cảnh báo rõ ràng + nút Sửa lỗi đứng pin 1 chạm.",
-            "<b>DNS Gaming &amp; Zero-Heat 11 Công Tắc:</b> Giảm gai ping Liên Quân và cắt hiệu ứng nền ngốn GPU."
+            "<b>DNS Gaming &amp; Zero-Heat 10 Công Tắc:</b> Giảm gai ping Liên Quân và cắt hiệu ứng nền ngốn GPU."
         ],
         "guide": [
             "<b>Bước 1:</b> Cài đặt <code>FlowOptimize.apk</code> và mở Shizuku cấp quyền.",
-            "<b>Bước 2:</b> Bật <b>AI Tự Hạ Nhiệt</b> &amp; quét gỡ app rác OEM theo gợi ý an toàn.",
+            "<b>Bước 2:</b> Bật <b>AI Tự Hạ Nhiệt</b> &amp; chọn chế độ <b>1-Chạm An Toàn</b> hoặc <b>Chuyên Sâu</b>.",
             "<b>Bước 3:</b> Chọn Theme Anime yêu thích và chiến game mát lạnh."
         ],
         "command": ""

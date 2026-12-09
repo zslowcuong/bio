@@ -545,15 +545,16 @@
                     showToast('✅ Đã sao chép Key FlowKey PC! Hãy dán vào phần mềm trên máy tính.');
                 };
             } else if (app.id === 'flowz') {
-                btn.textContent = '🚀 SAO CHÉP KEY & MỞ FLOWZ NGAY';
-                btn.href = `intent://#Intent;package=${app.pkg};end`;
+                btn.textContent = '🚀 BẤM MỞ FLOWZ & TỰ ĐỘNG KÍCH HOẠT NGAY';
+                const encK = encodeURIComponent(generatedKey);
+                btn.href = `intent://unlock?key=${encK}#Intent;package=${app.pkg};component=${app.pkg}/com.nebula.hnx.activity.MainActivity;S.flow_auto_key=${encK};end`;
                 btn.onclick = () => {
                     try {
                         if (navigator.clipboard && navigator.clipboard.writeText) {
                             navigator.clipboard.writeText(generatedKey).catch(() => { });
                         }
                     } catch (_) { }
-                    showToast('✅ Đã copy Key FlowZ! Hãy dán vào ô Nhập Key trong app.');
+                    showToast('🚀 Đang mở FlowZ & tự động kích hoạt Key!');
                 };
             } else {
                 btn.textContent = `🚀 BẤM MỞ ${app.name.toUpperCase()} & TỰ ĐỘNG KÍCH HOẠT NGAY`;

@@ -881,7 +881,7 @@
 
             if (actBtn) {
                 actBtn.className = 'btn btn-cyan app-act-btn';
-                actBtn.innerHTML = appId === 'flowz' ? '⚡ Copy Key & Mở FlowZ' : '⚡ Mở & Kích Hoạt PRO 1-Chạm';
+                actBtn.innerHTML = '⚡ Mở & Tự Kích Hoạt PRO 1-Chạm';
                 actBtn.removeAttribute('onclick');
                 actBtn.onclick = (e) => {
                     if (e) e.preventDefault();
@@ -894,10 +894,11 @@
                             navigator.clipboard.writeText(activeKey).catch(() => {});
                         }
                     } catch (_) {}
+                    const encK = encodeURIComponent(activeKey);
                     if (appId === 'flowz') {
-                        window.location.href = 'intent://#Intent;package=com.nebula.hnx;end';
+                        window.location.href = `intent://unlock?key=${encK}#Intent;package=com.nebula.hnx;component=com.nebula.hnx/com.nebula.hnx.activity.MainActivity;S.flow_auto_key=${encK};end`;
                     } else {
-                        window.location.href = `${schemes[appId]}://unlock?key=${encodeURIComponent(activeKey)}`;
+                        window.location.href = `${schemes[appId]}://unlock?key=${encK}`;
                     }
                 };
             }

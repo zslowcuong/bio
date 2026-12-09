@@ -1812,8 +1812,17 @@
                 }
                 const openBtn = document.getElementById('openAppWithKeyBtn');
                 if (openBtn) {
-                    openBtn.href = `vip.html?q=${encodeURIComponent(order.key)}`;
-                    openBtn.textContent = '👑 Mở Cổng VIP & Tải Full 4 App (Không Vượt Link)';
+                    const encK = encodeURIComponent(order.key);
+                    if (!isComboAllPaid && order.appId === 'flowz') {
+                        openBtn.href = `intent://unlock?key=${encK}#Intent;package=com.nebula.hnx;component=com.nebula.hnx/com.nebula.hnx.activity.MainActivity;S.flow_auto_key=${encK};end`;
+                        openBtn.textContent = '🚀 Bấm Mở FlowZ & Tự Kích Hoạt PRO Ngay';
+                    } else if (!isComboAllPaid && APPS[order.appId]?.scheme) {
+                        openBtn.href = `${APPS[order.appId].scheme}://unlock?key=${encK}`;
+                        openBtn.textContent = `🚀 Bấm Mở ${APPS[order.appId].name} & Tự Kích Hoạt PRO Ngay`;
+                    } else {
+                        openBtn.href = `vip.html?q=${encK}`;
+                        openBtn.textContent = '👑 Mở Cổng VIP • Tải & Tự Kích Hoạt Full 4 App';
+                    }
                 }
             }
 
