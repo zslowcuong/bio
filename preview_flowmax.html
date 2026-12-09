@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>FlowMax Hardware Suite Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050b18;
+            --card: rgba(12, 22, 44, 0.9);
+            --accent: #38bdf8;
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --text: #f8fafc;
+            --sub: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #0d2247 0%, #050b18 65%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 12px 12px 80px;
+            overflow-x: hidden;
+        }
+        body::-webkit-scrollbar { width: 4px; }
+        body::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.3); border-radius: 99px; }
+
+        .fm-header { display: flex; justify-content: space-between; align-items: center; padding: 4px 2px 12px; }
+        .fm-brand { display: flex; align-items: center; gap: 9px; }
+        .fm-brand img { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--accent); }
+        .fm-title { font-family: 'Chakra Petch', sans-serif; font-size: 17px; font-weight: 700; color: #fff; }
+        .uid-badge {
+            font-size: 9.5px; font-weight: 800; color: #38bdf8;
+            background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45);
+            padding: 4px 8px; border-radius: 99px;
+        }
+
+        /* Telemetry Dashboard */
+        .tele-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px;
+        }
+        .tele-box {
+            background: var(--card); border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 13px; padding: 9px 8px; text-align: center;
+        }
+        .tele-val { font-family: 'Chakra Petch', sans-serif; font-size: 15px; font-weight: 700; color: var(--accent); }
+        .tele-lbl { font-size: 9px; font-weight: 700; color: var(--sub); margin-top: 2px; text-transform: uppercase; }
+
+        /* 3 Fix-Lag Levels */
+        .sec-card {
+            background: var(--card); border: 1px solid rgba(56, 189, 248, 0.26);
+            border-radius: 15px; padding: 11px 12px; margin-bottom: 10px;
+        }
+        .sec-title {
+            font-family: 'Chakra Petch', sans-serif; font-size: 12.5px; font-weight: 700;
+            color: var(--accent); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .mode-btn {
+            background: rgba(15, 23, 42, 0.9); border: 1.2px solid #334155;
+            border-radius: 12px; padding: 9px 5px; text-align: center; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .mode-btn .m-ico { font-size: 16px; display: block; margin-bottom: 3px; }
+        .mode-btn .m-name { font-size: 10.5px; font-weight: 800; color: #fff; display: block; }
+        .mode-btn .m-desc { font-size: 8.8px; color: var(--sub); display: block; margin-top: 2px; }
+        .mode-btn.active.eco { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); box-shadow: 0 0 12px rgba(16,185,129,0.25); }
+        .mode-btn.active.turbo { border-color: var(--accent); background: rgba(56, 189, 248, 0.18); box-shadow: 0 0 12px rgba(56,189,248,0.3); }
+        .mode-btn.active.titan { border-color: var(--amber); background: rgba(245, 158, 11, 0.18); box-shadow: 0 0 14px rgba(245,158,11,0.3); }
+
+        /* Console Output */
+        .shell-log {
+            margin-top: 8px; background: #030712; border: 1px solid rgba(56, 189, 248, 0.22);
+            border-radius: 10px; padding: 7px 9px; font-family: monospace; font-size: 9.5px;
+            color: #34d399; line-height: 1.45;
+        }
+
+        /* AI Graphics API */
+        .api-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+        .api-chip {
+            padding: 7px 4px; border-radius: 9px; text-align: center; font-size: 9.5px; font-weight: 800;
+            background: rgba(15, 23, 42, 0.85); border: 1px solid #334155; color: #cbd5e1; cursor: pointer;
+        }
+        .api-chip.active { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); color: #34d399; }
+
+        /* 8 AOSP Scripts */
+        .mod-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,0.07);
+        }
+        .mod-item:last-child { border-bottom: none; }
+        .mod-name { font-size: 10.8px; font-weight: 700; color: #e2e8f0; }
+        .mod-cmd { font-family: monospace; font-size: 8.8px; color: #64748b; margin-top: 1px; }
+        .sw {
+            width: 36px; height: 20px; border-radius: 99px; background: #1e293b;
+            border: 1px solid #475569; position: relative; cursor: pointer; transition: 0.2s; flex-shrink: 0;
+        }
+        .sw::after {
+            content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px;
+            border-radius: 50%; background: #94a3b8; transition: 0.2s;
+        }
+        .sw.on { background: rgba(56, 189, 248, 0.28); border-color: var(--accent); }
+        .sw.on::after { left: 18px; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+        .btn-rollback {
+            width: 100%; padding: 9px; border-radius: 10px; border: 1px dashed rgba(244, 63, 94, 0.55);
+            background: rgba(244, 63, 94, 0.1); color: #fda4af; font-size: 10.5px; font-weight: 800;
+            cursor: pointer; margin-top: 4px;
+        }
+
+        .fm-toast {
+            position: fixed; bottom: 56px; left: 50%; transform: translateX(-50%);
+            background: rgba(5, 15, 32, 0.96); border: 1px solid var(--accent);
+            color: #fff; font-size: 10.5px; font-weight: 700; padding: 7px 14px;
+            border-radius: 99px; z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+            white-space: nowrap;
+        }
+        .fm-toast.show { opacity: 1; }
+
+        .bottom-cta {
+            position: fixed; bottom: 0; left: 0; right: 0; padding: 8px 12px;
+            background: rgba(5, 11, 24, 0.95); backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(56, 189, 248, 0.35); z-index: 100;
+        }
+        .btn-dl {
+            width: 100%; padding: 10px; border: none; border-radius: 11px; cursor: pointer;
+            background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff;
+            font-family: 'Montserrat', sans-serif; font-size: 11.5px; font-weight: 800;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.35);
+        }
+    </style>
+</head>
+<body>
+    <div class="fm-header">
+        <div class="fm-brand">
+            <img src="flowmax_logo.png" alt="FlowMax" onerror="this.src='app_logo.png'">
+            <div>
+                <div class="fm-title">FlowMax Suite</div>
+                <div style="font-size:9.5px;color:#7dd3fc;font-weight:700;">v3.4.5 • CỨU MÁY YẾU &amp; AOSP SCRIPT</div>
+            </div>
+        </div>
+        <span class="uid-badge">⚡ UID 2000</span>
+    </div>
+
+    <!-- Live Hardware Telemetry -->
+    <div class="tele-grid">
+        <div class="tele-box">
+            <div class="tele-val" id="ramVal">2.85 GB</div>
+            <div class="tele-lbl">RAM Trống</div>
+        </div>
+        <div class="tele-box">
+            <div class="tele-val" id="tempVal" style="color:#34d399;">36.4°C</div>
+            <div class="tele-lbl">Nhiệt Độ Pin</div>
+        </div>
+        <div class="tele-box">
+            <div class="tele-val" id="fpsVal" style="color:#fbbf24;">120 Hz</div>
+            <div class="tele-lbl">Pipeline</div>
+        </div>
+    </div>
+
+    <!-- 3 Fix-Lag Levels -->
+    <div class="sec-card">
+        <div class="sec-title">
+            <span>🔥 3 CẤP ĐỘ FIX LAG 1-CHẠM</span>
+            <span style="font-size:9.5px;color:#34d399;" id="activeModeTag">● TURBO ACTIVE</span>
+        </div>
+        <div class="mode-grid">
+            <div class="mode-btn eco" onclick="selectMode('eco', this)">
+                <span class="m-ico">❄️</span>
+                <span class="m-name">Eco Mát</span>
+                <span class="m-desc">Hạ nhiệt 30%</span>
+            </div>
+            <div class="mode-btn turbo active" onclick="selectMode('turbo', this)">
+                <span class="m-ico">⚡</span>
+                <span class="m-name">Turbo Rank</span>
+                <span class="m-desc">Ổn định FPS</span>
+            </div>
+            <div class="mode-btn titan" onclick="selectMode('titan', this)">
+                <span class="m-ico">🔥</span>
+                <span class="m-name">Titan 3-4GB</span>
+                <span class="m-desc">Cứu máy yếu</span>
+            </div>
+        </div>
+        <div class="shell-log" id="shellLog">
+            $ cmd game mode performance &amp;&amp; device_config put activity_manager max_cached_processes 8<br>
+            ✓ Đã giải phóng +740MB RAM &amp; khóa xung ổn định!
+        </div>
+    </div>
+
+    <!-- AI Graphics API Engine -->
+    <div class="sec-card">
+        <div class="sec-title">
+            <span>🤖 AI QUÉT &amp; CHỌN API ĐỒ HỌA</span>
+            <span style="font-size:9.5px;color:#38bdf8;">GPU MALI / ADRENO</span>
+        </div>
+        <div style="font-size:9.8px;color:#cbd5e1;" id="apiNote">AI Khuyên dùng: OpenGL SkiaGL (Mát máy, lướt TikTok &amp; chơi game không nóng)</div>
+        <div class="api-row">
+            <div class="api-chip active" onclick="setApi(this, 'AI Khuyên dùng: OpenGL SkiaGL (Mát máy, chống quá nhiệt)')">OpenGL 3.2</div>
+            <div class="api-chip" onclick="setApi(this, 'Vulkan SkiaVK: Giảm tải CPU, tối ưu game nặng')">Vulkan 1.3</div>
+            <div class="api-chip" onclick="setApi(this, 'ANGLE Driver: Tăng tương thích đồ họa OpenGL trên Vulkan')">ANGLE</div>
+        </div>
+    </div>
+
+    <!-- 8 Shizuku & AOSP Modules -->
+    <div class="sec-card">
+        <div class="sec-title">
+            <span>⚙️ KHO MODULE AOSP &amp; SHIZUKU</span>
+            <span style="font-size:9.5px;color:#94a3b8;">NO ROOT</span>
+        </div>
+        <div class="mod-item">
+            <div>
+                <div class="mod-name">Tắt Hoạt Ảnh 0.0x Siêu Nhanh</div>
+                <div class="mod-cmd">settings put global window_animation_scale 0</div>
+            </div>
+            <div class="sw on" onclick="togMod(this, 'Animation 0x')"></div>
+        </div>
+        <div class="mod-item">
+            <div>
+                <div class="mod-name">Biên Dịch ART Speed-Profile Cho Game</div>
+                <div class="mod-cmd">cmd package compile -m speed-profile -f</div>
+            </div>
+            <div class="sw on" onclick="togMod(this, 'ART Speed-Profile')"></div>
+        </div>
+        <div class="mod-item">
+            <div>
+                <div class="mod-name">Eco Thermal &amp; Shappky Deep Doze</div>
+                <div class="mod-cmd">cmd deviceidle force-idle • Ngắt đồng bộ nền</div>
+            </div>
+            <div class="sw on" onclick="togMod(this, 'Eco Thermal Doze')"></div>
+        </div>
+        <div class="mod-item">
+            <div>
+                <div class="mod-name">Giới Hạn Tiến Trình Đệm (Cứu RAM 3-4GB)</div>
+                <div class="mod-cmd">device_config activity_manager max_cached 4</div>
+            </div>
+            <div class="sw" onclick="togMod(this, 'Giới hạn Cached Process')"></div>
+        </div>
+        <button type="button" class="btn-rollback" onclick="rollbackAll()">🔄 KHÔI PHỤC CÀI ĐẶT GỐC 100% (1-CLICK ROLLBACK)</button>
+    </div>
+
+    <div class="fm-toast" id="fmToast">Đã áp dụng!</div>
+
+    <div class="bottom-cta">
+        <button type="button" class="btn-dl" onclick="triggerParentDownload()">⚡ TẢI FLOWMAX v3.4.5 NGAY</button>
+    </div>
+
+    <script>
+        function toast(msg) {
+            const t = document.getElementById('fmToast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(window._fmT);
+            window._fmT = setTimeout(() => t.classList.remove('show'), 1700);
+        }
+
+        function selectMode(mode, btn) {
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const log = document.getElementById('shellLog');
+            const tag = document.getElementById('activeModeTag');
+            if (mode === 'eco') {
+                document.getElementById('ramVal').textContent = '2.45 GB';
+                document.getElementById('tempVal').textContent = '34.8°C';
+                tag.textContent = '● ECO COOL ACTIVE';
+                log.innerHTML = '$ settings put global auto_sync 0 &amp;&amp; cmd power set-adaptive-power-saver-enabled true<br>✓ Chế độ Eco: Giảm 28% nhiệt độ, tiết kiệm pin cực sâu!';
+                toast('❄️ Đã bật Eco Mát Máy!');
+            } else if (mode === 'turbo') {
+                document.getElementById('ramVal').textContent = '2.85 GB';
+                document.getElementById('tempVal').textContent = '36.4°C';
+                tag.textContent = '● TURBO ACTIVE';
+                log.innerHTML = '$ cmd game mode performance &amp;&amp; device_config put activity_manager max_cached_processes 8<br>✓ Chế độ Turbo: Mở khóa hiệu năng &amp; giữ FPS ổn định!';
+                toast('⚡ Đã bật Turbo Leo Rank!');
+            } else {
+                document.getElementById('ramVal').textContent = '3.35 GB';
+                document.getElementById('tempVal').textContent = '37.1°C';
+                tag.textContent = '● TITAN MAX RAM';
+                log.innerHTML = '$ am kill-all &amp;&amp; device_config put activity_manager max_cached_processes 4<br>✓ Chế độ Titan: Đã dồn tối đa 3.35GB RAM trống cứu máy yếu!';
+                toast('🔥 Đã bật Titan Cứu Máy Yếu!');
+            }
+        }
+
+        function setApi(el, txt) {
+            document.querySelectorAll('.api-chip').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('apiNote').textContent = txt;
+            toast('🤖 Đã chuyển sang ' + el.textContent);
+        }
+
+        function togMod(el, name) {
+            el.classList.toggle('on');
+            toast((el.classList.contains('on') ? '✅ Đã bật: ' : '⏸️ Đã tắt: ') + name);
+        }
+
+        function rollbackAll() {
+            document.getElementById('ramVal').textContent = '1.95 GB';
+            document.getElementById('tempVal').textContent = '38.0°C';
+            document.getElementById('shellLog').innerHTML = '$ device_config reset untrusted_defaults &amp;&amp; settings put global window_animation_scale 1.0<br>✓ Đã trả 100% thông số về mặc định nhà sản xuất!';
+            toast('🔄 Đã khôi phục cài đặt gốc 100%!');
+        }
+
+        function triggerParentDownload() {
+            try {
+                if (window.parent && typeof window.parent.openUnlockModal === 'function') {
+                    window.parent.openUnlockModal('flowmax');
+                    return;
+                }
+            } catch (_) {}
+            window.open('index.html?dl=flowmax#download', '_top');
+        }
+    </script>
+</body>
+</html>

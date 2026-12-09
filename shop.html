@@ -1091,6 +1091,130 @@
             box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
         }
 
+        /* ==================== COMPACT 2x2 MOBILE PRICING SWITCHER ==================== */
+        .pricing-mode-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: rgba(9, 14, 28, 0.92);
+            border: 1.5px solid rgba(56, 189, 248, 0.3);
+            border-radius: 14px;
+            padding: 5px;
+            margin-bottom: 12px;
+        }
+        .pmode-btn {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 8px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            color: #94a3b8;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            line-height: 1.25;
+        }
+        .pmode-btn.active.combo-tab {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.38);
+        }
+        .pmode-btn.active.single-tab {
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+        }
+        .shared-perks-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            justify-content: center;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 11px;
+            padding: 8px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #a7f3d0;
+            margin-bottom: 12px;
+        }
+        .compact-2x2-plans {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        @media (min-width: 820px) {
+            .compact-2x2-plans {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 12px;
+            }
+        }
+        .cplan-card {
+            background: linear-gradient(165deg, rgba(15, 23, 42, 0.95), rgba(8, 13, 27, 0.98));
+            border: 1.5px solid rgba(148, 163, 184, 0.25);
+            border-radius: 16px;
+            padding: 13px 11px 11px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: transform 0.18s ease, border-color 0.2s;
+        }
+        .cplan-card:hover { transform: translateY(-2px); }
+        .cplan-card.best {
+            border-color: #a855f7;
+            background: linear-gradient(165deg, rgba(38, 16, 74, 0.94), rgba(11, 15, 32, 0.98));
+            box-shadow: 0 6px 22px rgba(168, 85, 247, 0.25);
+        }
+        .cplan-card.life {
+            border-color: #f59e0b;
+            background: linear-gradient(165deg, rgba(45, 28, 8, 0.92), rgba(11, 15, 32, 0.98));
+            box-shadow: 0 6px 22px rgba(245, 158, 11, 0.22);
+        }
+        .cplan-badge {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 2px 7px;
+            border-radius: 99px;
+            margin-bottom: 6px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+        .cplan-name { font-size: 12.5px; font-weight: 900; color: #fff; line-height: 1.2; }
+        .cplan-price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin: 6px 0 4px; }
+        .cplan-price { font-size: 20px; font-weight: 900; color: #38bdf8; letter-spacing: -0.5px; }
+        .cplan-card.best .cplan-price { color: #e9d5ff; }
+        .cplan-card.life .cplan-price { color: #fde047; }
+        .cplan-old { font-size: 11px; color: #64748b; text-decoration: line-through; font-weight: 700; }
+        .cplan-meta { font-size: 10.2px; color: #cbd5e1; line-height: 1.38; margin-bottom: 10px; }
+        .cplan-btn {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 6px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+            transition: filter 0.15s, transform 0.15s;
+        }
+        .cplan-btn:active { transform: scale(0.97); }
+        .season-strip {
+            margin-top: 10px;
+            background: linear-gradient(90deg, rgba(244, 63, 94, 0.14), rgba(168, 85, 247, 0.14));
+            border: 1px solid rgba(244, 63, 94, 0.4);
+            border-radius: 13px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
         .section-jump-btn.combo {
             border-color: rgba(245, 158, 11, 0.55);
             background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(168, 85, 247, 0.14));
@@ -1213,214 +1337,170 @@
             </div>
         </div>
 
-        <!-- 2. BẢNG GIÁ KEY PRO 2 TẦNG CHIẾN LƯỢC (COMBO ALL-IN-ONE & GÓI LẺ ĐƠN APP) -->
-        <div class="section-jump-tabs">
-            <a href="#combo-5app-plans" class="section-jump-btn combo">👑 Gói Combo Full 5 App (Tiết kiệm 70% • Khuyên dùng)</a>
-            <a href="#single-app-plans" class="section-jump-btn">🎯 Gói Lẻ 1 App Sinh Viên (Từ 15.000đ)</a>
-        </div>
+        <!-- 2. BẢNG GIÁ KEY PRO GỌN GÀNG 1 KHUNG (2x2 COMPACT BENTO TRÊN ĐIỆN THOẠI) -->
+        <div class="section-card" id="pricing-box" style="padding: 16px 14px; border-color: rgba(56, 189, 248, 0.4);">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+                <div style="font-size:15px;font-weight:900;color:#fff;">2. Chọn Gói Bản Quyền Key PRO</div>
+                <span style="font-size:11px;font-weight:800;color:#34d399;">⚡ Quét QR Tự Cấp Key 5 Giây</span>
+            </div>
 
-        <!-- 2A. COMBO ALL-ACCESS FULL 5 APP -->
-        <div class="section-card" id="combo-5app-plans"
-            style="padding: 22px 18px; position: relative; border-color: rgba(245, 158, 11, 0.55);">
-            <div
-                style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
-                <div
-                    style="font-size: 16px; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 8px;">
-                    <span style="color:#00f0ff; font-size: 18px;">👑</span> 2A. COMBO ALL-ACCESS FULL 5 APP (1 KEY MỞ TOÀN HỆ THỐNG)
+            <!-- Thanh Gạt Đôi: Combo Full 4 App <-> Mua Lẻ 1 App -->
+            <div class="pricing-mode-switch" role="tablist">
+                <button type="button" class="pmode-btn combo-tab active" id="tabModeCombo" onclick="switchPricingMode('combo')">
+                    👑 Combo Trọn Bộ 4 App<br><span style="font-size:10px;font-weight:700;opacity:0.92;">1 Key FLOWALL • Rẻ hơn 65%</span>
+                </button>
+                <button type="button" class="pmode-btn single-tab" id="tabModeSingle" onclick="switchPricingMode('single')">
+                    🎯 Mua Lẻ 1 Ứng Dụng<br><span style="font-size:10px;font-weight:700;opacity:0.92;">Chỉ từ 15.000đ • Học sinh/SV</span>
+                </button>
+            </div>
+
+            <!-- Quyền Lợi Chung Ngắn Gọn -->
+            <div class="shared-perks-bar">
+                <span>✓ Không vượt link 30h</span>
+                <span>✓ Cổng VIP tải APK 0s chờ</span>
+                <span>✓ Giữ cố định 100% HWID</span>
+                <span>✓ Cập nhật miễn phí</span>
+            </div>
+
+            <!-- ================= PANEL A: COMBO FULL 4 APP (FLOWZ + FLOWOP + FLOWS + FLOWMAX) ================= -->
+            <div id="panelCombo4App">
+                <div style="font-size:11.5px;color:#fde68a;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.4;">
+                    🔥 <b>1 Mã FLOWALL Mở Cả 4 App:</b> <b>FlowZ</b> + <b>FlowOp</b> + <b>FlowS</b> + <b>FlowMax</b> đồng bộ trên máy của bạn (chỉ thêm 10K–30K so với mua lẻ 1 app!).
                 </div>
-                <div
-                    style="font-size: 12px; color: #fbbf24; font-weight: 800; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); padding: 5px 14px; border-radius: 20px;">
-                    🔥 Mở Khóa Đồng Bộ: FlowZ • FlowOptimize • FlowS • FlowMax • FlowCore
+
+                <div class="compact-2x2-plans">
+                    <!-- Combo 3 Ngày -->
+                    <div class="cplan-card">
+                        <div>
+                            <span class="cplan-badge" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4);">TEST CUỐI TUẦN</span>
+                            <div class="cplan-name">Combo 3 Ngày</div>
+                            <div class="cplan-price-row">
+                                <span class="cplan-price" id="price3D">25.000đ</span>
+                                <span class="cplan-old">49K</span>
+                            </div>
+                            <div class="cplan-meta">Full 4 App suốt 72 giờ • Cày rank T6–CN mượt mà</div>
+                        </div>
+                        <button type="button" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#059669,#10b981);" onclick="createShopOrder('3D', 'all')">Mua 3 Ngày • 25K</button>
+                    </div>
+
+                    <!-- Combo 7 Ngày -->
+                    <div class="cplan-card">
+                        <div>
+                            <span class="cplan-badge" style="background:rgba(56,189,248,0.18);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4);">NGẮN HẠN</span>
+                            <div class="cplan-name">Combo 1 Tuần</div>
+                            <div class="cplan-price-row">
+                                <span class="cplan-price" id="price7D">39.000đ</span>
+                                <span class="cplan-old">79K</span>
+                            </div>
+                            <div class="cplan-meta">Full 4 App 7 ngày • Tặng <b>1 lần</b> tự đổi máy</div>
+                        </div>
+                        <button type="button" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#0284c7,#38bdf8);" onclick="createShopOrder('7D', 'all')">Mua 1 Tuần • 39K</button>
+                    </div>
+
+                    <!-- Combo 30 Ngày (Best Seller) -->
+                    <div class="cplan-card best">
+                        <div>
+                            <span class="cplan-badge" style="background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;">⭐ BÁN CHẠY NHẤT</span>
+                            <div class="cplan-name">Combo 1 Tháng</div>
+                            <div class="cplan-price-row">
+                                <span class="cplan-price" id="price30D">99.000đ</span>
+                                <span class="cplan-old">179K</span>
+                            </div>
+                            <div class="cplan-meta">Chỉ ~3.3K/ngày cho cả 4 App • Tặng <b>1 lần</b> đổi máy</div>
+                        </div>
+                        <button type="button" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#9333ea,#db2777);box-shadow:0 4px 14px rgba(168,85,247,0.4);" onclick="createShopOrder('30D', 'all')">🔥 Mua 1 Tháng • 99K</button>
+                    </div>
+
+                    <!-- Combo Vĩnh Viễn -->
+                    <div class="cplan-card life">
+                        <div>
+                            <span class="cplan-badge" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;">👑 ĐÁNG MUA NHẤT</span>
+                            <div class="cplan-name">Combo Vĩnh Viễn</div>
+                            <div class="cplan-price-row">
+                                <span class="cplan-price" id="priceLIFE">249.000đ</span>
+                                <span class="cplan-old">499K</span>
+                            </div>
+                            <div class="cplan-meta">Trọn đời 4 App không lo gia hạn • <b>3 lần</b> đổi máy</div>
+                        </div>
+                        <button type="button" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#d97706,#f59e0b);box-shadow:0 4px 14px rgba(245,158,11,0.38);" onclick="createShopOrder('LIFE', 'all')">👑 Vĩnh Viễn • 249K</button>
+                    </div>
+                </div>
+
+                <!-- Gói Mùa Rank 3 Tháng gọn 1 dòng -->
+                <div class="season-strip">
+                    <div style="font-size:11.5px;color:#ffe4e6;">
+                        🏆 <b>Gói Trọn Mùa Rank 3 Tháng (90 Ngày • Full 4 App):</b> <b style="color:#fda4af;font-size:14px;" id="price90D">169.000đ</b> <span style="text-decoration:line-through;color:#94a3b8;font-size:10.5px;">299K</span> • Tặng 2 lần đổi máy
+                    </div>
+                    <button type="button" class="btn-plan-action" style="width:auto;margin:0;padding:8px 14px;border-radius:9px;border:none;background:linear-gradient(135deg,#e11d48,#f43f5e);color:#fff;font-size:11.5px;font-weight:800;cursor:pointer;" onclick="createShopOrder('90D', 'all')">Mua 3 Tháng • 169K</button>
                 </div>
             </div>
 
-            <div class="vip-promo-banner"
-                style="background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.14), rgba(245, 158, 11, 0.16)); border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 14px; padding: 14px 18px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                    <span
-                        style="background: linear-gradient(135deg, #059669, #38bdf8); color: #fff; font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px;">⚡
-                        FLOWALL SYNC</span>
-                    <span style="font-size: 13px; color: #f8fafc; font-weight: 700;">Chỉ cần dán 1 mã <b>FLOWALL</b> vào bất kỳ 1 app — cả 5 ứng dụng trên máy tự động lên <b>PRO</b> ngay lập tức! Thêm chỉ <b>10K–30K</b> so với mua lẻ 1 app.</span>
+            <!-- ================= PANEL B: MUA LẺ 1 ỨNG DỤNG (4 APP CHÍNH CHỦ) ================= -->
+            <div id="panelSingleApp" style="display:none;">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                    <span style="font-size:11.5px;color:#cbd5e1;font-weight:700;">Chọn 1 ứng dụng bạn muốn mua lẻ: <b id="selectedSingleAppName" style="color:#38bdf8;">FlowZ</b></span>
+                    <button type="button" onclick="switchPricingMode('combo')" style="background:none;border:none;color:#fbbf24;font-size:11px;font-weight:800;cursor:pointer;text-decoration:underline;">💡 Thêm 14K–30K lấy luôn cả 4 App ➔</button>
                 </div>
-                <div
-                    style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: #34d399; background: rgba(15, 23, 42, 0.85); padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(16, 185, 129, 0.4);">
-                    <span>⚡ Tự Động Cấp Key 5 Giây</span>
-                </div>
-            </div>
 
-            <div class="plans-grid">
-                <!-- COMBO 1: 3 NGÀY CUỐI TUẦN -->
-                <div class="pricing-card-box aura-2d">
-                    <span class="plan-ribbon emerald">CUỐI TUẦN 5 APP</span>
-                    <div>
-                        <div class="plan-card-title">COMBO 3 NGÀY (72H)</div>
-                        <div class="plan-card-price">
-                            <span id="price3D">25.000đ</span>
-                            <span class="plan-old-strikethrough">49.000đ</span>
+                <div class="single-app-picker" id="singleAppPicker" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px;">
+                    <button type="button" class="single-app-chip active" style="padding:8px 4px;font-size:11px;text-align:center;" data-app="flowz" onclick="selectSingleApp('flowz')">🌠 FlowZ</button>
+                    <button type="button" class="single-app-chip" style="padding:8px 4px;font-size:11px;text-align:center;" data-app="flowoptimize" onclick="selectSingleApp('flowoptimize')">🌸 FlowOp</button>
+                    <button type="button" class="single-app-chip" style="padding:8px 4px;font-size:11px;text-align:center;" data-app="flows" onclick="selectSingleApp('flows')">⚡ FlowS</button>
+                    <button type="button" class="single-app-chip" style="padding:8px 4px;font-size:11px;text-align:center;" data-app="flowmax" onclick="selectSingleApp('flowmax')">🔥 FlowMax</button>
+                </div>
+
+                <div class="compact-2x2-plans">
+                    <div class="cplan-card">
+                        <div>
+                            <span class="cplan-badge" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4);">GIÁ HỌC SINH</span>
+                            <div class="cplan-name">Lẻ 3 Ngày • <span class="singleAppInline">FlowZ</span></div>
+                            <div class="cplan-price-row">
+                                <span class="cplan-price">15.000đ</span>
+                                <span class="cplan-old">25K</span>
+                            </div>
+                            <div class="cplan-meta">Mở full PRO 72 giờ cho riêng 1 app đang chọn</div>
                         </div>
-                        <div class="plan-flash-tag tag-emerald">Cày Rank Thứ 6 - Thứ 7 - CN với trọn bộ 5 App VIP</div>
-                        <ul class="plan-card-perks">
-                            <li>1 Key FLOWALL mở khóa cả 5 App cùng lúc</li>
-                            <li>Đầy đủ Macro Kéo Tâm FlowZ + Shizuku HyperCore</li>
-                            <li>Không quảng cáo, không cần vượt link 30h</li>
-                            <li>Kích hoạt tự động ngay sau khi quét QR</li>
-                        </ul>
+                        <button type="button" id="btnSingle3D" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#059669,#10b981);" onclick="createShopOrder('3D', selectedSingleApp)">🎯 3 Ngày FlowZ • 15K</button>
                     </div>
-                    <button type="button" class="btn-plan-action btn-2d" onclick="createShopOrder('3D', 'all')">Mua Combo 3 Ngày • 25K</button>
-                </div>
 
-                <!-- COMBO 2: 1 TUẦN -->
-                <div class="pricing-card-box aura-7d">
-                    <span class="plan-ribbon sky">1 TUẦN 5 APP</span>
-                    <div>
-                        <div class="plan-card-title">COMBO 1 TUẦN (7 NGÀY)</div>
-                        <div class="plan-card-price">
-                            <span id="price7D">39.000đ</span>
-                            <span class="plan-old-strikethrough">79.000đ</span>
+                    <div class="cplan-card">
+                        <div>
+                            <span class="cplan-badge" style="background:rgba(56,189,248,0.18);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4);">1 TUẦN</span>
+                            <div class="cplan-name">Lẻ 1 Tuần • <span class="singleAppInline">FlowZ</span></div>
+                            <div class="cplan-price-row">
+                                <span class="cplan-price">25.000đ</span>
+                                <span class="cplan-old">39K</span>
+                            </div>
+                            <div class="cplan-meta">7 ngày cho 1 app • Tặng <b>1 lần</b> tự đổi máy</div>
                         </div>
-                        <div class="plan-flash-tag tag-blue">Chưa tới 8.000đ/App cho 1 tuần chiến game mượt đỉnh nóc</div>
-                        <ul class="plan-card-perks">
-                            <li>1 Key FLOWALL đồng bộ cả 5 App FlowEngine</li>
-                            <li>Mở khóa Cầu Nối 1 Chạm All-in-One Boost</li>
-                            <li>Đồng bộ bảo vệ bản quyền theo HWID máy chủ</li>
-                            <li>Tặng 1 lần tự chuyển thiết bị miễn phí</li>
-                        </ul>
+                        <button type="button" id="btnSingle7D" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#0284c7,#38bdf8);" onclick="createShopOrder('7D', selectedSingleApp)">🎯 1 Tuần FlowZ • 25K</button>
                     </div>
-                    <button type="button" class="btn-plan-action btn-7d" onclick="createShopOrder('7D', 'all')">Mua Combo 1 Tuần • 39K</button>
-                </div>
 
-                <!-- COMBO 3: 1 THÁNG (BEST SELLER) -->
-                <div class="pricing-card-box aura-30d featured">
-                    <span class="plan-ribbon purple-neon">BÁN CHẠY NHẤT</span>
-                    <div>
-                        <div class="plan-card-title" style="color:#d8b4fe;">COMBO 1 THÁNG (30 NGÀY)</div>
-                        <div class="plan-card-price">
-                            <span id="price30D" style="color:#f3e8ff;">99.000đ</span>
-                            <span class="plan-old-strikethrough">179.000đ</span>
+                    <div class="cplan-card best">
+                        <div>
+                            <span class="cplan-badge" style="background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;">PHỔ BIẾN</span>
+                            <div class="cplan-name">Lẻ 1 Tháng • <span class="singleAppInline">FlowZ</span></div>
+                            <div class="cplan-price-row">
+                                <span class="cplan-price">69.000đ</span>
+                                <span class="cplan-old">99K</span>
+                            </div>
+                            <div class="cplan-meta">30 ngày cho 1 app • Tặng <b>1 lần</b> tự đổi máy</div>
                         </div>
-                        <div class="plan-flash-tag tag-purple">Thêm chỉ 30K so với mua lẻ 1 app — Sở hữu trọn bộ 5 App!</div>
-                        <ul class="plan-card-perks">
-                            <li>Mở khóa Full 5 App suốt 30 ngày (chỉ 3.300đ/ngày)</li>
-                            <li>Full DEX2OAT Compiler, Telemetry FPS/Ping &amp; Auto-Restore</li>
-                            <li>Tặng 1 lần tự đổi thiết bị miễn phí ngay trong App</li>
-                            <li>Ưu tiên tải Cổng VIP tốc độ cao 0s chờ</li>
-                        </ul>
+                        <button type="button" id="btnSingle30D" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#9333ea,#db2777);" onclick="createShopOrder('30D', selectedSingleApp)">🔥 1 Tháng FlowZ • 69K</button>
                     </div>
-                    <button type="button" class="btn-plan-action btn-30d" onclick="createShopOrder('30D', 'all')">🔥 Mua Combo 1 Tháng • 99K</button>
-                </div>
 
-                <!-- COMBO 4: MÙA RANK 3 THÁNG -->
-                <div class="pricing-card-box aura-90d">
-                    <span class="plan-ribbon rose">TRỌN MÙA RANK</span>
-                    <div>
-                        <div class="plan-card-title" style="color:#fda4af;">COMBO 3 THÁNG (90 NGÀY)</div>
-                        <div class="plan-card-price">
-                            <span id="price90D" style="color:#ffe4e6;">169.000đ</span>
-                            <span class="plan-old-strikethrough">299.000đ</span>
+                    <div class="cplan-card life">
+                        <div>
+                            <span class="cplan-badge" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;">TRỌN ĐỜI 1 APP</span>
+                            <div class="cplan-name">Vĩnh Viễn • <span class="singleAppInline">FlowZ</span></div>
+                            <div class="cplan-price-row">
+                                <span class="cplan-price">149.000đ</span>
+                                <span class="cplan-old">199K</span>
+                            </div>
+                            <div class="cplan-meta">Sở hữu mãi mãi 1 app • Tặng <b>2 lần</b> đổi máy</div>
                         </div>
-                        <div class="plan-flash-tag tag-rose">Chỉ 1.800đ/ngày — Leo Cao Thủ / Chiến Tướng trọn mùa giải</div>
-                        <ul class="plan-card-perks">
-                            <li>Bản quyền Full 5 App liên tục 90 ngày không gián đoạn</li>
-                            <li>Cập nhật OTA 1 chạm trực tiếp ngay trong ứng dụng</li>
-                            <li>Tặng 2 lần tự đổi thiết bị miễn phí linh hoạt</li>
-                            <li>Hỗ trợ kỹ thuật ưu tiên 24/7</li>
-                        </ul>
+                        <button type="button" id="btnSingleLIFE" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#d97706,#f59e0b);" onclick="createShopOrder('LIFE', selectedSingleApp)">👑 Vĩnh Viễn FlowZ • 149K</button>
                     </div>
-                    <button type="button" class="btn-plan-action btn-90d" onclick="createShopOrder('90D', 'all')">Mua Combo 3 Tháng • 169K</button>
-                </div>
-
-                <!-- COMBO 5: VĨNH VIỄN TRỌN ĐỜI -->
-                <div class="pricing-card-box aura-365d">
-                    <span class="plan-ribbon gold">VIP TRỌN ĐỜI 5 APP</span>
-                    <div>
-                        <div class="plan-card-title" style="color:#fcd34d;">COMBO VĨNH VIỄN (LIFETIME)</div>
-                        <div class="plan-card-price">
-                            <span id="priceLIFE" style="color:#fef08a;">249.000đ</span>
-                            <span class="plan-old-strikethrough">499.000đ</span>
-                        </div>
-                        <div class="plan-flash-tag tag-gold">Tiết kiệm 496.000đ so với mua lẻ 5 App — Mua 1 lần dùng mãi mãi</div>
-                        <ul class="plan-card-perks">
-                            <li>Bản quyền Vĩnh Viễn trọn bộ 5 App (FlowZ, Op, S, Max, Core)</li>
-                            <li>Miễn phí 100% mọi bản nâng cấp &amp; Macro mới về sau</li>
-                            <li>Tặng 3 lần tự chuyển thiết bị miễn phí khi lên đời máy</li>
-                            <li>Bảo hành VIP 1-1 trực tiếp từ Admin</li>
-                        </ul>
-                    </div>
-                    <button type="button" class="btn-plan-action btn-365d" onclick="createShopOrder('LIFE', 'all')">👑 Mua Combo Vĩnh Viễn • 249K</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- 2B. BẢNG GIÁ GÓI LẺ ĐƠN APP (TIẾT KIỆM CHO HỌC SINH / SINH VIÊN) -->
-        <div class="section-card" id="single-app-plans"
-            style="padding: 20px 18px; border-color: rgba(56, 189, 248, 0.35);">
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-                <div style="font-size:15px;font-weight:900;color:#38bdf8;">🎯 2B. GÓI LẺ 1 ỨNG DỤNG (CHỌN ĐÚNG APP BẠN CẦN • CHỈ TỪ 15K)</div>
-                <div style="font-size:11.5px;color:#94a3b8;font-weight:700;">Đang chọn: <b id="selectedSingleAppName" style="color:#fff;">FlowZ</b></div>
-            </div>
-
-            <div class="single-app-picker" id="singleAppPicker">
-                <button type="button" class="single-app-chip active" data-app="flowz" onclick="selectSingleApp('flowz')">🎯 FlowZ VIP</button>
-                <button type="button" class="single-app-chip" data-app="flowoptimize" onclick="selectSingleApp('flowoptimize')">⚡ FlowOptimize</button>
-                <button type="button" class="single-app-chip" data-app="flows" onclick="selectSingleApp('flows')">🚀 FlowS</button>
-                <button type="button" class="single-app-chip" data-app="flowmax" onclick="selectSingleApp('flowmax')">🔥 FlowMax</button>
-                <button type="button" class="single-app-chip" data-app="flowcore" onclick="selectSingleApp('flowcore')">🧠 FlowCore</button>
-            </div>
-
-            <div class="plans-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
-                <div class="pricing-card-box" style="min-height:360px;border:1px solid rgba(16,185,129,0.4);">
-                    <div>
-                        <div class="plan-card-title">LẺ 3 NGÀY • <span class="singleAppInline">FlowZ</span></div>
-                        <div class="plan-card-price"><span>15.000đ</span><span class="plan-old-strikethrough">25.000đ</span></div>
-                        <div class="plan-flash-tag tag-emerald">Giá học sinh test full tính năng VIP 1 app dịp cuối tuần</div>
-                        <ul class="plan-card-perks">
-                            <li>Mở khóa 100% tính năng PRO cho riêng app đang chọn</li>
-                            <li>Dùng 72 giờ liên tục không vượt link</li>
-                        </ul>
-                    </div>
-                    <button type="button" id="btnSingle3D" class="btn-plan-action btn-2d" onclick="createShopOrder('3D', selectedSingleApp)">🎯 3 Ngày FlowZ • 15K</button>
-                </div>
-
-                <div class="pricing-card-box" style="min-height:360px;border:1px solid rgba(14,165,233,0.4);">
-                    <div>
-                        <div class="plan-card-title">LẺ 1 TUẦN • <span class="singleAppInline">FlowZ</span></div>
-                        <div class="plan-card-price"><span>25.000đ</span><span class="plan-old-strikethrough">39.000đ</span></div>
-                        <div class="plan-flash-tag tag-blue">Chỉ 3.500đ/ngày cho ứng dụng yêu thích của bạn</div>
-                        <ul class="plan-card-perks">
-                            <li>Bản quyền 7 ngày riêng cho 1 ứng dụng đã chọn</li>
-                            <li>Hỗ trợ cập nhật OTA 1 chạm trong app</li>
-                            <li>Tặng 1 lần tự đổi thiết bị miễn phí</li>
-                        </ul>
-                    </div>
-                    <button type="button" id="btnSingle7D" class="btn-plan-action btn-7d" onclick="createShopOrder('7D', selectedSingleApp)">🎯 1 Tuần FlowZ • 25K</button>
-                </div>
-
-                <div class="pricing-card-box" style="min-height:360px;border:1.5px solid rgba(168,85,247,0.55);">
-                    <div>
-                        <div class="plan-card-title" style="color:#d8b4fe;">LẺ 1 THÁNG • <span class="singleAppInline">FlowZ</span></div>
-                        <div class="plan-card-price"><span style="color:#f3e8ff;">69.000đ</span><span class="plan-old-strikethrough">99.000đ</span></div>
-                        <div class="plan-flash-tag tag-purple">Tiết kiệm hơn mua tuần (Mẹo: Thêm 30K lấy luôn Combo 5 App!)</div>
-                        <ul class="plan-card-perks">
-                            <li>30 ngày full tính năng PRO cho 1 ứng dụng đã chọn</li>
-                            <li>Bảo vệ bản quyền tự động theo HWID</li>
-                            <li>Tặng 1 lần tự đổi thiết bị miễn phí</li>
-                        </ul>
-                    </div>
-                    <button type="button" id="btnSingle30D" class="btn-plan-action btn-30d" onclick="createShopOrder('30D', selectedSingleApp)">🔥 1 Tháng FlowZ • 69K</button>
-                </div>
-
-                <div class="pricing-card-box" style="min-height:360px;border:1.5px solid rgba(245,158,11,0.55);">
-                    <div>
-                        <div class="plan-card-title" style="color:#fcd34d;">LẺ VĨNH VIỄN • <span class="singleAppInline">FlowZ</span></div>
-                        <div class="plan-card-price"><span style="color:#fef08a;">149.000đ</span><span class="plan-old-strikethrough">199.000đ</span></div>
-                        <div class="plan-flash-tag tag-gold">Sở hữu trọn đời 1 ứng dụng chuyên biệt bạn hay dùng nhất</div>
-                        <ul class="plan-card-perks">
-                            <li>Dùng vĩnh viễn 1 app + miễn phí mọi bản cập nhật sau</li>
-                            <li>Tặng 2 lần tự đổi thiết bị miễn phí</li>
-                            <li>Hỗ trợ kỹ thuật VIP 24/7</li>
-                        </ul>
-                    </div>
-                    <button type="button" id="btnSingleLIFE" class="btn-plan-action btn-vip-single" onclick="createShopOrder('LIFE', selectedSingleApp)">👑 Vĩnh Viễn FlowZ • 149K</button>
                 </div>
             </div>
         </div>
@@ -1549,26 +1629,37 @@
         <script>
             const API_BASE = 'https://bio-seven-nu.vercel.app';
             const APPS = {
-                all: { id: 'all', name: 'Combo Full 5 Ứng Dụng', prefix: 'FLOWALL', scheme: 'flowoptimize' },
+                all: { id: 'all', name: 'Combo Full 4 Ứng Dụng', prefix: 'FLOWALL', scheme: 'flowoptimize' },
                 flowz: { id: 'flowz', name: 'FlowZ', prefix: 'FLOWZ', scheme: 'flowz' },
-                flowoptimize: { id: 'flowoptimize', name: 'FlowOptimize', prefix: 'FLOWOP', scheme: 'flowoptimize' },
+                flowoptimize: { id: 'flowoptimize', name: 'FlowOp', prefix: 'FLOWOP', scheme: 'flowoptimize' },
                 flows: { id: 'flows', name: 'FlowS', prefix: 'FLOWS', scheme: 'flows' },
                 flowmax: { id: 'flowmax', name: 'FlowMax', prefix: 'FLOWMAX', scheme: 'flowmax' },
                 flowextra: { id: 'flowextra', name: 'FlowMax', prefix: 'FLOWEXTRA', scheme: 'flowmax' },
-                flowultra: { id: 'flowultra', name: 'FlowMax', prefix: 'FLOWULTRA', scheme: 'flowmax' },
-                flowcore: { id: 'flowcore', name: 'FlowCore', prefix: 'FLOWCORE', scheme: 'flowcore' }
+                flowultra: { id: 'flowultra', name: 'FlowMax', prefix: 'FLOWULTRA', scheme: 'flowmax' }
             };
 
             const params = new URLSearchParams(window.location.search);
-            let rawAppParam = (params.get('app') || params.get('appId') || 'flowz').trim().toLowerCase();
+            const hasExplicitAppParam = Boolean(params.get('app') || params.get('appId'));
+            let rawAppParam = (params.get('app') || params.get('appId') || 'all').trim().toLowerCase();
             if (rawAppParam === 'flowop' || rawAppParam === 'com.example.gameoptimizer') rawAppParam = 'flowoptimize';
             if (rawAppParam === 'com.flows.gaming') rawAppParam = 'flows';
             if (rawAppParam === 'flowextra' || rawAppParam === 'flowultra' || rawAppParam === 'com.flowextra.optimizer' || rawAppParam === 'com.flows.flowultra') rawAppParam = 'flowmax';
             if (rawAppParam === 'com.nebula.hnx' || rawAppParam === 'com.flows.flowz') rawAppParam = 'flowz';
-            if (rawAppParam === 'com.flowcore.brain' || rawAppParam === 'com.flowengine.core') rawAppParam = 'flowcore';
-            const SINGLE_IDS = ['flowz', 'flowoptimize', 'flows', 'flowmax', 'flowcore'];
+            const SINGLE_IDS = ['flowz', 'flowoptimize', 'flows', 'flowmax'];
             let selectedSingleApp = SINGLE_IDS.includes(rawAppParam) ? rawAppParam : 'flowz';
             let selectedAppId = rawAppParam === 'all' ? 'all' : selectedSingleApp;
+
+            function switchPricingMode(mode) {
+                const isSingle = mode === 'single';
+                const tabCombo = document.getElementById('tabModeCombo');
+                const tabSingle = document.getElementById('tabModeSingle');
+                const panelCombo = document.getElementById('panelCombo4App');
+                const panelSingle = document.getElementById('panelSingleApp');
+                if (tabCombo) tabCombo.classList.toggle('active', !isSingle);
+                if (tabSingle) tabSingle.classList.toggle('active', isSingle);
+                if (panelCombo) panelCombo.style.display = isSingle ? 'none' : 'block';
+                if (panelSingle) panelSingle.style.display = isSingle ? 'block' : 'none';
+            }
 
             const hwidParam = (params.get('hwid') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
             if (hwidParam) {
@@ -1713,7 +1804,7 @@
                 const noteEl = document.getElementById('issuedKeyNote');
                 if (noteEl) {
                     if (isComboAllPaid) {
-                        noteEl.innerHTML = '<span style="color:#34d399;font-weight:700;">👑 Key Combo Full 5 App: Kích hoạt chung trên 1 máy cho cả 5 App (FlowZ, FlowOptimize, FlowS, FlowMax, FlowCore)!</span>';
+                        noteEl.innerHTML = '<span style="color:#34d399;font-weight:700;">👑 Key Combo Full 4 App: Kích hoạt chung trên 1 máy cho cả 4 App (FlowZ, FlowOp, FlowS, FlowMax)!</span>';
                     } else {
                         const sName = APPS[order.appId]?.name || order.appName || order.appId;
                         noteEl.innerHTML = `<span style="color:#c084fc;font-weight:700;">🎯 Key Đơn App (${escapeHtml(sName)}): Chỉ kích hoạt riêng cho duy nhất app ${escapeHtml(sName)} trên thiết bị này!</span>`;
@@ -1722,7 +1813,7 @@
                 const openBtn = document.getElementById('openAppWithKeyBtn');
                 if (openBtn) {
                     openBtn.href = `vip.html?q=${encodeURIComponent(order.key)}`;
-                    openBtn.textContent = '👑 Mở Cổng VIP & Tải Full 5 App (Không Vượt Link)';
+                    openBtn.textContent = '👑 Mở Cổng VIP & Tải Full 4 App (Không Vượt Link)';
                 }
             }
 
@@ -2016,6 +2107,11 @@
             }
 
             selectApp(selectedAppId);
+            if (hasExplicitAppParam && rawAppParam !== 'all' && SINGLE_IDS.includes(rawAppParam)) {
+                switchPricingMode('single');
+            } else {
+                switchPricingMode('combo');
+            }
             syncDynamicPricing();
             // Flash Sale countdown removed per user request
 

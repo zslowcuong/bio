@@ -296,14 +296,19 @@
             transform: translateY(-1px);
         }
 
-        /* App Download Cards Grid */
+        /* App Download Cards Grid - Compact 2x2 on Mobile */
         .app-grid {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
         }
-        @media (min-width: 580px) {
-            .app-grid { grid-template-columns: repeat(2, 1fr); }
+        @media (max-width: 520px) {
+            .app-card { padding: 12px 10px !important; border-radius: 15px !important; }
+            .app-card-top { flex-direction: column; align-items: flex-start !important; gap: 6px; margin-bottom: 8px !important; }
+            .app-card-icon { width: 36px !important; height: 36px !important; }
+            .app-card-name { font-size: 13px !important; }
+            .app-card-desc { font-size: 10.5px !important; margin-bottom: 10px !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+            .app-card-actions .btn { padding: 8px 6px !important; font-size: 10px !important; }
         }
 
         .app-card {
@@ -455,9 +460,9 @@
     <!-- Hero Header -->
     <div class="hero">
         <div class="hero-badge">👑 ĐẶC QUYỀN THÀNH VIÊN PRO</div>
-        <h1 class="hero-title">CỔNG TẢI TRỰC TIẾP TRỌN BỘ 5 APP</h1>
+        <h1 class="hero-title">CỔNG TẢI TRỰC TIẾP TRỌN BỘ 4 APP</h1>
         <p class="hero-sub">
-            Khách hàng sở hữu gói <b>Key PRO (Tuần / Tháng / Vĩnh Viễn Combo 5 App)</b> được quyền tải bản cập nhật trực tiếp <b>100% không bao giờ phải xem quảng cáo hay vượt link rút gọn</b>.
+            Khách hàng sở hữu gói <b>Key PRO (Tuần / Tháng / Vĩnh Viễn)</b> được quyền tải bản cập nhật mới nhất của cả 4 ứng dụng (<b>FlowZ, FlowOp, FlowS, FlowMax</b>) trực tiếp <b>100% không cần vượt link rút gọn</b>.
         </p>
     </div>
 
@@ -484,7 +489,7 @@
         <!-- Verified Status Banner -->
         <div class="vip-status-banner" id="vipBanner">
             <div style="font-size: 13px; font-weight: 800; color: #10b981; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                🎉 XÁC THỰC THÀNH VIÊN PRO THÀNH CÔNG! ĐÃ MỞ KHÓA TẢI TRỰC TIẾP TRỌN BỘ 5 APP
+                🎉 XÁC THỰC THÀNH VIÊN PRO THÀNH CÔNG! ĐÃ MỞ KHÓA TẢI TRỰC TIẾP TRỌN BỘ 4 APP
             </div>
             <div class="vip-status-row">
                 <span class="vip-label">Mã Key PRO:</span>
@@ -509,10 +514,10 @@
         </div>
     </div>
 
-    <!-- Direct Download 5 App Section (STRICTLY LOCKED UNTIL PRO VERIFIED) -->
+    <!-- Direct Download 4 App Section (STRICTLY LOCKED UNTIL PRO VERIFIED) -->
     <div class="glass-card" id="downloadSection">
         <div class="card-header">
-            <div class="card-title">🚀 Tải Trực Tiếp Trọn Bộ 5 Ứng Dụng (0 Giây Chờ • 0 Link Rút Gọn)</div>
+            <div class="card-title">🚀 Tải Trực Tiếp Trọn Bộ 4 Ứng Dụng (0s Chờ • 0 Link Rút Gọn)</div>
             <span style="font-size: 11px; background: rgba(16,185,129,0.15); color:#10b981; border:1px solid #10b981; padding:2px 8px; border-radius:99px; font-weight:700;">PRO VIP ONLY</span>
         </div>
 
@@ -521,14 +526,14 @@
             <div style="display:flex;align-items:center;gap:12px;">
                 <span style="font-size:26px;">🎁</span>
                 <div>
-                    <div style="font-size:13px;font-weight:900;color:#e9d5ff;">THÔNG BÁO TỪ FLOWENGINE • ĐẶC QUYỀN KHÁCH HÀNG PRO:</div>
-                    <div style="font-size:12px;color:#f3e8ff;margin-top:2px;">FlowEngine tặng kèm app <b>FlowZ v3.8.5 Your Name Space</b> (Giao diện Cosmic Space 15 Theme Anime, 2 dạng Vùng Thực Thi Macro, Auto Keo Tròn 360°, Quét màn &amp; Kéo Tâm Đỏ liên hoàn, Cố định HWID 100%) dành cho toàn bộ khách hàng đã mua KEY PRO! Tải trực tiếp bên dưới không cần vượt link.</div>
+                    <div style="font-size:13px;font-weight:900;color:#e9d5ff;">THÔNG BÁO CẬP NHẬT MỚI TỪ FLOWENGINE:</div>
+                    <div style="font-size:12px;color:#f3e8ff;margin-top:2px;">Đã lên sóng <b>FlowZ v3.8.7</b> (Vá triệt để văng app Xiaomi HyperOS Android 14–16 + AI Chọn API Đồ Họa) và <b>FlowOp v3.1.4</b> (AI Hạ Nhiệt 24/7 + Tách chế độ Pin Ảo an toàn). Giữ nguyên 100% HWID &amp; Key PRO!</div>
                 </div>
             </div>
         </div>
 
         <p style="font-size: 12px; color: var(--text-sub); margin-bottom: 14px; line-height: 1.45;">
-            🔒 <i>Khu vực link tải nội bộ tốc độ cao dành riêng cho khách hàng đã mua Key PRO. Vui lòng xác thực ở ô phía trên để mở khóa nút tải toàn bộ 5 ứng dụng.</i>
+            🔒 <i>Khu vực link tải tốc độ cao dành riêng cho thành viên Key PRO. Xác thực ở ô phía trên để mở khóa cả 4 ứng dụng ngay trong 1 khung màn hình.</i>
         </p>
 
         <div class="app-grid">
@@ -540,7 +545,7 @@
                             <img src="app_logo.png" class="app-card-icon" alt="FlowOptimize">
                             <div>
                                 <div class="app-card-name">FlowOptimize</div>
-                                <span class="app-card-tag">v2.9.5 • Anime Edition</span>
+                                <span class="app-card-tag">v3.1.4 • AI Thermal 24/7</span>
                             </div>
                         </div>
                         <span class="lock-badge locked" id="badge-flowoptimize">🔒 ĐANG KHÓA</span>
@@ -612,7 +617,7 @@
                             <img src="flowz_logo.png" onerror="this.src='app_logo.png'" class="app-card-icon" alt="FlowZ">
                             <div>
                                 <div class="app-card-name" style="color: #c084fc;">FlowZ</div>
-                                <span class="app-card-tag" style="background: rgba(168, 85, 247, 0.2); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.4);">v3.8.5 • 🎁 TẶNG KÈM KEY PRO</span>
+                                <span class="app-card-tag" style="background: rgba(168, 85, 247, 0.2); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.4);">v3.8.7 • HyperBoost &amp; Macro</span>
                             </div>
                         </div>
                         <span class="lock-badge locked" id="badge-flowz">🔒 ĐANG KHÓA</span>
@@ -838,11 +843,10 @@
             }
 
             const defaultLinks = {
-                flowoptimize: { directApk: 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=280', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=280' },
-                flows: { directApk: 'https://zslowcuong.github.io/bio/FlowS.apk?v=280', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=280' },
-                flowmax: { directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=330', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=330' },
-                flowz: { directApk: 'https://zslowcuong.github.io/bio/FlowZ.apk?v=370', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=370' },
-                flowcore: { directApk: 'https://zslowcuong.github.io/bio/FlowCore.apk?v=370', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowCore.apk?v=370' }
+                flowoptimize: { directApk: 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=314', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=314' },
+                flows: { directApk: 'https://zslowcuong.github.io/bio/FlowS.apk?v=295', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=295' },
+                flowmax: { directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=345', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=345' },
+                flowz: { directApk: 'https://zslowcuong.github.io/bio/FlowZ.apk?v=388', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=388' }
             };
             let appDl = (downloads && (downloads[appId] || (appId === 'flowmax' ? (downloads['flowmax'] || downloads['flowextra']) : null))) || defaultLinks[appId];
             if (appDl) {

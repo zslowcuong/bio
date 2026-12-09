@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>FlowZ VIP Interactive Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-top: #070b19;
+            --bg-bot: #04060e;
+            --card-bg: rgba(14, 21, 45, 0.88);
+            --accent: #00e5ff;
+            --accent-2: #a855f7;
+            --green: #00ff66;
+            --text: #f8fafc;
+            --sub: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, var(--bg-top), var(--bg-bot));
+            color: var(--text);
+            min-height: 100vh;
+            padding: 12px 12px 80px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        body::-webkit-scrollbar { width: 4px; }
+        body::-webkit-scrollbar-thumb { background: rgba(0, 229, 255, 0.3); border-radius: 99px; }
+
+        /* Top App Header */
+        .fz-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 6px 4px 12px;
+        }
+        .fz-brand { display: flex; align-items: center; gap: 9px; }
+        .fz-brand img { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--accent); }
+        .fz-brand-title { font-family: 'Chakra Petch', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: 0.5px; }
+        .fz-shizuku-pill {
+            font-size: 10px; font-weight: 800; color: var(--green);
+            background: rgba(0, 255, 102, 0.12); border: 1px solid rgba(0, 255, 102, 0.45);
+            padding: 4px 9px; border-radius: 99px;
+        }
+
+        /* Anime Hero Card (Unobstructed Artwork) */
+        .hero-card {
+            border-radius: 16px; overflow: hidden;
+            background: linear-gradient(145deg, rgba(16, 21, 56, 0.92), rgba(14, 18, 46, 0.95));
+            border: 1.5px solid var(--accent);
+            margin-bottom: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            transition: border-color 0.25s ease;
+        }
+        .hero-art {
+            width: 100%; height: 142px; object-fit: cover; object-position: center 22%; display: block;
+        }
+        .hero-info { padding: 10px 12px 11px; }
+        .hero-row1 { display: flex; justify-content: space-between; align-items: center; }
+        .hero-title { font-family: 'Chakra Petch', sans-serif; font-size: 14.5px; font-weight: 700; color: #fff; }
+        .hero-active { font-size: 9.5px; font-weight: 800; color: var(--green); }
+        .hero-sub { font-size: 10.5px; font-weight: 700; color: var(--accent); margin-top: 2px; }
+
+        /* Theme Chips */
+        .theme-strip {
+            display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 6px;
+            scrollbar-width: none;
+        }
+        .theme-strip::-webkit-scrollbar { display: none; }
+        .t-chip {
+            flex-shrink: 0; padding: 5px 10px; border-radius: 99px;
+            font-size: 10px; font-weight: 800; cursor: pointer;
+            background: rgba(15, 23, 42, 0.85); color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.28); transition: all 0.2s;
+        }
+        .t-chip.active {
+            background: rgba(0, 229, 255, 0.18); color: #fff; border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+        }
+
+        /* Cyber Card */
+        .cyber-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 229, 255, 0.32);
+            border-radius: 15px;
+            padding: 11px 12px;
+            margin-bottom: 10px;
+        }
+        .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .card-title { font-family: 'Chakra Petch', sans-serif; font-size: 12.5px; font-weight: 700; color: var(--accent); }
+        .badge {
+            font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+            background: rgba(0, 255, 102, 0.14); color: var(--green); border: 1px solid var(--green);
+        }
+        .countdown-bar {
+            background: rgba(2, 132, 199, 0.22); border: 1px solid #38bdf8;
+            border-radius: 9px; padding: 6px 8px; text-align: center;
+            font-size: 10.5px; font-weight: 800; color: #7dd3fc; margin-top: 6px;
+        }
+
+        /* Floating HUD Trigger Button */
+        .btn-hud-launch {
+            width: 100%; padding: 10px; border-radius: 11px; cursor: pointer;
+            font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 800;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(168, 85, 247, 0.28));
+            border: 1.2px solid var(--accent); color: #fff;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 14px rgba(0, 229, 255, 0.22);
+        }
+        .btn-hud-launch:active { transform: scale(0.97); }
+
+        /* Controls inside Hub */
+        .ctrl-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 7px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+        }
+        .ctrl-row:last-child { border-bottom: none; }
+        .ctrl-lbl { font-size: 11px; font-weight: 700; color: #e2e8f0; }
+        .ctrl-sub { font-size: 9.5px; color: var(--sub); margin-top: 1px; }
+
+        /* Toggle Switch */
+        .sw {
+            width: 38px; height: 21px; border-radius: 99px; background: #1e293b;
+            border: 1px solid #475569; position: relative; cursor: pointer; transition: 0.2s; flex-shrink: 0;
+        }
+        .sw::after {
+            content: ''; position: absolute; top: 2px; left: 2px; width: 15px; height: 15px;
+            border-radius: 50%; background: #94a3b8; transition: 0.2s;
+        }
+        .sw.on { background: rgba(0, 229, 255, 0.28); border-color: var(--accent); }
+        .sw.on::after { left: 19px; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+        /* Slider */
+        .sens-slider { width: 100%; accent-color: var(--accent); margin-top: 6px; cursor: pointer; }
+
+        /* Edge Game Space Handle */
+        .edge-bar {
+            position: fixed; right: 0; top: 38%; width: 7px; height: 84px;
+            background: linear-gradient(180deg, #00ff66, #00e5ff);
+            border-radius: 8px 0 0 8px; cursor: pointer; z-index: 90;
+            box-shadow: -2px 0 12px rgba(0, 229, 255, 0.8);
+            animation: edgePulse 1.8s infinite;
+        }
+        @keyframes edgePulse {
+            0%, 100% { opacity: 0.8; box-shadow: -2px 0 8px rgba(0, 229, 255, 0.5); }
+            50% { opacity: 1; box-shadow: -3px 0 16px rgba(0, 255, 102, 0.95); }
+        }
+
+        /* Simulated In-Game Floating Menu Overlay */
+        .hud-overlay {
+            display: none; position: fixed; inset: 0; z-index: 200;
+            background: rgba(3, 6, 15, 0.82); backdrop-filter: blur(8px);
+            padding: 14px 10px; align-items: center; justify-content: center;
+        }
+        .hud-overlay.open { display: flex; }
+        .hud-panel {
+            width: 100%; max-width: 340px;
+            background: linear-gradient(160deg, #0b132b 0%, #130f2e 100%);
+            border: 1.5px solid var(--accent); border-radius: 18px;
+            padding: 12px; box-shadow: 0 12px 36px rgba(0, 229, 255, 0.3);
+            position: relative;
+        }
+        .hud-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .hud-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+        .hud-tab {
+            flex: 1; padding: 6px; border-radius: 9px; font-size: 10.5px; font-weight: 800;
+            text-align: center; cursor: pointer; background: rgba(255,255,255,0.05); color: var(--sub);
+            border: 1px solid transparent;
+        }
+        .hud-tab.active {
+            background: rgba(0, 229, 255, 0.16); color: #fff; border-color: var(--accent);
+        }
+        .crosshair-stage {
+            height: 62px; border-radius: 10px; background: radial-gradient(circle, #172554 0%, #090d16 100%);
+            border: 1px solid rgba(56, 189, 248, 0.25); display: flex; align-items: center; justify-content: center;
+            position: relative; margin-bottom: 8px;
+        }
+        .xhair {
+            width: 22px; height: 22px; border: 2px solid #00ff66; border-radius: 50%;
+            position: relative; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 8px currentColor;
+        }
+        .xhair::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+        .api-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
+        .api-pill {
+            padding: 6px 4px; border-radius: 8px; text-align: center; font-size: 9.5px; font-weight: 800;
+            background: rgba(15, 23, 42, 0.9); border: 1px solid #334155; color: #cbd5e1; cursor: pointer;
+        }
+        .api-pill.active { background: rgba(0, 255, 102, 0.16); border-color: var(--green); color: var(--green); }
+
+        /* Toast */
+        .fz-toast {
+            position: fixed; bottom: 56px; left: 50%; transform: translateX(-50%);
+            background: rgba(6, 18, 36, 0.96); border: 1px solid var(--accent);
+            color: #fff; font-size: 10.5px; font-weight: 700; padding: 7px 14px;
+            border-radius: 99px; z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+            white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+        }
+        .fz-toast.show { opacity: 1; }
+
+        /* Sticky Bottom Download Bar */
+        .bottom-cta {
+            position: fixed; bottom: 0; left: 0; right: 0; padding: 8px 12px;
+            background: rgba(5, 8, 18, 0.94); backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(168, 85, 247, 0.35); z-index: 100;
+        }
+        .btn-dl-now {
+            width: 100%; padding: 10px; border: none; border-radius: 11px; cursor: pointer;
+            background: linear-gradient(135deg, #a855f7, #6366f1); color: #fff;
+            font-family: 'Montserrat', sans-serif; font-size: 11.5px; font-weight: 800;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- Right Edge Floating Trigger -->
+    <div class="edge-bar" onclick="toggleHud(true)" title="Chạm mở Menu Nổi Game Space"></div>
+
+    <!-- Header -->
+    <div class="fz-header">
+        <div class="fz-brand">
+            <img src="flowz_logo.png" alt="FlowZ" onerror="this.src='app_logo.png'">
+            <div>
+                <div class="fz-brand-title">FlowZ VIP</div>
+                <div style="font-size:9.5px;color:#38bdf8;font-weight:700;">v3.8.7 • HYPERBOOST &amp; MACRO</div>
+            </div>
+        </div>
+        <span class="fz-shizuku-pill">● SHIZUKU READY</span>
+    </div>
+
+    <!-- Anime Hero Card -->
+    <div class="hero-card" id="heroCard">
+        <img src="theme_yourname.jpg" alt="Anime Theme" class="hero-art" id="heroImg">
+        <div class="hero-info">
+            <div class="hero-row1">
+                <span class="hero-title" id="heroTitle">YOUR NAME • TIAMAT COMET</span>
+                <span class="hero-active">● ENGINE ACTIVE</span>
+            </div>
+            <div class="hero-sub" id="heroSub">360Hz Touch Engine • Zero-GC Particle</div>
+        </div>
+    </div>
+
+    <!-- Theme Switcher Strip -->
+    <div class="theme-strip">
+        <button class="t-chip active" data-t="yourname" onclick="applyTheme('yourname')">✨ Your Name</button>
+        <button class="t-chip" data-t="gojo" onclick="applyTheme('gojo')">👁️ Gojo</button>
+        <button class="t-chip" data-t="conan" onclick="applyTheme('conan')">🔍 Conan</button>
+        <button class="t-chip" data-t="onepiece" onclick="applyTheme('onepiece')">👒 Luffy G5</button>
+        <button class="t-chip" data-t="dragonball" onclick="applyTheme('dragonball')">⚡ Goku UI</button>
+        <button class="t-chip" data-t="naruto" onclick="applyTheme('naruto')">🍥 Naruto</button>
+    </div>
+
+    <!-- Floating Bar Card -->
+    <div class="cyber-card">
+        <div class="card-head">
+            <span class="card-title">THANH TRỢ LÝ GAME SPACE (HUD NỔI)</span>
+            <span class="badge" id="hudStateBadge">● ĐANG BẬT</span>
+        </div>
+        <div style="font-size:10px;color:var(--sub);margin-bottom:8px;line-height:1.4;">
+            Chạm nút bên dưới hoặc gạt thanh sáng cạnh phải màn hình để trải nghiệm Menu Nổi trong trận!
+        </div>
+        <button type="button" class="btn-hud-launch" onclick="toggleHud(true)">
+            <span>🎮</span>
+            <span>MỞ THỬ MENU NỔI HYPERBOOST TRONG TRẬN</span>
+        </button>
+    </div>
+
+    <!-- 360Hz Free Fire Touch Card -->
+    <div class="cyber-card">
+        <div class="card-head">
+            <span class="card-title">360Hz TĂNG ĐỘ NHẠY &amp; MACRO FF</span>
+            <span class="badge">360Hz ACTIVE</span>
+        </div>
+        <div class="ctrl-row">
+            <div>
+                <div class="ctrl-lbl">Dạng Thực Thi Macro Kéo Tâm</div>
+                <div class="ctrl-sub" id="macroModeTxt">Dạng 1: Đè Nút Bắn + Quét Màn Tự Động</div>
+            </div>
+            <div class="sw on" onclick="toggleSwitch(this, 'Đã bật/tắt Macro Kéo Tâm Chuẩn')"></div>
+        </div>
+        <div class="ctrl-row">
+            <div>
+                <div class="ctrl-lbl">Auto Đặt Keo Tròn 360° Siêu Tốc</div>
+                <div class="ctrl-sub">Nhả tay tự ngắt • Không kẹt nút di chuyển</div>
+            </div>
+            <div class="sw on" onclick="toggleSwitch(this, 'Đã cập nhật Auto Keo Tròn 360°')"></div>
+        </div>
+        <div style="margin-top:6px;">
+            <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:800;">
+                <span>Độ Nhạy Vuốt Tâm Đỏ (DPI Virtual):</span>
+                <span id="dpiVal" style="color:var(--accent);">+42% (Chuẩn Máy)</span>
+            </div>
+            <input type="range" min="10" max="80" value="42" class="sens-slider" oninput="document.getElementById('dpiVal').textContent='+'+this.value+'% (Chuẩn Máy)'">
+        </div>
+    </div>
+
+    <!-- Licensing Card -->
+    <div class="cyber-card" style="border-color: rgba(147, 197, 253, 0.4);">
+        <div class="card-head">
+            <span class="card-title">FLOWENGINE V2 LICENSING</span>
+            <span class="badge" style="color:#c084fc;border-color:#c084fc;background:rgba(168,85,247,0.15);">PRO SYNC</span>
+        </div>
+        <div style="font-size:10px;color:#cbd5e1;font-weight:700;">1 Mã HWID Cố Định • Đồng bộ Key FLOWALL 4 App</div>
+        <div class="countdown-bar" id="liveTimer">ĐẾM NGƯỢC: 29 Ngày : 23 Giờ : 59 Phút : 48 Giây</div>
+    </div>
+
+    <!-- Simulated In-Game Floating HUD Modal -->
+    <div class="hud-overlay" id="hudOverlay" onclick="if(event.target===this)toggleHud(false)">
+        <div class="hud-panel">
+            <div class="hud-top">
+                <div>
+                    <div style="font-family:'Chakra Petch',sans-serif;font-size:13.5px;font-weight:700;color:var(--accent);">⚡ FLOWZ HYPERBOOST HUD</div>
+                    <div style="font-size:9.5px;color:var(--green);font-weight:800;">FPS: 119.8 • 1% Low: 112 • Pin: 36.2°C</div>
+                </div>
+                <button onclick="toggleHud(false)" style="background:rgba(255,255,255,0.08);border:none;color:#fff;width:26px;height:26px;border-radius:8px;font-weight:800;cursor:pointer;">✕</button>
+            </div>
+
+            <div class="hud-tabs">
+                <div class="hud-tab active" id="hTab1" onclick="switchHudTab(1)">🎯 Tâm Ảo &amp; Macro</div>
+                <div class="hud-tab" id="hTab2" onclick="switchHudTab(2)">🚀 Hiệu Suất &amp; AI API</div>
+            </div>
+
+            <!-- Tab 1: Crosshair & Macro -->
+            <div id="hudBody1">
+                <div class="crosshair-stage">
+                    <div class="xhair" id="xhairPreview" style="color:#00ff66;border-color:#00ff66;"></div>
+                    <span style="position:absolute;bottom:4px;right:8px;font-size:9px;color:#94a3b8;">Tâm Ảo Không Cản Cảm Ứng</span>
+                </div>
+                <div style="display:flex;gap:6px;justify-content:center;margin-bottom:8px;">
+                    <button onclick="setXhair('#00ff66')" style="width:20px;height:20px;border-radius:50%;background:#00ff66;border:2px solid #fff;cursor:pointer;"></button>
+                    <button onclick="setXhair('#00e5ff')" style="width:20px;height:20px;border-radius:50%;background:#00e5ff;border:2px solid #fff;cursor:pointer;"></button>
+                    <button onclick="setXhair('#ff2d55')" style="width:20px;height:20px;border-radius:50%;background:#ff2d55;border:2px solid #fff;cursor:pointer;"></button>
+                    <button onclick="setXhair('#fbbf24')" style="width:20px;height:20px;border-radius:50%;background:#fbbf24;border:2px solid #fff;cursor:pointer;"></button>
+                </div>
+                <div class="ctrl-row">
+                    <div class="ctrl-lbl">Vùng Macro Nổi Độc Lập (Dạng 2)</div>
+                    <div class="sw on" onclick="toggleSwitch(this, 'Đã bật Vùng Thực Thi Macro')"></div>
+                </div>
+                <div class="ctrl-row">
+                    <div class="ctrl-lbl">Quét Màn Phá Khóa Ngực FF</div>
+                    <div class="sw on" onclick="toggleSwitch(this, 'Đã kích hoạt Quét Màn Sens')"></div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Performance & AI Graphics API -->
+            <div id="hudBody2" style="display:none;">
+                <div style="background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.3);border-radius:10px;padding:8px;margin-bottom:8px;">
+                    <div style="font-size:10.5px;font-weight:800;color:var(--accent);">🤖 AI QUÉT ENGINE ĐỒ HỌA (GPU TUNER)</div>
+                    <div style="font-size:9.5px;color:#cbd5e1;margin-top:2px;" id="aiApiDesc">Đề xuất: OpenGL ES 3.2 (Mát máy, chống quá nhiệt)</div>
+                    <div class="api-pills">
+                        <div class="api-pill active" onclick="pickApi(this, 'OpenGL ES 3.2 (SkiaGL): Mát máy, ổn định 120FPS')">OpenGL 3.2</div>
+                        <div class="api-pill" onclick="pickApi(this, 'Vulkan 1.3 (SkiaVK): Xung đồ họa cực đại')">Vulkan 1.3</div>
+                        <div class="api-pill" onclick="pickApi(this, 'ANGLE Driver: Tối ưu tương thích Snapdragon')">ANGLE</div>
+                    </div>
+                </div>
+                <div class="ctrl-row">
+                    <div class="ctrl-lbl">Chặn Mạng Nền (Chống Ping 999ms)</div>
+                    <div class="sw on" onclick="toggleSwitch(this, 'Đã khóa mạng ứng dụng chạy ngầm')"></div>
+                </div>
+                <div class="ctrl-row">
+                    <div class="ctrl-lbl">Hủy bg-dexopt &amp; Khóa Độ Sáng Trận</div>
+                    <div class="sw on" onclick="toggleSwitch(this, 'Đã bật Bảo Vệ Xung Nhịp Trong Trận')"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fz-toast" id="fzToast">Đã áp dụng!</div>
+
+    <div class="bottom-cta">
+        <button type="button" class="btn-dl-now" onclick="triggerParentDownload()">🌠 TẢI FLOWZ VIP v3.8.7 NGAY</button>
+    </div>
+
+    <script>
+        const THEME_MAP = {
+            yourname: { img: 'theme_yourname.jpg', title: 'YOUR NAME • TIAMAT COMET', sub: 'Twilight Stardust • 360Hz Touch Engine', accent: '#f472b6' },
+            gojo: { img: 'theme_gojo.jpg', title: 'GOJO SATORU • INFINITY VOID', sub: 'Cursed Cyan Aura • Ultra Low Latency', accent: '#00e5ff' },
+            conan: { img: 'theme_conan.jpg', title: 'DETECTIVE CONAN • SAPPHIRE', sub: 'Precision Aim Lens • Zero Recoil HUD', accent: '#60a5fa' },
+            onepiece: { img: 'theme_luffy.jpg', title: 'GEAR 5 LUFFY • SUN GOD', sub: 'Golden Drum Sparks • Max Refresh Unlock', accent: '#fbbf24' },
+            dragonball: { img: 'theme_goku_ui.jpg', title: 'GOKU ULTRA INSTINCT', sub: 'Silver Ki Reflex • 0.1ms Input Response', accent: '#a5f3fc' },
+            naruto: { img: 'theme_naruto.jpg', title: 'NARUTO BARYON CHAKRA', sub: 'Nine-Tails Boost • Thermal Guard Active', accent: '#fb923c' },
+            carbon: { img: 'theme_sasuke.jpg', title: 'SASUKE CHIDORI CARBON', sub: 'Dark OLED Cyber • Zero-GC Mode', accent: '#a855f7' }
+        };
+
+        function showToast(msg) {
+            const t = document.getElementById('fzToast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(window._fzT);
+            window._fzT = setTimeout(() => t.classList.remove('show'), 1700);
+        }
+
+        function applyTheme(key) {
+            const cfg = THEME_MAP[key] || THEME_MAP.yourname;
+            document.documentElement.style.setProperty('--accent', cfg.accent);
+            document.getElementById('heroImg').src = cfg.img;
+            document.getElementById('heroTitle').textContent = cfg.title;
+            document.getElementById('heroSub').textContent = cfg.sub;
+            document.querySelectorAll('.t-chip').forEach(c => c.classList.toggle('active', c.dataset.t === key));
+            showToast('🎨 Đã đổi giao diện: ' + cfg.title.split('•')[0].trim());
+        }
+
+        window.setTheme = function(key) { applyTheme(key); };
+        window.addEventListener('message', (e) => {
+            if (e.data && e.data.type === 'SET_THEME') applyTheme(e.data.theme);
+        });
+
+        function toggleSwitch(el, msg) {
+            el.classList.toggle('on');
+            showToast(msg);
+        }
+
+        function toggleHud(open) {
+            document.getElementById('hudOverlay').classList.toggle('open', open);
+        }
+
+        function switchHudTab(idx) {
+            document.getElementById('hTab1').classList.toggle('active', idx === 1);
+            document.getElementById('hTab2').classList.toggle('active', idx === 2);
+            document.getElementById('hudBody1').style.display = idx === 1 ? 'block' : 'none';
+            document.getElementById('hudBody2').style.display = idx === 2 ? 'block' : 'none';
+        }
+
+        function setXhair(color) {
+            const x = document.getElementById('xhairPreview');
+            x.style.color = color;
+            x.style.borderColor = color;
+            showToast('🎯 Đã đổi màu Tâm Ảo Pro');
+        }
+
+        function pickApi(el, desc) {
+            document.querySelectorAll('.api-pill').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('aiApiDesc').textContent = desc;
+            showToast('⚡ Đã áp dụng ' + el.textContent);
+        }
+
+        function triggerParentDownload() {
+            try {
+                if (window.parent && typeof window.parent.openUnlockModal === 'function') {
+                    window.parent.openUnlockModal('flowz');
+                    return;
+                }
+            } catch (_) {}
+            window.open('index.html?dl=flowz#download', '_top');
+        }
+
+        let sec = 48;
+        setInterval(() => {
+            sec = sec > 0 ? sec - 1 : 59;
+            const el = document.getElementById('liveTimer');
+            if (el) el.textContent = `ĐẾM NGƯỢC: 29 Ngày : 23 Giờ : 59 Phút : ${String(sec).padStart(2, '0')} Giây`;
+        }, 1000);
+    </script>
+</body>
+</html>
