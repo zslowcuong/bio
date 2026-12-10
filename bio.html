@@ -360,205 +360,441 @@
         .m-quick-pill.cyan { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; background: rgba(56, 189, 248, 0.14); }
         .m-quick-pill.green { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; background: rgba(16, 185, 129, 0.14); }
 
-        /* Need Filter Strip */
-        .need-filter-bar {
-            display: flex;
-            gap: 7px;
-            overflow-x: auto;
-            padding: 2px 2px 12px;
-            margin-bottom: 4px;
-            scrollbar-width: none;
-            justify-content: center;
+        /* ==================== LIQUID MORPH ANIMATIONS & ASYMMETRIC FLAGSHIP BENTO ==================== */
+        @keyframes liquidMorphA {
+            0%, 100% {
+                border-radius: 42% 58% 63% 37% / 44% 39% 61% 56%;
+                transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+            }
+            33% {
+                border-radius: 61% 39% 46% 54% / 58% 49% 51% 42%;
+                transform: translate3d(28px, -18px, 0) scale(1.06) rotate(8deg);
+            }
+            66% {
+                border-radius: 38% 62% 52% 48% / 41% 63% 37% 59%;
+                transform: translate3d(-20px, 16px, 0) scale(0.96) rotate(-6deg);
+            }
         }
-        .need-filter-bar::-webkit-scrollbar { display: none; }
-        @media (max-width: 640px) {
-            .need-filter-bar { justify-content: flex-start; }
+        @keyframes liquidMorphB {
+            0%, 100% {
+                border-radius: 56% 44% 38% 62% / 53% 62% 38% 47%;
+                transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+            }
+            50% {
+                border-radius: 41% 59% 64% 36% / 46% 35% 65% 54%;
+                transform: translate3d(-26px, -14px, 0) scale(1.08) rotate(-10deg);
+            }
         }
-        .need-chip {
-            flex-shrink: 0;
-            padding: 7px 12px;
-            border-radius: 99px;
-            border: 1px solid rgba(148, 163, 184, 0.28);
-            background: rgba(15, 23, 42, 0.85);
-            color: #cbd5e1;
-            font-family: var(--font-main);
-            font-size: 11px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.2s ease;
+        @keyframes heroBtnSheen {
+            0% { transform: translateX(-140%) skewX(-18deg); }
+            55%, 100% { transform: translateX(240%) skewX(-18deg); }
         }
-        .need-chip.active {
-            background: linear-gradient(135deg, rgba(2, 132, 199, 0.32), rgba(168, 85, 247, 0.32));
-            border-color: #38bdf8;
-            color: #fff;
-            box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+        @keyframes flowzPulseGlow {
+            0%, 100% { box-shadow: 0 14px 44px rgba(139, 92, 246, 0.28), inset 0 1px 0 rgba(233, 213, 255, 0.25); }
+            50% { box-shadow: 0 18px 58px rgba(168, 85, 247, 0.44), inset 0 1px 0 rgba(233, 213, 255, 0.4); }
         }
 
-        /* 2x2 Mobile Bento Grid -> All 4 Core Apps Visible in 1 Screen */
+        #download.morph-stage {
+            position: relative;
+            isolation: isolate;
+        }
+        .morph-aura-layer {
+            position: absolute;
+            inset: -24px -12px;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .morph-aura-blob {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            filter: blur(68px);
+            opacity: 0.24;
+            will-change: transform, border-radius;
+            transition: background 0.65s ease, opacity 0.45s ease;
+        }
+        .morph-blob-1 {
+            top: 20px;
+            left: -40px;
+            background: radial-gradient(circle, #a855f7 0%, #4f46e5 65%, transparent 100%);
+            animation: liquidMorphA 14s ease-in-out infinite;
+        }
+        .morph-blob-2 {
+            bottom: 30px;
+            right: -30px;
+            background: radial-gradient(circle, #38bdf8 0%, #ec4899 70%, transparent 100%);
+            animation: liquidMorphB 17s ease-in-out infinite;
+        }
+        #download[data-mood="combat"] .morph-blob-1 { background: radial-gradient(circle, #c084fc 0%, #7c3aed 70%, transparent 100%); opacity: 0.34; }
+        #download[data-mood="cool"] .morph-blob-1 { background: radial-gradient(circle, #ec4899 0%, #db2777 70%, transparent 100%); opacity: 0.32; }
+        #download[data-mood="fps"] .morph-blob-1 { background: radial-gradient(circle, #22c55e 0%, #0ea5e9 70%, transparent 100%); opacity: 0.32; }
+
+        /* Need Filter Sliding Elastic Morph Track */
+        .need-filter-bar-wrap {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+            padding: 4px 2px 18px;
+            scrollbar-width: none;
+        }
+        .need-filter-bar-wrap::-webkit-scrollbar { display: none; }
+        @media (max-width: 720px) {
+            .need-filter-bar-wrap { justify-content: flex-start; }
+        }
+        .need-filter-bar {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px;
+            border-radius: 99px;
+            background: rgba(10, 17, 34, 0.84);
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(10px);
+        }
+        .need-morph-pill {
+            position: absolute;
+            top: 5px;
+            left: 0;
+            height: calc(100% - 10px);
+            border-radius: 99px;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.48), rgba(56, 189, 248, 0.44));
+            border: 1px solid rgba(125, 211, 252, 0.78);
+            box-shadow: 0 0 22px rgba(139, 92, 246, 0.42);
+            pointer-events: none;
+            z-index: 1;
+            transition: transform 0.48s cubic-bezier(0.34, 1.38, 0.64, 1), width 0.48s cubic-bezier(0.34, 1.38, 0.64, 1), border-radius 0.45s ease;
+        }
+        .need-chip {
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+            padding: 10px 18px;
+            border-radius: 99px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #cbd5e1;
+            font-family: var(--font-main);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: color 0.24s ease, transform 0.22s ease;
+        }
+        .need-chip:hover { color: #ffffff; }
+        .need-chip.active {
+            color: #ffffff;
+            text-shadow: 0 1px 10px rgba(56, 189, 248, 0.45);
+        }
+
+        /* Flagship FlowZ Hero + 3 Sibling Grid */
         .bento-4apps-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            margin-bottom: 16px;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
         }
-        @media (min-width: 900px) {
+        @media (min-width: 820px) {
             .bento-4apps-grid {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 14px;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 18px;
+            }
+            .bento-app-card.b-flowz {
+                grid-column: 1 / -1;
             }
         }
         .bento-app-card {
-            background: linear-gradient(165deg, rgba(15, 23, 42, 0.95) 0%, rgba(8, 13, 26, 0.98) 100%);
-            border: 1.5px solid rgba(148, 163, 184, 0.24);
-            border-radius: 18px;
-            padding: 12px 11px;
+            --mx: 50%;
+            --my: 50%;
+            background: linear-gradient(165deg, rgba(15, 23, 42, 0.94) 0%, rgba(8, 13, 26, 0.98) 100%);
+            border: 1.5px solid rgba(148, 163, 184, 0.26);
+            border-radius: 24px;
+            padding: 20px 18px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
-            transition: transform 0.2s ease, border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.4s ease, border-color 0.28s ease, opacity 0.28s ease, box-shadow 0.32s ease;
         }
-        .bento-app-card:active { transform: scale(0.98); }
-        .bento-app-card.dimmed { opacity: 0.38; transform: scale(0.98); }
-        .bento-app-card.highlighted {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 26px rgba(56, 189, 248, 0.28);
+        .bento-app-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(360px circle at var(--mx) var(--my), rgba(168, 85, 247, 0.14), rgba(56, 189, 248, 0.06) 42%, transparent 72%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
         }
-        .bento-app-card.b-flowz { border-color: rgba(168, 85, 247, 0.55); background: linear-gradient(165deg, rgba(25, 13, 52, 0.94), rgba(9, 14, 28, 0.98)); }
-        .bento-app-card.b-flowopt { border-color: rgba(236, 72, 153, 0.5); background: linear-gradient(165deg, rgba(40, 13, 34, 0.92), rgba(9, 14, 28, 0.98)); }
-        .bento-app-card.b-flows { border-color: rgba(0, 255, 102, 0.45); background: linear-gradient(165deg, rgba(10, 34, 24, 0.92), rgba(9, 14, 28, 0.98)); }
-        .bento-app-card.b-flowmax { border-color: rgba(56, 189, 248, 0.5); background: linear-gradient(165deg, rgba(12, 28, 54, 0.94), rgba(9, 14, 28, 0.98)); }
+        .bento-app-card:hover::before { opacity: 1; }
+        .bento-app-card:hover {
+            transform: translateY(-4px);
+            border-radius: 28px 20px 28px 20px;
+        }
+        .bento-app-card:active { transform: scale(0.985); }
+        .bento-app-card.dimmed { opacity: 0.36; transform: scale(0.96); filter: saturate(0.65); }
+        .bento-app-card.morph-collapsed { opacity: 0.28; transform: scale(0.94); filter: blur(0.4px) saturate(0.5); }
+        .bento-app-card.highlighted,
+        .bento-app-card.morph-focus {
+            transform: translateY(-3px) scale(1.012);
+            box-shadow: 0 14px 36px rgba(56, 189, 248, 0.28);
+        }
+        .bento-app-card.b-flowz {
+            border: 1.8px solid rgba(192, 132, 252, 0.72);
+            border-radius: 28px;
+            padding: 24px 24px;
+            background: linear-gradient(135deg, rgba(36, 16, 74, 0.96) 0%, rgba(16, 19, 44, 0.97) 55%, rgba(12, 22, 46, 0.98) 100%);
+            animation: flowzPulseGlow 4.5s ease-in-out infinite;
+        }
+        .bento-app-card.b-flowz:hover {
+            border-radius: 32px 24px 32px 24px;
+        }
+        .bento-app-card.b-flowopt { border-color: rgba(236, 72, 153, 0.5); background: linear-gradient(165deg, rgba(42, 13, 36, 0.94), rgba(9, 14, 28, 0.98)); }
+        .bento-app-card.b-flows { border-color: rgba(0, 255, 102, 0.45); background: linear-gradient(165deg, rgba(10, 36, 25, 0.94), rgba(9, 14, 28, 0.98)); }
+        .bento-app-card.b-flowmax { border-color: rgba(56, 189, 248, 0.5); background: linear-gradient(165deg, rgba(12, 30, 58, 0.94), rgba(9, 14, 28, 0.98)); }
+
+        /* FlowZ Hero Internal Grid */
+        .flowz-hero-inner {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        @media (min-width: 820px) {
+            .flowz-hero-inner {
+                grid-template-columns: 1.35fr 0.95fr;
+                gap: 26px;
+            }
+        }
+        .flowz-hero-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+        .flowz-hero-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid #c084fc;
+            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.45);
+        }
+        .flowz-hero-title {
+            font-size: 25px;
+            font-weight: 900;
+            line-height: 1.15;
+            background: linear-gradient(135deg, #ffffff 0%, #e9d5ff 55%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .flowz-hero-sub {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #d8b4fe;
+            margin-top: 4px;
+        }
+        .flowz-feat-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .flowz-feat-chip {
+            font-size: 12px;
+            font-weight: 800;
+            color: #f3e8ff;
+            background: rgba(168, 85, 247, 0.16);
+            border: 1px solid rgba(192, 132, 252, 0.36);
+            padding: 6px 11px;
+            border-radius: 10px;
+        }
+
+        /* Giant FlowZ Hero Download CTA with Liquid Morph + Sheen */
+        .btn-flowz-hero-dl {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 60px;
+            padding: 16px 22px;
+            border: 1.5px solid rgba(233, 213, 255, 0.55);
+            border-radius: 18px;
+            background: linear-gradient(135deg, #c084fc 0%, #8b5cf6 48%, #4f46e5 100%);
+            color: #ffffff;
+            font-family: var(--font-main);
+            font-size: 16.5px;
+            font-weight: 900;
+            letter-spacing: 0.25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 12px 32px rgba(139, 92, 246, 0.52);
+            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.38s ease, box-shadow 0.32s ease, filter 0.2s ease;
+        }
+        .btn-flowz-hero-dl::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+            animation: heroBtnSheen 3.4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .btn-flowz-hero-dl:hover {
+            transform: translateY(-2px) scale(1.018);
+            border-radius: 26px 14px 26px 14px;
+            box-shadow: 0 16px 40px rgba(168, 85, 247, 0.68);
+            filter: brightness(1.08);
+        }
+        .btn-flowz-hero-dl:active { transform: scale(0.98); }
 
         .bento-top {
             display: flex;
             align-items: center;
-            gap: 9px;
-            margin-bottom: 7px;
+            gap: 12px;
+            margin-bottom: 10px;
         }
         .bento-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 11px;
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
             object-fit: cover;
             flex-shrink: 0;
-            border: 1.5px solid rgba(255,255,255,0.2);
+            border: 1.5px solid rgba(255,255,255,0.24);
         }
         .bento-name {
-            font-size: 14px;
+            font-size: 18px;
             font-weight: 900;
             color: #fff;
             line-height: 1.15;
         }
         .bento-ver {
             display: inline-block;
-            font-size: 9.5px;
+            font-size: 11px;
             font-weight: 800;
-            padding: 2px 6px;
+            padding: 3px 9px;
             border-radius: 99px;
-            margin-top: 3px;
+            margin-top: 4px;
         }
         .bento-role {
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 800;
-            padding: 4px 7px;
-            border-radius: 8px;
-            margin-bottom: 7px;
-            line-height: 1.3;
+            padding: 6px 10px;
+            border-radius: 10px;
+            margin-bottom: 11px;
+            line-height: 1.35;
         }
         .bento-points {
-            font-size: 10.5px;
+            font-size: 13px;
             color: #cbd5e1;
-            line-height: 1.42;
-            margin-bottom: 10px;
+            line-height: 1.55;
+            margin-bottom: 14px;
         }
         .bento-points b { color: #fff; }
         .bento-actions {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
         }
-        .btn-bento-dl {
+        /* Sleek Subordinate Download Buttons for Sibling Apps */
+        .btn-bento-dl-sub {
             width: 100%;
-            border: none;
-            border-radius: 10px;
-            padding: 8.5px 6px;
+            border-radius: 12px;
+            padding: 10px 12px;
             font-family: var(--font-main);
-            font-size: 11px;
+            font-size: 12.5px;
             font-weight: 800;
-            color: #fff;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            transition: transform 0.15s ease, filter 0.2s;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.2px solid rgba(148, 163, 184, 0.35);
+            color: #e2e8f0;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.3s ease, background 0.2s, border-color 0.2s, color 0.2s;
         }
-        .btn-bento-dl:hover { filter: brightness(1.1); }
+        .btn-bento-dl-sub.sub-pink { background: rgba(236, 72, 153, 0.14); border-color: rgba(236, 72, 153, 0.52); color: #fbcfe8; }
+        .btn-bento-dl-sub.sub-pink:hover { background: rgba(236, 72, 153, 0.28); border-color: #f472b6; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
+        .btn-bento-dl-sub.sub-green { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.52); color: #bbf7d0; }
+        .btn-bento-dl-sub.sub-green:hover { background: rgba(34, 197, 94, 0.28); border-color: #4ade80; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
+        .btn-bento-dl-sub.sub-sky { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.52); color: #bae6fd; }
+        .btn-bento-dl-sub.sub-sky:hover { background: rgba(56, 189, 248, 0.28); border-color: #7dd3fc; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
+
         .bento-sub-btns {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 5px;
+            gap: 8px;
         }
         .btn-bento-mini {
             background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 8px;
-            padding: 6px 4px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            padding: 9px 10px;
             font-family: var(--font-main);
-            font-size: 9.8px;
+            font-size: 12px;
             font-weight: 700;
-            color: #cbd5e1;
+            color: #e2e8f0;
             cursor: pointer;
             text-align: center;
-            transition: all 0.15s;
+            transition: all 0.2s ease;
         }
-        .btn-bento-mini:hover { background: rgba(56, 189, 248, 0.16); color: #fff; border-color: #38bdf8; }
+        .btn-bento-mini:hover { background: rgba(56, 189, 248, 0.18); color: #fff; border-color: #38bdf8; border-radius: 14px 8px 14px 8px; }
 
-        /* Compact Companion Tools Strip */
+        /* Larger Companion Tools Strip */
         .companion-box {
-            background: rgba(10, 17, 32, 0.78);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            border-radius: 16px;
-            padding: 12px;
+            background: rgba(10, 17, 32, 0.82);
+            border: 1px solid rgba(56, 189, 248, 0.24);
+            border-radius: 20px;
+            padding: 18px;
         }
         .companion-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
+            gap: 10px;
         }
         @media (min-width: 780px) {
-            .companion-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .companion-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
         .comp-row-card {
             display: flex;
             align-items: center;
-            gap: 8px;
-            background: rgba(15, 23, 42, 0.9);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            border-radius: 12px;
-            padding: 8px 9px;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 14px;
+            padding: 11px 12px;
             cursor: pointer;
-            transition: border-color 0.2s, transform 0.15s;
+            transition: border-color 0.2s, transform 0.22s ease, border-radius 0.25s ease;
         }
-        .comp-row-card:hover { border-color: #38bdf8; transform: translateY(-1px); }
-        .comp-row-card img { width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0; object-fit: cover; }
+        .comp-row-card:hover { border-color: #38bdf8; transform: translateY(-2px); border-radius: 18px 12px 18px 12px; }
+        .comp-row-card img { width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0; object-fit: cover; }
         .comp-meta { min-width: 0; flex: 1; }
-        .comp-title { font-size: 11.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .comp-sub { font-size: 9.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .comp-title { font-size: 13.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .comp-sub { font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .comp-dl-tag {
-            font-size: 9.5px; font-weight: 800; padding: 4px 7px; border-radius: 7px;
+            font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 8px;
             background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35);
             flex-shrink: 0;
         }
 
-        /* 4-App Live Preview Tabs */
+        /* 4-App Live Preview Tabs & Morph Frame */
         .preview-4tabs-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 7px;
+            gap: 8px;
             width: 100%;
-            max-width: 620px;
-            margin: 0 auto 10px;
+            max-width: 680px;
+            margin: 0 auto 12px;
         }
         @media (min-width: 640px) {
             .preview-4tabs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -567,27 +803,35 @@
             border-color: #c084fc;
             color: #e9d5ff;
             background: rgba(168, 85, 247, 0.18);
-            box-shadow: 0 0 14px rgba(168, 85, 247, 0.35);
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.38);
         }
         .preview-tab-btn.active.flowmax {
             border-color: #38bdf8;
             color: #7dd3fc;
             background: rgba(56, 189, 248, 0.18);
-            box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.38);
         }
         .preview-recommend-bar {
             width: 100%;
-            max-width: 560px;
-            margin: 0 auto 12px;
-            background: rgba(15, 23, 42, 0.88);
-            border: 1px solid rgba(56, 189, 248, 0.28);
-            border-radius: 13px;
-            padding: 9px 12px;
+            max-width: 640px;
+            margin: 0 auto 14px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            border-radius: 15px;
+            padding: 12px 15px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 10px;
+        }
+        .phone-frame-container {
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, border-radius 0.38s ease, box-shadow 0.38s ease;
+        }
+        .phone-frame-container.morph-switching {
+            transform: scale(0.965) translateY(8px);
+            filter: blur(4px) saturate(1.18);
+            border-radius: 44px;
         }
         @media (max-width: 640px) {
             .phone-frame-container {
@@ -596,6 +840,10 @@
                 border-radius: 28px !important;
                 padding: 7px !important;
             }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .morph-aura-blob, .btn-flowz-hero-dl::after, .bento-app-card.b-flowz { animation: none !important; }
+            .need-morph-pill, .bento-app-card, .btn-flowz-hero-dl, .phone-frame-container { transition: none !important; }
         }
 
 
@@ -606,7 +854,7 @@
 
             width: 100%;
 
-            max-width: 1040px;
+            max-width: 1140px;
 
             margin: 0 auto;
 
@@ -4283,50 +4531,62 @@
 
         <!-- ==================== 2. MOBILE-FIRST 2x2 BENTO ECOSYSTEM (4 CORE APPS IN 1 SCREEN) ==================== -->
 
-        <section class="section-wrap" id="download">
+        <section class="section-wrap morph-stage" id="download" data-mood="all">
+            <div class="morph-aura-layer" aria-hidden="true">
+                <div class="morph-aura-blob morph-blob-1"></div>
+                <div class="morph-aura-blob morph-blob-2"></div>
+            </div>
 
-            <div class="section-title-wrap" style="margin-bottom: 14px;">
+            <div class="section-title-wrap" style="margin-bottom: 18px;">
                 <span class="section-badge">HỆ SINH THÁI 4 APP CHÍNH CHỦ</span>
-                <h2 class="section-title">Bộ Tứ Ứng Dụng FlowEngine (100% No Root)</h2>
-                <p class="section-desc">Chạm bộ lọc nhu cầu bên dưới hoặc bấm <b>📱 Preview</b> để dùng thử giao diện thật của cả 4 app ngay trên web trước khi tải!</p>
+                <h2 class="section-title" style="font-size: clamp(24px, 3.6vw, 34px);">Bộ Tứ Ứng Dụng FlowEngine (100% No Root)</h2>
+                <p class="section-desc" style="font-size: 14.5px; max-width: 660px; margin: 6px auto 0;">Chạm bộ lọc nhu cầu bên dưới để xem hiệu ứng phân loại hoặc bấm <b>📱 Preview</b> dùng thử giao diện thật trước khi tải!</p>
             </div>
 
-            <!-- 3-Second Quick Need Filter -->
-            <div class="need-filter-bar" role="tablist" aria-label="Chọn nhanh ứng dụng theo nhu cầu">
-                <button type="button" class="need-chip active" onclick="filterCoreApps('all', this)">✨ Tất Cả 4 App</button>
-                <button type="button" class="need-chip" onclick="filterCoreApps('combat', this)">🎯 Chiến FF • HUD Nổi &amp; Macro</button>
-                <button type="button" class="need-chip" onclick="filterCoreApps('cool', this)">❄️ Máy Nóng • Nhiều Rác Ngầm</button>
-                <button type="button" class="need-chip" onclick="filterCoreApps('fps', this)">⚡ Tụt FPS • Cứu Máy Yếu 3–4GB</button>
+            <!-- Sliding Elastic Morph Filter Bar -->
+            <div class="need-filter-bar-wrap">
+                <div class="need-filter-bar" role="tablist" aria-label="Chọn nhanh ứng dụng theo nhu cầu">
+                    <span class="need-morph-pill" id="needMorphIndicator" aria-hidden="true"></span>
+                    <button type="button" class="need-chip active" onclick="filterCoreApps('all', this)">✨ Tất Cả 4 App</button>
+                    <button type="button" class="need-chip" onclick="filterCoreApps('combat', this)">🎯 Chiến FF • HUD &amp; Kéo Tâm</button>
+                    <button type="button" class="need-chip" onclick="filterCoreApps('cool', this)">❄️ Máy Nóng • Hạ Nhiệt 24/7</button>
+                    <button type="button" class="need-chip" onclick="filterCoreApps('fps', this)">⚡ Tụt FPS • Cứu Máy Yếu</button>
+                </div>
             </div>
 
-            <!-- 2x2 Compact Bento Grid on Mobile (4 columns on Desktop) -->
+            <!-- Asymmetric Flagship FlowZ Hero + 3 Sibling Cards -->
             <div class="bento-4apps-grid">
 
-                <!-- 1. FlowZ -->
+                <!-- 1. FLAGSHIP: FlowZ -->
                 <div class="bento-app-card b-flowz" data-need="combat">
-                    <div>
-                        <div class="bento-top">
-                            <img src="flowz_logo.png" alt="FlowZ" class="bento-icon" style="border-color:#c084fc;" loading="lazy">
-                            <div>
-                                <div class="bento-name" style="color:#e9d5ff;">FlowZ</div>
-                                <span class="bento-ver" style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;">HOT v3.8.7</span>
+                    <div class="flowz-hero-inner">
+                        <div class="flowz-hero-left">
+                            <div class="flowz-hero-top">
+                                <img src="flowz_logo.png" alt="FlowZ" class="flowz-hero-icon" loading="lazy">
+                                <div>
+                                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                                        <span class="flowz-hero-title">FlowZ VIP</span>
+                                        <span class="bento-ver" style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;margin-top:0;">🔥 FLAGSHIP v3.8.7</span>
+                                    </div>
+                                    <div class="flowz-hero-sub">🎯 Trợ Lý Chiến Game Free Fire &amp; Liên Quân • No Root</div>
+                                </div>
+                            </div>
+                            <div class="flowz-feat-pills">
+                                <span class="flowz-feat-chip">🎯 SEN-BRAKE Chống Bay Đầu</span>
+                                <span class="flowz-feat-chip">✨ One-Euro Không Rung Tâm</span>
+                                <span class="flowz-feat-chip">📐 Chỉnh Độc Lập X/Y 0.05x</span>
+                                <span class="flowz-feat-chip">🌀 HUD Nổi • Keo 360° • Kéo Chữ J</span>
                             </div>
                         </div>
-                        <div class="bento-role" style="background:rgba(168,85,247,0.18);color:#e9d5ff;border:1px solid rgba(168,85,247,0.38);">
-                            🎯 Trợ Lý Chiến Game &amp; Macro
-                        </div>
-                        <div class="bento-points">
-                            • <b>HUD Nổi Game Space</b>, Tâm Ảo &amp; FPS.<br>
-                            • <b>Macro Kéo Tâm</b>, Keo 360° &amp; AI API.
-                        </div>
-                    </div>
-                    <div class="bento-actions">
-                        <button type="button" onclick="openUnlockModal('flowz')" class="btn-bento-dl" style="background:linear-gradient(135deg,#a855f7,#7c3aed);box-shadow:0 4px 12px rgba(168,85,247,0.35);">
-                            <span>⬇️ Tải FlowZ</span>
-                        </button>
-                        <div class="bento-sub-btns">
-                            <button type="button" class="btn-bento-mini" onclick="jumpToAppPreview('flowz')">📱 Preview</button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('flowz')">📖 Chi tiết</button>
+                        <div class="flowz-hero-right bento-actions">
+                            <button type="button" onclick="openUnlockModal('flowz')" class="btn-flowz-hero-dl">
+                                <span>⬇️</span>
+                                <span>TẢI FLOWZ VIP v3.8.7 (MIỄN PHÍ)</span>
+                            </button>
+                            <div class="bento-sub-btns">
+                                <button type="button" class="btn-bento-mini" onclick="jumpToAppPreview('flowz')">📱 Dùng Thử Live Preview</button>
+                                <button type="button" class="btn-bento-mini" onclick="openAppModal('flowz')">📖 Chi Tiết Tính Năng</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -4350,7 +4610,7 @@
                         </div>
                     </div>
                     <div class="bento-actions">
-                        <button type="button" onclick="openUnlockModal('flowoptimize')" class="btn-bento-dl" style="background:linear-gradient(135deg,#ec4899,#db2777);box-shadow:0 4px 12px rgba(236,72,153,0.35);">
+                        <button type="button" onclick="openUnlockModal('flowoptimize')" class="btn-bento-dl-sub sub-pink">
                             <span>⬇️ Tải FlowOp</span>
                         </button>
                         <div class="bento-sub-btns">
@@ -4379,7 +4639,7 @@
                         </div>
                     </div>
                     <div class="bento-actions">
-                        <button type="button" onclick="openUnlockModal('flows')" class="btn-bento-dl" style="background:linear-gradient(135deg,#16a34a,#22c55e);box-shadow:0 4px 12px rgba(34,197,94,0.35);">
+                        <button type="button" onclick="openUnlockModal('flows')" class="btn-bento-dl-sub sub-green">
                             <span>⬇️ Tải FlowS</span>
                         </button>
                         <div class="bento-sub-btns">
@@ -4408,7 +4668,7 @@
                         </div>
                     </div>
                     <div class="bento-actions">
-                        <button type="button" onclick="openUnlockModal('flowmax')" class="btn-bento-dl" style="background:linear-gradient(135deg,#0284c7,#38bdf8);box-shadow:0 4px 12px rgba(56,189,248,0.35);">
+                        <button type="button" onclick="openUnlockModal('flowmax')" class="btn-bento-dl-sub sub-sky">
                             <span>⬇️ Tải FlowMax</span>
                         </button>
                         <div class="bento-sub-btns">
@@ -4420,11 +4680,11 @@
 
             </div>
 
-            <!-- Compact Companion Tools Strip (Shizuku + Free Mod Apps) -->
+            <!-- Larger Companion Tools Strip -->
             <div class="companion-box">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;flex-wrap:wrap;gap:6px;">
-                    <span style="font-size:12.5px;font-weight:900;color:#38bdf8;">🛠️ Nền Tảng Shizuku &amp; App Bổ Trợ Miễn Phí</span>
-                    <span style="font-size:10.5px;color:#94a3b8;">Chạm vào từng mục để tải nhanh</span>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px;">
+                    <span style="font-size:14.5px;font-weight:900;color:#38bdf8;">🛠️ Nền Tảng Shizuku &amp; App Bổ Trợ Miễn Phí</span>
+                    <span style="font-size:11.5px;color:#94a3b8;">Chạm vào từng mục để tải nhanh</span>
                 </div>
                 <div class="companion-grid">
                     <div class="comp-row-card" onclick="openUnlockModal('shizukunext')">
@@ -7839,17 +8099,76 @@ settings put secure multi_press_timeout 200</code></pre>
 
         isPreviewOpen = true;
 
+        function moveNeedMorphPill(btn) {
+            const pill = document.getElementById('needMorphIndicator');
+            if (!pill || !btn) return;
+            pill.style.width = `${btn.offsetWidth}px`;
+            pill.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
+        }
+
+        function initShowcaseMorphEffects() {
+            const activeChip = document.querySelector('.need-chip.active');
+            if (activeChip) moveNeedMorphPill(activeChip);
+            document.querySelectorAll('.bento-app-card').forEach(card => {
+                card.addEventListener('pointermove', e => {
+                    const r = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+                });
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initShowcaseMorphEffects);
+        } else {
+            setTimeout(initShowcaseMorphEffects, 0);
+        }
+        window.addEventListener('resize', () => {
+            const activeChip = document.querySelector('.need-chip.active');
+            if (activeChip) moveNeedMorphPill(activeChip);
+        });
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                const activeChip = document.querySelector('.need-chip.active');
+                if (activeChip) moveNeedMorphPill(activeChip);
+            });
+        }
+
         function filterCoreApps(need, btn) {
             document.querySelectorAll('.need-chip').forEach(c => c.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-            document.querySelectorAll('.bento-app-card').forEach(card => {
-                if (need === 'all' || card.dataset.need === need) {
-                    card.classList.remove('dimmed');
-                    card.classList.toggle('highlighted', need !== 'all');
-                } else {
-                    card.classList.add('dimmed');
-                    card.classList.remove('highlighted');
-                }
+            if (btn) {
+                btn.classList.add('active');
+                moveNeedMorphPill(btn);
+            }
+            const dlSec = document.getElementById('download');
+            if (dlSec) dlSec.dataset.mood = need;
+
+            const cards = Array.from(document.querySelectorAll('.bento-app-card'));
+            const firstRects = cards.map(c => c.getBoundingClientRect());
+
+            cards.forEach(card => {
+                const isMatch = (need === 'all' || card.dataset.need === need);
+                card.classList.toggle('dimmed', !isMatch);
+                card.classList.toggle('morph-collapsed', !isMatch);
+                card.classList.toggle('highlighted', need !== 'all' && isMatch);
+                card.classList.toggle('morph-focus', need !== 'all' && isMatch);
+            });
+
+            // FLIP Layout Morph across filter state transitions
+            requestAnimationFrame(() => {
+                cards.forEach((card, i) => {
+                    const last = card.getBoundingClientRect();
+                    const dx = firstRects[i].left - last.left;
+                    const dy = firstRects[i].top - last.top;
+                    if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+                        card.style.transition = 'none';
+                        card.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+                        requestAnimationFrame(() => {
+                            card.style.transition = '';
+                            card.style.transform = '';
+                        });
+                    }
+                });
             });
         }
 
@@ -7886,7 +8205,7 @@ settings put secure multi_press_timeout 200</code></pre>
                 dlLabel: '⬇️ Tải FlowZ',
                 dlBg: 'linear-gradient(135deg,#a855f7,#6366f1)',
                 showThemes: true,
-                hint: '🎯 <b>FlowZ VIP:</b> Hợp game thủ Free Fire / Liên Quân cần <b>Menu Nổi Game Space, Tâm Ảo, Macro Kéo Tâm &amp; Chặn Ping 999ms</b> ngay trong trận.'
+                hint: '🎯 <b>FlowZ VIP:</b> Hợp game thủ Free Fire / Liên Quân — có <b>SEN-BRAKE Chống Bay Đầu, One-Euro Không Rung Tâm, Chỉnh X/Y 0.05x, HUD Nổi &amp; Keo 360°</b>.'
             },
             flowopt: {
                 tabId: 'tabBtnFlowOpt',
@@ -7924,12 +8243,21 @@ settings put secure multi_press_timeout 200</code></pre>
             const meta = PREVIEW_APP_META[appKey] || PREVIEW_APP_META.flowz;
             currentTargetPreviewApp = appKey;
             const iframe = document.getElementById('previewIframe');
+            const frameBox = document.querySelector('.phone-frame-container');
             const themeBar = document.getElementById('previewThemeBar');
             ['tabBtnFlowZ', 'tabBtnFlowOpt', 'tabBtnFlowS', 'tabBtnFlowMax'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.toggle('active', id === meta.tabId);
             });
-            if (iframe && !iframe.src.endsWith(meta.src)) {
+            if (frameBox) {
+                frameBox.classList.add('morph-switching');
+                setTimeout(() => {
+                    if (iframe && !iframe.src.endsWith(meta.src)) {
+                        iframe.src = meta.src;
+                    }
+                    setTimeout(() => frameBox.classList.remove('morph-switching'), 150);
+                }, 130);
+            } else if (iframe && !iframe.src.endsWith(meta.src)) {
                 iframe.src = meta.src;
             }
             if (themeBar) themeBar.style.display = meta.showThemes ? 'flex' : 'none';
