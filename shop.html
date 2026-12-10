@@ -1091,8 +1091,9 @@
             box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
         }
 
-        /* ==================== COMPACT 2x2 MOBILE PRICING SWITCHER ==================== */
+        /* ==================== COMPACT 2x2 MOBILE PRICING SWITCHER + ELASTIC MORPH PILL ==================== */
         .pricing-mode-switch {
+            position: relative;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 6px;
@@ -1102,7 +1103,25 @@
             padding: 5px;
             margin-bottom: 12px;
         }
+        .pricing-mode-morph-pill {
+            position: absolute;
+            top: 5px;
+            left: 0;
+            height: calc(100% - 10px);
+            border-radius: 10px;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.42);
+            transition: transform 0.46s cubic-bezier(0.34, 1.35, 0.64, 1), width 0.46s cubic-bezier(0.34, 1.35, 0.64, 1), background 0.35s ease, box-shadow 0.35s ease;
+        }
+        .pricing-mode-morph-pill.is-single {
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            box-shadow: 0 4px 16px rgba(56, 189, 248, 0.4);
+        }
         .pmode-btn {
+            position: relative;
+            z-index: 2;
             border: none;
             border-radius: 10px;
             padding: 10px 8px;
@@ -1110,20 +1129,22 @@
             font-size: 12px;
             font-weight: 800;
             color: #94a3b8;
-            background: transparent;
+            background: transparent !important;
+            box-shadow: none !important;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: color 0.22s ease;
             line-height: 1.25;
         }
-        .pmode-btn.active.combo-tab {
-            background: linear-gradient(135deg, #f59e0b, #d97706);
-            color: #fff;
-            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.38);
+        .pmode-btn.active { color: #ffffff; }
+        @keyframes panelMorphIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
-        .pmode-btn.active.single-tab {
-            background: linear-gradient(135deg, #0284c7, #38bdf8);
-            color: #fff;
-            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+        .pricing-panel-morph {
+            animation: panelMorphIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .pricing-mode-morph-pill, .pricing-panel-morph { transition: none !important; animation: none !important; }
         }
         .shared-perks-bar {
             display: flex;
@@ -1344,8 +1365,9 @@
                 <span style="font-size:11px;font-weight:800;color:#34d399;">⚡ Quét QR Tự Cấp Key 5 Giây</span>
             </div>
 
-            <!-- Thanh Gạt Đôi: Combo Full 4 App <-> Mua Lẻ 1 App -->
+            <!-- Thanh Gạt Đôi: Combo Full 4 App <-> Mua Lẻ 1 App (Elastic Morph Pill) -->
             <div class="pricing-mode-switch" role="tablist">
+                <span id="pricingModeMorphPill" class="pricing-mode-morph-pill" aria-hidden="true"></span>
                 <button type="button" class="pmode-btn combo-tab active" id="tabModeCombo" onclick="switchPricingMode('combo')">
                     👑 Combo Trọn Bộ 4 App<br><span style="font-size:10px;font-weight:700;opacity:0.92;">1 Key FLOWALL • Rẻ hơn 65%</span>
                 </button>
@@ -1649,6 +1671,44 @@
             let selectedSingleApp = SINGLE_IDS.includes(rawAppParam) ? rawAppParam : 'flowz';
             let selectedAppId = rawAppParam === 'all' ? 'all' : selectedSingleApp;
 
+            function movePricingMorphPill(isSingle) {
+                const pill = document.getElementById('pricingModeMorphPill');
+                const btn = document.getElementById(isSingle ? 'tabModeSingle' : 'tabModeCombo');
+                if (!pill || !btn) return;
+                pill.classList.toggle('is-single', isSingle);
+                pill.style.width = `${btn.offsetWidth}px`;
+                pill.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
+            }
+
+            function animateRollingPrices(panelEl) {
+                if (!panelEl) return;
+                if ((navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+                        || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+                    return;
+                }
+                const els = panelEl.querySelectorAll('.cplan-price, #price90D');
+                els.forEach(el => {
+                    const targetText = (el.dataset.origPrice || el.textContent || '').trim();
+                    el.dataset.origPrice = targetText;
+                    const m = targetText.match(/^(\d[\d.]*)\s*(đ|K|VNĐ)?/i);
+                    if (!m) return;
+                    const targetNum = parseInt(m[1].replace(/\./g, ''), 10);
+                    if (!targetNum || isNaN(targetNum)) return;
+                    const suffix = m[2] || 'đ';
+                    const startNum = Math.round(targetNum * 0.52);
+                    const t0 = performance.now();
+                    const dur = 320;
+                    function step(now) {
+                        const p = Math.min(1, (now - t0) / dur);
+                        const ease = 1 - Math.pow(1 - p, 3);
+                        const cur = Math.round(startNum + (targetNum - startNum) * ease);
+                        el.textContent = p >= 1 ? targetText : (cur.toLocaleString('vi-VN').replace(/,/g, '.') + suffix);
+                        if (p < 1) requestAnimationFrame(step);
+                    }
+                    requestAnimationFrame(step);
+                });
+            }
+
             function switchPricingMode(mode) {
                 const isSingle = mode === 'single';
                 const tabCombo = document.getElementById('tabModeCombo');
@@ -1657,8 +1717,31 @@
                 const panelSingle = document.getElementById('panelSingleApp');
                 if (tabCombo) tabCombo.classList.toggle('active', !isSingle);
                 if (tabSingle) tabSingle.classList.toggle('active', isSingle);
-                if (panelCombo) panelCombo.style.display = isSingle ? 'none' : 'block';
-                if (panelSingle) panelSingle.style.display = isSingle ? 'block' : 'none';
+                if (panelCombo) {
+                    panelCombo.style.display = isSingle ? 'none' : 'block';
+                    panelCombo.classList.toggle('pricing-panel-morph', !isSingle);
+                }
+                if (panelSingle) {
+                    panelSingle.style.display = isSingle ? 'block' : 'none';
+                    panelSingle.classList.toggle('pricing-panel-morph', isSingle);
+                }
+                movePricingMorphPill(isSingle);
+                animateRollingPrices(isSingle ? panelSingle : panelCombo);
+            }
+
+            window.addEventListener('resize', () => {
+                const isSingle = document.getElementById('tabModeSingle')?.classList.contains('active');
+                movePricingMorphPill(!!isSingle);
+            });
+            setTimeout(() => {
+                const isSingle = document.getElementById('tabModeSingle')?.classList.contains('active');
+                movePricingMorphPill(!!isSingle);
+            }, 0);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    const isSingle = document.getElementById('tabModeSingle')?.classList.contains('active');
+                    movePricingMorphPill(!!isSingle);
+                });
             }
 
             const hwidParam = (params.get('hwid') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');

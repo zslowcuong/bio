@@ -846,6 +846,192 @@
             .need-morph-pill, .bento-app-card, .btn-flowz-hero-dl, .phone-frame-container { transition: none !important; }
         }
 
+        /* ==================== MORPH SUITE V2: DYNAMIC ISLAND, BORDER SWEEP, CARD-TO-MODAL, 60FPS GUARD ==================== */
+        @property --fz-angle {
+            syntax: "<angle>";
+            initial-value: 0deg;
+            inherits: false;
+        }
+        @keyframes fzBorderSweep {
+            from { --fz-angle: 0deg; }
+            to { --fz-angle: 360deg; }
+        }
+        @keyframes diDotPulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.35); opacity: 1; }
+        }
+
+        .bento-app-card.b-flowz::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.8px;
+            background: conic-gradient(from var(--fz-angle), transparent 0deg, rgba(192,132,252,0.92) 55deg, rgba(56,189,248,0.92) 115deg, transparent 175deg, transparent 360deg);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            animation: fzBorderSweep 6s linear infinite;
+            opacity: 0.85;
+        }
+
+        /* Floating Dynamic Island Morph Bar */
+        #flowDynamicIsland {
+            position: fixed;
+            left: 50%;
+            top: 66px;
+            transform: translate3d(-50%, 0, 0);
+            z-index: 995;
+            background: rgba(6, 10, 20, 0.92);
+            border: 1.2px solid rgba(168, 85, 247, 0.48);
+            border-radius: 99px;
+            padding: 6px 10px;
+            box-shadow: 0 10px 34px rgba(0, 0, 0, 0.62), 0 0 22px rgba(139, 92, 246, 0.28);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: calc(100vw - 20px);
+            transition: transform 0.42s cubic-bezier(0.34, 1.32, 0.64, 1), border-color 0.35s ease, box-shadow 0.35s ease, border-radius 0.35s ease;
+        }
+        #flowDynamicIsland[data-state="download"] {
+            border-color: rgba(192, 132, 252, 0.72);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.68), 0 0 26px rgba(168, 85, 247, 0.38);
+        }
+        #flowDynamicIsland[data-state="shop"] {
+            border-color: rgba(245, 158, 11, 0.68);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.68), 0 0 26px rgba(245, 158, 11, 0.28);
+        }
+        .di-panel {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            animation: diPanelIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes diPanelIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        #flowDynamicIsland[data-state="idle"] .di-idle { display: flex; }
+        #flowDynamicIsland[data-state="download"] .di-download { display: flex; }
+        #flowDynamicIsland[data-state="shop"] .di-shop { display: flex; }
+        .di-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+            animation: diDotPulse 2.2s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        .di-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #e2e8f0;
+            padding: 0 4px;
+        }
+        .di-btn {
+            border: none;
+            border-radius: 99px;
+            padding: 6px 12px;
+            font-family: var(--font-main);
+            font-size: 11px;
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+        }
+        .di-btn:hover { transform: scale(1.04); filter: brightness(1.1); }
+        .di-btn-flowz { background: linear-gradient(135deg, #a855f7, #6366f1); box-shadow: 0 4px 12px rgba(168, 85, 247, 0.45); }
+        .di-btn-ghost { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; }
+        .di-btn-gold { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4); }
+        .di-btn-green { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.6); color: #6ee7b7; }
+        @media (max-width: 860px) {
+            #flowDynamicIsland {
+                top: auto;
+                bottom: 12px;
+                padding: 6px 9px;
+            }
+        }
+
+        /* 4-Tab Preview Sliding Elastic Morph Pill */
+        .preview-4tabs-grid {
+            position: relative !important;
+        }
+        .preview-morph-pill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-radius: 12px;
+            z-index: 0;
+            pointer-events: none;
+            background: rgba(168, 85, 247, 0.22);
+            border: 1.5px solid #c084fc;
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.38);
+            transition: transform 0.44s cubic-bezier(0.34, 1.38, 0.64, 1), width 0.44s cubic-bezier(0.34, 1.38, 0.64, 1), height 0.44s cubic-bezier(0.34, 1.38, 0.64, 1), background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
+        }
+        .preview-4tabs-grid[data-app="flowopt"] .preview-morph-pill {
+            background: rgba(236, 72, 153, 0.22);
+            border-color: #f472b6;
+            box-shadow: 0 0 18px rgba(236, 72, 153, 0.38);
+        }
+        .preview-4tabs-grid[data-app="flows"] .preview-morph-pill {
+            background: rgba(34, 197, 94, 0.22);
+            border-color: #4ade80;
+            box-shadow: 0 0 18px rgba(34, 197, 94, 0.38);
+        }
+        .preview-4tabs-grid[data-app="flowmax"] .preview-morph-pill {
+            background: rgba(56, 189, 248, 0.22);
+            border-color: #7dd3fc;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.38);
+        }
+        .preview-4tabs-grid .preview-tab-btn {
+            position: relative;
+            z-index: 1;
+            background: rgba(15, 23, 42, 0.45) !important;
+            border-color: rgba(148, 163, 184, 0.16) !important;
+            box-shadow: none !important;
+        }
+        .preview-4tabs-grid .preview-tab-btn.active {
+            background: transparent !important;
+            border-color: transparent !important;
+            box-shadow: none !important;
+        }
+
+        /* Button Press Morph Ring */
+        .btn-flowz-hero-dl.is-morphing {
+            transform: scale(0.95) !important;
+            border-radius: 99px !important;
+            box-shadow: 0 0 36px rgba(192, 132, 252, 0.85) !important;
+        }
+        .unlock-modal-card, .app-modal-box {
+            will-change: transform, opacity, border-radius;
+        }
+
+        /* Smart 60fps Guard for Low-End / Reduced Motion Devices */
+        body.lite-morph .morph-aura-blob,
+        body.lite-morph .bento-app-card.b-flowz::after,
+        body.lite-morph .btn-flowz-hero-dl::after {
+            display: none !important;
+            animation: none !important;
+        }
+        body.lite-morph #flowDynamicIsland,
+        body.lite-morph .need-filter-bar {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+        body.lite-morph .phone-frame-container.morph-switching {
+            filter: none !important;
+            opacity: 0.72;
+        }
+
 
 
         /* Main Container */
@@ -4398,6 +4584,25 @@
 
     <div id="scrollProgressBar"></div>
 
+    <!-- Floating Dynamic Island Morph Bar (Transitions by scroll section) -->
+    <div id="flowDynamicIsland" data-state="idle" role="region" aria-label="Điều hướng nhanh FlowEngine">
+        <div class="di-panel di-idle">
+            <span class="di-dot"></span>
+            <span class="di-label">FlowEngine • 4 App No Root</span>
+            <button type="button" class="di-btn di-btn-flowz" onclick="openUnlockModal('flowz')">⬇️ Tải FlowZ</button>
+        </div>
+        <div class="di-panel di-download">
+            <span class="di-label" style="color:#e9d5ff;">🌠 FlowZ VIP v3.8.7</span>
+            <button type="button" class="di-btn di-btn-flowz" onclick="openUnlockModal('flowz')">⬇️ Tải Ngay</button>
+            <button type="button" class="di-btn di-btn-ghost" onclick="jumpToAppPreview('flowz')">📱 Preview</button>
+        </div>
+        <div class="di-panel di-shop">
+            <span class="di-label" style="color:#fde68a;">👑 1 Key = 4 App</span>
+            <a href="shop.html" class="di-btn di-btn-gold">🛒 Bảng Giá PRO</a>
+            <a href="getkey.html" class="di-btn di-btn-green">🔑 Key 30h</a>
+        </div>
+    </div>
+
 
 
     <!-- Navigation Bar -->
@@ -4752,8 +4957,9 @@
 
             <div class="preview-collapsible-wrapper expanded" id="previewCollapsible">
                 <div class="preview-inner-box">
-                    <!-- 4-App Switcher Grid (2x2 on mobile, 4-col on desktop) -->
-                    <div class="preview-4tabs-grid">
+                    <!-- 4-App Switcher Grid (2x2 on mobile, 4-col on desktop) with Sliding Elastic Morph Pill -->
+                    <div class="preview-4tabs-grid" id="previewTabsGrid" data-app="flowz">
+                        <span id="previewMorphIndicator" class="preview-morph-pill" aria-hidden="true"></span>
                         <button type="button" class="preview-tab-btn active flowz" id="tabBtnFlowZ" onclick="switchPreviewApp('flowz')">
                             🌠 FlowZ (HUD &amp; Macro)
                         </button>
@@ -8099,6 +8305,58 @@ settings put secure multi_press_timeout 200</code></pre>
 
         isPreviewOpen = true;
 
+        // Smart 60fps Guard (Hardware Concurrency <= 4 or Reduced Motion)
+        if ((navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+                || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            document.body.classList.add('lite-morph');
+        }
+
+        // Card-to-Modal Shared-Element FLIP Origin Tracker
+        window.__morphOriginRect = null;
+        document.addEventListener('pointerdown', function(e) {
+            const origin = e.target && e.target.closest ? e.target.closest('.bento-app-card, .comp-row-card, .btn-flowz-hero-dl, .btn-bento-dl-sub, .di-btn') : null;
+            if (origin) {
+                const r = origin.getBoundingClientRect();
+                if (r.width > 0 && r.height > 0) window.__morphOriginRect = r;
+            }
+        }, { capture: true, passive: true });
+        document.addEventListener('click', function(e) {
+            const heroBtn = e.target && e.target.closest ? e.target.closest('.btn-flowz-hero-dl, .btn-bento-dl-sub') : null;
+            if (heroBtn) {
+                heroBtn.classList.add('is-morphing');
+                setTimeout(() => heroBtn.classList.remove('is-morphing'), 260);
+            }
+            const origin = e.target && e.target.closest ? e.target.closest('.bento-app-card, .comp-row-card, .btn-flowz-hero-dl, .btn-bento-dl-sub, .di-btn') : null;
+            if (origin) {
+                const r = origin.getBoundingClientRect();
+                if (r.width > 0 && r.height > 0) window.__morphOriginRect = r;
+            }
+        }, { capture: true });
+
+        function playCardToModalMorph(cardEl) {
+            const orig = window.__morphOriginRect;
+            if (!cardEl || !orig) return;
+            cardEl.style.animation = 'none';
+            cardEl.style.transition = 'none';
+            const dst = cardEl.getBoundingClientRect();
+            if (!dst.width || !dst.height) return;
+            const dx = (orig.left + orig.width / 2) - (dst.left + dst.width / 2);
+            const dy = (orig.top + orig.height / 2) - (dst.top + dst.height / 2);
+            const sx = Math.max(0.28, Math.min(0.95, orig.width / dst.width));
+            const sy = Math.max(0.22, Math.min(0.95, orig.height / dst.height));
+            cardEl.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+            cardEl.style.opacity = '0.28';
+            cardEl.style.borderRadius = '36px';
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    cardEl.style.transition = 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, border-radius 0.42s ease';
+                    cardEl.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+                    cardEl.style.opacity = '1';
+                    cardEl.style.borderRadius = '24px';
+                });
+            });
+        }
+
         function moveNeedMorphPill(btn) {
             const pill = document.getElementById('needMorphIndicator');
             if (!pill || !btn) return;
@@ -8106,15 +8364,70 @@ settings put secure multi_press_timeout 200</code></pre>
             pill.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
         }
 
+        function movePreviewMorphPill(btn, appKey) {
+            const pill = document.getElementById('previewMorphIndicator');
+            const grid = document.getElementById('previewTabsGrid');
+            if (!pill || !btn) return;
+            if (grid && appKey) grid.dataset.app = appKey;
+            pill.style.width = `${btn.offsetWidth}px`;
+            pill.style.height = `${btn.offsetHeight}px`;
+            pill.style.transform = `translate3d(${btn.offsetLeft}px, ${btn.offsetTop}px, 0)`;
+        }
+
+        function updateDynamicIslandByScroll() {
+            const island = document.getElementById('flowDynamicIsland');
+            if (!island) return;
+            const y = window.scrollY || window.pageYOffset || 0;
+            const dl = document.getElementById('download');
+            const pv = document.getElementById('preview');
+            let nextState = 'idle';
+            if (y > 220) {
+                const pvBottom = pv ? (pv.getBoundingClientRect().bottom + y) : (dl ? dl.getBoundingClientRect().bottom + y + 600 : 1800);
+                nextState = (y < pvBottom - 160) ? 'download' : 'shop';
+            }
+            if (island.dataset.state !== nextState) {
+                island.dataset.state = nextState;
+            }
+        }
+
+        let diScrollTick = false;
+        window.addEventListener('scroll', () => {
+            if (diScrollTick) return;
+            diScrollTick = true;
+            requestAnimationFrame(() => {
+                diScrollTick = false;
+                updateDynamicIslandByScroll();
+            });
+        }, { passive: true });
+
         function initShowcaseMorphEffects() {
             const activeChip = document.querySelector('.need-chip.active');
             if (activeChip) moveNeedMorphPill(activeChip);
+            const activePrev = document.querySelector('.preview-tab-btn.active');
+            if (activePrev) movePreviewMorphPill(activePrev, typeof currentTargetPreviewApp === 'string' ? currentTargetPreviewApp : 'flowz');
+            updateDynamicIslandByScroll();
+
+            const canDesktopTilt = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+                    && !document.body.classList.contains('lite-morph');
             document.querySelectorAll('.bento-app-card').forEach(card => {
+                const isHero = card.classList.contains('b-flowz');
                 card.addEventListener('pointermove', e => {
                     const r = card.getBoundingClientRect();
-                    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-                    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+                    const px = e.clientX - r.left;
+                    const py = e.clientY - r.top;
+                    card.style.setProperty('--mx', `${px}px`);
+                    card.style.setProperty('--my', `${py}px`);
+                    if (canDesktopTilt && isHero && r.width > 0 && r.height > 0) {
+                        const rx = (((py / r.height) - 0.5) * -5.0).toFixed(2);
+                        const ry = (((px / r.width) - 0.5) * 5.0).toFixed(2);
+                        card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+                    }
                 });
+                if (canDesktopTilt && isHero) {
+                    card.addEventListener('pointerleave', () => {
+                        card.style.transform = '';
+                    });
+                }
             });
         }
 
@@ -8126,11 +8439,15 @@ settings put secure multi_press_timeout 200</code></pre>
         window.addEventListener('resize', () => {
             const activeChip = document.querySelector('.need-chip.active');
             if (activeChip) moveNeedMorphPill(activeChip);
+            const activePrev = document.querySelector('.preview-tab-btn.active');
+            if (activePrev) movePreviewMorphPill(activePrev, typeof currentTargetPreviewApp === 'string' ? currentTargetPreviewApp : 'flowz');
         });
         if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(() => {
                 const activeChip = document.querySelector('.need-chip.active');
                 if (activeChip) moveNeedMorphPill(activeChip);
+                const activePrev = document.querySelector('.preview-tab-btn.active');
+                if (activePrev) movePreviewMorphPill(activePrev, typeof currentTargetPreviewApp === 'string' ? currentTargetPreviewApp : 'flowz');
             });
         }
 
@@ -8245,10 +8562,16 @@ settings put secure multi_press_timeout 200</code></pre>
             const iframe = document.getElementById('previewIframe');
             const frameBox = document.querySelector('.phone-frame-container');
             const themeBar = document.getElementById('previewThemeBar');
+            let activeTabEl = null;
             ['tabBtnFlowZ', 'tabBtnFlowOpt', 'tabBtnFlowS', 'tabBtnFlowMax'].forEach(id => {
                 const el = document.getElementById(id);
-                if (el) el.classList.toggle('active', id === meta.tabId);
+                if (el) {
+                    const isAct = (id === meta.tabId);
+                    el.classList.toggle('active', isAct);
+                    if (isAct) activeTabEl = el;
+                }
             });
+            if (activeTabEl) movePreviewMorphPill(activeTabEl, appKey);
             if (frameBox) {
                 frameBox.classList.add('morph-switching');
                 setTimeout(() => {
@@ -8641,6 +8964,8 @@ settings put secure multi_press_timeout 200</code></pre>
             if (modal) {
                 modal.classList.add('active');
                 document.body.style.overflow = 'hidden';
+                const card = modal.querySelector('.unlock-modal-card');
+                playCardToModalMorph(card);
             }
         }
 
@@ -10416,6 +10741,8 @@ settings put secure multi_press_timeout 200</code></pre>
             if (overlay) {
                 overlay.classList.add('active');
                 document.body.style.overflow = 'hidden';
+                const box = overlay.querySelector('.app-modal-box');
+                playCardToModalMorph(box);
             }
         }
 
