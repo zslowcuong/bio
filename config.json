@@ -8,6 +8,14 @@
   "telegram": "https://t.me/+dtVBEzwuN2Q4NmI9",
   "telegram_bot": "https://t.me/FlowCSKH_bot",
   "wait_seconds": 8,
+  "subtounlock": {
+    "enabled": true,
+    "flowz": "https://subtounlock.com/flowz-apk",
+    "flowoptimize": "https://subtounlock.com/flowop-apk",
+    "flows": "https://subtounlock.com/flows-apk",
+    "flowmax": "https://subtounlock.com/flowmax-apk",
+    "tools": "https://subtounlock.com/flow-tools"
+  },
   "revoked_keys": [
     "FLOWALL-PRO-OPPO_95CEA305-LIFE-EAD6-95D7C8A0",
     "FLOWEXTRA-PRO-OPPO_95CEA305-LIFE-A524-90ED55FC"
@@ -158,6 +166,7 @@
     "changelog": "FlowOptimize v3.1.5: Chuẩn hóa HWID 4 App, nhận diện chuẩn dòng máy, phân luồng tải bản update PRO (0s chờ) vs VIP 30h, nút khôi phục gốc 1 chạm + Múa Flo chuyên sâu, giữ nguyên 100% HWID & Key.",
     "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=315",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D315",
+    "subtounlock_url": "https://subtounlock.com/flowop-apk",
     "direct_apk": "FlowOptimize.apk"
   },
   "flows": {
@@ -174,6 +183,7 @@
     "changelog": "FlowS v2.9.6: Chuẩn hóa HWID giữa 4 app, nhận diện chính xác thiết bị đa hãng, chống văng & phân luồng tải bản update PRO vs VIP 30h, giữ nguyên 100% HWID & Key.",
     "destination_apk": "https://zslowcuong.github.io/bio/FlowS.apk?v=296",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowS.apk%3Fv%3D296",
+    "subtounlock_url": "https://subtounlock.com/flows-apk",
     "direct_apk": "FlowS.apk"
   },
   "flowz": {
@@ -190,6 +200,7 @@
     "changelog": "FlowZ v3.8.8: Bọc giáp chống crack 8 tầng (khóa cứng các bản crack cũ), đồng bộ HWID cố định 4 app trên mọi máy Android 10–17, phân luồng update PRO vs VIP 30h & bộ Kéo Tâm Chuyên Sâu FF.",
     "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=388",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D388",
+    "subtounlock_url": "https://subtounlock.com/flowz-apk",
     "direct_apk": "FlowZ.apk"
   },
   "flowcore": {
@@ -315,6 +326,7 @@
     "changelog": "FlowMax v3.4.6: Chuẩn hóa HWID cố định 4 app, nhận diện chuẩn dòng máy, phân luồng update PRO vs VIP 30h, nút khôi phục gốc 1 chạm + Script AOSP Eco/Turbo/Titan, giữ nguyên 100% HWID & Key.",
     "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=346",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D346",
+    "subtounlock_url": "https://subtounlock.com/flowmax-apk",
     "direct_apk": "FlowMax.apk"
   },
   "global_maintenance": {
@@ -405,6 +417,7 @@
     "changelog": "FlowMax v3.4.6: Chuẩn hóa HWID cố định 4 app, nhận diện chuẩn dòng máy, phân luồng update PRO vs VIP 30h, nút khôi phục gốc 1 chạm + Script AOSP Eco/Turbo/Titan, giữ nguyên 100% HWID & Key.",
     "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=346",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D346",
+    "subtounlock_url": "https://subtounlock.com/flowmax-apk",
     "direct_apk": "FlowMax.apk"
   }
 }
