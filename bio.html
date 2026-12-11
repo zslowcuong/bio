@@ -784,7 +784,50 @@
         .comp-dl-tag {
             font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 8px;
             background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35);
-            flex-shrink: 0;
+            flex-shrink: 0; white-space: nowrap;
+        }
+        @media (max-width: 680px) {
+            .companion-box { padding: 14px 12px; }
+            .companion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+            .comp-row-card {
+                display: grid;
+                grid-template-columns: 38px minmax(0, 1fr);
+                grid-template-rows: auto auto;
+                column-gap: 9px;
+                row-gap: 8px;
+                align-items: center;
+                padding: 10px 10px 9px;
+            }
+            .comp-row-card img { width: 38px; height: 38px; border-radius: 10px; grid-column: 1; grid-row: 1; }
+            .comp-row-card .comp-meta { grid-column: 2; grid-row: 1; min-width: 0; }
+            .comp-row-card.comp-row-more .comp-meta { grid-column: 1 / -1; grid-row: 1; }
+            .comp-title {
+                font-size: 12.5px;
+                line-height: 1.25;
+                white-space: normal;
+                overflow: visible;
+                text-overflow: unset;
+                word-break: break-word;
+            }
+            .comp-sub {
+                font-size: 10.5px;
+                line-height: 1.3;
+                margin-top: 2px;
+                white-space: normal;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            .comp-dl-tag {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                width: 100%;
+                text-align: center;
+                padding: 6px 8px;
+                font-size: 11.5px;
+                border-radius: 9px;
+            }
         }
 
         /* 4-App Live Preview Tabs & Morph Frame */
@@ -958,6 +1001,13 @@
                 top: auto;
                 bottom: 12px;
                 padding: 6px 9px;
+            }
+            #btnBackToTop {
+                bottom: 72px;
+                right: 14px;
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
             }
         }
 
@@ -4898,7 +4948,7 @@
                             <div class="comp-title">Shizuku-Next</div>
                             <div class="comp-sub">Tự giữ kết nối ADB 24/7</div>
                         </div>
-                        <span class="comp-dl-tag">Tải</span>
+                        <span class="comp-dl-tag">⬇️ Tải</span>
                     </div>
                     <div class="comp-row-card" onclick="openUnlockModal('shizuku')">
                         <img src="icon_shizuku.png" alt="Shizuku Gốc" loading="lazy">
@@ -4906,7 +4956,7 @@
                             <div class="comp-title">Shizuku Gốc</div>
                             <div class="comp-sub">Bản chuẩn Rikka UID 2000</div>
                         </div>
-                        <span class="comp-dl-tag">Tải</span>
+                        <span class="comp-dl-tag">⬇️ Tải</span>
                     </div>
                     <div class="comp-row-card" onclick="openUnlockModal('brotx')">
                         <img src="icon_brotx.png" alt="BrotX V8" loading="lazy">
@@ -4914,7 +4964,7 @@
                             <div class="comp-title">BrotX V8</div>
                             <div class="comp-sub">Bung xung CPU/GPU</div>
                         </div>
-                        <span class="comp-dl-tag">Tải</span>
+                        <span class="comp-dl-tag">⬇️ Tải</span>
                     </div>
                     <div class="comp-row-card" onclick="openUnlockModal('voidadb')">
                         <img src="icon_voidadb.png" alt="VOID ADB VIE" loading="lazy">
@@ -4922,7 +4972,7 @@
                             <div class="comp-title">VOID ADB VIE</div>
                             <div class="comp-sub">Bản Mod Việt hóa 100%</div>
                         </div>
-                        <span class="comp-dl-tag">Tải</span>
+                        <span class="comp-dl-tag">⬇️ Tải</span>
                     </div>
                     <div class="comp-row-card" onclick="openUnlockModal('setedit')">
                         <img src="icon_setedit.png" alt="SetEdit++" loading="lazy">
@@ -4930,14 +4980,14 @@
                             <div class="comp-title">SetEdit++</div>
                             <div class="comp-sub">Chỉnh bảng nhạy Android</div>
                         </div>
-                        <span class="comp-dl-tag">Tải</span>
+                        <span class="comp-dl-tag">⬇️ Tải</span>
                     </div>
-                    <a href="#tools" class="comp-row-card" style="text-decoration:none;border-style:dashed;">
+                    <a href="#tools" class="comp-row-card comp-row-more" style="text-decoration:none;border-style:dashed;">
                         <div class="comp-meta">
                             <div class="comp-title" style="color:#38bdf8;">+30 App Tối Ưu Khác</div>
                             <div class="comp-sub">Canta, Hail, ShizuWall...</div>
                         </div>
-                        <span class="comp-dl-tag">Xem ↓</span>
+                        <span class="comp-dl-tag">Xem +30 ↓</span>
                     </a>
                 </div>
             </div>
