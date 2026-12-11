@@ -604,20 +604,41 @@ export default async function handler(req, res) {
     );
 
     // Stamp hardware widevineHash onto owned PRO key even before OUTDATED_VERSION_BLOCKED so other apps on the same phone sync immediately
-    if (isAppClient && !isKnownCrack && isOutdated && widevineHash && widevineHash.length >= 8 && hwid) {
+    let isOutdatedProBuyer = false;
+    let matchedProKeyStr = activeKey;
+    if (activeKey && (activeKey.includes('-PRO-') || activeKey.startsWith('FLOWALL-'))) {
+      for (const testApp of [appId, 'all']) {
+        const kv = verifySignedKeyFormat(activeKey, testApp, hwid);
+        if (kv && kv.valid && (kv.tier === 'PRO_SHOP' || kv.plan === 'LIFE' || kv.isLifetime)) {
+          isOutdatedProBuyer = true;
+          break;
+        }
+      }
+    }
+    if (isAppClient && !isKnownCrack && isOutdated && (widevineHash && widevineHash.length >= 8 || hwid)) {
       try {
         const preIssued = await loadAndNormalizeIssuedKeys();
         let preDirty = false;
         for (const pk of preIssued) {
           if (!pk || pk.revoked) continue;
           const matchesPre =
-            normalizeHwid(pk.hwid) === hwid ||
+            (hwid && normalizeHwid(pk.hwid) === hwid) ||
             (legacyHwid && normalizeHwid(pk.hwid) === legacyHwid) ||
+            (widevineHash && widevineHash.length >= 8 && (pk.widevineHash === widevineHash || (Array.isArray(pk.widevineHashes) && pk.widevineHashes.includes(widevineHash)))) ||
             (Array.isArray(pk.hwids) && pk.hwids.some((h) => normalizeHwid(h) === hwid || (legacyHwid && normalizeHwid(h) === legacyHwid)));
           if (matchesPre) {
-            if (!pk.widevineHash) { pk.widevineHash = widevineHash; preDirty = true; }
-            if (!Array.isArray(pk.widevineHashes)) pk.widevineHashes = [];
-            if (!pk.widevineHashes.includes(widevineHash)) { pk.widevineHashes.push(widevineHash); preDirty = true; }
+            if (!pk.expiryUtcMs || Number(pk.expiryUtcMs) > serverNowUtc) {
+              const pkApp = normalizeAppId(pk.appId || 'all');
+              if (pk.allApps || pkApp === 'all' || pkApp === appId || String(pk.key || '').startsWith('FLOWALL-')) {
+                isOutdatedProBuyer = true;
+                if (pk.key) matchedProKeyStr = pk.key;
+              }
+            }
+            if (widevineHash && widevineHash.length >= 8) {
+              if (!pk.widevineHash) { pk.widevineHash = widevineHash; preDirty = true; }
+              if (!Array.isArray(pk.widevineHashes)) pk.widevineHashes = [];
+              if (!pk.widevineHashes.includes(widevineHash)) { pk.widevineHashes.push(widevineHash); preDirty = true; }
+            }
           }
         }
         if (preDirty) {
@@ -627,17 +648,28 @@ export default async function handler(req, res) {
     }
 
     if (isAppClient && (isKnownCrack || isOutdated)) {
+      const proUpdBase = updateInfo.proUpdateUrl || `https://zslowcuong.github.io/bio/vip.html?app=${appId}`;
+      const proSep = proUpdBase.includes('?') ? '&' : '?';
+      const proAutoUrl = `${proUpdBase}${proSep}hwid=${encodeURIComponent(hwid)}${matchedProKeyStr ? '&key=' + encodeURIComponent(matchedProKeyStr) : ''}&auto=1`;
+      const recommendedUrl = isKnownCrack
+        ? 'https://zslowcuong.github.io/bio/'
+        : (isOutdatedProBuyer ? proAutoUrl : updateInfo.vipUpdateUrl);
       return res.status(200).json({
         success: false,
         blocked: true,
         forceUpdate: true,
+        isProBuyer: !isKnownCrack && isOutdatedProBuyer,
         canUseSystem: false,
         error: isKnownCrack ? 'CRACK_MOD_BLOCKED' : 'OUTDATED_VERSION_BLOCKED',
         reason: isKnownCrack
           ? '⚠️ PHÁT HIỆN BẢN CRACK TRÁI PHÉP ("SIKIBIDI MOD") ĐÃ BỊ VÔ HIỆU HÓA HOÀN TOÀN!\nToàn bộ quyền truy cập và tính năng tối ưu Shizuku đã bị khóa vĩnh viễn.\nVui lòng gỡ bỏ bản crack và tải bản chính thức miễn phí tại: https://zslowcuong.github.io/bio/'
-          : `⚠️ BẢN CŨ ĐÃ HẾT HẠN - BẮT BUỘC CẬP NHẬT!\nPhiên bản bạn đang sử dụng (${appVersionCode ? 'v' + appVersionCode : 'bản cũ'}) đã bị đóng để bảo vệ an toàn hệ thống.\nVui lòng cập nhật lên ${appCfg.name || 'bản mới'} (${appCfg.version || 'mới nhất'}) tại:\n${updateInfo.vipUpdateUrl || 'https://zslowcuong.github.io/bio/'}\n(Khách PRO: ${updateInfo.proUpdateUrl || 'https://zslowcuong.github.io/bio/vip.html'})`,
+          : (isOutdatedProBuyer
+            ? `⚠️ BẢN CŨ ĐÃ ĐÓNG - ĐẶC QUYỀN TẢI THẲNG PRO!\nPhiên bản cũ (${appVersionCode ? 'v' + appVersionCode : 'v109'}) đã hết hỗ trợ. Vì bạn đang dùng Key PRO, hãy tải thẳng ${appCfg.name || 'bản mới'} (${appCfg.version || 'mới nhất'}) không cần vượt link tại:\n${proAutoUrl}`
+            : `⚠️ BẢN CŨ ĐÃ HẾT HẠN - BẮT BUỘC CẬP NHẬT!\nPhiên bản bạn đang sử dụng (${appVersionCode ? 'v' + appVersionCode : 'bản cũ'}) đã bị đóng để bảo vệ an toàn hệ thống.\nKhách VIP 30h vui lòng cập nhật ${appCfg.name || 'bản mới'} (${appCfg.version || 'mới nhất'}) tại:\n${updateInfo.vipUpdateUrl || 'https://zslowcuong.github.io/bio/'}\n(Đã mua Key PRO? Tải thẳng tại: ${proUpdBase})`),
         updateInfo: {
           ...updateInfo,
+          isProBuyer: !isKnownCrack && isOutdatedProBuyer,
+          recommendedUpdateUrl: recommendedUrl,
           forceUpdate: true,
           mustUpdateImmediately: true,
         },
@@ -1570,6 +1602,55 @@ export default async function handler(req, res) {
         }
       }
 
+      const dynCfg = await loadStaticConfig().catch(() => ({}));
+      const buildVipDownloads = () => {
+        const fz = dynCfg?.flowz || {};
+        const fo = dynCfg?.flowoptimize || {};
+        const fs = dynCfg?.flows || {};
+        const fm = dynCfg?.flowmax || {};
+        const fc = dynCfg?.flowcore || {};
+        const toRaw = (u, fb) => (u ? u.replace('https://zslowcuong.github.io/bio/', 'https://raw.githubusercontent.com/zslowcuong/bio/main/') : fb);
+        return {
+          flowz: {
+            name: `FlowZ VIP Macro Pro (${fz.version || 'v3.8.8'} • Chống Crack Đa Tầng)`,
+            directApk: fz.destination_apk || 'https://zslowcuong.github.io/bio/FlowZ.apk?v=388',
+            gofile: toRaw(fz.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=388'),
+            giftNotice: '🎁 Tặng kèm miễn phí dành riêng cho khách hàng mua KEY PRO!',
+          },
+          flowoptimize: {
+            name: `FlowOptimize Anime Edition (${fo.version || 'v3.1.5'} PRO Suite)`,
+            directApk: fo.destination_apk || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=315',
+            gofile: toRaw(fo.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=315'),
+          },
+          flows: {
+            name: `FlowS Gamer Tuner (${fs.version || 'v2.9.6'} PRO)`,
+            directApk: fs.destination_apk || 'https://zslowcuong.github.io/bio/FlowS.apk?v=296',
+            gofile: toRaw(fs.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=296'),
+          },
+          flowmax: {
+            name: `FlowMax Unified Hardware Suite (${fm.version || 'v3.4.6'} PRO Edition)`,
+            directApk: fm.destination_apk || 'https://zslowcuong.github.io/bio/FlowMax.apk?v=346',
+            gofile: toRaw(fm.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=346'),
+          },
+          flowextra: {
+            name: `FlowMax Unified Hardware Suite (${fm.version || 'v3.4.6'} PRO Edition)`,
+            directApk: fm.destination_apk || 'https://zslowcuong.github.io/bio/FlowMax.apk?v=346',
+            gofile: toRaw(fm.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=346'),
+          },
+          flowcore: {
+            name: `FlowCore Brain AI (${fc.version || 'v3.7.0'} PRO)`,
+            directApk: fc.destination_apk || 'https://zslowcuong.github.io/bio/FlowCore.apk?v=370',
+            gofile: toRaw(fc.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowCore.apk?v=370'),
+          },
+          tools: {
+            shizuku: 'https://zslowcuong.github.io/bio/Shizuku.apk',
+            shizukunext: 'https://zslowcuong.github.io/bio/Shizuku-Next.apk',
+            brotx: 'https://zslowcuong.github.io/bio/BrotX-v8.apk',
+            toolpc: 'https://raw.githubusercontent.com/zslowcuong/bio/main/TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat',
+          },
+        };
+      };
+
       if (foundRecord && !foundRecord.revoked && (!foundRecord.expiryUtcMs || Number(foundRecord.expiryUtcMs) > serverNowUtc)) {
         const isComboAll = foundRecord.allApps === true || foundRecord.appId === 'all' || String(foundRecord.key || '').startsWith('FLOWALL-');
         const isLife = foundRecord.planCode === 'LIFE';
@@ -1589,45 +1670,7 @@ export default async function handler(req, res) {
           isLifetime: isLife,
           expiresAtUtc: Number(foundRecord.expiryUtcMs || 4102444800000),
           serverNowUtc,
-          directDownloads: {
-            flowz: {
-              name: 'FlowZ VIP Your Name Space & Headshot Pro (v3.7.0 • Quà tặng kèm PRO)',
-              directApk: 'https://zslowcuong.github.io/bio/FlowZ.apk?v=370',
-              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=370',
-              giftNotice: '🎁 Tặng kèm miễn phí dành riêng cho khách hàng mua KEY PRO!'
-            },
-            flowoptimize: {
-              name: 'FlowOptimize Anime Edition (v2.8.0 PRO Suite)',
-              directApk: 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=280',
-              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=280',
-            },
-            flows: {
-              name: 'FlowS Gamer Tuner Edition (v2.8.0 PRO)',
-              directApk: 'https://zslowcuong.github.io/bio/FlowS.apk?v=280',
-              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=280',
-            },
-            flowmax: {
-              name: 'FlowMax Unified Hardware Suite (v3.3.0 PRO Edition)',
-              directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=330',
-              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=330',
-            },
-            flowextra: {
-              name: 'FlowMax Unified Hardware Suite (v3.3.0 PRO Edition)',
-              directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=330',
-              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=330',
-            },
-            flowcore: {
-              name: 'FlowCore Brain AI (v3.0.1 PRO)',
-              directApk: 'https://zslowcuong.github.io/bio/FlowCore.apk?v=370',
-              gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowCore.apk?v=370',
-            },
-            tools: {
-              shizuku: 'https://zslowcuong.github.io/bio/Shizuku.apk',
-              shizukunext: 'https://zslowcuong.github.io/bio/Shizuku-Next.apk',
-              brotx: 'https://zslowcuong.github.io/bio/BrotX-v8.apk',
-              toolpc: 'https://raw.githubusercontent.com/zslowcuong/bio/main/TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat',
-            }
-          },
+          directDownloads: buildVipDownloads(),
           message: '👑 Xác thực thành viên PRO thành công! Đã mở khóa link tải trực tiếp trọn bộ 5 app không cần vượt link (tặng kèm FlowZ VIP).',
         });
       }
@@ -1646,14 +1689,7 @@ export default async function handler(req, res) {
           isLifetime: cryptInfo.isLifetime || false,
           expiresAtUtc: cryptInfo.expiryUtcMs || 4102444800000,
           serverNowUtc,
-          directDownloads: {
-            flowz: { name: 'FlowZ VIP Your Name Space & Headshot Pro (v3.7.0 • Quà tặng kèm PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowZ.apk?v=370', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=370', giftNotice: '🎁 Tặng kèm miễn phí dành riêng cho khách hàng mua KEY PRO!' },
-            flowoptimize: { name: 'FlowOptimize Anime Edition (v2.8.0 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=280', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=280' },
-            flows: { name: 'FlowS Gamer Tuner Edition (v2.8.0 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowS.apk?v=280', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=280' },
-            flowmax: { name: 'FlowMax Unified Hardware Suite (v3.3.0 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=330', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=330' },
-            flowextra: { name: 'FlowMax Unified Hardware Suite (v3.3.0 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=330', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=330' },
-            flowcore: { name: 'FlowCore Brain AI (v3.0.1 PRO)', directApk: 'https://zslowcuong.github.io/bio/FlowCore.apk?v=370', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowCore.apk?v=370' },
-          },
+          directDownloads: buildVipDownloads(),
           message: '👑 Xác thực thành viên PRO thành công! Đã mở khóa link tải trực tiếp trọn bộ 5 app không cần vượt link (tặng kèm FlowZ VIP).',
         });
       }

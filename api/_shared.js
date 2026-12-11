@@ -22,25 +22,25 @@ export const BANK_CONFIG = {
 };
 
 export const PLANS = {
-  '1D': { code: '1D', name: 'Combo 1 Ngày Full 5 App (24 Giờ)', days: 1, hours: 24, price: 15000, origPrice: 25000 },
-  '2D': { code: '2D', name: 'Combo 2 Ngày Full 5 App (48 Giờ)', days: 2, hours: 48, price: 19000, origPrice: 35000 },
-  '3D': { code: '3D', name: 'Combo Cuối Tuần 3 Ngày Full 5 App', days: 3, hours: 72, price: 25000, origPrice: 49000 },
-  '7D': { code: '7D', name: 'Combo 1 Tuần Full 5 App (7 Ngày)', days: 7, hours: 168, price: 39000, origPrice: 79000 },
-  '30D': { code: '30D', name: 'Combo 1 Tháng Full 5 App (30 Ngày)', days: 30, hours: 720, price: 99000, origPrice: 179000 },
-  '90D': { code: '90D', name: 'Combo Mùa Rank 3 Tháng Full 5 App (90 Ngày)', days: 90, hours: 2160, price: 169000, origPrice: 299000 },
-  '365D': { code: '365D', name: 'Combo 1 Năm Full 5 App (365 Ngày)', days: 365, hours: 8760, price: 219000, origPrice: 399000 },
-  '1Y': { code: '1Y', name: 'Combo 1 Năm Full 5 App (365 Ngày)', days: 365, hours: 8760, price: 219000, origPrice: 399000 },
-  'LIFE': { code: 'LIFE', name: 'Combo Vĩnh Viễn Full 5 App Trọn Đời', days: 36500, hours: 876000, price: 249000, origPrice: 499000 },
+  '1D': { code: '1D', name: 'Combo 1 Ngày Full 5 App (24 Giờ)', days: 1, hours: 24, price: 8000, origPrice: 15000 },
+  '2D': { code: '2D', name: 'Combo 2 Ngày Full 5 App (48 Giờ)', days: 2, hours: 48, price: 10000, origPrice: 20000 },
+  '3D': { code: '3D', name: 'Gói 3 Ngày Full 5 App (72 Giờ)', days: 3, hours: 72, price: 12000, origPrice: 25000 },
+  '7D': { code: '7D', name: 'Gói 1 Tuần Full 5 App (7 Ngày)', days: 7, hours: 168, price: 24000, origPrice: 49000 },
+  '30D': { code: '30D', name: 'Gói 1 Tháng Full 5 App (30 Ngày)', days: 30, hours: 720, price: 100000, origPrice: 159000 },
+  '90D': { code: '90D', name: 'Gói 3 Tháng Full 5 App (90 Ngày)', days: 90, hours: 2160, price: 235000, origPrice: 349000 },
+  '365D': { code: '365D', name: 'Combo 1 Năm Full 5 App (365 Ngày)', days: 365, hours: 8760, price: 399000, origPrice: 599000 },
+  '1Y': { code: '1Y', name: 'Combo 1 Năm Full 5 App (365 Ngày)', days: 365, hours: 8760, price: 399000, origPrice: 599000 },
+  'LIFE': { code: 'LIFE', name: 'Lifetime Bảo Hành Trọn Đời Full 5 App + Early Access Update', days: 36500, hours: 876000, price: 500000, origPrice: 799000 },
 };
 
 export const SINGLE_PLANS = {
-  '3D': { code: '3D', name: 'Gói Lẻ 3 Ngày Cuối Tuần (1 App)', days: 3, hours: 72, price: 15000, origPrice: 25000 },
-  '7D': { code: '7D', name: 'Gói Lẻ 1 Tuần (7 Ngày • 1 App)', days: 7, hours: 168, price: 25000, origPrice: 39000 },
-  '30D': { code: '30D', name: 'Gói Lẻ 1 Tháng (30 Ngày • 1 App)', days: 30, hours: 720, price: 69000, origPrice: 99000 },
-  '90D': { code: '90D', name: 'Gói Lẻ Mùa Rank 3 Tháng (90 Ngày • 1 App)', days: 90, hours: 2160, price: 119000, origPrice: 179000 },
-  '365D': { code: '365D', name: 'Gói Lẻ 12 Tháng (365 Ngày • 1 App)', days: 365, hours: 8760, price: 139000, origPrice: 199000 },
-  '1Y': { code: '1Y', name: 'Gói Lẻ 12 Tháng (365 Ngày • 1 App)', days: 365, hours: 8760, price: 139000, origPrice: 199000 },
-  'LIFE': { code: 'LIFE', name: 'Gói Lẻ Vĩnh Viễn Trọn Đời (1 App)', days: 36500, hours: 876000, price: 149000, origPrice: 199000 },
+  '3D': { code: '3D', name: 'Gói Lẻ 3 Ngày (72 Giờ • 1 App)', days: 3, hours: 72, price: 12000, origPrice: 25000 },
+  '7D': { code: '7D', name: 'Gói Lẻ 1 Tuần (7 Ngày • 1 App)', days: 7, hours: 168, price: 24000, origPrice: 49000 },
+  '30D': { code: '30D', name: 'Gói Lẻ 1 Tháng (30 Ngày • 1 App)', days: 30, hours: 720, price: 100000, origPrice: 159000 },
+  '90D': { code: '90D', name: 'Gói Lẻ 3 Tháng (90 Ngày • 1 App)', days: 90, hours: 2160, price: 235000, origPrice: 349000 },
+  '365D': { code: '365D', name: 'Gói Lẻ 12 Tháng (365 Ngày • 1 App)', days: 365, hours: 8760, price: 399000, origPrice: 599000 },
+  '1Y': { code: '1Y', name: 'Gói Lẻ 12 Tháng (365 Ngày • 1 App)', days: 365, hours: 8760, price: 399000, origPrice: 599000 },
+  'LIFE': { code: 'LIFE', name: 'Lifetime Bảo Hành Trọn Đời + Early Access Update (1 App)', days: 36500, hours: 876000, price: 500000, origPrice: 799000 },
 };
 
 export const APPS = {
@@ -962,14 +962,14 @@ export async function getLifetimePricingTier() {
   return {
     lifeCount,
     tierNumber: 3,
-    currentPrice: 199000,
-    nextTierPrice: 199000,
+    currentPrice: 500000,
+    nextTierPrice: 500000,
     slotsLeft: 0,
     totalSlotsInTier: 15,
     soldInTier: 15,
-    originalPrice: 249000,
-    tierBadge: 'VĨNH VIỄN • 199K TRỌN ĐỜI',
-    tierHint: 'Bảng giá chính thức: 1 Tuần 25.000đ • 1 Tháng 99.000đ • Vĩnh Viễn 199.000đ trọn đời!',
+    originalPrice: 799000,
+    tierBadge: 'LIFETIME • 500K BẢO HÀNH TRỌN ĐỜI FULL 5 APP',
+    tierHint: 'Bảng giá chính thức: 3 Ngày 12.000đ • 1 Tuần 24.000đ • 1 Tháng 100.000đ • 3 Tháng 235.000đ • Lifetime Full 5 App + Early Access Update 500.000đ!',
   };
 }
 

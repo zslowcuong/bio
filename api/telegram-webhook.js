@@ -100,10 +100,12 @@ function getFaqContent(topic) {
         text:
           `🛒 <b>BẢNG GIÁ KEY PRO TRỌN BỘ HỆ SINH THÁI FLOW</b>\n\n` +
           `Duy nhất 1 Mã Key PRO kích hoạt dùng được <b>TRỌN BỘ 5 APP</b> (FlowOptimize, FlowS Gamer, FlowUltra, FlowExtra & FlowZ VIP):\n\n` +
-          `💎 <b>Gói 1 Tuần (7 Ngày):</b> <code>25.000đ</code>\n` +
-          `💎 <b>Gói 1 Tháng (30 Ngày):</b> <code>99.000đ</code>\n` +
-          `👑 <b>Gói Vĩnh Viễn (LifeTime):</b> <code>199.000đ</code>\n` +
-          `<i>(Đặc quyền Gói Vĩnh Viễn: Dùng full 5 app vĩnh viễn, miễn phí 2 lần đổi máy HWID tự động).</i>\n\n` +
+          `💎 <b>Key 3 Ngày (72 Giờ):</b> <code>12.000đ</code>\n` +
+          `💎 <b>Key 1 Tuần (7 Ngày):</b> <code>24.000đ</code>\n` +
+          `💎 <b>Key 1 Tháng (30 Ngày):</b> <code>100.000đ</code>\n` +
+          `🏆 <b>Key 3 Tháng (90 Ngày):</b> <code>235.000đ</code>\n` +
+          `👑 <b>Lifetime Full 5 App (Bảo hành trọn đời):</b> <code>500.000đ</code>\n` +
+          `<i>(Đặc quyền Lifetime 500K: Bảo hành trọn đời Full 5 App + sử dụng trước mọi bản update mới sau này!).</i>\n\n` +
           `⚡ <b>HỆ THỐNG DUYỆT TIỀN & CẤP KEY TỰ ĐỘNG 24/7 (SEPAY):</b>\n` +
           `1. Truy cập Shop: ${SHOP_URL}\n` +
           `2. Nhập Số điện thoại & Mã HWID máy của bạn ➔ Bấm <b>Tạo Đơn Thanh Toán</b>.\n` +

@@ -527,7 +527,7 @@
                 <span style="font-size:26px;">🎁</span>
                 <div>
                     <div style="font-size:13px;font-weight:900;color:#e9d5ff;">THÔNG BÁO CẬP NHẬT MỚI TỪ FLOWENGINE:</div>
-                    <div style="font-size:12px;color:#f3e8ff;margin-top:2px;">Đã lên sóng <b>FlowZ v3.8.7</b> (Vá triệt để văng app Xiaomi HyperOS Android 14–16 + AI Chọn API Đồ Họa) và <b>FlowOp v3.1.4</b> (AI Hạ Nhiệt 24/7 + Tách chế độ Pin Ảo an toàn). Giữ nguyên 100% HWID &amp; Key PRO!</div>
+                    <div style="font-size:12px;color:#f3e8ff;margin-top:2px;">Đã lên sóng <b>FlowZ v3.8.8</b> (Khiên 8 tầng chống crack + Khóa chặt HWID + Kéo tâm FF), <b>FlowOp v3.1.5</b> (AI Hạ Nhiệt 24/7 + Múa Flo), <b>FlowS v2.9.6</b> &amp; <b>FlowMax v3.4.6</b>. Giữ nguyên 100% HWID &amp; Key PRO!</div>
                 </div>
             </div>
         </div>
@@ -545,7 +545,7 @@
                             <img src="app_logo.png" class="app-card-icon" alt="FlowOptimize">
                             <div>
                                 <div class="app-card-name">FlowOptimize</div>
-                                <span class="app-card-tag">v3.1.4 • AI Thermal 24/7</span>
+                                <span class="app-card-tag">v3.1.5 • AI Thermal 24/7</span>
                             </div>
                         </div>
                         <span class="lock-badge locked" id="badge-flowoptimize">🔒 ĐANG KHÓA</span>
@@ -569,7 +569,7 @@
                             <img src="flows_logo.png" class="app-card-icon" alt="FlowS">
                             <div>
                                 <div class="app-card-name">FlowS Tuner</div>
-                                <span class="app-card-tag">v2.9.5 • Gamer Edition</span>
+                                <span class="app-card-tag">v2.9.6 • Gamer Edition</span>
                             </div>
                         </div>
                         <span class="lock-badge locked" id="badge-flows">🔒 ĐANG KHÓA</span>
@@ -593,7 +593,7 @@
                             <img src="flowmax_logo.png" class="app-card-icon" alt="FlowMax">
                             <div>
                                 <div class="app-card-name" style="color: #38bdf8;">FlowMax</div>
-                                <span class="app-card-tag" style="background: rgba(56, 189, 248, 0.16); color: #7dd3fc;">v3.4.5 • Unified Hardware Suite</span>
+                                <span class="app-card-tag" style="background: rgba(56, 189, 248, 0.16); color: #7dd3fc;">v3.4.6 • Unified Hardware Suite</span>
                             </div>
                         </div>
                         <span class="lock-badge locked" id="badge-flowmax">🔒 ĐANG KHÓA</span>
@@ -617,7 +617,7 @@
                             <img src="flowz_logo.png" onerror="this.src='app_logo.png'" class="app-card-icon" alt="FlowZ">
                             <div>
                                 <div class="app-card-name" style="color: #c084fc;">FlowZ</div>
-                                <span class="app-card-tag" style="background: rgba(168, 85, 247, 0.2); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.4);">v3.8.7 • HyperBoost &amp; Macro</span>
+                                <span class="app-card-tag" style="background: rgba(168, 85, 247, 0.2); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.4);">v3.8.8 • HyperBoost &amp; Macro</span>
                             </div>
                         </div>
                         <span class="lock-badge locked" id="badge-flowz">🔒 ĐANG KHÓA</span>
@@ -792,10 +792,21 @@
                 // MỞ KHÓA TOÀN BỘ 4 APP CARD
                 unlockAllAppCards(data.directDownloads);
 
-                // Tự động cuộn mượt xuống khu vực tải trực tiếp
+                // Tự động cuộn mượt xuống đúng app hoặc khu vực tải trực tiếp
                 setTimeout(() => {
-                    const dlSec = document.getElementById('downloadSection');
-                    if (dlSec) dlSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    const pUrl = new URLSearchParams(window.location.search);
+                    let targetApp = (pUrl.get('app') || '').trim().toLowerCase();
+                    if (targetApp === 'flowop') targetApp = 'flowoptimize';
+                    if (targetApp === 'flowextra' || targetApp === 'flowultra') targetApp = 'flowmax';
+                    const targetCard = targetApp ? document.getElementById(`card-${targetApp}`) : null;
+                    if (targetCard) {
+                        targetCard.style.boxShadow = '0 0 28px rgba(16, 185, 129, 0.65)';
+                        targetCard.style.borderColor = '#10b981';
+                        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else {
+                        const dlSec = document.getElementById('downloadSection');
+                        if (dlSec) dlSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
                 }, 300);
 
             } else {
@@ -843,9 +854,9 @@
             }
 
             const defaultLinks = {
-                flowoptimize: { directApk: 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=314', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=314' },
-                flows: { directApk: 'https://zslowcuong.github.io/bio/FlowS.apk?v=295', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=295' },
-                flowmax: { directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=345', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=345' },
+                flowoptimize: { directApk: 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=315', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=315' },
+                flows: { directApk: 'https://zslowcuong.github.io/bio/FlowS.apk?v=296', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=296' },
+                flowmax: { directApk: 'https://zslowcuong.github.io/bio/FlowMax.apk?v=346', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=346' },
                 flowz: { directApk: 'https://zslowcuong.github.io/bio/FlowZ.apk?v=388', gofile: 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=388' }
             };
             let appDl = (downloads && (downloads[appId] || (appId === 'flowmax' ? (downloads['flowmax'] || downloads['flowextra']) : null))) || defaultLinks[appId];
