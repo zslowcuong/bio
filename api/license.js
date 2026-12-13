@@ -1602,7 +1602,8 @@ export default async function handler(req, res) {
         }
       }
 
-      const dynCfg = await loadStaticConfig().catch(() => ({}));
+      let dynCfg = {};
+      try { dynCfg = loadStaticConfig() || {}; } catch (_) { dynCfg = {}; }
       const buildVipDownloads = () => {
         const fz = dynCfg?.flowz || {};
         const fo = dynCfg?.flowoptimize || {};
@@ -1646,6 +1647,8 @@ export default async function handler(req, res) {
             shizuku: 'https://zslowcuong.github.io/bio/Shizuku.apk',
             shizukunext: 'https://zslowcuong.github.io/bio/Shizuku-Next.apk',
             brotx: 'https://zslowcuong.github.io/bio/BrotX-v8.apk',
+            voidadb: 'https://zslowcuong.github.io/bio/VOID_ADB_VIE.apk',
+            setedit: 'https://zslowcuong.github.io/bio/SetEdit++.apk',
             toolpc: 'https://raw.githubusercontent.com/zslowcuong/bio/main/TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat',
           },
         };

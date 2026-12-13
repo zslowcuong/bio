@@ -553,6 +553,12 @@
         .bento-app-card.b-flowopt { border-color: rgba(236, 72, 153, 0.5); background: linear-gradient(165deg, rgba(42, 13, 36, 0.94), rgba(9, 14, 28, 0.98)); }
         .bento-app-card.b-flows { border-color: rgba(0, 255, 102, 0.45); background: linear-gradient(165deg, rgba(10, 36, 25, 0.94), rgba(9, 14, 28, 0.98)); }
         .bento-app-card.b-flowmax { border-color: rgba(56, 189, 248, 0.5); background: linear-gradient(165deg, rgba(12, 30, 58, 0.94), rgba(9, 14, 28, 0.98)); }
+        .bento-app-card.b-comp-sky { border-color: rgba(56, 189, 248, 0.52); background: linear-gradient(165deg, rgba(10, 29, 58, 0.94), rgba(9, 14, 28, 0.98)); }
+        .bento-app-card.b-comp-indigo { border-color: rgba(129, 140, 248, 0.52); background: linear-gradient(165deg, rgba(22, 24, 60, 0.94), rgba(9, 14, 28, 0.98)); }
+        .bento-app-card.b-comp-red { border-color: rgba(248, 113, 113, 0.52); background: linear-gradient(165deg, rgba(50, 14, 22, 0.94), rgba(9, 14, 28, 0.98)); }
+        .bento-app-card.b-comp-purple { border-color: rgba(192, 132, 252, 0.55); background: linear-gradient(165deg, rgba(35, 14, 62, 0.94), rgba(9, 14, 28, 0.98)); }
+        .bento-app-card.b-comp-emerald { border-color: rgba(52, 211, 153, 0.5); background: linear-gradient(165deg, rgba(10, 40, 34, 0.94), rgba(9, 14, 28, 0.98)); }
+        .bento-app-card.b-comp-amber { border-color: rgba(251, 191, 36, 0.5); border-style: dashed; background: linear-gradient(165deg, rgba(44, 28, 10, 0.92), rgba(9, 14, 28, 0.98)); }
 
         /* FlowZ Hero Internal Grid */
         .flowz-hero-inner {
@@ -729,6 +735,14 @@
         .btn-bento-dl-sub.sub-green:hover { background: rgba(34, 197, 94, 0.28); border-color: #4ade80; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
         .btn-bento-dl-sub.sub-sky { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.52); color: #bae6fd; }
         .btn-bento-dl-sub.sub-sky:hover { background: rgba(56, 189, 248, 0.28); border-color: #7dd3fc; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
+        .btn-bento-dl-sub.sub-red { background: rgba(239, 68, 68, 0.16); border-color: rgba(248, 113, 113, 0.55); color: #fecaca; }
+        .btn-bento-dl-sub.sub-red:hover { background: rgba(239, 68, 68, 0.3); border-color: #f87171; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
+        .btn-bento-dl-sub.sub-purple { background: rgba(168, 85, 247, 0.16); border-color: rgba(192, 132, 252, 0.55); color: #e9d5ff; }
+        .btn-bento-dl-sub.sub-purple:hover { background: rgba(168, 85, 247, 0.3); border-color: #c084fc; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
+        .btn-bento-dl-sub.sub-emerald { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.55); color: #a7f3d0; }
+        .btn-bento-dl-sub.sub-emerald:hover { background: rgba(16, 185, 129, 0.3); border-color: #34d399; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
+        .btn-bento-dl-sub.sub-amber { background: rgba(245, 158, 11, 0.16); border-color: rgba(251, 191, 36, 0.55); color: #fde68a; text-decoration: none; }
+        .btn-bento-dl-sub.sub-amber:hover { background: rgba(245, 158, 11, 0.3); border-color: #fbbf24; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
 
         .bento-sub-btns {
             display: grid;
@@ -750,84 +764,42 @@
         }
         .btn-bento-mini:hover { background: rgba(56, 189, 248, 0.18); color: #fff; border-color: #38bdf8; border-radius: 14px 8px 14px 8px; }
 
-        /* Larger Companion Tools Strip */
-        .companion-box {
-            background: rgba(10, 17, 32, 0.82);
-            border: 1px solid rgba(56, 189, 248, 0.24);
-            border-radius: 20px;
-            padding: 18px;
+        /* Equal-Stature Companion Tools Bento Section */
+        .companion-section-wrap {
+            margin-top: 26px;
+            padding-top: 22px;
+            border-top: 1px dashed rgba(56, 189, 248, 0.28);
         }
-        .companion-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+        .companion-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
             gap: 10px;
+            margin-bottom: 16px;
         }
-        @media (min-width: 780px) {
-            .companion-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .companion-bento-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
         }
-        .comp-row-card {
+        @media (min-width: 820px) {
+            .companion-bento-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 18px;
+            }
+        }
+        .bento-emoji-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
+            flex-shrink: 0;
             display: flex;
             align-items: center;
-            gap: 10px;
-            background: rgba(15, 23, 42, 0.92);
-            border: 1px solid rgba(148, 163, 184, 0.22);
-            border-radius: 14px;
-            padding: 11px 12px;
-            cursor: pointer;
-            transition: border-color 0.2s, transform 0.22s ease, border-radius 0.25s ease;
-        }
-        .comp-row-card:hover { border-color: #38bdf8; transform: translateY(-2px); border-radius: 18px 12px 18px 12px; }
-        .comp-row-card img { width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0; object-fit: cover; }
-        .comp-meta { min-width: 0; flex: 1; }
-        .comp-title { font-size: 13.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .comp-sub { font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .comp-dl-tag {
-            font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 8px;
-            background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35);
-            flex-shrink: 0; white-space: nowrap;
-        }
-        @media (max-width: 680px) {
-            .companion-box { padding: 14px 12px; }
-            .companion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-            .comp-row-card {
-                display: grid;
-                grid-template-columns: 38px minmax(0, 1fr);
-                grid-template-rows: auto auto;
-                column-gap: 9px;
-                row-gap: 8px;
-                align-items: center;
-                padding: 10px 10px 9px;
-            }
-            .comp-row-card img { width: 38px; height: 38px; border-radius: 10px; grid-column: 1; grid-row: 1; }
-            .comp-row-card .comp-meta { grid-column: 2; grid-row: 1; min-width: 0; }
-            .comp-row-card.comp-row-more .comp-meta { grid-column: 1 / -1; grid-row: 1; }
-            .comp-title {
-                font-size: 12.5px;
-                line-height: 1.25;
-                white-space: normal;
-                overflow: visible;
-                text-overflow: unset;
-                word-break: break-word;
-            }
-            .comp-sub {
-                font-size: 10.5px;
-                line-height: 1.3;
-                margin-top: 2px;
-                white-space: normal;
-                display: -webkit-box;
-                -webkit-line-clamp: 2;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-            }
-            .comp-dl-tag {
-                grid-column: 1 / -1;
-                grid-row: 2;
-                width: 100%;
-                text-align: center;
-                padding: 6px 8px;
-                font-size: 11.5px;
-                border-radius: 9px;
-            }
+            justify-content: center;
+            font-size: 26px;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1.5px solid rgba(251, 191, 36, 0.55);
         }
 
         /* 4-App Live Preview Tabs & Morph Frame */
@@ -4935,60 +4907,172 @@
 
             </div>
 
-            <!-- Larger Companion Tools Strip -->
-            <div class="companion-box">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px;">
-                    <span style="font-size:14.5px;font-weight:900;color:#38bdf8;">🛠️ Nền Tảng Shizuku &amp; App Bổ Trợ Miễn Phí</span>
-                    <span style="font-size:11.5px;color:#94a3b8;">Chạm vào từng mục để tải nhanh</span>
+            <!-- Equal-Size Companion Apps Bento Section -->
+            <div class="companion-section-wrap" id="companion-apps">
+                <div class="companion-section-header">
+                    <div>
+                        <span style="font-size:17px;font-weight:900;color:#38bdf8;">🛠️ Nền Tảng Shizuku &amp; Hệ App Bổ Trợ Mạnh Mẽ (Miễn Phí)</span>
+                        <div style="font-size:12.5px;color:#94a3b8;margin-top:3px;">Kích thước &amp; sức mạnh ngang hàng hệ thống FlowEngine • Cài độc lập hoặc kết hợp 100% No Root</div>
+                    </div>
+                    <span style="font-size:11.5px;font-weight:800;color:#7dd3fc;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);padding:5px 12px;border-radius:99px;">Hỗ Trợ Toàn Hệ Sinh Thái • 100% No Root</span>
                 </div>
-                <div class="companion-grid">
-                    <div class="comp-row-card" onclick="openUnlockModal('shizukunext')">
-                        <img src="icon_shizukunext.png" alt="Shizuku-Next" loading="lazy">
-                        <div class="comp-meta">
-                            <div class="comp-title">Shizuku-Next</div>
-                            <div class="comp-sub">Tự giữ kết nối ADB 24/7</div>
+
+                <div class="companion-bento-grid">
+                    <!-- 1. Shizuku-Next -->
+                    <div class="bento-app-card b-comp-sky">
+                        <div>
+                            <div class="bento-top">
+                                <img src="icon_shizukunext.png" alt="Shizuku-Next" class="bento-icon" style="border-color:#38bdf8;" loading="lazy">
+                                <div>
+                                    <div class="bento-name" style="color:#bae6fd;">Shizuku-Next</div>
+                                    <span class="bento-ver" style="background:rgba(56,189,248,0.18);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4);">WATCHDOG 24/7</span>
+                                </div>
+                            </div>
+                            <div class="bento-role" style="background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">
+                                🛡️ Tự Giữ Kết Nối ADB 24/7
+                            </div>
+                            <div class="bento-points">
+                                • <b>Tự động hồi sinh Shizuku</b> khi bị ColorOS / HyperOS giết ngầm.<br>
+                                • <b>Cấp quyền UID 2000 ổn định</b> cho toàn bộ app FlowEngine &amp; game tool.
+                            </div>
                         </div>
-                        <span class="comp-dl-tag">⬇️ Tải</span>
+                        <div class="bento-actions">
+                            <button type="button" onclick="openUnlockModal('shizukunext')" class="btn-bento-dl-sub sub-sky">
+                                <span>⬇️ Tải Shizuku-Next</span>
+                            </button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('shizukunext')">📖 Chi tiết &amp; Hướng dẫn</button>
+                        </div>
                     </div>
-                    <div class="comp-row-card" onclick="openUnlockModal('shizuku')">
-                        <img src="icon_shizuku.png" alt="Shizuku Gốc" loading="lazy">
-                        <div class="comp-meta">
-                            <div class="comp-title">Shizuku Gốc</div>
-                            <div class="comp-sub">Bản chuẩn Rikka UID 2000</div>
+
+                    <!-- 2. Shizuku Gốc -->
+                    <div class="bento-app-card b-comp-indigo">
+                        <div>
+                            <div class="bento-top">
+                                <img src="icon_shizuku.png" alt="Shizuku Gốc" class="bento-icon" style="border-color:#818cf8;" loading="lazy">
+                                <div>
+                                    <div class="bento-name" style="color:#c7d2fe;">Shizuku Gốc</div>
+                                    <span class="bento-ver" style="background:rgba(129,140,248,0.18);color:#a5b4fc;border:1px solid rgba(129,140,248,0.42);">UID 2000 CHUẨN</span>
+                                </div>
+                            </div>
+                            <div class="bento-role" style="background:rgba(129,140,248,0.14);color:#a5b4fc;border:1px solid rgba(129,140,248,0.32);">
+                                🐱 Nền Tảng Cấp Quyền Rikka
+                            </div>
+                            <div class="bento-points">
+                                • <b>Bản chuẩn quốc tế Rikka</b> chạy API hệ thống qua Gỡ lỗi Wi-Fi / ADB.<br>
+                                • <b>Không cần Root máy</b>, tương thích Android 10–17 trên mọi hãng.
+                            </div>
                         </div>
-                        <span class="comp-dl-tag">⬇️ Tải</span>
+                        <div class="bento-actions">
+                            <button type="button" onclick="openUnlockModal('shizuku')" class="btn-bento-dl-sub sub-sky" style="border-color:rgba(129,140,248,0.55);color:#c7d2fe;">
+                                <span>⬇️ Tải Shizuku Gốc</span>
+                            </button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('shizuku')">📖 Chi tiết &amp; Hướng dẫn</button>
+                        </div>
                     </div>
-                    <div class="comp-row-card" onclick="openUnlockModal('brotx')">
-                        <img src="icon_brotx.png" alt="BrotX V8" loading="lazy">
-                        <div class="comp-meta">
-                            <div class="comp-title">BrotX V8</div>
-                            <div class="comp-sub">Bung xung CPU/GPU</div>
+
+                    <!-- 3. BrotX V8 -->
+                    <div class="bento-app-card b-comp-red">
+                        <div>
+                            <div class="bento-top">
+                                <img src="icon_brotx.png" alt="BrotX V8" class="bento-icon" style="border-color:#f87171;" loading="lazy">
+                                <div>
+                                    <div class="bento-name" style="color:#fecaca;">BrotX V8</div>
+                                    <span class="bento-ver" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(248,113,113,0.45);">V8 PRO ENGINE</span>
+                                </div>
+                            </div>
+                            <div class="bento-role" style="background:rgba(239,68,68,0.14);color:#fca5a5;border:1px solid rgba(248,113,113,0.34);">
+                                🔥 Bung Xung CPU / GPU Gaming
+                            </div>
+                            <div class="bento-points">
+                                • <b>Chống tụt xung khi vào giao tranh</b> &amp; dọn sạch app chạy ngầm.<br>
+                                • <b>Tối ưu UAD + Shader Rendering</b> cho Free Fire, Liên Quân, Roblox.
+                            </div>
                         </div>
-                        <span class="comp-dl-tag">⬇️ Tải</span>
+                        <div class="bento-actions">
+                            <button type="button" onclick="openUnlockModal('brotx')" class="btn-bento-dl-sub sub-red">
+                                <span>⬇️ Tải BrotX V8</span>
+                            </button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('brotx')">📖 Chi tiết &amp; Hướng dẫn</button>
+                        </div>
                     </div>
-                    <div class="comp-row-card" onclick="openUnlockModal('voidadb')">
-                        <img src="icon_voidadb.png" alt="VOID ADB VIE" loading="lazy">
-                        <div class="comp-meta">
-                            <div class="comp-title">VOID ADB VIE</div>
-                            <div class="comp-sub">Bản Mod Việt hóa 100%</div>
+
+                    <!-- 4. VOID ADB VIE -->
+                    <div class="bento-app-card b-comp-purple">
+                        <div>
+                            <div class="bento-top">
+                                <img src="icon_voidadb.png" alt="VOID ADB VIE" class="bento-icon" style="border-color:#c084fc;" loading="lazy">
+                                <div>
+                                    <div class="bento-name" style="color:#e9d5ff;">VOID ADB VIE</div>
+                                    <span class="bento-ver" style="background:rgba(168,85,247,0.2);color:#d8b4fe;border:1px solid rgba(192,132,252,0.45);">VIỆT HÓA 100%</span>
+                                </div>
+                            </div>
+                            <div class="bento-role" style="background:rgba(168,85,247,0.14);color:#d8b4fe;border:1px solid rgba(192,132,252,0.34);">
+                                ⚡ Mod By FlowEngine • Ép Xung GPU
+                            </div>
+                            <div class="bento-points">
+                                • <b>Bản Mod Việt hóa 100%</b> trực quan, dễ dùng cho cả người mới.<br>
+                                • <b>Ép xung GPU, khóa Max FPS &amp; tinh chỉnh SurfaceFlinger</b> qua Shizuku.
+                            </div>
                         </div>
-                        <span class="comp-dl-tag">⬇️ Tải</span>
+                        <div class="bento-actions">
+                            <button type="button" onclick="openUnlockModal('voidadb')" class="btn-bento-dl-sub sub-purple">
+                                <span>⬇️ Tải VOID ADB VIE</span>
+                            </button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('voidadb')">📖 Chi tiết &amp; Hướng dẫn</button>
+                        </div>
                     </div>
-                    <div class="comp-row-card" onclick="openUnlockModal('setedit')">
-                        <img src="icon_setedit.png" alt="SetEdit++" loading="lazy">
-                        <div class="comp-meta">
-                            <div class="comp-title">SetEdit++</div>
-                            <div class="comp-sub">Chỉnh bảng nhạy Android</div>
+
+                    <!-- 5. SetEdit++ -->
+                    <div class="bento-app-card b-comp-emerald">
+                        <div>
+                            <div class="bento-top">
+                                <img src="icon_setedit.png" alt="SetEdit++" class="bento-icon" style="border-color:#34d399;" loading="lazy">
+                                <div>
+                                    <div class="bento-name" style="color:#a7f3d0;">SetEdit++</div>
+                                    <span class="bento-ver" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(52,211,153,0.45);">DATABASE EDITOR</span>
+                                </div>
+                            </div>
+                            <div class="bento-role" style="background:rgba(16,185,129,0.14);color:#6ee7b7;border:1px solid rgba(52,211,153,0.34);">
+                                ⚙️ Chỉnh Bảng Nhạy &amp; Cờ Ẩn Android
+                            </div>
+                            <div class="bento-points">
+                                • <b>Chỉnh thẳng System / Secure / Global</b> mở khóa độ nhạy kéo tâm.<br>
+                                • <b>Mở cờ 90/120Hz ẩn &amp; giảm trễ cảm ứng</b> an toàn không Root.
+                            </div>
                         </div>
-                        <span class="comp-dl-tag">⬇️ Tải</span>
+                        <div class="bento-actions">
+                            <button type="button" onclick="openUnlockModal('setedit')" class="btn-bento-dl-sub sub-emerald">
+                                <span>⬇️ Tải SetEdit++</span>
+                            </button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('setedit')">📖 Chi tiết &amp; Hướng dẫn</button>
+                        </div>
                     </div>
-                    <a href="#tools" class="comp-row-card comp-row-more" style="text-decoration:none;border-style:dashed;">
-                        <div class="comp-meta">
-                            <div class="comp-title" style="color:#38bdf8;">+30 App Tối Ưu Khác</div>
-                            <div class="comp-sub">Canta, Hail, ShizuWall...</div>
+
+                    <!-- 6. +30 App Tối Ưu Khác -->
+                    <div class="bento-app-card b-comp-amber">
+                        <div>
+                            <div class="bento-top">
+                                <div class="bento-emoji-icon">📦</div>
+                                <div>
+                                    <div class="bento-name" style="color:#fde68a;">+30 App Tối Ưu Khác</div>
+                                    <span class="bento-ver" style="background:rgba(245,158,11,0.2);color:#fcd34d;border:1px solid rgba(251,191,36,0.45);">KHO MỞ RỘNG</span>
+                                </div>
+                            </div>
+                            <div class="bento-role" style="background:rgba(245,158,11,0.14);color:#fcd34d;border:1px solid rgba(251,191,36,0.34);">
+                                🚀 Canta • Hail • ShizuWall • Brevent...
+                            </div>
+                            <div class="bento-points">
+                                • <b>Hơn 30 công cụ tinh chỉnh Android chuyên sâu</b> chia sẵn từng nhóm.<br>
+                                • <b>Đóng băng app ngầm, tường lửa, tối ưu pin</b> &amp; script ADB sẵn dùng.
+                            </div>
                         </div>
-                        <span class="comp-dl-tag">Xem +30 ↓</span>
-                    </a>
+                        <div class="bento-actions">
+                            <a href="#tools" class="btn-bento-dl-sub sub-amber">
+                                <span>⬇️ Khám Phá Kho +30 App ↓</span>
+                            </a>
+                            <a href="#tools" class="btn-bento-mini" style="text-decoration:none;display:block;">📋 Xem Toàn Bộ Danh Sách</a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -8472,7 +8556,7 @@ settings put secure multi_press_timeout 200</code></pre>
             const dlSec = document.getElementById('download');
             if (dlSec) dlSec.dataset.mood = need;
 
-            const cards = Array.from(document.querySelectorAll('.bento-app-card'));
+            const cards = Array.from(document.querySelectorAll('.bento-4apps-grid .bento-app-card'));
             const firstRects = cards.map(c => c.getBoundingClientRect());
 
             cards.forEach(card => {

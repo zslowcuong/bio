@@ -641,6 +641,8 @@
                 <a href="Shizuku.apk" download class="tool-chip">🐱 Shizuku Official APK</a>
                 <a href="Shizuku-Next.apk" download class="tool-chip">⚡ Shizuku-Next Watchdog</a>
                 <a href="BrotX-v8.apk" download class="tool-chip">🔥 BrotX Optimizer v8</a>
+                <a href="VOID_ADB_VIE.apk" download class="tool-chip">⚡ VOID ADB VIE Mod</a>
+                <a href="SetEdit++.apk" download class="tool-chip">⚙️ SetEdit++ APK</a>
                 <a href="TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat" download class="tool-chip">💻 Tool PC Kích Hoạt 1-Click (.BAT)</a>
             </div>
         </div>
@@ -745,7 +747,14 @@
         try {
             const url = `${API_BASE}/api/license?action=verify_vip&q=${encodeURIComponent(query)}&key=${encodeURIComponent(query)}&hwid=${encodeURIComponent(query)}&phone=${encodeURIComponent(query)}&_t=${Date.now()}`;
             const res = await fetch(url, { cache: 'no-store' });
-            let data = await res.json();
+            let data = {};
+            try { data = await res.json(); } catch (_) {}
+
+            if (!res.ok) {
+                btn.innerText = '⚡ Xác Thực Bản Quyền PRO';
+                alert(`Lỗi máy chủ xác thực (${res.status}): ${data.error || data.reason || 'Vui lòng thử lại sau'}`);
+                return;
+            }
 
             // Safeguard chống cache proxy cũ
             if (data && (data.error === 'OUTDATED_VERSION_BLOCKED' || (data.reason && data.reason.includes('BẢN CŨ ĐÃ HẾT HẠN')))) {
@@ -876,7 +885,6 @@
                     if (e) e.preventDefault();
                     window.location.href = appDl.directApk;
                 };
-                dlBtn.setAttribute('onclick', `window.location.href='${appDl.directApk}'`);
             }
 
             if (gfBtn && appDl) {
@@ -887,7 +895,6 @@
                     if (e) e.preventDefault();
                     window.open(appDl.gofile, '_blank');
                 };
-                gfBtn.setAttribute('onclick', `window.open('${appDl.gofile}', '_blank')`);
             }
 
             if (actBtn) {
