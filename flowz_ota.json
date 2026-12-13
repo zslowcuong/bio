@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "hotfix_version": 1,
-  "hotfix_name": "OTA 3.9.1 · Gói Kéo Tâm & Tối Ưu OB Mới",
+  "hotfix_version": 2,
+  "hotfix_name": "OTA 3.9.2 · An Toàn Cảm Ứng Khi Thoát App & Tắt Màn",
   "updated_at": "2026-12-14",
-  "min_apk_version_code": 121,
+  "min_apk_version_code": 122,
   "force_apk_update": false,
   "direct_apk_url": "https://zslowcuong.github.io/bio/FlowZ.apk",
   "fallback_apk_url": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk",
   "announcement": {
-    "id": "ota-391-welcome",
-    "title": "Cập Nhật Tự Động FlowZ Đã Sẵn Sàng",
-    "message": "Từ bản v3.9.1, các gói kéo tâm/lệnh tối ưu sẽ tự cập nhật nóng ngay trong app. Bản APK mới sẽ tải trực tiếp không cần vượt link.",
+    "id": "ota-392-safety",
+    "title": "Cập Nhật Tự Động FlowZ v3.9.2",
+    "message": "Tự động vô hiệu hóa hoàn toàn dịch vụ và nhả cảm ứng ngay khi thoát app hoặc tắt màn hình.",
     "show_popup": false
   },
   "aim_presets": [
@@ -19,7 +19,7 @@
       "name": "M1887 / Shotgun One-Tap Pro",
       "tag": "ONE-TAP",
       "desc": "Kéo tâm dọc bốc đầu M1887/SPAS12, hãm rung lắc khi vuốt nhanh.",
-      "code": "FZ-CFG-MXwxfDJ8NnwxfDE2OHwyMzJ8ODJ8ODV8Nzh8MXwxfDF8MQ",
+      "code": "FZ-CFG-MXwxfDJ8NnwxfDE2OHwyMzJ8ODJ8ODV8Nzh8MXwxfDF8MA",
       "anti_shake": 78,
       "drag_dur_ms": 72,
       "drag_sens_pct": 96,
@@ -31,7 +31,7 @@
       "name": "MP40 / UMP Ghim Đỏ Chống Rung",
       "tag": "SMG PRO",
       "desc": "Ghim tâm đầu mượt cho MP40, UMP, Thompson ở tầm gần–trung.",
-      "code": "FZ-CFG-MXwxfDJ8NHwxfDE3NXwyMTR8NzZ8ODh8ODJ8MnwxfDF8MQ",
+      "code": "FZ-CFG-MXwxfDJ8NHwxfDE3NXwyMTR8NzZ8ODh8ODJ8MnwxfDF8MA",
       "anti_shake": 84,
       "drag_dur_ms": 82,
       "drag_sens_pct": 92,
@@ -43,7 +43,7 @@
       "name": "SCAR / AK / XM8 Ổn Định Tâm",
       "tag": "RIFLE AR",
       "desc": "Ổn định tâm súng trường tầm xa, khóa lệch trục X khi sấy.",
-      "code": "FZ-CFG-MXwyfDF8MnwxfDE3MnwyMDV8NzJ8OTB8ODV8M3wxfDB8MQ",
+      "code": "FZ-CFG-MXwyfDF8MnwxfDE3MnwyMDV8NzJ8OTB8ODV8M3wxfDB8MA",
       "anti_shake": 86,
       "drag_dur_ms": 88,
       "drag_sens_pct": 88,
@@ -55,7 +55,7 @@
       "name": "Desert Eagle / Woodpecker 1 Viên",
       "tag": "LỤC BẠC",
       "desc": "Tối ưu phanh đầu cho Lục Bạc, Woodpecker, AC80 bắn 1 viên chuẩn.",
-      "code": "FZ-CFG-MXwxfDJ8OHwxfDE2NHwyMjh8ODV8ODR8ODB8M3wxfDF8MQ",
+      "code": "FZ-CFG-MXwxfDJ8OHwxfDE2NHwyMjh8ODV8ODR8ODB8M3wxfDF8MA",
       "anti_shake": 80,
       "drag_dur_ms": 70,
       "drag_sens_pct": 95,
@@ -67,7 +67,7 @@
       "name": "Cân Bằng Mọi Súng · Mượt Màn 60–120Hz",
       "tag": "ALL-IN-ONE",
       "desc": "Cấu hình cân bằng an toàn cho mọi dòng máy 60Hz–120Hz.",
-      "code": "FZ-CFG-MXwyfDF8MHwxfDE3OHwyMDh8NzB8Nzh8NzB8MHwxfDB8MQ",
+      "code": "FZ-CFG-MXwyfDF8MHwxfDE3OHwyMDh8NzB8Nzh8NzB8MHwxfDB8MA",
       "anti_shake": 72,
       "drag_dur_ms": 85,
       "drag_sens_pct": 90,
@@ -77,20 +77,9 @@
   ],
   "shell_packs": [
     {
-      "id": "touch_boost_ob",
-      "name": "⚡ Tối Ưu Độ Nhạy & Phản Hồi Vuốt OB",
-      "desc": "Giảm trễ giữ chạm, tăng độ mượt phản hồi vuốt màn hình.",
-      "commands": [
-        "settings put system pointer_speed 3",
-        "settings put secure long_press_timeout 250",
-        "settings put secure multi_press_timeout 220",
-        "cmd thermalservice override-status 0"
-      ]
-    },
-    {
       "id": "ff_fps_stable",
       "name": "🔥 Ép Hiệu Năng Game Mode FF & Liên Quân",
-      "desc": "Ưu tiên chế độ hiệu năng cao cho Free Fire thường/Max và Liên Quân.",
+      "desc": "Ưu tiên chế độ hiệu năng cao cho Free Fire thường/Max và Liên Quân (không chạm cảm ứng hệ thống).",
       "commands": [
         "cmd game mode performance com.dts.freefireth",
         "cmd game mode performance com.dts.freefiremax",
@@ -99,12 +88,19 @@
       ]
     },
     {
-      "id": "cool_safe_reset",
-      "name": "🛡️ Trả Mặc Định Độ Nhạy & Game Mode",
-      "desc": "Khôi phục an toàn tốc độ con trỏ và Game Mode về mặc định.",
+      "id": "thermal_safe_opt",
+      "name": "❄️ Giải Phóng Nhiệt & Dọn Nền An Toàn",
+      "desc": "Đặt lại ngưỡng tản nhiệt chuẩn và dọn tiến trình nền an toàn.",
       "commands": [
-        "settings put system pointer_speed 0",
-        "settings put secure long_press_timeout 400",
+        "cmd thermalservice override-status 0",
+        "cmd activity idle-maintenance"
+      ]
+    },
+    {
+      "id": "cool_safe_reset",
+      "name": "🛡️ Trả Game Mode Về Mặc Định",
+      "desc": "Khôi phục Game Mode cho Free Fire & Liên Quân về chuẩn mặc định.",
+      "commands": [
         "cmd game mode standard com.dts.freefireth",
         "cmd game mode standard com.dts.freefiremax",
         "cmd game mode standard com.garena.game.kgvn"

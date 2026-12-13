@@ -101,9 +101,10 @@ test('FlowZ Hot-OTA manifest and direct no-Link4M update contract',()=>{
    const parts = payload.split('|');
    assert.equal(parts.length, 14, `${preset.id} payload fields`);
    assert.equal(parts[0], '1');
+   assert.equal(parts[13], '0', `${preset.id} must not enable global touch grab on preset load`);
  }
  assert.ok(Array.isArray(ota.shell_packs) && ota.shell_packs.length >= 2);
- const forbidden = /\||;|&|`|\$\(|rm |pm uninstall|dumpsys battery|^wm | wm |reboot/i;
+ const forbidden = /\||;|&|`|\$\(|rm |pm uninstall|dumpsys battery|pointer_speed|long_press_timeout|^wm | wm |reboot/i;
  for (const pack of ota.shell_packs) {
    assert.ok(Array.isArray(pack.commands) && pack.commands.length >= 1);
    for (const cmd of pack.commands) {

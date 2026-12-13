@@ -1,18 +1,18 @@
 {
   "flowz": {
     "package": "com.nebula.hnx",
-    "versionCode": 121,
-    "versionName": "3.9.1",
+    "versionCode": 122,
+    "versionName": "3.9.2",
     "minSdk": 30,
-    "bytes": 13307541,
+    "bytes": 13323925,
     "size": "12.7 MiB",
-    "sha256": "314fac8a2b16bc9b4b4710f3ff66749fd1dd1f7b1605e9e3d6e12c9f9b6be38e",
+    "sha256": "b7c120e93b66632c441b6612ffdb681c6691935e4185b622e303e201dbd925a3",
     "certificate": "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
-    "version": "v3.9.1",
-    "changelog": "Tự động cập nhật nóng Hot-OTA (Preset kéo tâm + Gói tối ưu) & tải APK trực tiếp trong app không cần vượt link.",
+    "version": "v3.9.2",
+    "changelog": "Tự động vô hiệu hóa & nhả cảm ứng ngay khi thoát app hoặc tắt màn hình + Cập nhật nóng Hot-OTA & tải APK trực tiếp.",
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
-    "clientBuild": 121,
+    "clientBuild": 122,
     "released": "2026-12-14"
   },
   "flowoptimize": {
