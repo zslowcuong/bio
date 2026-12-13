@@ -48,10 +48,9 @@ def main():
         dest=urlsplit(c['destination_apk'])
         require(dest.path=='/bio/'+name and dest.hostname=='zslowcuong.github.io' and dest.scheme=='https',name+' target')
         require(parse_qs(urlsplit(c['link4m']).query).get('url')==[c['destination_apk']],name+' Link4M')
-        require(c['subtounlock_url']==cfg['subtounlock'][k] and c['subtounlock_url'].startswith('https://subtounlock.com/'),name+' SubToUnlock')
         require(c['pro_update_url']=='https://zslowcuong.github.io/bio/vip.html?app='+k and c['vip_update_url']=='https://zslowcuong.github.io/bio/?dl='+k+'&tier=vip30h#download',name+' routing')
         if k=='flowz':require(sha(args.apks/'FlowZ_VIP.apk')==r['sha256'],'FlowZ VIP differs')
-        r.update({key:c[key] for key in ('version','changelog','pro_update_url','vip_update_url','subtounlock_url')})
+        r.update({key:c[key] for key in ('version','changelog','pro_update_url','vip_update_url')})
         r.update(clientBuild=c['version_code'],released=c['release_date'])
         rows[k]=r
     data=(json.dumps(rows,ensure_ascii=False,indent=2)+'\n').encode('utf8')

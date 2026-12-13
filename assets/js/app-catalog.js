@@ -79,8 +79,11 @@
   pending();
   window.flowSteps=(key,verified)=>{
     const primary=Object.prototype.hasOwnProperty.call(apps,key);
-    $('feSteps').textContent=primary?'1  Chọn app   ›   2  SubToUnlock   ›   3  Link4M   ›   4  Tải APK':
-      verified?'Đã xác thực   ›   Tiếp tục tải công cụ':'Chọn công cụ   ›   SubToUnlock   ›   Trở lại Bio để tải';
+    $('feSteps').textContent=verified
+      ? 'Đã xác thực TikTok & Telegram   ›   Sẵn sàng tải APK qua Link4M'
+      : (primary
+        ? '1  Chọn app   ›   2  Follow TikTok & Telegram   ›   3  Link4M   ›   4  Tải APK'
+        : '1  Chọn công cụ   ›   2  Follow TikTok & Telegram   ›   3  Link4M   ›   4  Tải về');
     if(primary){localStorage.setItem('flowLastDownload',key); pending();}
   };
 })();

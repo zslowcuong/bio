@@ -8,14 +8,6 @@
   "telegram": "https://t.me/+dtVBEzwuN2Q4NmI9",
   "telegram_bot": "https://t.me/FlowCSKH_bot",
   "wait_seconds": 8,
-  "subtounlock": {
-    "enabled": true,
-    "flowz": "https://subtounlock.com/flowz-apk",
-    "flowoptimize": "https://subtounlock.com/flowop-apk",
-    "flows": "https://subtounlock.com/flows-apk",
-    "flowmax": "https://subtounlock.com/flowmax-apk",
-    "tools": "https://subtounlock.com/flow-tools"
-  },
   "revoked_keys": [
     "FLOWALL-PRO-OPPO_95CEA305-LIFE-EAD6-95D7C8A0",
     "FLOWEXTRA-PRO-OPPO_95CEA305-LIFE-A524-90ED55FC"
@@ -167,7 +159,6 @@
     "changelog": "Bổ sung bảng F+: cấu hình nhanh, theo dõi nhiệt độ/RAM và chẩn đoán thiết bị.",
     "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=316",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D316",
-    "subtounlock_url": "https://subtounlock.com/flowop-apk",
     "direct_apk": "FlowOptimize.apk"
   },
   "flows": {
@@ -185,7 +176,6 @@
     "changelog": "Bổ sung bảng F+: cấu hình nhanh, theo dõi nhiệt độ/RAM và chẩn đoán thiết bị.",
     "destination_apk": "https://zslowcuong.github.io/bio/FlowS.apk?v=297",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowS.apk%3Fv%3D297",
-    "subtounlock_url": "https://subtounlock.com/flows-apk",
     "direct_apk": "FlowS.apk"
   },
   "flowz": {
@@ -203,7 +193,6 @@
     "changelog": "Bổ sung bảng F+: cấu hình nhanh, theo dõi nhiệt độ/RAM và chẩn đoán thiết bị.",
     "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=389",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D389",
-    "subtounlock_url": "https://subtounlock.com/flowz-apk",
     "direct_apk": "FlowZ.apk"
   },
   "flowcore": {
@@ -330,7 +319,6 @@
     "changelog": "Bổ sung bảng F+: cấu hình nhanh, theo dõi nhiệt độ/RAM và chẩn đoán thiết bị.",
     "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=347",
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D347",
-    "subtounlock_url": "https://subtounlock.com/flowmax-apk",
     "direct_apk": "FlowMax.apk"
   },
   "global_maintenance": {
@@ -409,8 +397,8 @@
   },
   "flowextra": {
     "name": "FlowMax Ultra Hardware Suite",
-    "version": "v3.4.6",
-    "version_code": 20,
+    "version": "v3.4.7",
+    "version_code": 21,
     "min_version_code": 14,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowmax&tier=vip30h#download",
@@ -418,10 +406,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowmax",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowmax#download",
     "package": "com.flowextra.optimizer",
-    "changelog": "FlowMax v3.4.6: Chuẩn hóa HWID cố định 4 app, nhận diện chuẩn dòng máy, phân luồng update PRO vs VIP 30h, nút khôi phục gốc 1 chạm + Script AOSP Eco/Turbo/Titan, giữ nguyên 100% HWID & Key.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=346",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D346",
-    "subtounlock_url": "https://subtounlock.com/flowmax-apk",
+    "changelog": "Bổ sung bảng F+: cấu hình nhanh, theo dõi nhiệt độ/RAM và chẩn đoán thiết bị.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=347",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D347",
     "direct_apk": "FlowMax.apk"
   }
 }

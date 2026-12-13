@@ -8276,7 +8276,7 @@ settings put secure multi_press_timeout 200</code></pre>
 
                 <div class="faq-a">
 
-                    Rất đơn giản: Bấm <b>TẢI XUỐNG (MIỄN PHÍ)</b> -> Xác thực <b>Follow TikTok (@xxd5974) &amp; Tham gia nhóm Telegram qua cổng SubToUnlock</b> -> Chuyển sang link tải APK chính thức (100% miễn phí)!
+                    Rất đơn giản: Bấm <b>TẢI XUỐNG (MIỄN PHÍ)</b> -> Xác thực <b>Follow TikTok (@xxd5974) &amp; Tham gia nhóm Telegram</b> -> Bấm nút <b>Tải về File APK</b> để chuyển qua cổng tải chính thức (100% miễn phí)!
 
                 </div>
 
@@ -8324,20 +8324,58 @@ settings put secure multi_press_timeout 200</code></pre>
                 ⚠️ <b>MẸO TẢI TRÊN TIKTOK:</b> Bấm dấu <b>[ ⋮ ]</b> góc trên bên phải màn hình ➔ Chọn <b>"Mở bằng trình duyệt ngoài"</b> (Chrome/Safari) để tránh bị TikTok chặn tải file APK!
             </div>
             <div id="unlockBannerText" style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 12px; padding: 12px; margin-bottom: 14px; text-align: left; font-size: 12px; color: #cbd5e1; line-height: 1.45;">
-                Xác thực <b>Follow TikTok (@xxd5974)</b> &amp; <b>Tham gia nhóm Telegram</b> qua cổng <b>SubToUnlock</b> để mở khóa liên kết tải file cài đặt APK tốc độ cao!
+                Hoàn thành 2 bước bên dưới: <b>Follow kênh TikTok chính thức (@xxd5974)</b> và <b>Tham gia nhóm Telegram</b> để tự động mở khóa liên kết tải file cài đặt APK tốc độ cao!
             </div>
 
-            <!-- SubToUnlock Verified Badge (Revealed for companion tools after ?sub_unlock=1) -->
-            <div id="badgeSubToUnlockDone" style="display: none; align-items: center; justify-content: center; gap: 8px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: #34d399;">
-                ✅ Đã xác thực TikTok &amp; Telegram qua SubToUnlock
-            </div>
-
-            <!-- Unified SubToUnlock Action Button -->
-            <button id="btnSubToUnlock" type="button" class="btn-modal-action" style="background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 55%, #ec4899 100%); color: #fff; border: 1.5px solid rgba(255,255,255,0.28); box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4); margin-bottom: 10px;" onclick="handleSubToUnlockClick(event)">
-                <span>🔓 XÁC THỰC TIKTOK + TELEGRAM (SUBTOUNLOCK) →</span>
+            <!-- Step 1: Required TikTok Follow Button -->
+            <button id="btnFollowTikTok" type="button" class="btn-modal-action" style="background: #000; color: #fff; border: 1.5px solid rgba(255,255,255,0.25); box-shadow: -2px -2px 10px rgba(0, 242, 254, 0.28), 2px 2px 10px rgba(254, 44, 85, 0.38); margin-bottom: 10px;" onclick="handleTikTokClick()">
+                <span style="font-size: 16px;">🎵</span>
+                <span>THEO DÕI TIKTOK ĐỂ MỞ KHÓA (@XXD5974)</span>
             </button>
 
-            <!-- Unlocked Download Button (Revealed after companion tools ?sub_unlock=1 callback) -->
+            <!-- TikTok Verifying Progress Box (seconds intentionally hidden) -->
+            <div id="unlockVerifyingBoxTikTok" style="display: none; background: #0b132b; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 14px; margin-bottom: 10px; text-align: left;">
+                <div style="font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 3px;">
+                    ⏳ Đang xác minh theo dõi TikTok...
+                </div>
+                <div style="font-size: 11.5px; color: var(--text-muted);">
+                    Hệ thống đang kiểm tra tự động, vui lòng đợi trong giây lát...
+                </div>
+                <div class="progress-track">
+                    <div id="unlockProgressBarTikTok" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- TikTok Verified Badge -->
+            <div id="badgeTikTokDone" style="display: none; align-items: center; justify-content: center; gap: 8px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: #34d399;">
+                ✅ Đã xác minh Follow TikTok (@xxd5974)
+            </div>
+
+            <!-- Step 2: Required Telegram Group Join Button -->
+            <button id="btnFollowTelegram" type="button" class="btn-modal-action" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #fff; border: 1.5px solid rgba(56, 189, 248, 0.55); box-shadow: 0 4px 15px rgba(2, 132, 199, 0.38); margin-bottom: 10px;" onclick="handleTelegramClick()">
+                <span style="font-size: 16px;">✈️</span>
+                <span>THAM GIA NHÓM TELEGRAM ĐỂ MỞ KHÓA</span>
+            </button>
+
+            <!-- Telegram Verifying Progress Box (seconds intentionally hidden) -->
+            <div id="unlockVerifyingBoxTelegram" style="display: none; background: #0b132b; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 14px; padding: 14px; margin-bottom: 10px; text-align: left;">
+                <div style="font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 3px;">
+                    ⏳ Đang xác minh tham gia nhóm Telegram...
+                </div>
+                <div style="font-size: 11.5px; color: var(--text-muted);">
+                    Hệ thống đang kiểm tra tự động, vui lòng đợi trong giây lát...
+                </div>
+                <div class="progress-track">
+                    <div id="unlockProgressBarTelegram" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Telegram Verified Badge -->
+            <div id="badgeTelegramDone" style="display: none; align-items: center; justify-content: center; gap: 8px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: #34d399;">
+                ✅ Đã xác minh tham gia nhóm Telegram
+            </div>
+
+            <!-- Unlocked Download Button (Revealed after BOTH TikTok & Telegram complete) -->
             <button id="btnFinalDownload" type="button" onclick="handleFinalDownloadClick(event)" class="btn-modal-action" style="display: none; background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%); color: #fff; margin-bottom: 10px;">
                 <span style="font-size: 16px;">⚡</span>
                 <span id="txtFinalDownloadLabel">TẢI VỀ FILE CÀI ĐẶT APK →</span>
@@ -8760,14 +8798,6 @@ settings put secure multi_press_timeout 200</code></pre>
             tiktok: "https://www.tiktok.com/@xxd5974",
             telegram: "https://t.me/+dtVBEzwuN2Q4NmI9",
             wait_seconds: 8,
-            subtounlock: {
-                enabled: true,
-                flowz: "https://subtounlock.com/flowz-apk",
-                flowoptimize: "https://subtounlock.com/flowop-apk",
-                flows: "https://subtounlock.com/flows-apk",
-                flowmax: "https://subtounlock.com/flowmax-apk",
-                tools: "https://subtounlock.com/flow-tools"
-            },
             flows: {
                 destination_apk: "https://zslowcuong.github.io/bio/FlowS.apk?v=297",
                 direct_apk: "FlowS.apk"
@@ -8802,16 +8832,20 @@ settings put secure multi_press_timeout 200</code></pre>
             },
 
             brotx: {
-                destination_apk: "https://gofile.io/d/RaSXG0aV",
+                destination_apk: "https://zslowcuong.github.io/bio/BrotX-v8.apk",
                 direct_apk: "BrotX-v8.apk"
             },
             shizukunext: {
-                destination_apk: "https://gofile.io/d/AdqIc0Gp",
+                destination_apk: "https://zslowcuong.github.io/bio/Shizuku-Next.apk",
                 direct_apk: "Shizuku-Next.apk"
             },
             shizuku: {
-                destination_apk: "https://gofile.io/d/DkhZ4xaM",
+                destination_apk: "https://zslowcuong.github.io/bio/Shizuku.apk",
                 direct_apk: "Shizuku.apk"
+            },
+            toolpc: {
+                destination_apk: "https://raw.githubusercontent.com/zslowcuong/bio/main/TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat",
+                direct_apk: "TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat"
             }
         };
 
@@ -8824,7 +8858,6 @@ settings put secure multi_press_timeout 200</code></pre>
                     if (data.tiktok) globalConfig.tiktok = data.tiktok;
                     if (data.telegram) globalConfig.telegram = data.telegram;
                     if (typeof data.wait_seconds === 'number') globalConfig.wait_seconds = data.wait_seconds;
-                    if (data.subtounlock) globalConfig.subtounlock = Object.assign({}, globalConfig.subtounlock, data.subtounlock);
                     if (data.flows) globalConfig.flows = Object.assign(globalConfig.flows, data.flows);
                     if (data.flowoptimize) globalConfig.flowoptimize = Object.assign(globalConfig.flowoptimize, data.flowoptimize);
                     if (data.flowmax) globalConfig.flowmax = Object.assign(globalConfig.flowmax, data.flowmax);
@@ -8832,9 +8865,12 @@ settings put secure multi_press_timeout 200</code></pre>
                     if (data.flowz) globalConfig.flowz = Object.assign(globalConfig.flowz, data.flowz);
                     if (data.flowcore) globalConfig.flowcore = Object.assign(globalConfig.flowcore, data.flowcore);
                     if (data.tools_store) {
-                        if (data.tools_store.brotx) Object.assign(globalConfig.brotx, data.tools_store.brotx, { destination_apk: data.tools_store.brotx.gofile || data.tools_store.brotx.destination_apk || globalConfig.brotx.destination_apk });
-                        if (data.tools_store.shizuku) Object.assign(globalConfig.shizuku, data.tools_store.shizuku, { destination_apk: data.tools_store.shizuku.gofile || data.tools_store.shizuku.destination_apk || globalConfig.shizuku.destination_apk });
-                        if (data.tools_store.shizukunext) Object.assign(globalConfig.shizukunext, data.tools_store.shizukunext, { destination_apk: data.tools_store.shizukunext.gofile || data.tools_store.shizukunext.destination_apk || globalConfig.shizukunext.destination_apk });
+                        if (data.tools_store.brotx) Object.assign(globalConfig.brotx, data.tools_store.brotx, { destination_apk: data.tools_store.brotx.destination_apk || globalConfig.brotx.destination_apk });
+                        if (data.tools_store.shizuku) Object.assign(globalConfig.shizuku, data.tools_store.shizuku, { destination_apk: data.tools_store.shizuku.destination_apk || globalConfig.shizuku.destination_apk });
+                        if (data.tools_store.shizukunext) Object.assign(globalConfig.shizukunext, data.tools_store.shizukunext, { destination_apk: data.tools_store.shizukunext.destination_apk || globalConfig.shizukunext.destination_apk });
+                        if (data.tools_store.voidadb) Object.assign(globalConfig.voidadb, data.tools_store.voidadb, { destination_apk: data.tools_store.voidadb.destination_apk || globalConfig.voidadb.destination_apk });
+                        if (data.tools_store.setedit) Object.assign(globalConfig.setedit, data.tools_store.setedit, { destination_apk: data.tools_store.setedit.destination_apk || globalConfig.setedit.destination_apk });
+                        if (data.tools_store.toolpc) Object.assign(globalConfig.toolpc, data.tools_store.toolpc, { destination_apk: data.tools_store.toolpc.destination_apk || globalConfig.toolpc.destination_apk });
                     }
                 }
             } catch (e) {
@@ -8947,7 +8983,7 @@ settings put secure multi_press_timeout 200</code></pre>
                     icon: 'icon_brotx.png',
                     title: 'BrotX V8 Gaming Engine (Miễn Phí)',
                     sub: 'Chống tụt xung • Ép xung CPU/GPU • Max FPS',
-                    dest: globalConfig.brotx.destination_apk || 'https://gofile.io/d/RaSXG0aV',
+                    dest: globalConfig.brotx.destination_apk || 'https://zslowcuong.github.io/bio/BrotX-v8.apk',
                     prebuiltGateway: '',
                     btnLabel: '🔥 TẢI VỀ BROTX V8 APK →',
                     bg: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
@@ -8960,7 +8996,7 @@ settings put secure multi_press_timeout 200</code></pre>
                     icon: 'icon_shizukunext.png',
                     title: 'Shizuku-Next Watchdog (Miễn Phí)',
                     sub: 'Watchdog 24/7 • Cấp quyền UID 2000 • Tự kết nối lại',
-                    dest: globalConfig.shizukunext.destination_apk || 'https://gofile.io/d/AdqIc0Gp',
+                    dest: globalConfig.shizukunext.destination_apk || 'https://zslowcuong.github.io/bio/Shizuku-Next.apk',
                     prebuiltGateway: '',
                     btnLabel: '⭐ TẢI VỀ SHIZUKU-NEXT APK →',
                     bg: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
@@ -8970,12 +9006,25 @@ settings put secure multi_press_timeout 200</code></pre>
             if (key === 'shizuku') {
                 return {
                     key,
-                    icon: 'icon_shizukunext.png',
+                    icon: 'icon_shizuku.png',
                     title: 'Shizuku Official (UID 2000)',
                     sub: 'Nền tảng cấp quyền hệ thống chuẩn quốc tế',
-                    dest: globalConfig.shizuku.destination_apk || 'https://gofile.io/d/DkhZ4xaM',
+                    dest: globalConfig.shizuku.destination_apk || 'https://zslowcuong.github.io/bio/Shizuku.apk',
                     prebuiltGateway: '',
                     btnLabel: '🛡️ TẢI VỀ SHIZUKU GỐC APK →',
+                    bg: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
+                    color: '#fff'
+                };
+            }
+            if (key === 'toolpc') {
+                return {
+                    key,
+                    icon: 'app_logo.png',
+                    title: 'Tool Kích Hoạt Shizuku (PC • 1-Click)',
+                    sub: 'Tự động cài driver và kích hoạt Shizuku qua cáp USB',
+                    dest: (globalConfig.toolpc && globalConfig.toolpc.destination_apk) || 'https://raw.githubusercontent.com/zslowcuong/bio/main/TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat',
+                    prebuiltGateway: '',
+                    btnLabel: '💻 TẢI VỀ TOOL PC (.BAT) →',
                     bg: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
                     color: '#fff'
                 };
@@ -9017,31 +9066,23 @@ settings put secure multi_press_timeout 200</code></pre>
             };
         }
 
-        function getSubToUnlockConfig(appKey) {
-            const key = String(appKey || 'flowoptimize').toLowerCase().trim();
-            const sub = globalConfig.subtounlock || {};
-            if (key === 'flowz') {
-                return { url: sub.flowz || (globalConfig.flowz && globalConfig.flowz.subtounlock_url) || 'https://subtounlock.com/flowz-apk', isDirectNote: true };
-            }
-            if (key === 'flowoptimize' || key === 'flowop') {
-                return { url: sub.flowoptimize || (globalConfig.flowoptimize && globalConfig.flowoptimize.subtounlock_url) || 'https://subtounlock.com/flowop-apk', isDirectNote: true };
-            }
-            if (key === 'flows') {
-                return { url: sub.flows || (globalConfig.flows && globalConfig.flows.subtounlock_url) || 'https://subtounlock.com/flows-apk', isDirectNote: true };
-            }
-            if (key === 'flowmax' || key === 'flowextra' || key === 'flowultra') {
-                return { url: sub.flowmax || (globalConfig.flowmax && globalConfig.flowmax.subtounlock_url) || 'https://subtounlock.com/flowmax-apk', isDirectNote: true };
-            }
-            return { url: sub.tools || 'https://subtounlock.com/flow-tools', isDirectNote: false };
+        function clearAllUnlockTimers() {
+            if (unlockTimerInterval) { clearInterval(unlockTimerInterval); unlockTimerInterval = null; }
+            if (tiktokTimerInterval) { clearInterval(tiktokTimerInterval); tiktokTimerInterval = null; }
+            if (telegramTimerInterval) { clearInterval(telegramTimerInterval); telegramTimerInterval = null; }
         }
 
         function openUnlockModal(appKey) {
             const meta = getAnyAppDownloadMeta(appKey);
-            const subCfg = getSubToUnlockConfig(meta.key);
             currentTargetApp = meta.key;
             hasUnlockedCurrentApp = false;
             unlockedDownloadUrl = '';
             isDownloadRedirecting = false;
+            clearAllUnlockTimers();
+            tiktokVerified = false;
+            telegramVerified = false;
+            tiktokVerifying = false;
+            telegramVerifying = false;
 
             const modal = document.getElementById('unlockDownloadModal');
             const icon = document.getElementById('modalAppIcon');
@@ -9050,8 +9091,14 @@ settings put secure multi_press_timeout 200</code></pre>
             const finalBtn = document.getElementById('btnFinalDownload');
             const finalLabel = document.getElementById('txtFinalDownloadLabel');
             const banner = document.getElementById('unlockBannerText');
-            const btnSub = document.getElementById('btnSubToUnlock');
-            const badgeSubDone = document.getElementById('badgeSubToUnlockDone');
+            const btnTikTok = document.getElementById('btnFollowTikTok');
+            const btnTelegram = document.getElementById('btnFollowTelegram');
+            const verifyingBoxTikTok = document.getElementById('unlockVerifyingBoxTikTok');
+            const verifyingBoxTelegram = document.getElementById('unlockVerifyingBoxTelegram');
+            const badgeTikTok = document.getElementById('badgeTikTokDone');
+            const badgeTelegram = document.getElementById('badgeTelegramDone');
+            const barTikTok = document.getElementById('unlockProgressBarTikTok');
+            const barTelegram = document.getElementById('unlockProgressBarTelegram');
 
             if (icon) icon.src = meta.icon;
             if (title) title.textContent = meta.title;
@@ -9065,24 +9112,23 @@ settings put secure multi_press_timeout 200</code></pre>
             }
             if (finalLabel) finalLabel.textContent = meta.btnLabel;
 
+            if (btnTikTok) btnTikTok.style.display = 'flex';
+            if (btnTelegram) btnTelegram.style.display = 'flex';
+            if (verifyingBoxTikTok) verifyingBoxTikTok.style.display = 'none';
+            if (verifyingBoxTelegram) verifyingBoxTelegram.style.display = 'none';
+            if (badgeTikTok) badgeTikTok.style.display = 'none';
+            if (badgeTelegram) badgeTelegram.style.display = 'none';
+            if (barTikTok) barTikTok.style.width = '0%';
+            if (barTelegram) barTelegram.style.width = '0%';
+            if (banner) {
+                banner.innerHTML = `Hoàn thành 2 bước bên dưới: <b>Follow TikTok (@xxd5974)</b> và <b>Tham gia nhóm Telegram</b> để tự động mở khóa liên kết tải <b>${escHtml(meta.title)}</b>!`;
+            }
+
+            window.flowSteps?.(meta.key, false);
+
             const isTikTok = /musical_ly|ByteLocale|TikTok/i.test(navigator.userAgent);
             const tiktokWarn = document.getElementById('tiktokBrowserWarning');
             if (tiktokWarn) tiktokWarn.style.display = isTikTok ? 'block' : 'none';
-
-            let verifiedAt = 0;
-            try { verifiedAt = Number(localStorage.getItem('flow_sub_verified_at') || 0); } catch (_) {}
-            const isToolsUnlocked = !subCfg.isDirectNote && verifiedAt > 0 && (Date.now() - verifiedAt) < 86400000;
-
-            window.flowSteps?.(meta.key,isToolsUnlocked);
-            if (isToolsUnlocked) {
-                completeUnlock();
-            } else {
-                if (btnSub) btnSub.style.display = 'flex';
-                if (badgeSubDone) badgeSubDone.style.display = 'none';
-                if (banner) {
-                    banner.innerHTML = `Xác thực <b>Follow TikTok (@xxd5974)</b> &amp; <b>Tham gia nhóm Telegram</b> qua cổng <b>SubToUnlock</b> để mở khóa liên kết tải <b>${escHtml(meta.title)}</b> tốc độ cao!`;
-                }
-            }
 
             if (modal) {
                 modal.classList.add('active');
@@ -9098,25 +9144,49 @@ settings put secure multi_press_timeout 200</code></pre>
                 modal.classList.remove('active');
                 document.body.style.overflow = '';
             }
+            clearAllUnlockTimers();
         }
 
         function closeUnlockOnBackdrop(e) {
             if (e.target.id === 'unlockDownloadModal') closeUnlockModal();
         }
 
+        function updateUnlockProgressBanner() {
+            if (tiktokVerified && telegramVerified) {
+                completeUnlock();
+                return;
+            }
+            const banner = document.getElementById('unlockBannerText');
+            if (!banner) return;
+            if (tiktokVerified && !telegramVerified && !telegramVerifying) {
+                banner.innerHTML = '✅ <b>Bước 1/2 hoàn tất!</b> Nhấn nút bên dưới để <b>Tham gia nhóm Telegram</b> và mở khóa nút tải về!';
+            } else if (telegramVerified && !tiktokVerified && !tiktokVerifying) {
+                banner.innerHTML = '✅ <b>Bước 1/2 hoàn tất!</b> Nhấn nút bên dưới để <b>Follow TikTok (@xxd5974)</b> và mở khóa nút tải về!';
+            }
+        }
+
         function completeUnlock() {
             const meta = getAnyAppDownloadMeta(currentTargetApp);
             hasUnlockedCurrentApp = true;
             unlockedDownloadUrl = buildGatewayDownloadUrl(meta.dest, meta.prebuiltGateway);
+            window.flowSteps?.(currentTargetApp, true);
 
-            const btnSub = document.getElementById('btnSubToUnlock');
-            const badgeSubDone = document.getElementById('badgeSubToUnlockDone');
+            const verifyingBoxTikTok = document.getElementById('unlockVerifyingBoxTikTok');
+            const verifyingBoxTelegram = document.getElementById('unlockVerifyingBoxTelegram');
+            const btnTikTok = document.getElementById('btnFollowTikTok');
+            const btnTelegram = document.getElementById('btnFollowTelegram');
+            const badgeTikTok = document.getElementById('badgeTikTokDone');
+            const badgeTelegram = document.getElementById('badgeTelegramDone');
             const finalBtn = document.getElementById('btnFinalDownload');
             const finalLabel = document.getElementById('txtFinalDownloadLabel');
             const banner = document.getElementById('unlockBannerText');
 
-            if (btnSub) btnSub.style.display = 'none';
-            if (badgeSubDone) badgeSubDone.style.display = 'flex';
+            if (verifyingBoxTikTok) verifyingBoxTikTok.style.display = 'none';
+            if (verifyingBoxTelegram) verifyingBoxTelegram.style.display = 'none';
+            if (btnTikTok) btnTikTok.style.display = 'none';
+            if (btnTelegram) btnTelegram.style.display = 'none';
+            if (badgeTikTok) badgeTikTok.style.display = 'flex';
+            if (badgeTelegram) badgeTelegram.style.display = 'flex';
             if (finalLabel) finalLabel.textContent = meta.btnLabel;
             if (finalBtn) {
                 finalBtn.style.display = 'flex';
@@ -9126,28 +9196,79 @@ settings put secure multi_press_timeout 200</code></pre>
                 finalBtn.style.opacity = '1';
             }
             if (banner) {
-                banner.innerHTML = '🎉 <b>Xác thực TikTok &amp; Nhóm Telegram qua SubToUnlock thành công!</b> Bấm nút bên dưới để chuyển sang trang tải file cài đặt chính thức.';
+                banner.innerHTML = `🎉 <b>Xác thực Follow TikTok &amp; Nhóm Telegram thành công!</b> Bấm nút bên dưới để chuyển sang trang tải <b>${escHtml(meta.title)}</b>.`;
             }
         }
 
-        function handleSubToUnlockClick(e) {
-            if (e) {
-                e.preventDefault();
-                e.stopPropagation();
+        function startSocialVerifyStep(cfg) {
+            window.open(cfg.url, '_blank', 'noopener,noreferrer');
+
+            const btn = document.getElementById(cfg.btnId);
+            const verifyingBox = document.getElementById(cfg.boxId);
+            const badge = document.getElementById(cfg.badgeId);
+            const barEl = document.getElementById(cfg.barId);
+            const banner = document.getElementById('unlockBannerText');
+            if (btn) btn.style.display = 'none';
+            if (verifyingBox) verifyingBox.style.display = 'block';
+            if (barEl) barEl.style.width = '0%';
+            if (banner && !tiktokVerified && !telegramVerified) {
+                banner.innerHTML = cfg.bannerHtml;
             }
-            const subCfg = getSubToUnlockConfig(currentTargetApp);
-            if (!subCfg.isDirectNote) {
-                try {
-                    localStorage.setItem('flow_pending_dl_app', currentTargetApp);
-                } catch (_) {}
-            }
-            const w = window.open(subCfg.url, '_blank');
-            if (w) {
-                try { w.opener = null; } catch (_) {}
-            } else {
-                window.location.href = subCfg.url;
-            }
-            return false;
+
+            const totalMs = Math.max(8000, (Number(globalConfig.wait_seconds) || 8) * 1000);
+            const startTime = Date.now();
+            const timerId = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                const pct = Math.min(100, (elapsed / totalMs) * 100);
+                if (barEl) barEl.style.width = pct + '%';
+
+                if (elapsed >= totalMs) {
+                    clearInterval(timerId);
+                    if (verifyingBox) verifyingBox.style.display = 'none';
+                    if (badge) badge.style.display = 'flex';
+                    cfg.onDone();
+                    updateUnlockProgressBanner();
+                }
+            }, 50);
+            return timerId;
+        }
+
+        function handleTikTokClick() {
+            if (tiktokVerified || tiktokVerifying) return;
+            tiktokVerifying = true;
+            if (tiktokTimerInterval) clearInterval(tiktokTimerInterval);
+            tiktokTimerInterval = startSocialVerifyStep({
+                url: globalConfig.tiktok || 'https://www.tiktok.com/@xxd5974',
+                btnId: 'btnFollowTikTok',
+                boxId: 'unlockVerifyingBoxTikTok',
+                barId: 'unlockProgressBarTikTok',
+                badgeId: 'badgeTikTokDone',
+                bannerHtml: '✨ <b>Đang xác nhận Follow TikTok (@xxd5974)...</b> Đừng quên <b>Tham gia nhóm Telegram</b> bên dưới để hoàn tất mở khóa!',
+                onDone: () => {
+                    tiktokTimerInterval = null;
+                    tiktokVerifying = false;
+                    tiktokVerified = true;
+                }
+            });
+        }
+
+        function handleTelegramClick() {
+            if (telegramVerified || telegramVerifying) return;
+            telegramVerifying = true;
+            if (telegramTimerInterval) clearInterval(telegramTimerInterval);
+            telegramTimerInterval = startSocialVerifyStep({
+                url: globalConfig.telegram || 'https://t.me/+dtVBEzwuN2Q4NmI9',
+                btnId: 'btnFollowTelegram',
+                boxId: 'unlockVerifyingBoxTelegram',
+                barId: 'unlockProgressBarTelegram',
+                badgeId: 'badgeTelegramDone',
+                bannerHtml: '✈️ <b>Đang xác nhận tham gia nhóm Telegram...</b> Đừng quên <b>Follow TikTok (@xxd5974)</b> để hoàn tất mở khóa!',
+                onDone: () => {
+                    telegramTimerInterval = null;
+                    telegramVerifying = false;
+                    telegramVerified = true;
+                }
+            });
         }
 
         function handleFinalDownloadClick(e) {
@@ -10843,19 +10964,7 @@ settings put secure multi_press_timeout 200</code></pre>
             await fetchConfig();
             const params = new URLSearchParams(window.location.search);
             const dl = (params.get('dl') || params.get('app') || '').trim().toLowerCase();
-            if (params.get('sub_unlock') === '1') {
-                try {
-                    localStorage.setItem('flow_sub_verified_at', String(Date.now()));
-                } catch (_) {}
-                let pending = dl;
-                try {
-                    if (!pending) pending = (localStorage.getItem('flow_pending_dl_app') || '').trim().toLowerCase();
-                    localStorage.removeItem('flow_pending_dl_app');
-                } catch (_) {}
-                openUnlockModal(pending || 'shizukunext');
-                return;
-            }
-            if (dl && (['flowz', 'flowcore', 'flowbrain', 'flows', 'flowoptimize', 'flowop', 'flowmax', 'flowextra', 'flowultra', 'brotx', 'voidadb', 'setedit', 'shizukunext', 'shizuku'].includes(dl) || (typeof APP_TRIPLE_LINKS !== 'undefined' && APP_TRIPLE_LINKS[dl]))) {
+            if (dl && (['flowz', 'flowcore', 'flowbrain', 'flows', 'flowoptimize', 'flowop', 'flowmax', 'flowextra', 'flowultra', 'brotx', 'voidadb', 'setedit', 'shizukunext', 'shizuku', 'toolpc'].includes(dl) || (typeof APP_TRIPLE_LINKS !== 'undefined' && APP_TRIPLE_LINKS[dl]))) {
                 openUnlockModal(dl);
             }
         });

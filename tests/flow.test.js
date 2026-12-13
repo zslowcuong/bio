@@ -38,15 +38,34 @@ test('Bio aliases, APK routing and release catalog',()=>{
  const cfg=JSON.parse(fs.readFileSync('config.json'));
  const releases=JSON.parse(fs.readFileSync('release.json'));
  assert.deepEqual(Object.keys(releases),['flowz','flowoptimize','flows','flowmax']);
+ const htmlIndex = fs.readFileSync('index.html', 'utf8');
+ assert.doesNotMatch(htmlIndex, /subtounlock\.com/i);
+ assert.equal(cfg.subtounlock, undefined);
  for(const [k,row] of Object.entries(releases)){
    assert.equal(row.package,cfg[k].package);
    assert.equal(row.version,cfg[k].version);
    assert.equal(row.clientBuild,cfg[k].version_code);
-   assert.equal(row.subtounlock_url,cfg.subtounlock[k]);
+   assert.equal(row.subtounlock_url,undefined);
+   assert.equal(cfg[k].subtounlock_url,undefined);
    assert.equal(new URL(cfg[k].link4m).searchParams.get('url'),cfg[k].destination_apk);
    assert.equal(new URL(row.vip_update_url).searchParams.get('tier'),'vip30h');
    assert.equal(new URL(row.pro_update_url).searchParams.get('app'),k);
    assert.match(row.sha256,/^[0-9a-f]{64}$/);
    assert.ok(!row.link4m && !row.destination_apk);
+ }
+ const expectedApks = {
+   flowz: 'FlowZ.apk',
+   flowoptimize: 'FlowOptimize.apk',
+   flows: 'FlowS.apk',
+   flowmax: 'FlowMax.apk',
+   shizuku: 'Shizuku.apk',
+   shizukunext: 'Shizuku-Next.apk',
+   brotx: 'BrotX-v8.apk',
+   voidadb: 'VOID_ADB_VIE.apk',
+   setedit: 'SetEdit++.apk'
+ };
+ for (const [k, fname] of Object.entries(expectedApks)) {
+   const entry = cfg[k] || cfg.tools_store?.[k];
+   assert.ok(entry && entry.destination_apk.startsWith('https://zslowcuong.github.io/bio/' + fname), `${k} dest mismatch`);
  }
 });
