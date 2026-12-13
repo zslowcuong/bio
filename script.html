@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>ZenoTV Roblox • Cổng Nhận Script Blox Fruits &amp; Tối Ưu Máy Mát</title>
+    <meta name="theme-color" content="#050a18">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050a18;
+            --card: rgba(15, 23, 42, 0.92);
+            --border: rgba(56, 189, 248, 0.25);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --yt: #ef4444;
+            --sky: #38bdf8;
+            --green: #10b981;
+            --purple: #a855f7;
+            --pink: #ec4899;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 15% 10%, rgba(239, 68, 68, 0.16), transparent 42%),
+                        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.16), transparent 44%),
+                        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.14), transparent 50%),
+                        var(--bg);
+            color: var(--text);
+            font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+            padding: 18px 14px 48px;
+            display: flex;
+            justify-content: center;
+        }
+        .wrap { width: 100%; max-width: 540px; }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid var(--border);
+            padding: 7px 12px;
+            border-radius: 99px;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+        }
+        .nav-link {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--sky);
+            text-decoration: none;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            padding: 7px 12px;
+            border-radius: 99px;
+        }
+        .card {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 22px;
+            padding: 20px 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            margin-bottom: 16px;
+        }
+        .badge-top {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            padding: 4px 11px;
+            border-radius: 99px;
+            margin-bottom: 10px;
+        }
+        h1 { font-size: 20px; font-weight: 900; line-height: 1.3; margin-bottom: 6px; }
+        .summary { font-size: 12.5px; color: #cbd5e1; line-height: 1.5; margin-bottom: 14px; }
+        .warn-box {
+            display: none;
+            background: rgba(239, 68, 68, 0.16);
+            border: 1.5px solid rgba(239, 68, 68, 0.48);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: #fecaca;
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+        .info-banner {
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.24);
+            border-radius: 14px;
+            padding: 12px;
+            font-size: 12.5px;
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+        .btn-action {
+            width: 100%;
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            border-radius: 14px;
+            padding: 13px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            transition: transform 0.18s ease, filter 0.18s ease;
+            text-decoration: none;
+        }
+        .btn-action:hover { transform: translateY(-1px); filter: brightness(1.06); }
+        .btn-yt-sub { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); box-shadow: 0 6px 18px rgba(239, 68, 68, 0.35); }
+        .btn-yt-like { background: linear-gradient(135deg, #f97316 0%, #dc2626 100%); box-shadow: 0 6px 18px rgba(249, 115, 22, 0.32); }
+        .btn-tt { background: #000; box-shadow: -2px -2px 10px rgba(0, 242, 254, 0.28), 2px 2px 10px rgba(254, 44, 85, 0.38); }
+        .btn-link4m { background: linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.42); font-size: 14px; }
+        .verify-box {
+            display: none;
+            background: #0b132b;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+        .verify-title { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+        .verify-sub { font-size: 11.5px; color: var(--muted); }
+        .progress-track {
+            height: 7px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 9px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899);
+            transition: width 0.08s linear;
+        }
+        .done-badge {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #34d399;
+        }
+        .gate-warn {
+            display: none;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: #fde68a;
+            border-radius: 12px;
+            padding: 11px 12px;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .code-panel {
+            display: none;
+        }
+        .code-box {
+            background: #020617;
+            border: 1.5px solid rgba(56, 189, 248, 0.35);
+            border-radius: 14px;
+            padding: 14px;
+            overflow-x: auto;
+            margin-bottom: 12px;
+        }
+        .code-box pre {
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 12px;
+            line-height: 1.55;
+            color: #a5f3fc;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .btn-copy {
+            background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+            font-size: 14px;
+        }
+        .cross-card {
+            background: linear-gradient(145deg, rgba(42, 13, 46, 0.92), rgba(11, 21, 44, 0.96));
+            border: 1.5px solid rgba(236, 72, 153, 0.45);
+            border-radius: 20px;
+            padding: 18px 16px;
+            margin-bottom: 16px;
+        }
+        .cross-title { font-size: 15px; font-weight: 900; color: #f9a8d4; margin-bottom: 6px; }
+        .cross-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px; }
+        .cross-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        @media (min-width: 460px) { .cross-grid { grid-template-columns: 1fr 1fr; } }
+        .btn-flowop { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); margin-bottom: 0; }
+        .btn-flowz { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); margin-bottom: 0; }
+        .catalog-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #fff;
+        }
+        .catalog-item:hover { border-color: var(--sky); }
+        .footer {
+            text-align: center;
+            font-size: 11.5px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .footer a { color: var(--sky); text-decoration: none; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="topbar">
+            <a href="https://www.youtube.com/@ZenoTV_Roblox" target="_blank" rel="noopener noreferrer" class="brand-pill">
+                <span>📺</span>
+                <span>ZenoTV Roblox Hub</span>
+            </a>
+            <a id="topBioLink" href="index.html?src=yt#download" class="nav-link">⚡ Kho App Tối Ưu</a>
+        </div>
+
+        <!-- Catalog View (when no valid ?id= provided) -->
+        <div class="card" id="catalogCard" style="display: none;">
+            <span class="badge-top">🎮 DANH SÁCH SCRIPT BLOX FRUITS • ZENOTV ROBLOX</span>
+            <h1>Chọn Bản Script Bạn Muốn Lấy</h1>
+            <p class="summary">Tất cả script đã được kiểm tra kỹ trước khi đăng. Hoàn thành xác thực 8 giây + vượt Link4M để lấy code trực tiếp 1 chạm.</p>
+            <div id="catalogList"></div>
+        </div>
+
+        <!-- Gate / Unlock Card -->
+        <div class="card" id="scriptMainCard" style="display: none;">
+            <span class="badge-top" id="scriptBadge">UPDATE 30.1 • FREE</span>
+            <h1 id="scriptTitle">Đang tải thông tin Script...</h1>
+            <p class="summary" id="scriptSummary">Vui lòng hoàn thành các bước xác thực bên dưới để mở khóa liên kết nhận script.</p>
+
+            <div class="warn-box" id="inAppWarning">
+                ⚠️ <b>MẸO MỞ LINK TRÊN ĐIỆN THOẠI:</b> Nếu bạn đang mở từ trình duyệt bên trong ứng dụng YouTube/TikTok, hãy bấm dấu <b>[ ⋮ ]</b> góc trên bên phải ➔ chọn <b>"Mở bằng Chrome / Safari"</b> để tránh bị lỗi khi vượt Link4M hoặc sao chép script!
+            </div>
+
+            <div class="gate-warn" id="bypassWarnBox"></div>
+
+            <div id="verifyStepsWrap">
+                <div class="info-banner" id="gateBannerText">
+                    Hoàn thành 3 bước bên dưới (mỗi bước 8 giây): <b>Đăng ký YouTube @ZenoTV_Roblox</b>, <b>Like Video</b> và <b>Follow TikTok (@xxd5974)</b> để mở khóa nút lấy Script!
+                </div>
+
+                <!-- Step 1: Subscribe YouTube -->
+                <button id="btnYtSub" type="button" class="btn-action btn-yt-sub" onclick="handleStepClick('ytSub')">
+                    <span>📺</span>
+                    <span>ĐĂNG KÝ KÊNH YOUTUBE (@ZENOTV_ROBLOX)</span>
+                </button>
+                <div id="boxYtSub" class="verify-box">
+                    <div class="verify-title">⏳ Đang xác minh Đăng ký kênh @ZenoTV_Roblox...</div>
+                    <div class="verify-sub">Vui lòng bấm Đăng ký ở tab vừa mở và đợi giây lát...</div>
+                    <div class="progress-track"><div id="barYtSub" class="progress-fill"></div></div>
+                </div>
+                <div id="doneYtSub" class="done-badge">✅ Đã xác minh Đăng ký YouTube (@ZenoTV_Roblox)</div>
+
+                <!-- Step 2: Like YouTube Video -->
+                <button id="btnYtLike" type="button" class="btn-action btn-yt-like" onclick="handleStepClick('ytLike')">
+                    <span>👍</span>
+                    <span>LIKE VIDEO YOUTUBE ĐỂ MỞ KHÓA</span>
+                </button>
+                <div id="boxYtLike" class="verify-box">
+                    <div class="verify-title">⏳ Đang xác minh Like Video trên YouTube...</div>
+                    <div class="verify-sub">Hãy bấm Like video vừa mở và quay lại trang này...</div>
+                    <div class="progress-track"><div id="barYtLike" class="progress-fill"></div></div>
+                </div>
+                <div id="doneYtLike" class="done-badge">✅ Đã xác minh Like Video YouTube</div>
+
+                <!-- Step 3: Follow TikTok -->
+                <button id="btnTt" type="button" class="btn-action btn-tt" onclick="handleStepClick('tt')">
+                    <span>🎵</span>
+                    <span>FOLLOW KÊNH TIKTOK (@XXD5974)</span>
+                </button>
+                <div id="boxTt" class="verify-box">
+                    <div class="verify-title">⏳ Đang xác minh Follow TikTok (@xxd5974)...</div>
+                    <div class="verify-sub">Hãy bấm Follow trên TikTok và đợi hoàn tất...</div>
+                    <div class="progress-track"><div id="barTt" class="progress-fill"></div></div>
+                </div>
+                <div id="doneTt" class="done-badge">✅ Đã xác minh Follow TikTok (@xxd5974)</div>
+
+                <!-- Step 4: Proceed to Link4M -->
+                <button id="btnGoLink4M" type="button" class="btn-action btn-link4m" style="display: none;" onclick="goToLink4M()">
+                    <span>⚡</span>
+                    <span>VƯỢT LINK4M ĐỂ LẤY SCRIPT →</span>
+                </button>
+            </div>
+
+            <!-- Unlocked Code Panel -->
+            <div class="code-panel" id="codePanel">
+                <div class="done-badge" style="display: flex; margin-bottom: 12px;">
+                    🎉 Đã mở khóa Script thành công! Bấm nút bên dưới để sao chép
+                </div>
+                <div id="comingSoonNote" class="gate-warn" style="display: none;">
+                    ⏳ Script cho mục này đang được cập nhật mã nguồn mới nhất. Bạn có thể tham gia nhóm Telegram bên dưới để nhận ngay khi phát hành!
+                </div>
+                <div class="code-box">
+                    <pre><code id="scriptCodeBox"></code></pre>
+                </div>
+                <button type="button" id="btnCopyCode" class="btn-action btn-copy" onclick="copyScriptCode()">
+                    <span>📋</span>
+                    <span>SAO CHÉP SCRIPT 1-CHẠM</span>
+                </button>
+                <a href="https://t.me/+dtVBEzwuN2Q4NmI9" target="_blank" rel="noopener noreferrer" class="btn-action" style="background: rgba(2, 132, 199, 0.22); border-color: rgba(56, 189, 248, 0.5); margin-bottom: 0;">
+                    <span>✈️</span>
+                    <span>THAM GIA NHÓM TELEGRAM NHẬN SCRIPT MỚI</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- FlowEngine Cross-Sell Card -->
+        <div class="cross-card">
+            <div class="cross-title">❄️ Treo Blox Fruits Máy Nóng, Tụt FPS, Hay Văng Game?</div>
+            <div class="cross-desc">
+                Dùng kèm ngay bộ ứng dụng tối ưu Android <b>100% No Root</b> của nhà <b>FlowEngine</b>: <b>FlowOp</b> tự động làm mát &amp; dọn RAM ngầm 24/7, và <b>FlowZ</b> HUD Gaming chuyên Free Fire / Liên Quân!
+                <br><span style="color: #34d399; font-weight: 700;">✨ Khách vừa xác thực trên trang này sẽ được giữ dấu phiên YouTube để tải nhanh hơn!</span>
+            </div>
+            <div class="cross-grid">
+                <a id="ctaFlowOp" href="index.html?src=yt&dl=flowoptimize#download" class="btn-action btn-flowop">
+                    <span>❄️ Tải FlowOp Hạ Nhiệt</span>
+                </a>
+                <a id="ctaFlowZ" href="index.html?src=yt&dl=flowz#download" class="btn-action btn-flowz">
+                    <span>🌠 Tải FlowZ Gaming</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <b>© ZenoTV Roblox × Flowly Gaming Engine</b><br>
+            <a id="footerBioLink" href="index.html?src=yt">Trang Chủ FlowEngine</a> •
+            <a href="https://www.youtube.com/@ZenoTV_Roblox" target="_blank" rel="noopener noreferrer">YouTube</a> •
+            <a href="https://www.tiktok.com/@xxd5974" target="_blank" rel="noopener noreferrer">TikTok @xxd5974</a> •
+            <a href="https://t.me/+dtVBEzwuN2Q4NmI9" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_CHANNEL = {
+            youtube: 'https://www.youtube.com/@ZenoTV_Roblox',
+            tiktok: 'https://www.tiktok.com/@xxd5974',
+            telegram: 'https://t.me/+dtVBEzwuN2Q4NmI9',
+            api_token: '6ae77b1c1473a714b32b2a3a',
+            wait_seconds: 8
+        };
+
+        let catalog = { channel: Object.assign({}, DEFAULT_CHANNEL), scripts: {} };
+        let currentScript = null;
+        let resolvedVideoUrl = DEFAULT_CHANNEL.youtube;
+        let resolvedVideoId = '';
+
+        const stepState = {
+            ytSub: { done: false, running: false, timer: null, btn: 'btnYtSub', box: 'boxYtSub', bar: 'barYtSub', badge: 'doneYtSub' },
+            ytLike: { done: false, running: false, timer: null, btn: 'btnYtLike', box: 'boxYtLike', bar: 'barYtLike', badge: 'doneYtLike' },
+            tt: { done: false, running: false, timer: null, btn: 'btnTt', box: 'boxTt', bar: 'barTt', badge: 'doneTt' }
+        };
+
+        function escHtml(s) {
+            return String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+
+        function setCrossSellLinks(videoId) {
+            const vParam = videoId ? `&v=${encodeURIComponent(videoId)}` : '';
+            const opEl = document.getElementById('ctaFlowOp');
+            const zEl = document.getElementById('ctaFlowZ');
+            const topEl = document.getElementById('topBioLink');
+            const footEl = document.getElementById('footerBioLink');
+            if (opEl) opEl.href = `index.html?src=yt${vParam}&dl=flowoptimize#download`;
+            if (zEl) zEl.href = `index.html?src=yt${vParam}&dl=flowz#download`;
+            if (topEl) topEl.href = `index.html?src=yt${vParam}#download`;
+            if (footEl) footEl.href = `index.html?src=yt${vParam}`;
+        }
+
+        function showBypassWarning(msg) {
+            const box = document.getElementById('bypassWarnBox');
+            if (!box) return;
+            box.textContent = msg;
+            box.style.display = msg ? 'block' : 'none';
+        }
+
+        function renderCatalog(scriptsMap) {
+            document.getElementById('catalogCard').style.display = 'block';
+            document.getElementById('scriptMainCard').style.display = 'none';
+            const list = document.getElementById('catalogList');
+            const entries = Object.values(scriptsMap || {});
+            if (!entries.length) {
+                list.innerHTML = '<div style="color:#94a3b8;font-size:13px;">Chưa có script nào được cấu hình.</div>';
+                return;
+            }
+            list.innerHTML = entries.map(s => `
+                <a class="catalog-item" href="script.html?id=${encodeURIComponent(s.id)}">
+                    <div>
+                        <div style="font-size:11px;font-weight:800;color:#fca5a5;margin-bottom:2px;">${escHtml(s.badge || 'BLOX FRUITS')}</div>
+                        <div style="font-size:14.5px;font-weight:800;">${escHtml(s.title)}</div>
+                        <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">${escHtml(s.summary || '')}</div>
+                    </div>
+                    <span style="font-size:12px;font-weight:800;color:#38bdf8;white-space:nowrap;">Lấy ngay →</span>
+                </a>
+            `).join('');
+        }
+
+        function showUnlockedScript(scriptObj) {
+            document.getElementById('verifyStepsWrap').style.display = 'none';
+            document.getElementById('codePanel').style.display = 'block';
+            document.getElementById('scriptCodeBox').textContent = scriptObj.code || '';
+            document.getElementById('comingSoonNote').style.display = scriptObj.comingSoon ? 'block' : 'none';
+            showBypassWarning('');
+        }
+
+        function allStepsDone() {
+            return stepState.ytSub.done && stepState.ytLike.done && stepState.tt.done;
+        }
+
+        function updateProgressUi() {
+            const banner = document.getElementById('gateBannerText');
+            const btnGo = document.getElementById('btnGoLink4M');
+            if (allStepsDone()) {
+                try { localStorage.setItem('zeno_yt_verified_at', String(Date.now())); } catch (_) {}
+                if (banner) {
+                    banner.innerHTML = '🎉 <b>Đã hoàn tất 3/3 bước xác thực!</b> Bấm nút xanh bên dưới để vượt Link4M và nhận Script ngay.';
+                }
+                if (btnGo) btnGo.style.display = 'flex';
+                return;
+            }
+            const doneCount = (stepState.ytSub.done ? 1 : 0) + (stepState.ytLike.done ? 1 : 0) + (stepState.tt.done ? 1 : 0);
+            if (doneCount > 0 && banner) {
+                banner.innerHTML = `✅ <b>Đã hoàn tất ${doneCount}/3 bước!</b> Hoàn thành các bước còn lại bên dưới để mở khóa nút <b>Vượt Link4M Lấy Script</b>.`;
+            }
+        }
+
+        function handleStepClick(key) {
+            const st = stepState[key];
+            if (!st || st.done || st.running) return;
+            st.running = true;
+
+            const ch = catalog.channel || DEFAULT_CHANNEL;
+            const urlMap = {
+                ytSub: ch.youtube || DEFAULT_CHANNEL.youtube,
+                ytLike: resolvedVideoUrl || ch.youtube || DEFAULT_CHANNEL.youtube,
+                tt: ch.tiktok || DEFAULT_CHANNEL.tiktok
+            };
+            window.open(urlMap[key], '_blank', 'noopener,noreferrer');
+
+            const btnEl = document.getElementById(st.btn);
+            const boxEl = document.getElementById(st.box);
+            const barEl = document.getElementById(st.bar);
+            const badgeEl = document.getElementById(st.badge);
+            if (btnEl) btnEl.style.display = 'none';
+            if (boxEl) boxEl.style.display = 'block';
+            if (barEl) barEl.style.width = '0%';
+
+            const totalMs = Math.max(8000, (Number(ch.wait_seconds) || 8) * 1000);
+            const startAt = Date.now();
+            if (st.timer) clearInterval(st.timer);
+            st.timer = setInterval(() => {
+                const elapsed = Date.now() - startAt;
+                const pct = Math.min(100, (elapsed / totalMs) * 100);
+                if (barEl) barEl.style.width = pct + '%';
+                if (elapsed >= totalMs) {
+                    clearInterval(st.timer);
+                    st.timer = null;
+                    st.running = false;
+                    st.done = true;
+                    if (boxEl) boxEl.style.display = 'none';
+                    if (badgeEl) badgeEl.style.display = 'flex';
+                    updateProgressUi();
+                }
+            }, 50);
+        }
+
+        function generateToken() {
+            const bytes = new Uint8Array(8);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(bytes);
+                return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+            }
+            return Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        }
+
+        function goToLink4M() {
+            if (!currentScript || !allStepsDone()) return;
+            const tk = generateToken();
+            const gateKey = 'zeno_script_gate_' + currentScript.id;
+            try {
+                localStorage.setItem(gateKey, JSON.stringify({ id: currentScript.id, tk, startedAt: Date.now() }));
+            } catch (_) {}
+
+            const baseUrl = window.location.origin + window.location.pathname;
+            const vPart = resolvedVideoId ? `&v=${encodeURIComponent(resolvedVideoId)}` : '';
+            const destUrl = `${baseUrl}?id=${encodeURIComponent(currentScript.id)}${vPart}&tk=${encodeURIComponent(tk)}`;
+            const apiToken = (catalog.channel && catalog.channel.api_token) || DEFAULT_CHANNEL.api_token;
+            const gwUrl = 'https://link4m.co/st?api=' + encodeURIComponent(apiToken) + '&url=' + encodeURIComponent(destUrl);
+            window.location.href = gwUrl;
+        }
+
+        function copyScriptCode() {
+            const code = (document.getElementById('scriptCodeBox') || {}).textContent || '';
+            const btn = document.getElementById('btnCopyCode');
+            if (!code) return;
+            const markCopied = () => {
+                if (btn) {
+                    btn.innerHTML = '<span>✅</span><span>ĐÃ SAO CHÉP SCRIPT VÀO BỘ NHỚ TẠM!</span>';
+                    setTimeout(() => {
+                        btn.innerHTML = '<span>📋</span><span>SAO CHÉP SCRIPT 1-CHẠM</span>';
+                    }, 2200);
+                }
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).then(markCopied).catch(() => fallbackCopy(code, markCopied));
+            } else {
+                fallbackCopy(code, markCopied);
+            }
+        }
+
+        function fallbackCopy(text, onOk) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                if (onOk) onOk();
+            } catch (_) {
+                alert('Vui lòng giữ tay vào khung code phía trên để sao chép thủ công.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function checkGateReturn(scriptId, params) {
+            const unlockCacheKey = 'zeno_script_unlocked_' + scriptId;
+            try {
+                const cachedRaw = localStorage.getItem(unlockCacheKey);
+                if (cachedRaw) {
+                    const cached = JSON.parse(cachedRaw);
+                    if (cached && (Date.now() - Number(cached.unlockedAt || 0)) < 86400000) {
+                        return { unlocked: true };
+                    }
+                }
+            } catch (_) {}
+
+            const tk = (params.get('tk') || '').trim();
+            if (!tk) {
+                if (params.get('unlocked') === '1') {
+                    return { unlocked: false, warn: '⚠️ Vui lòng hoàn thành xác thực và vượt qua Link4M hợp lệ để mở khóa script!' };
+                }
+                return { unlocked: false };
+            }
+
+            const gateKey = 'zeno_script_gate_' + scriptId;
+            try {
+                const raw = localStorage.getItem(gateKey);
+                if (!raw) {
+                    return { unlocked: false, warn: '⚠️ Phiên mở khóa không khớp trình duyệt này. Vui lòng hoàn thành 3 bước bên dưới và vượt Link4M trực tiếp!' };
+                }
+                const saved = JSON.parse(raw);
+                if (!saved || saved.id !== scriptId || saved.tk !== tk) {
+                    return { unlocked: false, warn: '⚠️ Mã xác thực Link4M không hợp lệ hoặc đã hết hạn. Vui lòng thử lại!' };
+                }
+                const elapsed = Date.now() - Number(saved.startedAt || 0);
+                if (elapsed < 12000) {
+                    return { unlocked: false, warn: '⚠️ Hệ thống phát hiện bạn quay lại quá nhanh trước khi hoàn thành Link4M. Vui lòng vượt đủ bước trên Link4M để mở khóa!' };
+                }
+                localStorage.removeItem(gateKey);
+                localStorage.setItem(unlockCacheKey, JSON.stringify({ unlockedAt: Date.now() }));
+                localStorage.setItem('zeno_yt_verified_at', String(Date.now()));
+                return { unlocked: true };
+            } catch (_) {
+                return { unlocked: false };
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const res = await fetch('scripts_roblox.json?v=' + Date.now(), { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.channel) catalog.channel = Object.assign(catalog.channel, data.channel);
+                    if (data.scripts) catalog.scripts = data.scripts;
+                }
+            } catch (_) {}
+
+            const params = new URLSearchParams(window.location.search);
+            const id = (params.get('id') || '').trim().toLowerCase();
+            const vOverride = (params.get('v') || '').trim();
+
+            if (!id || !catalog.scripts[id]) {
+                setCrossSellLinks(vOverride);
+                renderCatalog(catalog.scripts);
+                return;
+            }
+
+            currentScript = catalog.scripts[id];
+            resolvedVideoId = vOverride || currentScript.videoId || '';
+            resolvedVideoUrl = vOverride
+                ? (/^https?:\/\//i.test(vOverride) ? vOverride : 'https://youtu.be/' + encodeURIComponent(vOverride))
+                : (currentScript.videoUrl || catalog.channel.youtube || DEFAULT_CHANNEL.youtube);
+
+            setCrossSellLinks(resolvedVideoId);
+            document.getElementById('scriptMainCard').style.display = 'block';
+            document.getElementById('scriptBadge').textContent = currentScript.badge || 'BLOX FRUITS • UPDATE 30.1';
+            document.getElementById('scriptTitle').textContent = currentScript.title || id;
+            document.getElementById('scriptSummary').textContent = currentScript.summary || '';
+
+            const isInApp = /musical_ly|ByteLocale|TikTok|YouTube|FBAN|FBAV/i.test(navigator.userAgent);
+            if (isInApp) {
+                document.getElementById('inAppWarning').style.display = 'block';
+            }
+
+            const gateCheck = checkGateReturn(currentScript.id, params);
+            if (gateCheck.unlocked) {
+                showUnlockedScript(currentScript);
+                return;
+            }
+            if (gateCheck.warn) {
+                showBypassWarning(gateCheck.warn);
+            }
+
+            // If visitor already verified YouTube + TikTok within 24h, skip the 3 waiting steps and show Link4M directly
+            let ytVerifiedAt = 0;
+            try { ytVerifiedAt = Number(localStorage.getItem('zeno_yt_verified_at') || 0); } catch (_) {}
+            if (ytVerifiedAt > 0 && (Date.now() - ytVerifiedAt) < 86400000) {
+                stepState.ytSub.done = true;
+                stepState.ytLike.done = true;
+                stepState.tt.done = true;
+                Object.values(stepState).forEach(st => {
+                    const b = document.getElementById(st.btn);
+                    const d = document.getElementById(st.badge);
+                    if (b) b.style.display = 'none';
+                    if (d) d.style.display = 'flex';
+                });
+                updateProgressUi();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -79,11 +79,15 @@
   pending();
   window.flowSteps=(key,verified)=>{
     const primary=Object.prototype.hasOwnProperty.call(apps,key);
+    let isYt = false;
+    try { isYt = new URLSearchParams(window.location.search).get('src') === 'yt'; } catch (_) {}
     $('feSteps').textContent=verified
-      ? 'Đã xác thực TikTok & Telegram   ›   Sẵn sàng tải APK qua Link4M'
-      : (primary
-        ? '1  Chọn app   ›   2  Follow TikTok & Telegram   ›   3  Link4M   ›   4  Tải APK'
-        : '1  Chọn công cụ   ›   2  Follow TikTok & Telegram   ›   3  Link4M   ›   4  Tải về');
+      ? (isYt ? 'Đã xác thực YouTube & TikTok   ›   Sẵn sàng tải APK qua Link4M' : 'Đã xác thực TikTok & Telegram   ›   Sẵn sàng tải APK qua Link4M')
+      : (isYt
+        ? '1  Chọn app   ›   2  Sub/Like YouTube + TikTok   ›   3  Link4M   ›   4  Tải APK'
+        : (primary
+          ? '1  Chọn app   ›   2  Follow TikTok & Telegram   ›   3  Link4M   ›   4  Tải APK'
+          : '1  Chọn công cụ   ›   2  Follow TikTok & Telegram   ›   3  Link4M   ›   4  Tải về'));
     if(primary){localStorage.setItem('flowLastDownload',key); pending();}
   };
 })();

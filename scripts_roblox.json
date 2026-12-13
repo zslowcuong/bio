@@ -1,0 +1,35 @@
+{
+  "channel": {
+    "name": "ZenoTV Roblox",
+    "youtube": "https://www.youtube.com/@ZenoTV_Roblox",
+    "tiktok": "https://www.tiktok.com/@xxd5974",
+    "telegram": "https://t.me/+dtVBEzwuN2Q4NmI9",
+    "api_token": "6ae77b1c1473a714b32b2a3a",
+    "wait_seconds": 8
+  },
+  "scripts": {
+    "auto-dungeon": {
+      "id": "auto-dungeon",
+      "title": "Trash Hub — Script Auto Dungeon Tiếng Việt",
+      "badge": "UPDATE 30.1 • FREE",
+      "game": "Blox Fruits",
+      "summary": "Tự vào Dungeon, tự chọn thẻ buff, né chiêu giữ máu full và tự phá đền solo Kitsune Lord cực mượt.",
+      "videoId": "ax_3X8aDNso",
+      "videoUrl": "https://youtu.be/ax_3X8aDNso",
+      "updatedAt": "2026-12-13",
+      "code": "getgenv().Config = {\n    Owner = \" \",\n    Helper = {\" \"},\n\n    SelectWeapon = \"Melee\", -- Sword\n    MethodTween = true,\n    DungeonMode = \"Easy\", -- Easy / Hard / Challenge\n    StopFloor = 20,\n    PickCard = \"Melee\", -- Melee / Sword\n\n    AutoRandomFruit = false,\n    AutoStoreFruit = false,\n    BoostFPS = false,\n}\n\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/tawaix/TrashHub/refs/heads/main/Dungeon.lua\"))()"
+    },
+    "realkid-kaitun": {
+      "id": "realkid-kaitun",
+      "title": "RealKid Hub — Script Kaitun Cày Max Level & Full Item A-Z",
+      "badge": "UPDATE 30.1 • KAITUN",
+      "game": "Blox Fruits",
+      "summary": "Kaitun Account Dashboard trực quan: gom quái cực nhanh, cày Max Level, Evo Race V3, CDK, GodHuman, Skull Guitar, Hop Server lưu script siêu mượt cho máy yếu.",
+      "videoId": "",
+      "videoUrl": "https://www.youtube.com/@ZenoTV_Roblox",
+      "updatedAt": "2026-12-13",
+      "comingSoon": true,
+      "code": "-- Dán đoạn loadstring RealKid Hub vào trường \"code\" của scripts_roblox.json sau khi đăng video!"
+    }
+  }
+}

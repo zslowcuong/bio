@@ -8351,6 +8351,49 @@ settings put secure multi_press_timeout 200</code></pre>
                 ✅ Đã xác minh Follow TikTok (@xxd5974)
             </div>
 
+            <!-- YouTube Source Steps (ONLY shown when arriving via ?src=yt; hidden for TikTok visitors) -->
+            <button id="btnSubYouTube" type="button" class="btn-modal-action" style="display: none; background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); color: #fff; border: 1.5px solid rgba(254, 202, 202, 0.45); box-shadow: 0 4px 16px rgba(239, 68, 68, 0.36); margin-bottom: 10px;" onclick="handleYouTubeSubClick()">
+                <span style="font-size: 16px;">📺</span>
+                <span>ĐĂNG KÝ KÊNH YOUTUBE (@ZENOTV_ROBLOX)</span>
+            </button>
+            <div id="unlockVerifyingBoxYtSub" style="display: none; background: #0b132b; border: 1px solid rgba(239, 68, 68, 0.28); border-radius: 14px; padding: 14px; margin-bottom: 10px; text-align: left;">
+                <div style="font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 3px;">
+                    ⏳ Đang xác minh Đăng ký kênh @ZenoTV_Roblox...
+                </div>
+                <div style="font-size: 11.5px; color: var(--text-muted);">
+                    Hệ thống đang kiểm tra tự động, vui lòng đợi trong giây lát...
+                </div>
+                <div class="progress-track">
+                    <div id="unlockProgressBarYtSub" class="progress-fill"></div>
+                </div>
+            </div>
+            <div id="badgeYtSubDone" style="display: none; align-items: center; justify-content: center; gap: 8px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: #34d399;">
+                ✅ Đã xác minh Đăng ký YouTube (@ZenoTV_Roblox)
+            </div>
+
+            <button id="btnLikeYouTube" type="button" class="btn-modal-action" style="display: none; background: linear-gradient(135deg, #f97316 0%, #dc2626 100%); color: #fff; border: 1.5px solid rgba(254, 215, 170, 0.45); box-shadow: 0 4px 16px rgba(249, 115, 22, 0.34); margin-bottom: 10px;" onclick="handleYouTubeLikeClick()">
+                <span style="font-size: 16px;">👍</span>
+                <span>LIKE VIDEO YOUTUBE ĐỂ MỞ KHÓA</span>
+            </button>
+            <div id="unlockVerifyingBoxYtLike" style="display: none; background: #0b132b; border: 1px solid rgba(249, 115, 22, 0.28); border-radius: 14px; padding: 14px; margin-bottom: 10px; text-align: left;">
+                <div style="font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 3px;">
+                    ⏳ Đang xác minh Like Video YouTube...
+                </div>
+                <div style="font-size: 11.5px; color: var(--text-muted);">
+                    Hệ thống đang kiểm tra tự động, vui lòng đợi trong giây lát...
+                </div>
+                <div class="progress-track">
+                    <div id="unlockProgressBarYtLike" class="progress-fill"></div>
+                </div>
+            </div>
+            <div id="badgeYtLikeDone" style="display: none; align-items: center; justify-content: center; gap: 8px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: #34d399;">
+                ✅ Đã xác minh Like Video YouTube
+            </div>
+
+            <div id="badgeYtPreVerified" style="display: none; align-items: center; justify-content: center; gap: 8px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: #34d399;">
+                ✅ Bạn đã xác thực YouTube &amp; TikTok ở cổng Script — Mở khóa tải nhanh!
+            </div>
+
             <!-- Step 2: Required Telegram Group Join Button -->
             <button id="btnFollowTelegram" type="button" class="btn-modal-action" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #fff; border: 1.5px solid rgba(56, 189, 248, 0.55); box-shadow: 0 4px 15px rgba(2, 132, 199, 0.38); margin-bottom: 10px;" onclick="handleTelegramClick()">
                 <span style="font-size: 16px;">✈️</span>
@@ -8785,18 +8828,46 @@ settings put secure multi_press_timeout 200</code></pre>
         let unlockTimerInterval = null;
         let tiktokTimerInterval = null;
         let telegramTimerInterval = null;
+        let ytSubTimerInterval = null;
+        let ytLikeTimerInterval = null;
         let tiktokVerified = false;
         let telegramVerified = false;
+        let ytSubVerified = false;
+        let ytLikeVerified = false;
         let tiktokVerifying = false;
         let telegramVerifying = false;
+        let ytSubVerifying = false;
+        let ytLikeVerifying = false;
         let isDownloadRedirecting = false;
         let hasUnlockedCurrentApp = false;
         let unlockedDownloadUrl = '';
+        let ytPreVerifiedActive = false;
+
+        function getFlowTrafficSource() {
+            try {
+                const p = new URLSearchParams(window.location.search);
+                return (p.get('src') || '').trim().toLowerCase() === 'yt' ? 'yt' : 'tiktok';
+            } catch (_) {
+                return 'tiktok';
+            }
+        }
+
+        function getFlowYtVideoUrl() {
+            try {
+                const p = new URLSearchParams(window.location.search);
+                const v = (p.get('v') || '').trim();
+                if (!v) return globalConfig.youtube || 'https://www.youtube.com/@ZenoTV_Roblox';
+                return /^https?:\/\//i.test(v) ? v : ('https://youtu.be/' + encodeURIComponent(v));
+            } catch (_) {
+                return globalConfig.youtube || 'https://www.youtube.com/@ZenoTV_Roblox';
+            }
+        }
 
         const globalConfig = {
             api_token: "6ae77b1c1473a714b32b2a3a",
             tiktok: "https://www.tiktok.com/@xxd5974",
             telegram: "https://t.me/+dtVBEzwuN2Q4NmI9",
+            youtube: "https://www.youtube.com/@ZenoTV_Roblox",
             wait_seconds: 8,
             flows: {
                 destination_apk: "https://zslowcuong.github.io/bio/FlowS.apk?v=297",
@@ -9070,19 +9141,27 @@ settings put secure multi_press_timeout 200</code></pre>
             if (unlockTimerInterval) { clearInterval(unlockTimerInterval); unlockTimerInterval = null; }
             if (tiktokTimerInterval) { clearInterval(tiktokTimerInterval); tiktokTimerInterval = null; }
             if (telegramTimerInterval) { clearInterval(telegramTimerInterval); telegramTimerInterval = null; }
+            if (ytSubTimerInterval) { clearInterval(ytSubTimerInterval); ytSubTimerInterval = null; }
+            if (ytLikeTimerInterval) { clearInterval(ytLikeTimerInterval); ytLikeTimerInterval = null; }
         }
 
         function openUnlockModal(appKey) {
             const meta = getAnyAppDownloadMeta(appKey);
+            const isYtSource = getFlowTrafficSource() === 'yt';
             currentTargetApp = meta.key;
             hasUnlockedCurrentApp = false;
             unlockedDownloadUrl = '';
             isDownloadRedirecting = false;
+            ytPreVerifiedActive = false;
             clearAllUnlockTimers();
             tiktokVerified = false;
             telegramVerified = false;
+            ytSubVerified = false;
+            ytLikeVerified = false;
             tiktokVerifying = false;
             telegramVerifying = false;
+            ytSubVerifying = false;
+            ytLikeVerifying = false;
 
             const modal = document.getElementById('unlockDownloadModal');
             const icon = document.getElementById('modalAppIcon');
@@ -9093,12 +9172,21 @@ settings put secure multi_press_timeout 200</code></pre>
             const banner = document.getElementById('unlockBannerText');
             const btnTikTok = document.getElementById('btnFollowTikTok');
             const btnTelegram = document.getElementById('btnFollowTelegram');
+            const btnYtSub = document.getElementById('btnSubYouTube');
+            const btnYtLike = document.getElementById('btnLikeYouTube');
             const verifyingBoxTikTok = document.getElementById('unlockVerifyingBoxTikTok');
             const verifyingBoxTelegram = document.getElementById('unlockVerifyingBoxTelegram');
+            const verifyingBoxYtSub = document.getElementById('unlockVerifyingBoxYtSub');
+            const verifyingBoxYtLike = document.getElementById('unlockVerifyingBoxYtLike');
             const badgeTikTok = document.getElementById('badgeTikTokDone');
             const badgeTelegram = document.getElementById('badgeTelegramDone');
+            const badgeYtSub = document.getElementById('badgeYtSubDone');
+            const badgeYtLike = document.getElementById('badgeYtLikeDone');
+            const badgeYtPre = document.getElementById('badgeYtPreVerified');
             const barTikTok = document.getElementById('unlockProgressBarTikTok');
             const barTelegram = document.getElementById('unlockProgressBarTelegram');
+            const barYtSub = document.getElementById('unlockProgressBarYtSub');
+            const barYtLike = document.getElementById('unlockProgressBarYtLike');
 
             if (icon) icon.src = meta.icon;
             if (title) title.textContent = meta.title;
@@ -9112,23 +9200,56 @@ settings put secure multi_press_timeout 200</code></pre>
             }
             if (finalLabel) finalLabel.textContent = meta.btnLabel;
 
-            if (btnTikTok) btnTikTok.style.display = 'flex';
-            if (btnTelegram) btnTelegram.style.display = 'flex';
             if (verifyingBoxTikTok) verifyingBoxTikTok.style.display = 'none';
             if (verifyingBoxTelegram) verifyingBoxTelegram.style.display = 'none';
+            if (verifyingBoxYtSub) verifyingBoxYtSub.style.display = 'none';
+            if (verifyingBoxYtLike) verifyingBoxYtLike.style.display = 'none';
             if (badgeTikTok) badgeTikTok.style.display = 'none';
             if (badgeTelegram) badgeTelegram.style.display = 'none';
+            if (badgeYtSub) badgeYtSub.style.display = 'none';
+            if (badgeYtLike) badgeYtLike.style.display = 'none';
+            if (badgeYtPre) badgeYtPre.style.display = 'none';
             if (barTikTok) barTikTok.style.width = '0%';
             if (barTelegram) barTelegram.style.width = '0%';
-            if (banner) {
-                banner.innerHTML = `Hoàn thành 2 bước bên dưới: <b>Follow TikTok (@xxd5974)</b> và <b>Tham gia nhóm Telegram</b> để tự động mở khóa liên kết tải <b>${escHtml(meta.title)}</b>!`;
-            }
-
-            window.flowSteps?.(meta.key, false);
+            if (barYtSub) barYtSub.style.width = '0%';
+            if (barYtLike) barYtLike.style.width = '0%';
 
             const isTikTok = /musical_ly|ByteLocale|TikTok/i.test(navigator.userAgent);
             const tiktokWarn = document.getElementById('tiktokBrowserWarning');
             if (tiktokWarn) tiktokWarn.style.display = isTikTok ? 'block' : 'none';
+
+            if (isYtSource) {
+                if (btnTelegram) btnTelegram.style.display = 'none';
+                let ytVerifiedAt = 0;
+                try { ytVerifiedAt = Number(localStorage.getItem('zeno_yt_verified_at') || 0); } catch (_) {}
+                if (ytVerifiedAt > 0 && (Date.now() - ytVerifiedAt) < 86400000) {
+                    ytPreVerifiedActive = true;
+                    ytSubVerified = true;
+                    ytLikeVerified = true;
+                    tiktokVerified = true;
+                    if (btnYtSub) btnYtSub.style.display = 'none';
+                    if (btnYtLike) btnYtLike.style.display = 'none';
+                    if (btnTikTok) btnTikTok.style.display = 'none';
+                    completeUnlock();
+                } else {
+                    if (btnYtSub) btnYtSub.style.display = 'flex';
+                    if (btnYtLike) btnYtLike.style.display = 'flex';
+                    if (btnTikTok) btnTikTok.style.display = 'flex';
+                    if (banner) {
+                        banner.innerHTML = `Hoàn thành 3 bước bên dưới: <b>Đăng ký YouTube (@ZenoTV_Roblox)</b>, <b>Like Video</b> và <b>Follow TikTok (@xxd5974)</b> để mở khóa liên kết tải <b>${escHtml(meta.title)}</b>!`;
+                    }
+                    window.flowSteps?.(meta.key, false);
+                }
+            } else {
+                if (btnYtSub) btnYtSub.style.display = 'none';
+                if (btnYtLike) btnYtLike.style.display = 'none';
+                if (btnTikTok) btnTikTok.style.display = 'flex';
+                if (btnTelegram) btnTelegram.style.display = 'flex';
+                if (banner) {
+                    banner.innerHTML = `Hoàn thành 2 bước bên dưới: <b>Follow TikTok (@xxd5974)</b> và <b>Tham gia nhóm Telegram</b> để tự động mở khóa liên kết tải <b>${escHtml(meta.title)}</b>!`;
+                }
+                window.flowSteps?.(meta.key, false);
+            }
 
             if (modal) {
                 modal.classList.add('active');
@@ -9152,11 +9273,25 @@ settings put secure multi_press_timeout 200</code></pre>
         }
 
         function updateUnlockProgressBanner() {
+            const isYtSource = getFlowTrafficSource() === 'yt';
+            const banner = document.getElementById('unlockBannerText');
+            if (isYtSource) {
+                if (ytSubVerified && ytLikeVerified && tiktokVerified) {
+                    try { localStorage.setItem('zeno_yt_verified_at', String(Date.now())); } catch (_) {}
+                    completeUnlock();
+                    return;
+                }
+                if (!banner) return;
+                const doneCount = (ytSubVerified ? 1 : 0) + (ytLikeVerified ? 1 : 0) + (tiktokVerified ? 1 : 0);
+                if (doneCount > 0) {
+                    banner.innerHTML = `✅ <b>Đã hoàn tất ${doneCount}/3 bước!</b> Hoàn thành các bước còn lại bên dưới để mở khóa nút tải về!`;
+                }
+                return;
+            }
             if (tiktokVerified && telegramVerified) {
                 completeUnlock();
                 return;
             }
-            const banner = document.getElementById('unlockBannerText');
             if (!banner) return;
             if (tiktokVerified && !telegramVerified && !telegramVerifying) {
                 banner.innerHTML = '✅ <b>Bước 1/2 hoàn tất!</b> Nhấn nút bên dưới để <b>Tham gia nhóm Telegram</b> và mở khóa nút tải về!';
@@ -9167,26 +9302,58 @@ settings put secure multi_press_timeout 200</code></pre>
 
         function completeUnlock() {
             const meta = getAnyAppDownloadMeta(currentTargetApp);
+            const isYtSource = getFlowTrafficSource() === 'yt';
             hasUnlockedCurrentApp = true;
             unlockedDownloadUrl = buildGatewayDownloadUrl(meta.dest, meta.prebuiltGateway);
             window.flowSteps?.(currentTargetApp, true);
 
             const verifyingBoxTikTok = document.getElementById('unlockVerifyingBoxTikTok');
             const verifyingBoxTelegram = document.getElementById('unlockVerifyingBoxTelegram');
+            const verifyingBoxYtSub = document.getElementById('unlockVerifyingBoxYtSub');
+            const verifyingBoxYtLike = document.getElementById('unlockVerifyingBoxYtLike');
             const btnTikTok = document.getElementById('btnFollowTikTok');
             const btnTelegram = document.getElementById('btnFollowTelegram');
+            const btnYtSub = document.getElementById('btnSubYouTube');
+            const btnYtLike = document.getElementById('btnLikeYouTube');
             const badgeTikTok = document.getElementById('badgeTikTokDone');
             const badgeTelegram = document.getElementById('badgeTelegramDone');
+            const badgeYtSub = document.getElementById('badgeYtSubDone');
+            const badgeYtLike = document.getElementById('badgeYtLikeDone');
+            const badgeYtPre = document.getElementById('badgeYtPreVerified');
             const finalBtn = document.getElementById('btnFinalDownload');
             const finalLabel = document.getElementById('txtFinalDownloadLabel');
             const banner = document.getElementById('unlockBannerText');
 
             if (verifyingBoxTikTok) verifyingBoxTikTok.style.display = 'none';
             if (verifyingBoxTelegram) verifyingBoxTelegram.style.display = 'none';
+            if (verifyingBoxYtSub) verifyingBoxYtSub.style.display = 'none';
+            if (verifyingBoxYtLike) verifyingBoxYtLike.style.display = 'none';
             if (btnTikTok) btnTikTok.style.display = 'none';
             if (btnTelegram) btnTelegram.style.display = 'none';
-            if (badgeTikTok) badgeTikTok.style.display = 'flex';
-            if (badgeTelegram) badgeTelegram.style.display = 'flex';
+            if (btnYtSub) btnYtSub.style.display = 'none';
+            if (btnYtLike) btnYtLike.style.display = 'none';
+
+            if (isYtSource) {
+                if (badgeTelegram) badgeTelegram.style.display = 'none';
+                if (ytPreVerifiedActive) {
+                    if (badgeYtPre) badgeYtPre.style.display = 'flex';
+                    if (badgeYtSub) badgeYtSub.style.display = 'none';
+                    if (badgeYtLike) badgeYtLike.style.display = 'none';
+                    if (badgeTikTok) badgeTikTok.style.display = 'none';
+                } else {
+                    if (badgeYtPre) badgeYtPre.style.display = 'none';
+                    if (badgeYtSub) badgeYtSub.style.display = 'flex';
+                    if (badgeYtLike) badgeYtLike.style.display = 'flex';
+                    if (badgeTikTok) badgeTikTok.style.display = 'flex';
+                }
+            } else {
+                if (badgeYtPre) badgeYtPre.style.display = 'none';
+                if (badgeYtSub) badgeYtSub.style.display = 'none';
+                if (badgeYtLike) badgeYtLike.style.display = 'none';
+                if (badgeTikTok) badgeTikTok.style.display = 'flex';
+                if (badgeTelegram) badgeTelegram.style.display = 'flex';
+            }
+
             if (finalLabel) finalLabel.textContent = meta.btnLabel;
             if (finalBtn) {
                 finalBtn.style.display = 'flex';
@@ -9196,7 +9363,9 @@ settings put secure multi_press_timeout 200</code></pre>
                 finalBtn.style.opacity = '1';
             }
             if (banner) {
-                banner.innerHTML = `🎉 <b>Xác thực Follow TikTok &amp; Nhóm Telegram thành công!</b> Bấm nút bên dưới để chuyển sang trang tải <b>${escHtml(meta.title)}</b>.`;
+                banner.innerHTML = isYtSource
+                    ? `🎉 <b>Xác thực YouTube &amp; TikTok thành công!</b> Bấm nút bên dưới để chuyển sang trang tải <b>${escHtml(meta.title)}</b>.`
+                    : `🎉 <b>Xác thực Follow TikTok &amp; Nhóm Telegram thành công!</b> Bấm nút bên dưới để chuyển sang trang tải <b>${escHtml(meta.title)}</b>.`;
             }
         }
 
@@ -9211,7 +9380,10 @@ settings put secure multi_press_timeout 200</code></pre>
             if (btn) btn.style.display = 'none';
             if (verifyingBox) verifyingBox.style.display = 'block';
             if (barEl) barEl.style.width = '0%';
-            if (banner && !tiktokVerified && !telegramVerified) {
+            const noDoneYet = getFlowTrafficSource() === 'yt'
+                ? (!ytSubVerified && !ytLikeVerified && !tiktokVerified)
+                : (!tiktokVerified && !telegramVerified);
+            if (banner && noDoneYet) {
                 banner.innerHTML = cfg.bannerHtml;
             }
 
@@ -9237,17 +9409,58 @@ settings put secure multi_press_timeout 200</code></pre>
             if (tiktokVerified || tiktokVerifying) return;
             tiktokVerifying = true;
             if (tiktokTimerInterval) clearInterval(tiktokTimerInterval);
+            const isYtSource = getFlowTrafficSource() === 'yt';
             tiktokTimerInterval = startSocialVerifyStep({
                 url: globalConfig.tiktok || 'https://www.tiktok.com/@xxd5974',
                 btnId: 'btnFollowTikTok',
                 boxId: 'unlockVerifyingBoxTikTok',
                 barId: 'unlockProgressBarTikTok',
                 badgeId: 'badgeTikTokDone',
-                bannerHtml: '✨ <b>Đang xác nhận Follow TikTok (@xxd5974)...</b> Đừng quên <b>Tham gia nhóm Telegram</b> bên dưới để hoàn tất mở khóa!',
+                bannerHtml: isYtSource
+                    ? '✨ <b>Đang xác nhận Follow TikTok (@xxd5974)...</b> Nhớ hoàn thành <b>Đăng ký &amp; Like YouTube</b> để mở khóa tải về!'
+                    : '✨ <b>Đang xác nhận Follow TikTok (@xxd5974)...</b> Đừng quên <b>Tham gia nhóm Telegram</b> bên dưới để hoàn tất mở khóa!',
                 onDone: () => {
                     tiktokTimerInterval = null;
                     tiktokVerifying = false;
                     tiktokVerified = true;
+                }
+            });
+        }
+
+        function handleYouTubeSubClick() {
+            if (ytSubVerified || ytSubVerifying) return;
+            ytSubVerifying = true;
+            if (ytSubTimerInterval) clearInterval(ytSubTimerInterval);
+            ytSubTimerInterval = startSocialVerifyStep({
+                url: globalConfig.youtube || 'https://www.youtube.com/@ZenoTV_Roblox',
+                btnId: 'btnSubYouTube',
+                boxId: 'unlockVerifyingBoxYtSub',
+                barId: 'unlockProgressBarYtSub',
+                badgeId: 'badgeYtSubDone',
+                bannerHtml: '📺 <b>Đang xác nhận Đăng ký kênh @ZenoTV_Roblox...</b> Hoàn thành thêm <b>Like Video &amp; Follow TikTok</b> bên dưới nhé!',
+                onDone: () => {
+                    ytSubTimerInterval = null;
+                    ytSubVerifying = false;
+                    ytSubVerified = true;
+                }
+            });
+        }
+
+        function handleYouTubeLikeClick() {
+            if (ytLikeVerified || ytLikeVerifying) return;
+            ytLikeVerifying = true;
+            if (ytLikeTimerInterval) clearInterval(ytLikeTimerInterval);
+            ytLikeTimerInterval = startSocialVerifyStep({
+                url: getFlowYtVideoUrl(),
+                btnId: 'btnLikeYouTube',
+                boxId: 'unlockVerifyingBoxYtLike',
+                barId: 'unlockProgressBarYtLike',
+                badgeId: 'badgeYtLikeDone',
+                bannerHtml: '👍 <b>Đang xác nhận Like Video YouTube...</b> Hoàn thành thêm <b>Đăng ký kênh &amp; Follow TikTok</b> bên dưới nhé!',
+                onDone: () => {
+                    ytLikeTimerInterval = null;
+                    ytLikeVerifying = false;
+                    ytLikeVerified = true;
                 }
             });
         }

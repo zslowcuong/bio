@@ -69,3 +69,18 @@ test('Bio aliases, APK routing and release catalog',()=>{
    assert.ok(entry && entry.destination_apk.startsWith('https://zslowcuong.github.io/bio/' + fname), `${k} dest mismatch`);
  }
 });
+test('Separate YouTube @ZenoTV_Roblox script gate and ?src=yt dual routing',()=>{
+ const scriptsCatalog = JSON.parse(fs.readFileSync('scripts_roblox.json', 'utf8'));
+ assert.equal(scriptsCatalog.channel.youtube, 'https://www.youtube.com/@ZenoTV_Roblox');
+ assert.equal(scriptsCatalog.channel.tiktok, 'https://www.tiktok.com/@xxd5974');
+ assert.ok(scriptsCatalog.scripts['auto-dungeon'] && scriptsCatalog.scripts['realkid-kaitun']);
+ const scriptPage = fs.readFileSync('script.html', 'utf8');
+ assert.doesNotMatch(scriptPage, /subtounlock\.com/i);
+ assert.match(scriptPage, /zeno_yt_verified_at/);
+ assert.match(scriptPage, /link4m\.co\/st/);
+ const htmlIndex = fs.readFileSync('index.html', 'utf8');
+ assert.match(htmlIndex, /getFlowTrafficSource/);
+ assert.match(htmlIndex, /btnSubYouTube/);
+ assert.match(htmlIndex, /btnLikeYouTube/);
+ assert.match(htmlIndex, /zeno_yt_verified_at/);
+});
