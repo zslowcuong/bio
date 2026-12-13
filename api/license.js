@@ -1615,30 +1615,30 @@ export default async function handler(req, res) {
         const toRaw = (u, fb) => (u ? u.replace('https://zslowcuong.github.io/bio/', 'https://raw.githubusercontent.com/zslowcuong/bio/main/') : fb);
         return {
           flowz: {
-            name: `FlowZ VIP Macro Pro (${fz.version || 'v3.8.8'} • Chống Crack Đa Tầng)`,
-            directApk: fz.destination_apk || 'https://zslowcuong.github.io/bio/FlowZ.apk?v=388',
-            gofile: toRaw(fz.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=388'),
+            name: `FlowZ VIP Macro Pro (${fz.version || 'v3.8.9'} • Chống Crack Đa Tầng)`,
+            directApk: fz.destination_apk || 'https://zslowcuong.github.io/bio/FlowZ.apk?v=389',
+            gofile: toRaw(fz.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=389'),
             giftNotice: '🎁 Tặng kèm miễn phí dành riêng cho khách hàng mua KEY PRO!',
           },
           flowoptimize: {
-            name: `FlowOptimize Anime Edition (${fo.version || 'v3.1.5'} PRO Suite)`,
-            directApk: fo.destination_apk || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=315',
-            gofile: toRaw(fo.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=315'),
+            name: `FlowOptimize Anime Edition (${fo.version || 'v3.1.6'} PRO Suite)`,
+            directApk: fo.destination_apk || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=316',
+            gofile: toRaw(fo.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=316'),
           },
           flows: {
-            name: `FlowS Gamer Tuner (${fs.version || 'v2.9.6'} PRO)`,
-            directApk: fs.destination_apk || 'https://zslowcuong.github.io/bio/FlowS.apk?v=296',
-            gofile: toRaw(fs.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=296'),
+            name: `FlowS Gamer Tuner (${fs.version || 'v2.9.7'} PRO)`,
+            directApk: fs.destination_apk || 'https://zslowcuong.github.io/bio/FlowS.apk?v=297',
+            gofile: toRaw(fs.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=297'),
           },
           flowmax: {
-            name: `FlowMax Unified Hardware Suite (${fm.version || 'v3.4.6'} PRO Edition)`,
-            directApk: fm.destination_apk || 'https://zslowcuong.github.io/bio/FlowMax.apk?v=346',
-            gofile: toRaw(fm.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=346'),
+            name: `FlowMax Unified Hardware Suite (${fm.version || 'v3.4.7'} PRO Edition)`,
+            directApk: fm.destination_apk || 'https://zslowcuong.github.io/bio/FlowMax.apk?v=347',
+            gofile: toRaw(fm.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=347'),
           },
           flowextra: {
-            name: `FlowMax Unified Hardware Suite (${fm.version || 'v3.4.6'} PRO Edition)`,
-            directApk: fm.destination_apk || 'https://zslowcuong.github.io/bio/FlowMax.apk?v=346',
-            gofile: toRaw(fm.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=346'),
+            name: `FlowMax Unified Hardware Suite (${fm.version || 'v3.4.7'} PRO Edition)`,
+            directApk: fm.destination_apk || 'https://zslowcuong.github.io/bio/FlowMax.apk?v=347',
+            gofile: toRaw(fm.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=347'),
           },
           flowcore: {
             name: `FlowCore Brain AI (${fc.version || 'v3.7.0'} PRO)`,
