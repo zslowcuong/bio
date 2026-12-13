@@ -1,18 +1,18 @@
 {
   "flowz": {
     "package": "com.nebula.hnx",
-    "versionCode": 122,
-    "versionName": "3.9.2",
+    "versionCode": 123,
+    "versionName": "3.9.3",
     "minSdk": 30,
     "bytes": 13323925,
     "size": "12.7 MiB",
-    "sha256": "b7c120e93b66632c441b6612ffdb681c6691935e4185b622e303e201dbd925a3",
+    "sha256": "75f2c5f3dc7d3ecb435f685e47cfa5fbdd5631a13b6b550057800a1f3a0d2ee0",
     "certificate": "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
-    "version": "v3.9.2",
-    "changelog": "Tự động vô hiệu hóa & nhả cảm ứng ngay khi thoát app hoặc tắt màn hình + Cập nhật nóng Hot-OTA & tải APK trực tiếp.",
+    "version": "v3.9.3",
+    "changelog": "Giữ ổn định nút mở Menu nổi khi vào Free Fire VN & tự động tắt dịch vụ, nhả cảm ứng khi thoát ra Home hoặc tắt màn hình.",
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
-    "clientBuild": 122,
+    "clientBuild": 123,
     "released": "2026-12-14"
   },
   "flowoptimize": {

@@ -3,7 +3,7 @@
   "hotfix_version": 2,
   "hotfix_name": "OTA 3.9.2 · An Toàn Cảm Ứng Khi Thoát App & Tắt Màn",
   "updated_at": "2026-12-14",
-  "min_apk_version_code": 122,
+  "min_apk_version_code": 123,
   "force_apk_update": false,
   "direct_apk_url": "https://zslowcuong.github.io/bio/FlowZ.apk",
   "fallback_apk_url": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk",
