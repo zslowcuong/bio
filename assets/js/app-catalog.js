@@ -61,8 +61,8 @@
       if(version)version.textContent=row.version;
       const meta=document.createElement('button');meta.className='fe-meta';meta.type='button';
       const age=Date.now()-Date.parse(row.released+'T00:00:00+07:00');
-      meta.textContent=(age>=0 && age<7*86400000?'Mới  ·  ':'')+row.size+'  ·  Android '+(row.minSdk===30?'11':'7.0')+'+  ·  Nhật ký ↗';
-      meta.title=apps[key][3];meta.onclick=()=>show(key);
+      meta.textContent=(age>=0 && age<7*86400000?'Mới · ':'')+row.size;
+      meta.title='Android '+(row.minSdk===30?'11':'7.0')+'+ · '+row.size+' · Xem nhật ký '+row.version+' · '+apps[key][3];meta.onclick=()=>show(key);
       card.querySelector('.bento-actions')?.append(meta);
     }
     filter();

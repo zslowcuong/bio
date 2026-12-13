@@ -488,318 +488,247 @@
             text-shadow: 0 1px 10px rgba(56, 189, 248, 0.45);
         }
 
-        /* Flagship FlowZ Hero + 3 Sibling Grid */
-        .bento-4apps-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-            margin-bottom: 20px;
+        /* Uniform Horizontal Linkbio-Style Pill Layout for ALL Apps */
+        .core-section-header,
+        .companion-section-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            max-width: 720px;
+            margin: 0 auto 14px;
         }
-        @media (min-width: 820px) {
-            .bento-4apps-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 18px;
-            }
-            .bento-app-card.b-flowz {
-                grid-column: 1 / -1;
-            }
+        .section-pill-heading {
+            font-size: 16px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            color: #f8fafc;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .section-pill-subhead {
+            font-size: 12.5px;
+            color: #94a3b8;
+        }
+        .bento-4apps-grid,
+        .companion-bento-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto 22px;
         }
         .bento-app-card {
             --mx: 50%;
             --my: 50%;
-            background: linear-gradient(165deg, rgba(15, 23, 42, 0.94) 0%, rgba(8, 13, 26, 0.98) 100%);
-            border: 1.5px solid rgba(148, 163, 184, 0.26);
-            border-radius: 24px;
-            padding: 20px 18px;
+            width: 100%;
+            min-height: 76px;
+            background: linear-gradient(135deg, rgba(17, 27, 48, 0.96) 0%, rgba(10, 16, 32, 0.98) 100%);
+            border: 1.5px solid rgba(56, 189, 248, 0.36);
+            border-radius: 999px;
+            padding: 11px 16px 11px 12px;
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
+            align-items: center;
             justify-content: space-between;
+            gap: 12px;
             position: relative;
             overflow: hidden;
-            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.4s ease, border-color 0.28s ease, opacity 0.28s ease, box-shadow 0.32s ease;
+            box-shadow: 0 5px 0 rgba(12, 42, 74, 0.92), 0 10px 24px rgba(2, 6, 23, 0.45);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, opacity 0.24s ease, box-shadow 0.24s ease;
         }
         .bento-app-card::before {
             content: "";
             position: absolute;
             inset: 0;
-            background: radial-gradient(360px circle at var(--mx) var(--my), rgba(168, 85, 247, 0.14), rgba(56, 189, 248, 0.06) 42%, transparent 72%);
+            background: radial-gradient(320px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.14), transparent 70%);
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.25s ease;
         }
         .bento-app-card:hover::before { opacity: 1; }
         .bento-app-card:hover {
-            transform: translateY(-4px);
-            border-radius: 28px 20px 28px 20px;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(12, 42, 74, 0.98), 0 14px 30px rgba(56, 189, 248, 0.22);
         }
-        .bento-app-card:active { transform: scale(0.985); }
-        .bento-app-card.dimmed { opacity: 0.36; transform: scale(0.96); filter: saturate(0.65); }
-        .bento-app-card.morph-collapsed { opacity: 0.28; transform: scale(0.94); filter: blur(0.4px) saturate(0.5); }
+        .bento-app-card:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(12, 42, 74, 0.92); }
+        .bento-app-card.dimmed { opacity: 0.34; transform: scale(0.98); filter: saturate(0.65); }
+        .bento-app-card.morph-collapsed { opacity: 0.26; transform: scale(0.96); filter: blur(0.3px) saturate(0.5); }
         .bento-app-card.highlighted,
         .bento-app-card.morph-focus {
-            transform: translateY(-3px) scale(1.012);
-            box-shadow: 0 14px 36px rgba(56, 189, 248, 0.28);
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 6px 0 rgba(14, 116, 144, 0.95), 0 14px 32px rgba(56, 189, 248, 0.3);
         }
-        .bento-app-card.b-flowz {
-            border: 1.8px solid rgba(192, 132, 252, 0.72);
-            border-radius: 28px;
-            padding: 24px 24px;
-            background: linear-gradient(135deg, rgba(36, 16, 74, 0.96) 0%, rgba(16, 19, 44, 0.97) 55%, rgba(12, 22, 46, 0.98) 100%);
-            animation: flowzPulseGlow 4.5s ease-in-out infinite;
-        }
-        .bento-app-card.b-flowz:hover {
-            border-radius: 32px 24px 32px 24px;
-        }
-        .bento-app-card.b-flowopt { border-color: rgba(236, 72, 153, 0.5); background: linear-gradient(165deg, rgba(42, 13, 36, 0.94), rgba(9, 14, 28, 0.98)); }
-        .bento-app-card.b-flows { border-color: rgba(0, 255, 102, 0.45); background: linear-gradient(165deg, rgba(10, 36, 25, 0.94), rgba(9, 14, 28, 0.98)); }
-        .bento-app-card.b-flowmax { border-color: rgba(56, 189, 248, 0.5); background: linear-gradient(165deg, rgba(12, 30, 58, 0.94), rgba(9, 14, 28, 0.98)); }
-        .bento-app-card.b-comp-sky { border-color: rgba(56, 189, 248, 0.52); background: linear-gradient(165deg, rgba(10, 29, 58, 0.94), rgba(9, 14, 28, 0.98)); }
-        .bento-app-card.b-comp-indigo { border-color: rgba(129, 140, 248, 0.52); background: linear-gradient(165deg, rgba(22, 24, 60, 0.94), rgba(9, 14, 28, 0.98)); }
-        .bento-app-card.b-comp-red { border-color: rgba(248, 113, 113, 0.52); background: linear-gradient(165deg, rgba(50, 14, 22, 0.94), rgba(9, 14, 28, 0.98)); }
-        .bento-app-card.b-comp-purple { border-color: rgba(192, 132, 252, 0.55); background: linear-gradient(165deg, rgba(35, 14, 62, 0.94), rgba(9, 14, 28, 0.98)); }
-        .bento-app-card.b-comp-emerald { border-color: rgba(52, 211, 153, 0.5); background: linear-gradient(165deg, rgba(10, 40, 34, 0.94), rgba(9, 14, 28, 0.98)); }
-        .bento-app-card.b-comp-amber { border-color: rgba(251, 191, 36, 0.5); border-style: dashed; background: linear-gradient(165deg, rgba(44, 28, 10, 0.92), rgba(9, 14, 28, 0.98)); }
+        .bento-app-card.b-flowz { border-color: rgba(192, 132, 252, 0.56); box-shadow: 0 5px 0 rgba(76, 29, 149, 0.85), 0 10px 24px rgba(2, 6, 23, 0.45); }
+        .bento-app-card.b-flowopt { border-color: rgba(236, 72, 153, 0.52); box-shadow: 0 5px 0 rgba(131, 24, 67, 0.82), 0 10px 24px rgba(2, 6, 23, 0.45); }
+        .bento-app-card.b-flows { border-color: rgba(34, 197, 94, 0.5); box-shadow: 0 5px 0 rgba(20, 83, 45, 0.85), 0 10px 24px rgba(2, 6, 23, 0.45); }
+        .bento-app-card.b-flowmax { border-color: rgba(56, 189, 248, 0.54); box-shadow: 0 5px 0 rgba(12, 74, 110, 0.88), 0 10px 24px rgba(2, 6, 23, 0.45); }
+        .bento-app-card.b-comp-sky { border-color: rgba(56, 189, 248, 0.48); }
+        .bento-app-card.b-comp-indigo { border-color: rgba(129, 140, 248, 0.48); box-shadow: 0 5px 0 rgba(49, 46, 129, 0.84), 0 10px 24px rgba(2, 6, 23, 0.45); }
+        .bento-app-card.b-comp-red { border-color: rgba(248, 113, 113, 0.48); box-shadow: 0 5px 0 rgba(127, 29, 29, 0.84), 0 10px 24px rgba(2, 6, 23, 0.45); }
+        .bento-app-card.b-comp-purple { border-color: rgba(192, 132, 252, 0.48); box-shadow: 0 5px 0 rgba(88, 28, 135, 0.84), 0 10px 24px rgba(2, 6, 23, 0.45); }
+        .bento-app-card.b-comp-emerald { border-color: rgba(52, 211, 153, 0.48); box-shadow: 0 5px 0 rgba(6, 78, 59, 0.84), 0 10px 24px rgba(2, 6, 23, 0.45); }
+        .bento-app-card.b-comp-amber { border-color: rgba(251, 191, 36, 0.5); border-style: dashed; box-shadow: 0 5px 0 rgba(120, 53, 15, 0.84), 0 10px 24px rgba(2, 6, 23, 0.45); }
 
-        /* FlowZ Hero Internal Grid */
-        .flowz-hero-inner {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-        @media (min-width: 820px) {
-            .flowz-hero-inner {
-                grid-template-columns: 1.35fr 0.95fr;
-                gap: 26px;
-            }
-        }
-        .flowz-hero-top {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 12px;
-        }
-        .flowz-hero-icon {
-            width: 72px;
-            height: 72px;
-            border-radius: 20px;
-            object-fit: cover;
-            flex-shrink: 0;
-            border: 2px solid #c084fc;
-            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.45);
-        }
-        .flowz-hero-title {
-            font-size: 25px;
-            font-weight: 900;
-            line-height: 1.15;
-            background: linear-gradient(135deg, #ffffff 0%, #e9d5ff 55%, #38bdf8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .flowz-hero-sub {
-            font-size: 13.5px;
-            font-weight: 700;
-            color: #d8b4fe;
-            margin-top: 4px;
-        }
-        .flowz-feat-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .flowz-feat-chip {
-            font-size: 12px;
-            font-weight: 800;
-            color: #f3e8ff;
-            background: rgba(168, 85, 247, 0.16);
-            border: 1px solid rgba(192, 132, 252, 0.36);
-            padding: 6px 11px;
-            border-radius: 10px;
-        }
-
-        /* Giant FlowZ Hero Download CTA with Liquid Morph + Sheen */
-        .btn-flowz-hero-dl {
-            position: relative;
-            overflow: hidden;
-            width: 100%;
-            min-height: 60px;
-            padding: 16px 22px;
-            border: 1.5px solid rgba(233, 213, 255, 0.55);
-            border-radius: 18px;
-            background: linear-gradient(135deg, #c084fc 0%, #8b5cf6 48%, #4f46e5 100%);
-            color: #ffffff;
-            font-family: var(--font-main);
-            font-size: 16.5px;
-            font-weight: 900;
-            letter-spacing: 0.25px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            box-shadow: 0 12px 32px rgba(139, 92, 246, 0.52);
-            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.38s ease, box-shadow 0.32s ease, filter 0.2s ease;
-        }
-        .btn-flowz-hero-dl::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 45%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
-            animation: heroBtnSheen 3.4s ease-in-out infinite;
-            pointer-events: none;
-        }
-        .btn-flowz-hero-dl:hover {
-            transform: translateY(-2px) scale(1.018);
-            border-radius: 26px 14px 26px 14px;
-            box-shadow: 0 16px 40px rgba(168, 85, 247, 0.68);
-            filter: brightness(1.08);
-        }
-        .btn-flowz-hero-dl:active { transform: scale(0.98); }
-
-        .bento-top {
+        .pill-app-main {
             display: flex;
             align-items: center;
             gap: 12px;
-            margin-bottom: 10px;
-        }
-        .bento-icon {
-            width: 54px;
-            height: 54px;
-            border-radius: 15px;
-            object-fit: cover;
-            flex-shrink: 0;
-            border: 1.5px solid rgba(255,255,255,0.24);
-        }
-        .bento-name {
-            font-size: 18px;
-            font-weight: 900;
-            color: #fff;
-            line-height: 1.15;
-        }
-        .bento-ver {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 800;
-            padding: 3px 9px;
-            border-radius: 99px;
-            margin-top: 4px;
-        }
-        .bento-role {
-            font-size: 12px;
-            font-weight: 800;
-            padding: 6px 10px;
-            border-radius: 10px;
-            margin-bottom: 11px;
-            line-height: 1.35;
-        }
-        .bento-points {
-            font-size: 13px;
-            color: #cbd5e1;
-            line-height: 1.55;
-            margin-bottom: 14px;
-        }
-        .bento-points b { color: #fff; }
-        .bento-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+            min-width: 0;
+            flex: 1;
             position: relative;
             z-index: 1;
         }
-        /* Sleek Subordinate Download Buttons for Sibling Apps */
+        .bento-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid rgba(255, 255, 255, 0.28);
+            background: #0f172a;
+        }
+        .bento-emoji-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            background: rgba(245, 158, 11, 0.16);
+            border: 2px solid rgba(251, 191, 36, 0.55);
+        }
+        .pill-app-copy {
+            min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .pill-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex-wrap: nowrap;
+        }
+        .bento-name {
+            font-size: 15.5px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .bento-ver {
+            display: inline-flex;
+            align-items: center;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            flex-shrink: 0;
+            line-height: 1.3;
+        }
+        .pill-app-sub {
+            font-size: 12px;
+            font-weight: 600;
+            color: #cbd5e1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .bento-actions {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
         .btn-bento-dl-sub {
-            width: 100%;
-            border-radius: 12px;
-            padding: 10px 12px;
+            width: auto;
+            min-width: 90px;
+            border-radius: 999px;
+            padding: 9px 14px;
             font-family: var(--font-main);
             font-size: 12.5px;
             font-weight: 800;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1.2px solid rgba(148, 163, 184, 0.35);
-            color: #e2e8f0;
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-radius 0.3s ease, background 0.2s, border-color 0.2s, color 0.2s;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.2px solid rgba(148, 163, 184, 0.42);
+            color: #f8fafc;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
         }
-        .btn-bento-dl-sub.sub-pink { background: rgba(236, 72, 153, 0.14); border-color: rgba(236, 72, 153, 0.52); color: #fbcfe8; }
-        .btn-bento-dl-sub.sub-pink:hover { background: rgba(236, 72, 153, 0.28); border-color: #f472b6; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
-        .btn-bento-dl-sub.sub-green { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.52); color: #bbf7d0; }
-        .btn-bento-dl-sub.sub-green:hover { background: rgba(34, 197, 94, 0.28); border-color: #4ade80; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
-        .btn-bento-dl-sub.sub-sky { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.52); color: #bae6fd; }
-        .btn-bento-dl-sub.sub-sky:hover { background: rgba(56, 189, 248, 0.28); border-color: #7dd3fc; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
-        .btn-bento-dl-sub.sub-red { background: rgba(239, 68, 68, 0.16); border-color: rgba(248, 113, 113, 0.55); color: #fecaca; }
-        .btn-bento-dl-sub.sub-red:hover { background: rgba(239, 68, 68, 0.3); border-color: #f87171; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
-        .btn-bento-dl-sub.sub-purple { background: rgba(168, 85, 247, 0.16); border-color: rgba(192, 132, 252, 0.55); color: #e9d5ff; }
-        .btn-bento-dl-sub.sub-purple:hover { background: rgba(168, 85, 247, 0.3); border-color: #c084fc; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
-        .btn-bento-dl-sub.sub-emerald { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.55); color: #a7f3d0; }
-        .btn-bento-dl-sub.sub-emerald:hover { background: rgba(16, 185, 129, 0.3); border-color: #34d399; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
-        .btn-bento-dl-sub.sub-amber { background: rgba(245, 158, 11, 0.16); border-color: rgba(251, 191, 36, 0.55); color: #fde68a; text-decoration: none; }
-        .btn-bento-dl-sub.sub-amber:hover { background: rgba(245, 158, 11, 0.3); border-color: #fbbf24; color: #fff; border-radius: 16px 10px 16px 10px; transform: translateY(-1px); }
+        .btn-bento-dl-sub:hover { transform: translateY(-1px); filter: brightness(1.12); }
+        .btn-bento-dl-sub.sub-pink { background: linear-gradient(135deg, rgba(236, 72, 153, 0.34), rgba(190, 24, 93, 0.44)); border-color: rgba(244, 114, 182, 0.65); color: #fdf2f8; }
+        .btn-bento-dl-sub.sub-green { background: linear-gradient(135deg, rgba(34, 197, 94, 0.32), rgba(21, 128, 61, 0.44)); border-color: rgba(74, 222, 128, 0.62); color: #f0fdf4; }
+        .btn-bento-dl-sub.sub-sky { background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(3, 105, 161, 0.48)); border-color: rgba(125, 211, 252, 0.65); color: #f0f9ff; }
+        .btn-bento-dl-sub.sub-red { background: linear-gradient(135deg, rgba(239, 68, 68, 0.34), rgba(185, 28, 28, 0.46)); border-color: rgba(248, 113, 113, 0.65); color: #fef2f2; }
+        .btn-bento-dl-sub.sub-purple { background: linear-gradient(135deg, rgba(168, 85, 247, 0.38), rgba(109, 40, 217, 0.5)); border-color: rgba(192, 132, 252, 0.68); color: #faf5ff; }
+        .btn-bento-dl-sub.sub-emerald { background: linear-gradient(135deg, rgba(16, 185, 129, 0.32), rgba(4, 120, 87, 0.46)); border-color: rgba(52, 211, 153, 0.65); color: #ecfdf5; }
+        .btn-bento-dl-sub.sub-amber { background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(180, 83, 9, 0.46)); border-color: rgba(251, 191, 36, 0.68); color: #fffbeb; }
 
-        .bento-sub-btns {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
         .btn-bento-mini {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 10px;
-            padding: 9px 10px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 8px 11px;
             font-family: var(--font-main);
             font-size: 12px;
             font-weight: 700;
             color: #e2e8f0;
             cursor: pointer;
             text-align: center;
-            transition: all 0.2s ease;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
         }
-        .btn-bento-mini:hover { background: rgba(56, 189, 248, 0.18); color: #fff; border-color: #38bdf8; border-radius: 14px 8px 14px 8px; }
+        .btn-bento-mini:hover { background: rgba(56, 189, 248, 0.2); color: #fff; border-color: #38bdf8; }
 
-        /* Equal-Stature Companion Tools Bento Section */
+        #download .bento-app-card .bento-actions .fe-meta {
+            width: auto;
+            min-height: 35px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            background: rgba(15, 23, 42, 0.72);
+            font-size: 11px;
+            color: #cbd5e1;
+            white-space: nowrap;
+        }
+
         .companion-section-wrap {
-            margin-top: 26px;
+            margin-top: 24px;
             padding-top: 22px;
             border-top: 1px dashed rgba(56, 189, 248, 0.28);
         }
-        .companion-section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-        .companion-bento-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-        }
-        @media (min-width: 820px) {
-            .companion-bento-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 18px;
+
+        @media (max-width: 640px) {
+            .bento-app-card {
+                flex-wrap: wrap;
+                border-radius: 22px;
+                padding: 12px 13px;
+                gap: 10px;
             }
-        }
-        .bento-emoji-icon {
-            width: 54px;
-            height: 54px;
-            border-radius: 15px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            background: rgba(245, 158, 11, 0.16);
-            border: 1.5px solid rgba(251, 191, 36, 0.55);
+            .pill-app-main { width: 100%; }
+            .bento-icon, .bento-emoji-icon { width: 44px; height: 44px; }
+            .bento-actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+            .btn-bento-dl-sub { flex: 1 1 auto; }
         }
 
         /* 4-App Live Preview Tabs & Morph Frame */
@@ -4616,7 +4545,7 @@
             <button type="button" class="di-btn di-btn-flowz" onclick="openUnlockModal('flowz')">⬇️ Tải FlowZ</button>
         </div>
         <div class="di-panel di-download">
-            <span class="di-label" style="color:#e9d5ff;">🌠 FlowZ VIP v3.9.5</span>
+            <span class="di-label" style="color:#e9d5ff;">🌠 FlowZ VIP v3.9.6</span>
             <button type="button" class="di-btn di-btn-flowz" onclick="openUnlockModal('flowz')">⬇️ Tải Ngay</button>
             <button type="button" class="di-btn di-btn-ghost" onclick="jumpToAppPreview('flowz')">📱 Preview</button>
         </div>
@@ -4792,322 +4721,222 @@
                 </div>
             </div>
 
-            <!-- Asymmetric Flagship FlowZ Hero + 3 Sibling Cards -->
+            <div class="core-section-header">
+                <div class="section-pill-heading">🔥 HỆ SINH THÁI FLOWENGINE (4 APP CHÍNH)</div>
+                <div class="section-pill-subhead">Bấm Tải ngay hoặc chọn 📱 Xem trước giao diện • Kích thước ngang hàng 100% No Root</div>
+            </div>
+
             <div class="bento-4apps-grid">
 
-                <!-- 1. FLAGSHIP: FlowZ -->
+                <!-- 1. FlowZ VIP -->
                 <div class="bento-app-card b-flowz" data-need="combat">
-                    <div class="flowz-hero-inner">
-                        <div class="flowz-hero-left">
-                            <div class="flowz-hero-top">
-                                <img src="flowz_logo.png" alt="FlowZ" class="flowz-hero-icon" loading="lazy">
-                                <div>
-                                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                                        <span class="flowz-hero-title">FlowZ VIP</span>
-                                        <span class="bento-ver" style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;margin-top:0;">🔥 FLAGSHIP v3.9.5</span>
-                                    </div>
-                                    <div class="flowz-hero-sub">🎯 Trợ Lý Chiến Game Free Fire &amp; Liên Quân • No Root</div>
-                                </div>
+                    <div class="pill-app-main">
+                        <img src="flowz_logo.png" alt="FlowZ" class="bento-icon" style="border-color:#c084fc;" loading="lazy">
+                        <div class="pill-app-copy">
+                            <div class="pill-title-row">
+                                <span class="bento-name">FlowZ VIP</span>
+                                <span class="bento-ver" style="background:rgba(168,85,247,0.24);color:#e9d5ff;border:1px solid rgba(192,132,252,0.48);">v3.9.6</span>
                             </div>
-                            <div class="flowz-feat-pills">
-                                <span class="flowz-feat-chip">🎯 SEN-BRAKE Chống Bay Đầu</span>
-                                <span class="flowz-feat-chip">✨ One-Euro Không Rung Tâm</span>
-                                <span class="flowz-feat-chip">📐 Chỉnh Độc Lập X/Y 0.05x</span>
-                                <span class="flowz-feat-chip">🌀 HUD Nổi • Keo 360° • Kéo Chữ J</span>
-                            </div>
+                            <div class="pill-app-sub">🎯 Kéo tâm Hybrid • SEN-BRAKE • HUD Free Fire &amp; Liên Quân</div>
                         </div>
-                        <div class="flowz-hero-right bento-actions">
-                            <button type="button" onclick="openUnlockModal('flowz')" class="btn-flowz-hero-dl">
-                                <span>⬇️</span>
-                                <span>TẢI FLOWZ VIP v3.9.5 (MIỄN PHÍ)</span>
-                            </button>
-                            <div class="bento-sub-btns">
-                                <button type="button" class="btn-bento-mini" onclick="jumpToAppPreview('flowz')">📱 Dùng Thử Live Preview</button>
-                                <button type="button" class="btn-bento-mini" onclick="openAppModal('flowz')">📖 Chi Tiết Tính Năng</button>
-                            </div>
-                        </div>
+                    </div>
+                    <div class="bento-actions">
+                        <button type="button" onclick="openUnlockModal('flowz')" class="btn-bento-dl-sub sub-purple">⬇️ Tải</button>
+                        <button type="button" class="btn-bento-mini" onclick="jumpToAppPreview('flowz')" title="Preview giao diện">📱 Preview</button>
+                        <button type="button" class="btn-bento-mini" onclick="openAppModal('flowz')" title="Chi tiết">📖</button>
                     </div>
                 </div>
 
                 <!-- 2. FlowOptimize (FlowOp) -->
                 <div class="bento-app-card b-flowopt" data-need="cool">
-                    <div>
-                        <div class="bento-top">
-                            <img src="app_logo.png" alt="FlowOp" class="bento-icon" style="border-color:#ec4899;" loading="lazy">
-                            <div>
-                                <div class="bento-name" style="color:#fbcfe8;">FlowOp</div>
-                                <span class="bento-ver" style="background:rgba(236,72,153,0.22);color:#f472b6;border:1px solid rgba(236,72,153,0.45);">v3.1.7 MỚI</span>
+                    <div class="pill-app-main">
+                        <img src="app_logo.png" alt="FlowOp" class="bento-icon" style="border-color:#ec4899;" loading="lazy">
+                        <div class="pill-app-copy">
+                            <div class="pill-title-row">
+                                <span class="bento-name">FlowOp</span>
+                                <span class="bento-ver" style="background:rgba(236,72,153,0.22);color:#fbcfe8;border:1px solid rgba(236,72,153,0.45);">v3.1.8</span>
                             </div>
-                        </div>
-                        <div class="bento-role" style="background:rgba(236,72,153,0.16);color:#f9a8d4;border:1px solid rgba(236,72,153,0.35);">
-                            ❄️ Dọn Rác &amp; AI Hạ Nhiệt 24/7
-                        </div>
-                        <div class="bento-points">
-                            • <b>AI Tự Hạ Nhiệt 24/7</b> &amp; dọn RAM an toàn.<br>
-                            • <b>Dynamic Island</b> tự làm mát &amp; DNS Ping.
+                            <div class="pill-app-sub">❄️ AI Tự Hạ Nhiệt 24/7 • Dọn RAM • Dynamic Island</div>
                         </div>
                     </div>
                     <div class="bento-actions">
-                        <button type="button" onclick="openUnlockModal('flowoptimize')" class="btn-bento-dl-sub sub-pink">
-                            <span>⬇️ Tải FlowOp</span>
-                        </button>
-                        <div class="bento-sub-btns">
-                            <button type="button" class="btn-bento-mini" onclick="jumpToAppPreview('flowopt')">📱 Preview</button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('flowoptimize')">📖 Chi tiết</button>
-                        </div>
+                        <button type="button" onclick="openUnlockModal('flowoptimize')" class="btn-bento-dl-sub sub-pink">⬇️ Tải</button>
+                        <button type="button" class="btn-bento-mini" onclick="jumpToAppPreview('flowopt')" title="Preview giao diện">📱 Preview</button>
+                        <button type="button" class="btn-bento-mini" onclick="openAppModal('flowoptimize')" title="Chi tiết">📖</button>
                     </div>
                 </div>
 
                 <!-- 3. FlowS -->
                 <div class="bento-app-card b-flows" data-need="fps">
-                    <div>
-                        <div class="bento-top">
-                            <img src="flows_logo.png" alt="FlowS" class="bento-icon" style="border-color:#00ff66;" loading="lazy">
-                            <div>
-                                <div class="bento-name" style="color:#bbf7d0;">FlowS</div>
-                                <span class="bento-ver" style="background:rgba(0,255,102,0.16);color:#00ff66;border:1px solid rgba(0,255,102,0.4);">v2.9.8</span>
+                    <div class="pill-app-main">
+                        <img src="flows_logo.png" alt="FlowS" class="bento-icon" style="border-color:#00ff66;" loading="lazy">
+                        <div class="pill-app-copy">
+                            <div class="pill-title-row">
+                                <span class="bento-name">FlowS</span>
+                                <span class="bento-ver" style="background:rgba(0,255,102,0.16);color:#86efac;border:1px solid rgba(0,255,102,0.4);">v2.9.9</span>
                             </div>
-                        </div>
-                        <div class="bento-role" style="background:rgba(0,255,102,0.12);color:#4ade80;border:1px solid rgba(0,255,102,0.3);">
-                            ⚡ Hạ Phân Giải &amp; Mở Khóa 120Hz
-                        </div>
-                        <div class="bento-points">
-                            • <b>Scale 60%–100%</b> riêng từng tựa game.<br>
-                            • <b>Mở cờ ẩn 90/120Hz</b> &amp; tự trả gốc khi thoát.
+                            <div class="pill-app-sub">⚡ Hạ Scale 60%–100% &amp; Mở Khóa 90/120Hz Từng Game</div>
                         </div>
                     </div>
                     <div class="bento-actions">
-                        <button type="button" onclick="openUnlockModal('flows')" class="btn-bento-dl-sub sub-green">
-                            <span>⬇️ Tải FlowS</span>
-                        </button>
-                        <div class="bento-sub-btns">
-                            <button type="button" class="btn-bento-mini" onclick="jumpToAppPreview('flows')">📱 Preview</button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('flows')">📖 Chi tiết</button>
-                        </div>
+                        <button type="button" onclick="openUnlockModal('flows')" class="btn-bento-dl-sub sub-green">⬇️ Tải</button>
+                        <button type="button" class="btn-bento-mini" onclick="jumpToAppPreview('flows')" title="Preview giao diện">📱 Preview</button>
+                        <button type="button" class="btn-bento-mini" onclick="openAppModal('flows')" title="Chi tiết">📖</button>
                     </div>
                 </div>
 
                 <!-- 4. FlowMax -->
                 <div class="bento-app-card b-flowmax" data-need="fps">
-                    <div>
-                        <div class="bento-top">
-                            <img src="flowmax_logo.png" alt="FlowMax" class="bento-icon" style="border-color:#38bdf8;" loading="lazy">
-                            <div>
-                                <div class="bento-name" style="color:#bae6fd;">FlowMax</div>
-                                <span class="bento-ver" style="background:rgba(56,189,248,0.18);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4);">v3.4.8</span>
+                    <div class="pill-app-main">
+                        <img src="flowmax_logo.png" alt="FlowMax" class="bento-icon" style="border-color:#38bdf8;" loading="lazy">
+                        <div class="pill-app-copy">
+                            <div class="pill-title-row">
+                                <span class="bento-name">FlowMax</span>
+                                <span class="bento-ver" style="background:rgba(56,189,248,0.18);color:#bae6fd;border:1px solid rgba(56,189,248,0.4);">v3.4.9</span>
                             </div>
-                        </div>
-                        <div class="bento-role" style="background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">
-                            🔥 Cứu Máy Yếu &amp; Script AOSP
-                        </div>
-                        <div class="bento-points">
-                            • <b>3 mức Eco / Turbo / Titan</b> cứu RAM 3–4GB.<br>
-                            • <b>8 Module Shizuku</b> &amp; khôi phục gốc 1 chạm.
+                            <div class="pill-app-sub">🔥 Cứu Máy Yếu Eco/Turbo/Titan • 8 Module Shizuku</div>
                         </div>
                     </div>
                     <div class="bento-actions">
-                        <button type="button" onclick="openUnlockModal('flowmax')" class="btn-bento-dl-sub sub-sky">
-                            <span>⬇️ Tải FlowMax</span>
-                        </button>
-                        <div class="bento-sub-btns">
-                            <button type="button" class="btn-bento-mini" onclick="jumpToAppPreview('flowmax')">📱 Preview</button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('flowmax')">📖 Chi tiết</button>
-                        </div>
+                        <button type="button" onclick="openUnlockModal('flowmax')" class="btn-bento-dl-sub sub-sky">⬇️ Tải</button>
+                        <button type="button" class="btn-bento-mini" onclick="jumpToAppPreview('flowmax')" title="Preview giao diện">📱 Preview</button>
+                        <button type="button" class="btn-bento-mini" onclick="openAppModal('flowmax')" title="Chi tiết">📖</button>
                     </div>
                 </div>
 
             </div>
 
-            <!-- Equal-Size Companion Apps Bento Section -->
+            <!-- Equal-Size Companion Apps Horizontal Stack -->
             <div class="companion-section-wrap" id="companion-apps">
                 <div class="companion-section-header">
-                    <div>
-                        <span style="font-size:17px;font-weight:900;color:#38bdf8;">🛠️ Nền Tảng Shizuku &amp; Hệ App Bổ Trợ Mạnh Mẽ (Miễn Phí)</span>
-                        <div style="font-size:12.5px;color:#94a3b8;margin-top:3px;">Kích thước &amp; sức mạnh ngang hàng hệ thống FlowEngine • Cài độc lập hoặc kết hợp 100% No Root</div>
-                    </div>
-                    <span style="font-size:11.5px;font-weight:800;color:#7dd3fc;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);padding:5px 12px;border-radius:99px;">Hỗ Trợ Toàn Hệ Sinh Thái • 100% No Root</span>
+                    <div class="section-pill-heading" style="color:#38bdf8;">🛠️ NỀN TẢNG SHIZUKU &amp; APP BỔ TRỢ (MIỄN PHÍ)</div>
+                    <div class="section-pill-subhead">Kích thước &amp; bố cục đồng bộ 100% No Root • Cài Shizuku trước để mở khóa full quyền</div>
                 </div>
 
                 <div class="companion-bento-grid">
                     <!-- 1. Shizuku-Next -->
                     <div class="bento-app-card b-comp-sky">
-                        <div>
-                            <div class="bento-top">
-                                <img src="icon_shizukunext.png" alt="Shizuku-Next" class="bento-icon" style="border-color:#38bdf8;" loading="lazy">
-                                <div>
-                                    <div class="bento-name" style="color:#bae6fd;">Shizuku-Next</div>
+                        <div class="pill-app-main">
+                            <img src="icon_shizukunext.png" alt="Shizuku-Next" class="bento-icon" style="border-color:#38bdf8;" loading="lazy">
+                            <div class="pill-app-copy">
+                                <div class="pill-title-row">
+                                    <span class="bento-name" style="color:#bae6fd;">Shizuku-Next</span>
                                     <span class="bento-ver" style="background:rgba(56,189,248,0.18);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4);">WATCHDOG 24/7</span>
                                 </div>
-                            </div>
-                            <div class="bento-role" style="background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32);">
-                                🛡️ Tự Giữ Kết Nối ADB 24/7
-                            </div>
-                            <div class="bento-points">
-                                • <b>Tự động hồi sinh Shizuku</b> khi bị ColorOS / HyperOS giết ngầm.<br>
-                                • <b>Cấp quyền UID 2000 ổn định</b> cho toàn bộ app FlowEngine &amp; game tool.
+                                <div class="pill-app-sub">🛡️ Tự giữ kết nối ADB UID 2000 ổn định trên ColorOS / HyperOS</div>
                             </div>
                         </div>
                         <div class="bento-actions">
-                            <button type="button" onclick="openUnlockModal('shizukunext')" class="btn-bento-dl-sub sub-sky">
-                                <span>⬇️ Tải Shizuku-Next</span>
-                            </button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('shizukunext')">📖 Chi tiết &amp; Hướng dẫn</button>
+                            <button type="button" onclick="openUnlockModal('shizukunext')" class="btn-bento-dl-sub sub-sky">⬇️ Tải</button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('shizukunext')" title="Chi tiết &amp; Hướng dẫn">📖</button>
                         </div>
                     </div>
 
                     <!-- 2. Shizuku Gốc -->
                     <div class="bento-app-card b-comp-indigo">
-                        <div>
-                            <div class="bento-top">
-                                <img src="icon_shizuku.png" alt="Shizuku Gốc" class="bento-icon" style="border-color:#818cf8;" loading="lazy">
-                                <div>
-                                    <div class="bento-name" style="color:#c7d2fe;">Shizuku Gốc</div>
-                                    <span class="bento-ver" style="background:rgba(129,140,248,0.18);color:#a5b4fc;border:1px solid rgba(129,140,248,0.42);">UID 2000 CHUẨN</span>
+                        <div class="pill-app-main">
+                            <img src="icon_shizuku.png" alt="Shizuku Gốc" class="bento-icon" style="border-color:#818cf8;" loading="lazy">
+                            <div class="pill-app-copy">
+                                <div class="pill-title-row">
+                                    <span class="bento-name" style="color:#c7d2fe;">Shizuku Gốc</span>
+                                    <span class="bento-ver" style="background:rgba(129,140,248,0.18);color:#a5b4fc;border:1px solid rgba(129,140,248,0.42);">UID 2000</span>
                                 </div>
-                            </div>
-                            <div class="bento-role" style="background:rgba(129,140,248,0.14);color:#a5b4fc;border:1px solid rgba(129,140,248,0.32);">
-                                🐱 Nền Tảng Cấp Quyền Rikka
-                            </div>
-                            <div class="bento-points">
-                                • <b>Bản chuẩn quốc tế Rikka</b> chạy API hệ thống qua Gỡ lỗi Wi-Fi / ADB.<br>
-                                • <b>Không cần Root máy</b>, tương thích Android 10–17 trên mọi hãng.
+                                <div class="pill-app-sub">🐱 Nền tảng cấp quyền chuẩn Rikka cho Android 10–17 No Root</div>
                             </div>
                         </div>
                         <div class="bento-actions">
-                            <button type="button" onclick="openUnlockModal('shizuku')" class="btn-bento-dl-sub sub-sky" style="border-color:rgba(129,140,248,0.55);color:#c7d2fe;">
-                                <span>⬇️ Tải Shizuku Gốc</span>
-                            </button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('shizuku')">📖 Chi tiết &amp; Hướng dẫn</button>
+                            <button type="button" onclick="openUnlockModal('shizuku')" class="btn-bento-dl-sub sub-sky" style="border-color:rgba(129,140,248,0.55);color:#c7d2fe;">⬇️ Tải</button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('shizuku')" title="Chi tiết &amp; Hướng dẫn">📖</button>
                         </div>
                     </div>
 
                     <!-- 3. BrotX V8 -->
                     <div class="bento-app-card b-comp-red">
-                        <div>
-                            <div class="bento-top">
-                                <img src="icon_brotx.png" alt="BrotX V8" class="bento-icon" style="border-color:#f87171;" loading="lazy">
-                                <div>
-                                    <div class="bento-name" style="color:#fecaca;">BrotX V8</div>
-                                    <span class="bento-ver" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(248,113,113,0.45);">V8 PRO ENGINE</span>
+                        <div class="pill-app-main">
+                            <img src="icon_brotx.png" alt="BrotX V8" class="bento-icon" style="border-color:#f87171;" loading="lazy">
+                            <div class="pill-app-copy">
+                                <div class="pill-title-row">
+                                    <span class="bento-name" style="color:#fecaca;">BrotX V8</span>
+                                    <span class="bento-ver" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(248,113,113,0.45);">V8 PRO</span>
                                 </div>
-                            </div>
-                            <div class="bento-role" style="background:rgba(239,68,68,0.14);color:#fca5a5;border:1px solid rgba(248,113,113,0.34);">
-                                🔥 Bung Xung CPU / GPU Gaming
-                            </div>
-                            <div class="bento-points">
-                                • <b>Chống tụt xung khi vào giao tranh</b> &amp; dọn sạch app chạy ngầm.<br>
-                                • <b>Tối ưu UAD + Shader Rendering</b> cho Free Fire, Liên Quân, Roblox.
+                                <div class="pill-app-sub">🔥 Bung xung CPU/GPU, chống tụt xung &amp; tối ưu UAD Shader</div>
                             </div>
                         </div>
                         <div class="bento-actions">
-                            <button type="button" onclick="openUnlockModal('brotx')" class="btn-bento-dl-sub sub-red">
-                                <span>⬇️ Tải BrotX V8</span>
-                            </button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('brotx')">📖 Chi tiết &amp; Hướng dẫn</button>
+                            <button type="button" onclick="openUnlockModal('brotx')" class="btn-bento-dl-sub sub-red">⬇️ Tải</button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('brotx')" title="Chi tiết &amp; Hướng dẫn">📖</button>
                         </div>
                     </div>
 
                     <!-- 4. VOID ADB VIE -->
                     <div class="bento-app-card b-comp-purple">
-                        <div>
-                            <div class="bento-top">
-                                <img src="icon_voidadb.png" alt="VOID ADB VIE" class="bento-icon" style="border-color:#c084fc;" loading="lazy">
-                                <div>
-                                    <div class="bento-name" style="color:#e9d5ff;">VOID ADB VIE</div>
+                        <div class="pill-app-main">
+                            <img src="icon_voidadb.png" alt="VOID ADB VIE" class="bento-icon" style="border-color:#c084fc;" loading="lazy">
+                            <div class="pill-app-copy">
+                                <div class="pill-title-row">
+                                    <span class="bento-name" style="color:#e9d5ff;">VOID ADB VIE</span>
                                     <span class="bento-ver" style="background:rgba(168,85,247,0.2);color:#d8b4fe;border:1px solid rgba(192,132,252,0.45);">VIỆT HÓA 100%</span>
                                 </div>
-                            </div>
-                            <div class="bento-role" style="background:rgba(168,85,247,0.14);color:#d8b4fe;border:1px solid rgba(192,132,252,0.34);">
-                                ⚡ Mod By FlowEngine • Ép Xung GPU
-                            </div>
-                            <div class="bento-points">
-                                • <b>Bản Mod Việt hóa 100%</b> trực quan, dễ dùng cho cả người mới.<br>
-                                • <b>Ép xung GPU, khóa Max FPS &amp; tinh chỉnh SurfaceFlinger</b> qua Shizuku.
+                                <div class="pill-app-sub">⚡ Ép xung GPU, khóa Max FPS &amp; tinh chỉnh SurfaceFlinger</div>
                             </div>
                         </div>
                         <div class="bento-actions">
-                            <button type="button" onclick="openUnlockModal('voidadb')" class="btn-bento-dl-sub sub-purple">
-                                <span>⬇️ Tải VOID ADB VIE</span>
-                            </button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('voidadb')">📖 Chi tiết &amp; Hướng dẫn</button>
+                            <button type="button" onclick="openUnlockModal('voidadb')" class="btn-bento-dl-sub sub-purple">⬇️ Tải</button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('voidadb')" title="Chi tiết &amp; Hướng dẫn">📖</button>
                         </div>
                     </div>
 
                     <!-- 5. SetEdit++ -->
                     <div class="bento-app-card b-comp-emerald">
-                        <div>
-                            <div class="bento-top">
-                                <img src="icon_setedit.png" alt="SetEdit++" class="bento-icon" style="border-color:#34d399;" loading="lazy">
-                                <div>
-                                    <div class="bento-name" style="color:#a7f3d0;">SetEdit++</div>
-                                    <span class="bento-ver" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(52,211,153,0.45);">DATABASE EDITOR</span>
+                        <div class="pill-app-main">
+                            <img src="icon_setedit.png" alt="SetEdit++" class="bento-icon" style="border-color:#34d399;" loading="lazy">
+                            <div class="pill-app-copy">
+                                <div class="pill-title-row">
+                                    <span class="bento-name" style="color:#a7f3d0;">SetEdit++</span>
+                                    <span class="bento-ver" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(52,211,153,0.45);">DB EDITOR</span>
                                 </div>
-                            </div>
-                            <div class="bento-role" style="background:rgba(16,185,129,0.14);color:#6ee7b7;border:1px solid rgba(52,211,153,0.34);">
-                                ⚙️ Chỉnh Bảng Nhạy &amp; Cờ Ẩn Android
-                            </div>
-                            <div class="bento-points">
-                                • <b>Chỉnh thẳng System / Secure / Global</b> mở khóa độ nhạy kéo tâm.<br>
-                                • <b>Mở cờ 90/120Hz ẩn &amp; giảm trễ cảm ứng</b> an toàn không Root.
+                                <div class="pill-app-sub">⚙️ Chỉnh bảng System/Secure/Global mở nhạy &amp; giảm trễ</div>
                             </div>
                         </div>
                         <div class="bento-actions">
-                            <button type="button" onclick="openUnlockModal('setedit')" class="btn-bento-dl-sub sub-emerald">
-                                <span>⬇️ Tải SetEdit++</span>
-                            </button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('setedit')">📖 Chi tiết &amp; Hướng dẫn</button>
+                            <button type="button" onclick="openUnlockModal('setedit')" class="btn-bento-dl-sub sub-emerald">⬇️ Tải</button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('setedit')" title="Chi tiết &amp; Hướng dẫn">📖</button>
                         </div>
                     </div>
 
                     <!-- 6. FlowMod v18.5 Anime -->
                     <div class="bento-app-card b-comp-purple">
-                        <div>
-                            <div class="bento-top">
-                                <img src="icon_flowmod.png" alt="FlowMod v18.5 Anime" class="bento-icon" style="border-color:#ec4899;" loading="lazy">
-                                <div>
-                                    <div class="bento-name" style="color:#f5d0fe;">FlowMod Anime</div>
-                                    <span class="bento-ver" style="background:rgba(236,72,153,0.2);color:#f9a8d4;border:1px solid rgba(244,114,182,0.45);">v18.5 ANIME</span>
+                        <div class="pill-app-main">
+                            <img src="icon_flowmod.png" alt="FlowMod v18.5 Anime" class="bento-icon" style="border-color:#ec4899;" loading="lazy">
+                            <div class="pill-app-copy">
+                                <div class="pill-title-row">
+                                    <span class="bento-name" style="color:#f5d0fe;">FlowMod Anime</span>
+                                    <span class="bento-ver" style="background:rgba(236,72,153,0.2);color:#f9a8d4;border:1px solid rgba(244,114,182,0.45);">v18.5</span>
                                 </div>
-                            </div>
-                            <div class="bento-role" style="background:rgba(236,72,153,0.14);color:#f9a8d4;border:1px solid rgba(244,114,182,0.34);">
-                                ✨ Turbo Game Booster &amp; Mod Pack Anime
-                            </div>
-                            <div class="bento-points">
-                                • <b>Giao diện Anime tinh chỉnh 23 layout</b> + tối ưu Liên Quân &amp; PUBG.<br>
-                                • <b>Turbo Engine + Custom Pack</b> giảm lag, bung FPS mượt không Root.
+                                <div class="pill-app-sub">✨ Turbo Game Booster &amp; Mod Pack Anime Liên Quân / PUBG</div>
                             </div>
                         </div>
                         <div class="bento-actions">
-                            <button type="button" onclick="openUnlockModal('flowmod')" class="btn-bento-dl-sub sub-purple">
-                                <span>⬇️ Tải FlowMod v18.5</span>
-                            </button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('flowmod')">📖 Chi tiết &amp; Hướng dẫn</button>
+                            <button type="button" onclick="openUnlockModal('flowmod')" class="btn-bento-dl-sub sub-purple">⬇️ Tải</button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('flowmod')" title="Chi tiết &amp; Hướng dẫn">📖</button>
                         </div>
                     </div>
 
-                    <!-- 6. +30 App Tối Ưu Khác -->
+                    <!-- 7. +30 App Tối Ưu Khác -->
                     <div class="bento-app-card b-comp-amber">
-                        <div>
-                            <div class="bento-top">
-                                <div class="bento-emoji-icon">📦</div>
-                                <div>
-                                    <div class="bento-name" style="color:#fde68a;">+30 App Tối Ưu Khác</div>
+                        <div class="pill-app-main">
+                            <div class="bento-emoji-icon">📦</div>
+                            <div class="pill-app-copy">
+                                <div class="pill-title-row">
+                                    <span class="bento-name" style="color:#fde68a;">+30 App Tối Ưu Khác</span>
                                     <span class="bento-ver" style="background:rgba(245,158,11,0.2);color:#fcd34d;border:1px solid rgba(251,191,36,0.45);">KHO MỞ RỘNG</span>
                                 </div>
-                            </div>
-                            <div class="bento-role" style="background:rgba(245,158,11,0.14);color:#fcd34d;border:1px solid rgba(251,191,36,0.34);">
-                                🚀 Canta • Hail • ShizuWall • Brevent...
-                            </div>
-                            <div class="bento-points">
-                                • <b>Hơn 30 công cụ tinh chỉnh Android chuyên sâu</b> chia sẵn từng nhóm.<br>
-                                • <b>Đóng băng app ngầm, tường lửa, tối ưu pin</b> &amp; script ADB sẵn dùng.
+                                <div class="pill-app-sub">🚀 Canta • Hail • ShizuWall • Brevent &amp; script ADB sẵn dùng</div>
                             </div>
                         </div>
                         <div class="bento-actions">
-                            <a href="#tools" class="btn-bento-dl-sub sub-amber">
-                                <span>⬇️ Khám Phá Kho +30 App ↓</span>
-                            </a>
-                            <a href="#tools" class="btn-bento-mini" style="text-decoration:none;display:block;">📋 Xem Toàn Bộ Danh Sách</a>
+                            <a href="#tools" class="btn-bento-dl-sub sub-amber">⬇️ Khám Phá</a>
+                            <a href="#tools" class="btn-bento-mini" title="Xem Toàn Bộ Danh Sách">📋</a>
                         </div>
                     </div>
                 </div>
@@ -8624,27 +8453,14 @@ settings put secure multi_press_timeout 200</code></pre>
             if (activePrev) movePreviewMorphPill(activePrev, typeof currentTargetPreviewApp === 'string' ? currentTargetPreviewApp : 'flowz');
             updateDynamicIslandByScroll();
 
-            const canDesktopTilt = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches
-                    && !document.body.classList.contains('lite-morph');
             document.querySelectorAll('.bento-app-card').forEach(card => {
-                const isHero = card.classList.contains('b-flowz');
                 card.addEventListener('pointermove', e => {
                     const r = card.getBoundingClientRect();
                     const px = e.clientX - r.left;
                     const py = e.clientY - r.top;
                     card.style.setProperty('--mx', `${px}px`);
                     card.style.setProperty('--my', `${py}px`);
-                    if (canDesktopTilt && isHero && r.width > 0 && r.height > 0) {
-                        const rx = (((py / r.height) - 0.5) * -5.0).toFixed(2);
-                        const ry = (((px / r.width) - 0.5) * 5.0).toFixed(2);
-                        card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-                    }
                 });
-                if (canDesktopTilt && isHero) {
-                    card.addEventListener('pointerleave', () => {
-                        card.style.transform = '';
-                    });
-                }
             });
         }
 
@@ -8896,23 +8712,23 @@ settings put secure multi_press_timeout 200</code></pre>
             youtube: "https://www.youtube.com/@ZenoTV_Roblox",
             wait_seconds: 8,
             flows: {
-                destination_apk: "https://zslowcuong.github.io/bio/FlowS.apk?v=298",
+                destination_apk: "https://zslowcuong.github.io/bio/FlowS.apk?v=299",
                 direct_apk: "FlowS.apk"
             },
             flowoptimize: {
-                destination_apk: "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=317",
+                destination_apk: "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=318",
                 direct_apk: "FlowOptimize.apk"
             },
             flowmax: {
-                destination_apk: "https://zslowcuong.github.io/bio/FlowMax.apk?v=348",
+                destination_apk: "https://zslowcuong.github.io/bio/FlowMax.apk?v=349",
                 direct_apk: "FlowMax.apk"
             },
             flowextra: {
-                destination_apk: "https://zslowcuong.github.io/bio/FlowMax.apk?v=348",
+                destination_apk: "https://zslowcuong.github.io/bio/FlowMax.apk?v=349",
                 direct_apk: "FlowMax.apk"
             },
             flowz: {
-                destination_apk: "https://zslowcuong.github.io/bio/FlowZ.apk?v=395",
+                destination_apk: "https://zslowcuong.github.io/bio/FlowZ.apk?v=396",
                 direct_apk: "FlowZ.apk"
             },
             flowcore: {
@@ -9005,9 +8821,9 @@ settings put secure multi_press_timeout 200</code></pre>
                 return {
                     key,
                     icon: 'flows_logo.png',
-                    title: 'FlowS - Gamer Tuner (v2.9.8 • Miễn Phí)',
+                    title: 'FlowS - Gamer Tuner (v2.9.9 • Miễn Phí)',
                     sub: 'Quét Game Thật • Preset Máy Mạnh • 120Hz',
-                    dest: globalConfig.flows.destination_apk || 'https://zslowcuong.github.io/bio/FlowS.apk?v=298',
+                    dest: globalConfig.flows.destination_apk || 'https://zslowcuong.github.io/bio/FlowS.apk?v=299',
                     prebuiltGateway: '',
                     btnLabel: '⚡ TẢI VỀ FLOWS APK →',
                     bg: 'linear-gradient(135deg, #00ff66 0%, #00cc52 100%)',
@@ -9018,9 +8834,9 @@ settings put secure multi_press_timeout 200</code></pre>
                 return {
                     key: 'flowmax',
                     icon: 'flowmax_logo.png',
-                    title: 'FlowMax - Unified Hardware Suite (v3.4.8 • Miễn Phí)',
+                    title: 'FlowMax - Unified Hardware Suite (v3.4.9 • Miễn Phí)',
                     sub: 'Gộp FlowUltra & FlowExtra • Shappky Deep Doze • Graphics Unlocker • Phantom GameSpace',
-                    dest: (globalConfig.flowmax && globalConfig.flowmax.destination_apk) || (globalConfig.flowextra && globalConfig.flowextra.destination_apk) || 'https://zslowcuong.github.io/bio/FlowMax.apk?v=348',
+                    dest: (globalConfig.flowmax && globalConfig.flowmax.destination_apk) || (globalConfig.flowextra && globalConfig.flowextra.destination_apk) || 'https://zslowcuong.github.io/bio/FlowMax.apk?v=349',
                     prebuiltGateway: '',
                     btnLabel: '⚡ TẢI VỀ FLOWMAX APK →',
                     bg: 'linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)',
@@ -9031,9 +8847,9 @@ settings put secure multi_press_timeout 200</code></pre>
                 return {
                     key,
                     icon: 'flowz_logo.png',
-                    title: 'FlowZ v3.9.5 — Chống Crack Đa Tầng & Headshot Pro',
+                    title: 'FlowZ v3.9.6 — Chống Crack Đa Tầng & Headshot Pro',
                     sub: 'Cosmic Space UI • 2 Dạng Vùng Macro AWM • Auto Keo Tròn 360° • Kéo Tâm Đỏ Liên Hoàn',
-                    dest: (globalConfig.flowz && globalConfig.flowz.destination_apk) || 'https://zslowcuong.github.io/bio/FlowZ.apk?v=395',
+                    dest: (globalConfig.flowz && globalConfig.flowz.destination_apk) || 'https://zslowcuong.github.io/bio/FlowZ.apk?v=396',
                     prebuiltGateway: '',
                     btnLabel: '🌠 TẢI VỀ FLOWZ APK →',
                     bg: 'linear-gradient(135deg, #a855f7 0%, #7c3aed 100%)',
@@ -9154,7 +8970,7 @@ settings put secure multi_press_timeout 200</code></pre>
                 const icon = (details && details.icon) || (pillImg && pillImg.getAttribute('src')) || 'app_logo.png';
                 const title = triple.name || (details && details.name) || key.toUpperCase();
                 const sub = (details && details.tag) || (pillDesc && pillDesc.textContent.trim()) || 'Công Cụ Tối Ưu Android • Miễn Phí 100%';
-                const dest = triple.dest || triple.gofile || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=317';
+                const dest = triple.dest || triple.gofile || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=318';
                 return {
                     key,
                     icon,
@@ -9171,9 +8987,9 @@ settings put secure multi_press_timeout 200</code></pre>
             return {
                 key: 'flowoptimize',
                 icon: 'app_logo.png',
-                title: 'FlowOptimize Anime Edition (v3.1.7 • Miễn Phí)',
+                title: 'FlowOptimize Anime Edition (v3.1.8 • Miễn Phí)',
                 sub: 'VIP 30H & PRO • 7 Theme Anime • Whitelist Tự Động',
-                dest: globalConfig.flowoptimize.destination_apk || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=317',
+                dest: globalConfig.flowoptimize.destination_apk || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=318',
                 prebuiltGateway: '',
                 btnLabel: '🌸 TẢI VỀ FLOWOPTIMIZE APK →',
                 bg: 'linear-gradient(135deg, #f472b6 0%, #ec4899 100%)',
@@ -9895,33 +9711,33 @@ settings put secure multi_press_timeout 200</code></pre>
         "dest": "https://gofile.io/d/2gc6ZgYP"
     },
     "flowoptimize": {
-        "name": "FlowOptimize v3.1.7 (Miễn Phí)",
-        "dest": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=317",
-        "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=317",
+        "name": "FlowOptimize v3.1.8 (Miễn Phí)",
+        "dest": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=318",
+        "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=318",
         "direct_apk": "FlowOptimize.apk"
     },
     "flows": {
-        "name": "FlowS v2.9.8 (Miễn Phí)",
-        "dest": "https://zslowcuong.github.io/bio/FlowS.apk?v=298",
-        "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=298",
+        "name": "FlowS v2.9.9 (Miễn Phí)",
+        "dest": "https://zslowcuong.github.io/bio/FlowS.apk?v=299",
+        "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=299",
         "direct_apk": "FlowS.apk"
     },
     "flowmax": {
-        "name": "FlowMax v3.4.8 Unified Hardware Suite (Miễn Phí)",
-        "dest": "https://zslowcuong.github.io/bio/FlowMax.apk?v=348",
-        "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=348",
+        "name": "FlowMax v3.4.9 Unified Hardware Suite (Miễn Phí)",
+        "dest": "https://zslowcuong.github.io/bio/FlowMax.apk?v=349",
+        "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=349",
         "direct_apk": "FlowMax.apk"
     },
     "flowextra": {
-        "name": "FlowMax v3.4.8 Unified Hardware Suite (Miễn Phí)",
-        "dest": "https://zslowcuong.github.io/bio/FlowMax.apk?v=348",
-        "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=348",
+        "name": "FlowMax v3.4.9 Unified Hardware Suite (Miễn Phí)",
+        "dest": "https://zslowcuong.github.io/bio/FlowMax.apk?v=349",
+        "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=349",
         "direct_apk": "FlowMax.apk"
     },
     "flowz": {
-        "name": "FlowZ v3.9.5 — Chống Crack Đa Tầng & Macro Pro",
-        "dest": "https://zslowcuong.github.io/bio/FlowZ.apk?v=395",
-        "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=395",
+        "name": "FlowZ v3.9.6 — Chống Crack Đa Tầng & Macro Pro",
+        "dest": "https://zslowcuong.github.io/bio/FlowZ.apk?v=396",
+        "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=396",
         "direct_apk": "FlowZ.apk"
     },
     "flowcore": {
@@ -9934,9 +9750,9 @@ settings put secure multi_press_timeout 200</code></pre>
 
         const APP_DETAILS_DATA = {
     "flowz": {
-        "name": "FlowZ VIP v3.9.5 (In-Game HUD & Macro)",
+        "name": "FlowZ VIP v3.9.6 (In-Game HUD & Macro)",
         "icon": "flowz_logo.png",
-        "tag": "🌠 BẢN MỚI v3.9.5 • CHỐNG CRACK ĐA TẦNG",
+        "tag": "🌠 BẢN MỚI v3.9.6 • CHỐNG CRACK ĐA TẦNG",
         "tagClass": "pill-tag-crown",
         "required": "⚡ Yêu cầu: Quyền Cửa sổ nổi + Shizuku (UID 2000)",
         "source": "FlowEngine Official Ecosystem",
@@ -9955,7 +9771,7 @@ settings put secure multi_press_timeout 200</code></pre>
         "command": ""
     },
     "flowoptimize": {
-        "name": "FlowOptimize (FlowOp) v3.1.7",
+        "name": "FlowOptimize (FlowOp) v3.1.8",
         "icon": "app_logo.png",
         "tag": "❄️ AI HẠ NHIỆT 24/7 & DỌN RAM AN TOÀN",
         "tagClass": "pill-tag-hot",
@@ -9976,7 +9792,7 @@ settings put secure multi_press_timeout 200</code></pre>
         "command": ""
     },
     "flows": {
-        "name": "FlowS Gamer Tuner v2.9.8",
+        "name": "FlowS Gamer Tuner v2.9.9",
         "icon": "flows_logo.png",
         "tag": "⚡ HẠ PHÂN GIẢI TỪNG GAME & MỞ 120HZ",
         "tagClass": "pill-tag-pro",
@@ -9996,7 +9812,7 @@ settings put secure multi_press_timeout 200</code></pre>
         "command": ""
     },
     "flowmax": {
-        "name": "FlowMax Hardware Suite v3.4.8",
+        "name": "FlowMax Hardware Suite v3.4.9",
         "icon": "flowmax_logo.png",
         "tag": "🔥 CỨU MÁY YẾU RAM 3-4GB & AOSP SCRIPT",
         "tagClass": "pill-tag-crown",

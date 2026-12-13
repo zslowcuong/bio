@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "hotfix_version": 4,
-  "hotfix_name": "OTA 3.9.5 · Video Intro Morph/Fade + Fix Low-End Mode X/Y & Khôi Phục Gốc",
+  "hotfix_version": 5,
+  "hotfix_name": "OTA 3.9.6 · Video Intro Gojo Tràn Viền 100% + Fix Low-End Mode X/Y",
   "updated_at": "2026-12-14",
-  "min_apk_version_code": 125,
+  "min_apk_version_code": 126,
   "force_apk_update": false,
   "direct_apk_url": "https://zslowcuong.github.io/bio/FlowZ.apk",
   "fallback_apk_url": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk",
   "announcement": {
-    "id": "ota-395-intro-lowend-fix",
-    "title": "Cập Nhật Mới FlowZ v3.9.5",
-    "message": "Thêm Video Intro Morph/Fade toàn màn hình khi mở app, fix chuẩn Low-End Mode tự cân X/Y ngay khi hạ độ phân giải và sửa dứt điểm lỗi mất độ nhạy sau khi khôi phục gốc.",
+    "id": "ota-396-intro-fullscreen",
+    "title": "Cập Nhật Mới FlowZ v3.9.6",
+    "message": "Video Intro Gojo hiển thị tràn viền full màn hình 100% (Center-Crop) kèm hiệu ứng Morph/Fade vào app mượt mà + tối ưu Low-End Mode X/Y.",
     "show_popup": false
   },
   "aim_presets": [
