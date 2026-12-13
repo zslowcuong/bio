@@ -1615,9 +1615,9 @@ export default async function handler(req, res) {
         const toRaw = (u, fb) => (u ? u.replace('https://zslowcuong.github.io/bio/', 'https://raw.githubusercontent.com/zslowcuong/bio/main/') : fb);
         return {
           flowz: {
-            name: `FlowZ VIP Macro Pro (${fz.version || 'v3.8.9'} • Chống Crack Đa Tầng)`,
-            directApk: fz.destination_apk || 'https://zslowcuong.github.io/bio/FlowZ.apk?v=389',
-            gofile: toRaw(fz.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=389'),
+            name: `FlowZ VIP Macro Pro (${fz.version || 'v3.9.1'} • Chống Crack Đa Tầng)`,
+            directApk: fz.destination_apk || 'https://zslowcuong.github.io/bio/FlowZ.apk?v=391',
+            gofile: toRaw(fz.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=391'),
             giftNotice: '🎁 Tặng kèm miễn phí dành riêng cho khách hàng mua KEY PRO!',
           },
           flowoptimize: {

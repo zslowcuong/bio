@@ -179,20 +179,21 @@
     "direct_apk": "FlowS.apk"
   },
   "flowz": {
-    "release_date": "2026-12-13",
+    "release_date": "2026-12-14",
     "name": "FlowZ",
-    "version": "v3.8.9",
-    "version_code": 119,
+    "version": "v3.9.1",
+    "version_code": 121,
     "min_version_code": 118,
-    "force_update": true,
+    "force_update": false,
+    "ota_url": "https://zslowcuong.github.io/bio/flowz_ota.json",
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
     "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
     "package": "com.nebula.hnx",
-    "changelog": "Bổ sung bảng F+: cấu hình nhanh, theo dõi nhiệt độ/RAM và chẩn đoán thiết bị.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=389",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D389",
+    "changelog": "Tự động cập nhật nóng Hot-OTA (Preset kéo tâm + Gói tối ưu) & tải APK trực tiếp trong app không cần vượt link.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=391",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D391",
     "direct_apk": "FlowZ.apk"
   },
   "flowcore": {

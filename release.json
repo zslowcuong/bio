@@ -1,19 +1,19 @@
 {
   "flowz": {
     "package": "com.nebula.hnx",
-    "versionCode": 119,
-    "versionName": "3.8.9",
+    "versionCode": 121,
+    "versionName": "3.9.1",
     "minSdk": 30,
-    "bytes": 13299407,
+    "bytes": 13319887,
     "size": "12.7 MiB",
-    "sha256": "8a267db28b406d83494abf6ab38783128b343c7dd6879df0b7e6b1bc8ac24c16",
+    "sha256": "d2ff2361fa0c1fa5cde6f1c286197d5b82b742e17e5be180a654b9b0f63b61af",
     "certificate": "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
-    "version": "v3.8.9",
-    "changelog": "Bổ sung bảng F+: cấu hình nhanh, theo dõi nhiệt độ/RAM và chẩn đoán thiết bị.",
+    "version": "v3.9.1",
+    "changelog": "Tự động cập nhật nóng Hot-OTA (Preset kéo tâm + Gói tối ưu) & tải APK trực tiếp trong app không cần vượt link.",
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
-    "clientBuild": 119,
-    "released": "2026-12-13"
+    "clientBuild": 121,
+    "released": "2026-12-14"
   },
   "flowoptimize": {
     "package": "com.example.gameoptimizer",

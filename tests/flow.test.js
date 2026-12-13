@@ -87,3 +87,27 @@ test('Separate YouTube @ZenoTV_Roblox script gate and ?src=yt dual routing',()=>
  assert.match(htmlIndex, /btnLikeYouTube/);
  assert.match(htmlIndex, /zeno_yt_verified_at/);
 });
+test('FlowZ Hot-OTA manifest and direct no-Link4M update contract',()=>{
+ const rawOta = fs.readFileSync('flowz_ota.json', 'utf8');
+ assert.doesNotMatch(rawOta, /link4m/i);
+ const ota = JSON.parse(rawOta);
+ assert.ok(ota.hotfix_version >= 1);
+ assert.equal(ota.direct_apk_url, 'https://zslowcuong.github.io/bio/FlowZ.apk');
+ assert.ok(Array.isArray(ota.aim_presets) && ota.aim_presets.length >= 3);
+ for (const preset of ota.aim_presets) {
+   assert.match(preset.code, /^FZ-CFG-[A-Za-z0-9_-]+$/);
+   const payload = Buffer.from(preset.code.slice(7), 'base64url').toString('utf8');
+   const parts = payload.split('|');
+   assert.equal(parts.length, 14, `${preset.id} payload fields`);
+   assert.equal(parts[0], '1');
+ }
+ assert.ok(Array.isArray(ota.shell_packs) && ota.shell_packs.length >= 2);
+ const forbidden = /\||;|&|`|\$\(|rm |pm uninstall|dumpsys battery|^wm | wm |reboot/i;
+ for (const pack of ota.shell_packs) {
+   assert.ok(Array.isArray(pack.commands) && pack.commands.length >= 1);
+   for (const cmd of pack.commands) {
+     assert.ok(!forbidden.test(cmd), `Unsafe cmd in ${pack.id}: ${cmd}`);
+     assert.ok(/^(cmd |settings put |device_config put )/.test(cmd), `Disallowed prefix in ${pack.id}: ${cmd}`);
+   }
+ }
+});
