@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {transfers,activePlans} from '../api/_policy.js';
 import '../assets/js/checkout.js';
 import {PLANS, getTrialEnabled, VIP_DURATION_MS} from '../api/_shared.js';
@@ -110,4 +111,6 @@ test('FlowZ Hot-OTA manifest and direct no-Link4M update contract',()=>{
      assert.ok(/^(cmd |settings put |device_config put )/.test(cmd), `Disallowed prefix in ${pack.id}: ${cmd}`);
    }
  }
+ const dexEntries = JSON.parse(execFileSync('python', ['-c', "import zipfile,json; print(json.dumps([n for n in zipfile.ZipFile('FlowZ.apk').namelist() if n.endswith('.dex')]))"], {encoding: 'utf8'}));
+ assert.deepEqual(dexEntries, ['classes.dex']);
 });
