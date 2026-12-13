@@ -1,3 +1,4 @@
+import {transfers} from './_policy.js';
 import crypto from 'node:crypto';
 import {
   APPS,
@@ -480,7 +481,7 @@ export default async function handler(req, res) {
         widevineHash: wdv || undefined,
         widevineHashes: wdv ? [wdv] : undefined,
         planCode: `${durationDays}D`,
-        planName: `🎁 Event 2000 Follower PRO (${durationLabel} • Full 5 App)`,
+        planName: `🎁 Event 2000 Follower PRO (${durationLabel} • Full 4 App)`,
         phone: 'Event 2000 Follower',
         price: 0,
         orderCode: `EV2K_${String(entry.slot).padStart(2, '0')}`,
@@ -522,7 +523,7 @@ export default async function handler(req, res) {
         total: allKeys.length,
         vipUrl: `https://zslowcuong.github.io/bio/vip.html?q=${encodeURIComponent(entry.code)}`,
         serverNowUtc,
-        message: `🎉 CHÚC MỪNG! Bạn đã rút trúng Key PRO ${durationLabel} (Suất #${entry.slot}/${allKeys.length}). Đã khóa cố định cho thiết bị ${hwid} — Dùng Full 5 App & Tải Trực Tiếp!`,
+        message: `🎉 CHÚC MỪNG! Bạn đã rút trúng Key PRO ${durationLabel} (Suất #${entry.slot}/${allKeys.length}). Đã khóa cố định cho thiết bị ${hwid} — Dùng Full 4 App & Tải Trực Tiếp!`,
       });
     }
 
@@ -563,7 +564,7 @@ export default async function handler(req, res) {
       notice: String(appEvent.notice || ''),
     };
     const sanitizedReset = {
-      active: Boolean(appReset.active && appReset.resetId),
+      active: false,
       resetId: String(appReset.resetId || ''),
       durationHours: Number(appReset.duration_hours || 72),
       title: String(appReset.title || ''),
@@ -693,7 +694,7 @@ export default async function handler(req, res) {
         wdvRecord = await dbGetJson(wdvStoreKey, null);
       }
 
-      // Master device slot to synchronize 3-day trial across all 5 apps (FlowS, FlowUltra, FlowExtra, FlowOp, FlowZ)
+      // Master device slot to synchronize 3-day trial across all 4 apps (FlowS, FlowUltra, FlowExtra, FlowOp, FlowZ)
       const masterSlot = widevineHash && widevineHash.length >= 8 ? widevineHash : hwid;
       const masterTrialKey = `flowly:master_trial:${masterSlot}`;
       const masterRecord = await dbGetJson(masterTrialKey, null);
@@ -702,7 +703,7 @@ export default async function handler(req, res) {
         : null;
 
       const trialEnabled = await getTrialEnabled();
-      const trialDurationMs = trialEnabled ? (TRIAL_DURATION_MS || (24 * 3600 * 1000)) : 0;
+      const trialDurationMs = trialEnabled ? TRIAL_DURATION_MS : 0;
 
       if (!record) {
         const masterEnd = Number(masterRecord?.trialEndUtc || 0);
@@ -800,7 +801,7 @@ export default async function handler(req, res) {
         resetAppliedNow = true;
       }
 
-      if (!trialEnabled && !sanitizedReset.active) {
+      if (!trialEnabled) {
         record.trialStartUtc = 0;
         record.trialEndUtc = 0;
       }
@@ -1199,7 +1200,7 @@ export default async function handler(req, res) {
             serverNowUtc,
             clientNonce,
             respSig: actSig,
-            message: `👑 Khôi phục Key PRO Sự Kiện 2000 Follower (${durationLabel} • Full 5 App & Bản Update Sau) thành công trên thiết bị ${hwid}!`,
+            message: `👑 Khôi phục Key PRO Sự Kiện 2000 Follower (${durationLabel} • Full 4 App & Bản Update Sau) thành công trên thiết bị ${hwid}!`,
           });
         }
 
@@ -1255,7 +1256,7 @@ export default async function handler(req, res) {
           widevineHash: widevineHash || undefined,
           widevineHashes: widevineHash ? [widevineHash] : undefined,
           planCode: evPlan,
-          planName: `🎁 Event 2000 Follower PRO (${durationLabel} • Full 5 App)`,
+          planName: `🎁 Event 2000 Follower PRO (${durationLabel} • Full 4 App)`,
           phone: 'Event 2000 Follower',
           price: 0,
           orderCode: `EV2K_${String(entry.slot).padStart(2, '0')}`,
@@ -1296,7 +1297,7 @@ export default async function handler(req, res) {
           serverNowUtc,
           clientNonce,
           respSig: actSig,
-          message: `🎉 Chúc mừng! Kích hoạt thành công Key PRO Sự Kiện 2000 Follower (${durationLabel} • Full 5 App & Tải Trực Tiếp) khóa cố định cho thiết bị ${hwid}!`,
+          message: `🎉 Chúc mừng! Kích hoạt thành công Key PRO Sự Kiện 2000 Follower (${durationLabel} • Full 4 App & Tải Trực Tiếp) khóa cố định cho thiết bị ${hwid}!`,
         });
       }
 
@@ -1406,7 +1407,7 @@ export default async function handler(req, res) {
           widevineHashes: widevineHash ? [widevineHash] : undefined,
           planCode: verified.plan,
           planName: isLifeComboSave
-            ? `Gói ${durText} Combo Full 5 App`
+            ? `Gói ${durText} Combo Full 4 App`
             : `Gói ${durText} Đơn App (${APPS[appId].name})`,
           source: 'KEY_ACTIVATED',
           createdAtUtc: serverNowUtc,
@@ -1434,19 +1435,19 @@ export default async function handler(req, res) {
       let activatedMsg = 'Kích hoạt Key PRO thành công!';
       if (isLifeCombo) {
         if (verified.plan === 'LIFE') {
-          activatedMsg = 'Kích hoạt thành công Gói Vĩnh Viễn Full Bảo Hành Trọn Đời (Full 5 App: FlowZ, FlowOptimize, FlowS, FlowMax, FlowCore)!';
+          activatedMsg = 'Kích hoạt thành công Gói Vĩnh Viễn Full Bảo Hành Trọn Đời (Full 4 App: FlowZ, FlowOptimize, FlowS, FlowMax)!';
         } else if (verified.plan === '1Y' || verified.plan === '365D') {
-          activatedMsg = 'Kích hoạt thành công Gói 12 Tháng 365 Ngày (Mở khóa toàn bộ 5 App: FlowZ, FlowOptimize, FlowS, FlowMax, FlowCore)!';
+          activatedMsg = 'Kích hoạt thành công Gói 12 Tháng 365 Ngày (Mở khóa toàn bộ 4 App: FlowZ, FlowOptimize, FlowS, FlowMax)!';
         } else if (verified.plan === '90D') {
-          activatedMsg = 'Kích hoạt thành công Gói 3 Tháng 90 Ngày (Mở khóa toàn bộ 5 App: FlowZ, FlowOptimize, FlowS, FlowMax, FlowCore)!';
+          activatedMsg = 'Kích hoạt thành công Gói 3 Tháng 90 Ngày (Mở khóa toàn bộ 4 App: FlowZ, FlowOptimize, FlowS, FlowMax)!';
         } else if (verified.plan === '30D') {
-          activatedMsg = 'Kích hoạt thành công Gói 30 Ngày (Mở khóa toàn bộ 5 App: FlowZ, FlowOptimize, FlowS, FlowMax, FlowCore)!';
+          activatedMsg = 'Kích hoạt thành công Gói 30 Ngày (Mở khóa toàn bộ 4 App: FlowZ, FlowOptimize, FlowS, FlowMax)!';
         } else if (verified.plan === '7D') {
-          activatedMsg = 'Kích hoạt thành công Gói 7 Ngày (Mở khóa toàn bộ 5 App: FlowZ, FlowOptimize, FlowS, FlowMax, FlowCore)!';
+          activatedMsg = 'Kích hoạt thành công Gói 7 Ngày (Mở khóa toàn bộ 4 App: FlowZ, FlowOptimize, FlowS, FlowMax)!';
         } else if (verified.plan === '1D') {
-          activatedMsg = 'Kích hoạt thành công Gói 1 Ngày 24 Giờ (Mở khóa toàn bộ 5 App: FlowZ, FlowOptimize, FlowS, FlowMax, FlowCore)!';
+          activatedMsg = 'Kích hoạt thành công Gói 1 Ngày 24 Giờ (Mở khóa toàn bộ 4 App: FlowZ, FlowOptimize, FlowS, FlowMax)!';
         } else {
-          activatedMsg = 'Kích hoạt thành công Key Combo Full 5 App FlowEngine!';
+          activatedMsg = 'Kích hoạt thành công Key Combo Full 4 App FlowEngine!';
         }
       } else if (verified.tier === 'VIP_FREE') {
         activatedMsg = `Kích hoạt Key VIP 30 Giờ Đơn App (${APPS[appId].name} • khóa 1 thiết bị) thành công!`;
@@ -1570,7 +1571,8 @@ export default async function handler(req, res) {
             planName: matchedOrder.planName || 'Gói PRO Đã Kích Hoạt',
             hwid: matchedOrder.hwid,
             phone: matchedOrder.phone,
-            hwidChanges: 0,
+            hwidChanges: Math.max(matchedOrder.hwidChanges || 0, matchedOrder.changeHwidCount || 0),
+            lastChangedAtUtc: matchedOrder.lastChangedAtUtc,
             allApps: matchedOrder.allApps ?? true,
             expiryUtcMs: matchedOrder.expiryUtcMs || 4102444800000,
           };
@@ -1664,17 +1666,18 @@ export default async function handler(req, res) {
           key: foundRecord.key,
           appId: foundRecord.appId || 'all',
           plan: foundRecord.planCode || (isLife ? 'LIFE' : 'PRO'),
-          planName: foundRecord.planName || (isComboAll ? 'Gói Combo Full 5 App FlowEngine' : 'Gói PRO Đơn App'),
+          planName: foundRecord.planName || (isComboAll ? 'Gói Combo Full 4 App FlowEngine' : 'Gói PRO Đơn App'),
           hwid: foundRecord.hwid,
           phone: foundRecord.phone || '',
-          hwidChanges: Number(foundRecord.hwidChanges || 0),
+          hwidChanges: Math.max(foundRecord.hwidChanges || 0,foundRecord.changeHwidCount || 0),
+          ...transfers(foundRecord,serverNowUtc),
           isEvent2k: foundRecord.source === 'EVENT_2000_FOLLOWER',
           noHwidChange: Boolean(foundRecord.noHwidChange || foundRecord.source === 'EVENT_2000_FOLLOWER'),
           isLifetime: isLife,
           expiresAtUtc: Number(foundRecord.expiryUtcMs || 4102444800000),
           serverNowUtc,
           directDownloads: buildVipDownloads(),
-          message: '👑 Xác thực thành viên PRO thành công! Đã mở khóa link tải trực tiếp trọn bộ 5 app không cần vượt link (tặng kèm FlowZ VIP).',
+          message: '👑 Xác thực thành viên PRO thành công! Đã mở khóa link tải trực tiếp trọn bộ 4 app không cần vượt link (tặng kèm FlowZ VIP).',
         });
       }
 
@@ -1693,7 +1696,7 @@ export default async function handler(req, res) {
           expiresAtUtc: cryptInfo.expiryUtcMs || 4102444800000,
           serverNowUtc,
           directDownloads: buildVipDownloads(),
-          message: '👑 Xác thực thành viên PRO thành công! Đã mở khóa link tải trực tiếp trọn bộ 5 app không cần vượt link (tặng kèm FlowZ VIP).',
+          message: '👑 Xác thực thành viên PRO thành công! Đã mở khóa link tải trực tiếp trọn bộ 4 app không cần vượt link (tặng kèm FlowZ VIP).',
         });
       }
 
@@ -1818,8 +1821,10 @@ export default async function handler(req, res) {
 
       const changesCount = Math.max(Number(record.hwidChanges || 0), Number(record.changeHwidCount || 0));
 
-      // ĐỔI LẦN ĐẦU TIÊN (changesCount === 0): HOÀN TOÀN MIỄN PHÍ 100%!
-      if (changesCount === 0) {
+      const policy = transfers(record,serverNowUtc);
+      if (policy.nextChangeUtc) return res.status(429).json({success:false, message:'Có thể đổi máy từ '+new Date(policy.nextChangeUtc).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})});
+      if (['1D','2D','3D'].includes(record.planCode)) return res.status(400).json({success:false,message:'Gói ngắn hạn cố định trên một máy.'});
+      if (policy.remainingFree > 0) {
         const appIdForSign = normalizeAppId(record.appId || (canonicalKey.startsWith('FLOWALL-') ? 'all' : 'all')) || 'all';
         const planCode = String(record.planCode || record.plan || 'LIFE').toUpperCase();
         const nonce4 = crypto.randomBytes(2).toString('hex').toUpperCase();
@@ -1834,8 +1839,8 @@ export default async function handler(req, res) {
         if (!Array.isArray(record.hwids)) record.hwids = [oldHwid].filter(Boolean);
         if (oldHwid && !record.hwids.includes(oldHwid)) record.hwids.push(oldHwid);
         if (!record.hwids.includes(newHwid)) record.hwids.push(newHwid);
-        record.hwidChanges = 1;
-        record.changeHwidCount = 1;
+        record.hwidChanges = changesCount + 1;
+        record.changeHwidCount = changesCount + 1;
         record.lastChangedAtUtc = serverNowUtc;
         record.hwidHistory = [
           ...(Array.isArray(record.hwidHistory) ? record.hwidHistory : []),
@@ -1850,16 +1855,16 @@ export default async function handler(req, res) {
         const orders = (await dbGetJson('flowly:orders', [])) || [];
         const orderIdx = orders.findIndex((o) =>
           (record.orderCode && o.orderCode === record.orderCode) ||
-          String(o.key || '').toUpperCase() === canonicalKey ||
-          normalizeHwid(o.hwid) === oldHwid
+          (canonicalKey && String(o.key || '').toUpperCase() === canonicalKey)
         );
         if (orderIdx >= 0) {
           orders[orderIdx].oldKey = canonicalKey;
           orders[orderIdx].key = newKey;
           orders[orderIdx].oldHwid = oldHwid;
           orders[orderIdx].hwid = newHwid;
-          orders[orderIdx].hwidChanges = 1;
-          orders[orderIdx].changeHwidCount = 1;
+          orders[orderIdx].lastChangedAtUtc = serverNowUtc;
+          orders[orderIdx].hwidChanges = changesCount + 1;
+          orders[orderIdx].changeHwidCount = changesCount + 1;
           if (!Array.isArray(orders[orderIdx].hwids)) orders[orderIdx].hwids = [oldHwid].filter(Boolean);
           if (oldHwid && !orders[orderIdx].hwids.includes(oldHwid)) orders[orderIdx].hwids.push(oldHwid);
           if (!orders[orderIdx].hwids.includes(newHwid)) orders[orderIdx].hwids.push(newHwid);
@@ -1870,7 +1875,7 @@ export default async function handler(req, res) {
         }
 
         await sendTelegram(
-          `🔄 <b>[KHÁCH PRO ĐỔI HWID MIỄN PHÍ LẦN ĐẦU]</b>\n\n` +
+          `🔄 <b>[KHÁCH PRO ĐỔI HWID MIỄN PHÍ]</b>\n\n` +
           `🔑 <b>Key cũ:</b> <code>${canonicalKey}</code>\n` +
           `🆕 <b>Key mới:</b> <code>${newKey}</code>\n` +
           `📱 <b>App:</b> ${record.appId || 'All'}\n` +
@@ -1887,12 +1892,12 @@ export default async function handler(req, res) {
           oldKey: canonicalKey,
           key: newKey,
           newKey,
-          hwidChanges: 1,
-          message: `🎉 Đổi thiết bị thành công miễn phí lần đầu! Bản quyền PRO đã được chuyển sang máy ${newHwid}. Key mới của bạn: ${newKey}`,
+          hwidChanges: changesCount + 1,
+          message: `🎉 Đổi thiết bị thành công miễn phí! Bản quyền PRO đã được chuyển sang máy ${newHwid}. Key mới của bạn: ${newKey}`,
         });
       }
 
-      // TỪ LẦN THỨ 2 TRỞ ĐI: THU PHÍ BẢO TRÌ 5.000đ (THEO CAM KẾT VỚI ADMIN)
+      // KHI HẾT LƯỢT MIỄN PHÍ: THU PHÍ BẢO TRÌ 5.000đ (THEO CAM KẾT VỚI ADMIN)
       const num6 = String(Math.floor(100000 + Math.random() * 900000));
       const changeOrderCode = `CHG${num6}`;
       const changeMemo = `FLOW${num6}`;

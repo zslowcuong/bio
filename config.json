@@ -153,6 +153,7 @@
     }
   },
   "flowoptimize": {
+    "release_date": "2026-12-11",
     "name": "FlowOptimize HyperCore",
     "version": "v3.1.5",
     "version_code": 25,
@@ -170,6 +171,7 @@
     "direct_apk": "FlowOptimize.apk"
   },
   "flows": {
+    "release_date": "2026-12-11",
     "name": "FlowS Gamer Tuner",
     "version": "v2.9.6",
     "version_code": 14,
@@ -187,6 +189,7 @@
     "direct_apk": "FlowS.apk"
   },
   "flowz": {
+    "release_date": "2026-12-11",
     "name": "FlowZ",
     "version": "v3.8.8",
     "version_code": 118,
@@ -313,6 +316,7 @@
     "direct_apk": "SetEdit++.apk"
   },
   "flowmax": {
+    "release_date": "2026-12-11",
     "name": "FlowMax Ultra Hardware Suite",
     "version": "v3.4.6",
     "version_code": 20,

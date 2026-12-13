@@ -1,3 +1,4 @@
+import {activePlans, transfers} from './_policy.js';
 import crypto from 'crypto';
 import {
   APPS,
@@ -49,8 +50,8 @@ export default async function handler(req, res) {
       return res.status(200).json({
         success: true,
         pricing,
-        plans: PLANS,
-        singlePlans: SINGLE_PLANS,
+        plans: Object.fromEntries(activePlans.map(k=>[k, PLANS[k]])),
+        singlePlans: {},
         bank: BANK_CONFIG,
         serverNowUtc,
         ...backendStatus,
@@ -61,8 +62,8 @@ export default async function handler(req, res) {
       return res.status(200).json({
         success: true,
         bank: BANK_CONFIG,
-        plans: PLANS,
-        singlePlans: SINGLE_PLANS,
+        plans: Object.fromEntries(activePlans.map(k=>[k, PLANS[k]])),
+        singlePlans: {},
         apps: Object.values(APPS).map((a) => ({ id: a.id, name: a.name, prefix: a.prefix })),
         ...backendStatus,
       });
@@ -75,14 +76,15 @@ export default async function handler(req, res) {
         return res.status(429).json({ success: false, error: `Tạo đơn quá nhanh! Vui lòng thử lại sau ${rlOrd.retryAfterSec}s.` });
       }
       const rawRequestedApp = String(body.appId || body.app || 'all').trim().toLowerCase();
-      const appId = normalizeAppId(rawRequestedApp) || 'all';
+      const appId = normalizeAppId(rawRequestedApp);
+      if (appId !== 'all') return res.status(400).json({success:false,error:'Shop hiện bán combo 4 app. Vui lòng tải lại trang để xem quyền lợi.'});
       const hwid = normalizeHwid(body.hwid);
       const planCode = String(body.planCode || body.plan || '7D').trim().toUpperCase();
       const phone = String(body.phone || '').trim().slice(0, 32);
       const isComboAll = appId === 'all';
       const selectedPlan = isComboAll ? PLANS[planCode] : (SINGLE_PLANS[planCode] || PLANS[planCode]);
 
-      if (!selectedPlan) {
+      if (!selectedPlan || !activePlans.includes(planCode)) {
         return res.status(400).json({ success: false, error: 'Gói thời hạn không hợp lệ' });
       }
       if (!hwid || hwid.length < 4) {
@@ -94,8 +96,17 @@ export default async function handler(req, res) {
 
       const finalPrice = selectedPlan.price;
 
-      const num6 = String(Math.floor(100000 + Math.random() * 900000));
-      const orderCode = `ORD${num6}`;
+      let num6, orderCode;
+      for (let attempt=0; attempt<6; attempt++) {
+        const digits = String(crypto.randomInt(100000,1000000));
+        const code = 'ORD'+digits;
+        if (await dbHgetJson('flowly:orders_map',code)) continue;
+        if (!await dbSetNx('flowly:reserve_order:'+code, '1', 86400)) continue;
+        num6=digits;
+        orderCode=code;
+        break;
+      }
+      if (!orderCode) return res.status(503).json({success:false,error:'Chưa cấp được mã đơn, vui lòng thử lại.'});
       const memo = makePaymentMemo(num6);
       const qrUrl = buildVietQrUrl(finalPrice, memo);
       const nowUtc = Date.now();
@@ -103,7 +114,7 @@ export default async function handler(req, res) {
       const finalAppId = isComboAll ? 'all' : appId;
       const singleAppTitle = APPS[finalAppId]?.name || finalAppId;
       const appDisplayName = isComboAll
-        ? 'Combo All-Access Full 5 App (FlowZ, FlowOptimize, FlowS, FlowMax, FlowCore)'
+        ? 'Combo All-Access Full 4 App (FlowZ, FlowOptimize, FlowS, FlowMax)'
         : `${singleAppTitle} (Gói Lẻ Đơn App)`;
       const priceTagK = `${Math.round(finalPrice / 1000)}K`;
       const planTitle = isComboAll
@@ -130,13 +141,15 @@ export default async function handler(req, res) {
       };
 
       // 1. Atomic write to orders map
-      await dbHsetJson('flowly:orders_map', order.orderCode, order);
+      if (!await dbHsetJson('flowly:orders_map', order.orderCode, order)) {
+        return res.status(503).json({success:false,error:'Chưa lưu được đơn. Vui lòng thử lại.'});
+      }
       const orders = (await dbGetJson('flowly:orders', [])) || [];
       orders.unshift(order);
       await dbSetJson('flowly:orders', orders.slice(0, 500));
 
       const tgTitle = `🔔 [FLOW SHOP] ĐƠN HÀNG MỚI (${planTitle})`;
-      const tgAppName = isComboAll ? 'Combo Full 5 App: FlowZ + FlowOptimize + FlowS + FlowMax + FlowCore' : `${singleAppTitle} (Đơn App)`;
+      const tgAppName = isComboAll ? 'Combo Full 4 App: FlowZ + FlowOptimize + FlowS + FlowMax' : `${singleAppTitle} (Đơn App)`;
       const tgPlanName = planTitle;
 
       await sendTelegram(
@@ -195,6 +208,9 @@ export default async function handler(req, res) {
         return res.status(404).json({ success: false, error: 'Không tìm thấy đơn hàng' });
       }
 
+      if (order.status !== 'PENDING' && !(order.status === 'COMPLETED' && order.key)) {
+        return res.status(409).json({success:false,error:'Đơn không còn chờ thanh toán'});
+      }
       if (order.status === 'COMPLETED' && order.key) {
         return res.status(200).json({ success: true, paid: true, order, ...backendStatus });
       }
@@ -249,7 +265,7 @@ export default async function handler(req, res) {
                   latestOrder = foundLatest;
                 }
               }
-              if (latestOrder && latestOrder.status === 'COMPLETED' && latestOrder.key) {
+              if (latestOrder && latestOrder.orderCode === order.orderCode && latestOrder.status === 'COMPLETED' && latestOrder.key) {
                 return res.status(200).json({
                   success: true,
                   paid: true,
@@ -264,40 +280,11 @@ export default async function handler(req, res) {
         }
       }
 
-      // Recover recently completed PRO key for same HWID if user accidentally created a duplicate pending order
-      let recentPaidOrder = null;
-      if (order.hwid) {
-        if (!ordersMapCache) ordersMapCache = (await dbHgetAllJson('flowly:orders_map')) || {};
-        if (!ordersListCache) ordersListCache = (await dbGetJson('flowly:orders', [])) || [];
-        const mergedMap = new Map();
-        for (const o of ordersListCache) {
-          if (o && o.orderCode) mergedMap.set(o.orderCode, o);
-        }
-        for (const o of Object.values(ordersMapCache)) {
-          if (!o || !o.orderCode) continue;
-          const prev = mergedMap.get(o.orderCode);
-          if (!prev || (o.status === 'COMPLETED' && o.key)) mergedMap.set(o.orderCode, o);
-        }
-        const paidCandidates = Array.from(mergedMap.values())
-          .filter((o) => {
-            if (!o || o.status !== 'COMPLETED' || !o.key) return false;
-            if (normalizeHwid(o.hwid) !== normalizeHwid(order.hwid)) return false;
-            const notExpired = !Number(o.expiryUtcMs) || Number(o.expiryUtcMs) > serverNowUtc;
-            const createdRecently = Number(o.createdAtUtc || 0) >= serverNowUtc - 30 * 60 * 1000;
-            return notExpired || createdRecently;
-          })
-          .sort((a, b) => Number(b.completedAtUtc || b.createdAtUtc || 0) - Number(a.completedAtUtc || a.createdAtUtc || 0));
-        if (paidCandidates.length > 0) {
-          recentPaidOrder = paidCandidates[0];
-        }
-      }
-
       if (sepayErrMsg) {
         return res.status(200).json({
           success: true,
           paid: false,
           order,
-          recentPaidOrder,
           sepayError: sepayErrMsg,
           message: 'Đang kiểm tra giao dịch TPBank, vui lòng đợi thêm giây lát...',
           ...backendStatus,
@@ -308,7 +295,6 @@ export default async function handler(req, res) {
         success: true,
         paid: false,
         order,
-        recentPaidOrder,
         message: sepayApiKey
           ? `Chưa thấy giao dịch ${Number(order.price).toLocaleString('vi-VN')}đ kèm nội dung "${order.memo}" về TPBank. Vui lòng chuyển khoản đúng QR rồi bấm kiểm tra lại.`
           : 'Đơn đang chờ xác nhận biến động số dư TPBank (Chưa gắn SEPAY_API_KEY trên Vercel — Admin sẽ duyệt tay ngay khi thấy tiền về).',
@@ -374,6 +360,9 @@ export default async function handler(req, res) {
         Number(targetKeyRec?.hwidChanges || 0)
       );
 
+      const policy = transfers({appId,planCode,hwidChanges:changeCount,key:currentKey,
+        allApps:targetOrder?.allApps || targetKeyRec?.allApps,
+        noHwidChange:targetKeyRec?.noHwidChange || targetOrder?.noHwidChange, source:targetKeyRec?.source});
       if (currentHwid === newHwidInput) {
         return res.status(200).json({
           success: true,
@@ -382,25 +371,12 @@ export default async function handler(req, res) {
           oldKey: keyInput,
           newHwid: newHwidInput,
           changeCount,
-          remainingFree: Math.max(0, (planCode === 'LIFE' ? 3 : 1) - changeCount),
+          remainingFree: policy.remainingFree,
           message: `Thiết bị ${newHwidInput} đã được gắn sẵn bản quyền PRO rồi! Mã Key hiện tại của bạn: ${currentKey}`
         });
       }
 
-      const isComboAllOrder = appId === 'all' || targetOrder?.allApps === true || targetKeyRec?.allApps === true || keyInput.startsWith('FLOWALL-');
-      let maxFreeChanges = 1;
-      if (planCode === 'LIFE') {
-        maxFreeChanges = isComboAllOrder ? 3 : 2;
-      } else if (planCode === '1Y' || planCode === '365D') {
-        maxFreeChanges = isComboAllOrder ? 3 : 2;
-      } else if (planCode === '90D') {
-        maxFreeChanges = 2;
-      } else if (planCode === '3D' || planCode === '1D' || planCode === '2D') {
-        maxFreeChanges = 0;
-      } else {
-        maxFreeChanges = 1;
-      }
-
+      const maxFreeChanges = policy.maxFreeChanges;
       const lastChangedUtc = Math.max(
         Number(targetOrder?.lastChangedAtUtc || 0),
         Number(targetKeyRec?.lastChangedAtUtc || 0)
@@ -422,10 +398,10 @@ export default async function handler(req, res) {
           needFee: true,
           changeCount,
           maxFreeChanges,
-          fee: 10000,
+          fee: 5000,
           message: maxFreeChanges === 0
             ? 'Gói ngắn hạn (1–3 ngày) gắn cố định trên 1 thiết bị, không hỗ trợ tự chuyển máy. Hãy nâng cấp gói Tháng / Vĩnh Viễn để được tặng lượt đổi máy miễn phí!'
-            : `Bạn đã sử dụng hết ${maxFreeChanges} lần đổi thiết bị miễn phí (${changeCount}/${maxFreeChanges}). Phí đổi máy từ lượt tiếp theo là 10.000đ/lượt. Vui lòng liên hệ Admin Telegram @zslowcuong để được hỗ trợ chuyển máy nhanh chóng!`
+            : `Bạn đã sử dụng hết ${maxFreeChanges} lần đổi thiết bị miễn phí (${changeCount}/${maxFreeChanges}). Phí đổi máy từ lượt tiếp theo là 5.000đ/lượt. Vui lòng liên hệ Admin Telegram @zslowcuong để được hỗ trợ chuyển máy nhanh chóng!`
         });
       }
 
@@ -545,13 +521,13 @@ export default async function handler(req, res) {
         .filter((o) =>
           String(o.orderCode || '').toUpperCase() === q ||
           String(o.memo || '').toUpperCase() === q ||
-          String(o.key || '').toUpperCase().includes(q) ||
-          String(o.oldKey || '').toUpperCase().includes(q) ||
-          (Array.isArray(o.oldKeys) && o.oldKeys.some((ok) => String(ok).toUpperCase().includes(q))) ||
-          String(o.hwid || '').toUpperCase().includes(q) ||
-          String(o.oldHwid || '').toUpperCase().includes(q) ||
-          (Array.isArray(o.hwids) && o.hwids.some((h) => String(h).toUpperCase().includes(q))) ||
-          String(o.phone || '').toUpperCase().includes(q)
+          String(o.key || '').toUpperCase() === q ||
+          String(o.oldKey || '').toUpperCase() === q ||
+          (Array.isArray(o.oldKeys) && o.oldKeys.some((ok) => String(ok).toUpperCase() === q)) ||
+          String(o.hwid || '').toUpperCase() === q ||
+          String(o.oldHwid || '').toUpperCase() === q ||
+          (Array.isArray(o.hwids) && o.hwids.some((h) => String(h).toUpperCase() === q)) ||
+          String(o.phone || '').toUpperCase() === q
         )
         .sort((a, b) => {
           const aDone = a.status === 'COMPLETED' && a.key ? 1 : 0;

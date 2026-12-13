@@ -1,0 +1,33 @@
+/* FlowEngine 4 */
+.fe-toolbar,.fe-plans,.fe-info,.fe-clock,#feDetails,.fe-help{font:inherit;color:#e2efff;line-height:1.55}
+.fe-toolbar,.fe-plans{padding:16px;max-width:1100px;margin:18px auto;border:1px solid #80baff35;border-radius:22px;background:linear-gradient(120deg,#111f3aef,#10172ce8);box-shadow:0 14px 46px #02071b38}
+.fe-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.fe-toolbar input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;border:1px solid #405f87;border-radius:13px;color:#f1f8ff;background:#081226;padding:12px 14px}
+.fe-toolbar button,.fe-plans button,.fe-meta,#feClose,#flowReceipt{border:1px solid #78c9ff42;border-radius:12px;padding:11px 14px;background:#173055;color:#c0f1ff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}
+#feCompare,#flowReceipt{color:#062134;background:#8ae6ff}
+.fe-toolbar button:hover,.fe-meta:hover,#feClose:hover{filter:brightness(1.25)}
+.fe-toolbar :focus-visible,#feDetails :focus-visible,.fe-meta:focus-visible{outline:3px solid #97f8ff;outline-offset:3px}
+.fe-plans h2{font-size:22px;letter-spacing:-.025em;margin:0 0 6px}.fe-plans h2 span{font-size:13px;color:#85e6fe;white-space:nowrap}
+.fe-plans p,.fe-info p{margin:5px 0 10px;color:#ccdaec;font-size:14px}
+.fe-plans summary,.fe-help summary{cursor:pointer;color:#8beaff;font-weight:700}
+.fe-plans a{display:inline-block;margin:10px 8px 0 0;color:#95f8df}
+.fe-meta{background:transparent;color:var(--tone);border:0;font-size:12px;width:100%;padding:6px}
+.b-flowz{--tone:#c6a4ff}.b-flowopt{--tone:#69e5ff}.b-flows{--tone:#72efbb}.b-flowmax{--tone:#ffba79}
+#download .bento-4apps-grid .bento-app-card{border-color:color-mix(in srgb,var(--tone) 42%,transparent)}
+#download .bento-app-card .bento-name{color:var(--tone,#e5f2ff)!important}
+#download .b-flowopt .btn-bento-dl-sub{background:linear-gradient(115deg,#0e7490,#0558a3)}
+#download .b-flowmax .btn-bento-dl-sub{background:linear-gradient(115deg,#b95411,#a23814)}
+.fe-hidden,[hidden].fe-meta,#feResume[hidden],#resumeOrder[hidden]{display:none!important}
+#feDetails{width:min(92vw,580px);max-height:84dvh;overflow:auto;box-sizing:border-box;margin:auto;background:#0d1930;border:1px solid #50759c;border-radius:20px;padding:20px}
+#feDetails::backdrop{background:#010716ce}
+#feDetails header{position:static;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;padding:0;margin-bottom:12px}
+#feTitle{font-size:20px;line-height:1.25}
+.fe-info{border-left:3px solid var(--tone);padding:6px 14px;margin:12px 0;background:#15243e;border-radius:6px 15px 15px 6px;white-space:pre-line;overflow-wrap:anywhere}
+.fe-info strong{color:var(--tone)}
+.fe-help,.fe-clock{font-size:13px;margin:10px auto;color:#cedcf0}
+#feSteps{color:#9bedff;font-weight:600;margin-bottom:7px}
+#flowClock{color:#fcd693;font-variant-numeric:tabular-nums}
+.fe-quiet *,.fe-quiet *::before,.fe-quiet *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.fe-quiet .morph-aura-layer,.fe-quiet canvas[aria-hidden=true]{display:none!important}
+.fe-quiet .bento-app-card:not(.morph-collapsed){opacity:1!important;transform:none!important}
+@media(max-width:560px){.fe-toolbar{padding:12px;gap:8px}.fe-toolbar input{flex-basis:100%}.fe-toolbar button{flex:1;padding:10px 8px;font-size:13px}#feDetails{padding:14px}.fe-plans{padding:13px}.fe-plans h2{font-size:19px}}

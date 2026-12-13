@@ -4,6 +4,10 @@
   "type": "module",
   "engines": {
     "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/flow.test.js tests/orders.test.js",
+    "release:check": "python scripts/release.py --check",
+    "release:sync": "python scripts/release.py"
   }
 }
-

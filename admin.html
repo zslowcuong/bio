@@ -88,7 +88,7 @@
         <div class="header">
             <div>
                 <h1 style="font-size:20px;font-weight:900;">🛡️ FLOWLY ADMIN CONTROL CENTER</h1>
-                <div style="font-size:12px;color:#94a3b8;">Hệ Sinh Thái 5 App (FlowOp • FlowS • FlowMax • FlowZ • FlowCore)</div>
+                <div style="font-size:12px;color:#94a3b8;">Hệ Sinh Thái 4 App (FlowOp • FlowS • FlowMax • FlowZ • FlowCore)</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button class="btn ghost" onclick="refreshDashboard()">🔄 Làm Mới Dữ Liệu</button>
@@ -117,12 +117,12 @@
             <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
                 <input id="searchBox" placeholder="🔍 Lọc theo App, HWID, SĐT, Mã Đơn hoặc Key..." oninput="renderTables()" style="flex:1;min-width:240px;padding:10px 12px;border-radius:10px;background:#020617;border:1px solid rgba(255,255,255,0.14);color:#fff;font-size:13px;" />
                 <select id="filterApp" onchange="renderTables()" style="padding:10px 12px;border-radius:10px;background:#020617;border:1px solid rgba(255,255,255,0.14);color:#fff;font-size:13px;">
-                    <option value="">Tất cả 5 App</option>
+                    <option value="">Tất cả ứng dụng</option>
                     <option value="flowoptimize">FlowOptimize</option>
                     <option value="flows">FlowS</option>
                     <option value="flowmax">FlowMax</option>
                     <option value="flowz">FlowZ</option>
-                    <option value="flowcore">FlowCore Brain AI</option>
+                    <option value="flowcore">FlowCore (dữ liệu cũ)</option>
                     <option value="flowkey">FlowKey PC</option>
                 </select>
             </div>
@@ -155,23 +155,23 @@
                 <div class="field">
                     <label>Ứng dụng</label>
                     <select id="mApp">
-                        <option value="all">👑 Combo Full 5 App (FLOWALL-PRO-...)</option>
+                        <option value="all">👑 Combo Full 4 App (FLOWALL-PRO-...)</option>
                         <option value="flowoptimize">FlowOptimize (FLOWOP-PRO-...)</option>
                         <option value="flows">FlowS (FLOWS-PRO-...)</option>
                         <option value="flowmax">FlowMax (FLOWMAX-PRO-...)</option>
                         <option value="flowz">FlowZ (FLOWZ-PRO-...)</option>
-                        <option value="flowcore">FlowCore Brain AI (FLOWCORE-PRO-...)</option>
+                        <option value="flowcore">FlowCore (dữ liệu cũ) (FLOWCORE-PRO-...)</option>
                         <option value="flowkey">FlowKey PC (FLOWKEY-PRO-...)</option>
                     </select>
                 </div>
                 <div class="field">
                     <label>Gói thời hạn</label>
                     <select id="mPlan">
-                        <option value="3D">Key 3 Ngày Full 5 App (72 Giờ — 12.000đ)</option>
-                        <option value="7D">Key 1 Tuần Full 5 App (7 Ngày — 24.000đ)</option>
-                        <option value="30D">Key 1 Tháng Full 5 App (30 Ngày — 100.000đ)</option>
-                        <option value="90D">Key 3 Tháng Full 5 App (90 Ngày — 235.000đ)</option>
-                        <option value="LIFE">Lifetime Bảo Hành Trọn Đời Full 5 App + Early Access (500.000đ)</option>
+                        <option value="3D">Key 3 Ngày Full 4 App (72 Giờ — 12.000đ)</option>
+                        <option value="7D">Key 1 Tuần Full 4 App (7 Ngày — 24.000đ)</option>
+                        <option value="30D">Key 1 Tháng Full 4 App (30 Ngày — 100.000đ)</option>
+                        <option value="90D">Key 3 Tháng Full 4 App (90 Ngày — 235.000đ)</option>
+                        <option value="LIFE">Lifetime Bảo Hành Trọn Đời Full 4 App + Early Access (500.000đ)</option>
                     </select>
                 </div>
                 <div class="field">
@@ -200,16 +200,14 @@
                         <h3 style="font-size:16.5px;font-weight:900;color:#f87171;margin-bottom:4px;">🛑 CÔNG TẮC TỔNG: SỰ KIỆN DÙNG THỬ (TRIAL) & RESET DAY</h3>
                         <p style="font-size:12.5px;color:#fca5a5;margin:0;line-height:1.5;">
                             Trạng thái hiện tại: <b id="trialMasterStatusText" style="color:#fbbf24;">ĐANG TẢI...</b>
-                            <br>• Khi <b>TẮT</b>: Toàn bộ dùng thử 3 ngày = 0h. Người dùng VIP miễn phí bắt buộc phải vượt link để lấy Key 30h gia hạn mỗi ngày!
+                            <br>Trial đã tắt. VIP miễn phí tiếp tục dùng key 30 giờ.
                         </p>
                     </div>
                     <div style="display:flex; gap:10px; flex-wrap:wrap;">
                         <button type="button" class="btn red" style="font-weight:900; padding:10px 16px; font-size:12.5px;" onclick="masterTurnOffTrialAndEvents()">
                             🛑 TẮT TOÀN BỘ SỰ KIỆN TRIAL (0H) & RESET DAY
                         </button>
-                        <button type="button" class="btn green" style="font-weight:900; padding:10px 16px; font-size:12.5px;" onclick="masterTurnOnTrial()">
-                            🟢 BẬT LẠI DÙNG THỬ TRIAL (72H)
-                        </button>
+
                     </div>
                 </div>
             </div>
@@ -220,7 +218,7 @@
                     <div>
                         <h3 style="font-size:16px;font-weight:900;color:#fbbf24;">🎉 SỰ KIỆN 2.000 FOLLOWER • 60 KEY PRO RANDOM (1 TUẦN – 2 THÁNG • KHÓA 1 THIẾT BỊ)</h3>
                         <p style="font-size:12px;color:#e2e8f0;margin-top:4px;line-height:1.5;">
-                            Mỗi mã <b>FLOW2K-XXXX-XXXX</b> random từ <b>7 ngày (1 tuần) → 60 ngày (2 tháng)</b>, chỉ nhập &amp; khóa cứng trên <b>1 thiết bị duy nhất</b>. Người trúng nhận Full quyền <b>KEY PRO</b>: mở Full 5 App + Tải trực tiếp tại Cổng VIP + giữ nguyên quyền PRO cho mọi bản Update về sau.
+                            Mỗi mã <b>FLOW2K-XXXX-XXXX</b> random từ <b>7 ngày (1 tuần) → 60 ngày (2 tháng)</b>, chỉ nhập &amp; khóa cứng trên <b>1 thiết bị duy nhất</b>. Người trúng nhận Full quyền <b>KEY PRO</b>: mở Full 4 App + Tải trực tiếp tại Cổng VIP + giữ nguyên quyền PRO cho mọi bản Update về sau.
                         </p>
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -279,12 +277,12 @@
                     <div class="field">
                         <label>App áp dụng</label>
                         <select id="bulkEvTarget">
-                            <option value="all">🌟 Cả 5 App (FlowOptimize • FlowS • FlowMax • FlowZ • FlowCore)</option>
+                            <option value="all">🌟 Cả 4 App (FlowOptimize • FlowS • FlowMax • FlowZ • FlowCore)</option>
                             <option value="flowoptimize">🌸 Chỉ FlowOptimize</option>
                             <option value="flows">⚡ Chỉ FlowS</option>
                             <option value="flowmax">🚀 Chỉ FlowMax</option>
                             <option value="flowz">🎯 Chỉ FlowZ</option>
-                            <option value="flowcore">🧠 Chỉ FlowCore Brain AI</option>
+                            <option value="flowcore">🧠 Chỉ FlowCore (dữ liệu cũ)</option>
                             <option value="flowkey">🖱️ Chỉ FlowKey PC</option>
                         </select>
                     </div>
@@ -324,12 +322,12 @@
                     <div class="field">
                         <label>App được Reset Day</label>
                         <select id="rstTarget">
-                            <option value="all">🌟 Cả 5 App (FlowOptimize • FlowS • FlowMax • FlowZ • FlowCore)</option>
+                            <option value="all">🌟 Cả 4 App (FlowOptimize • FlowS • FlowMax • FlowZ • FlowCore)</option>
                             <option value="flowoptimize">🌸 Chỉ FlowOptimize</option>
                             <option value="flows">⚡ Chỉ FlowS</option>
                             <option value="flowmax">🚀 Chỉ FlowMax</option>
                             <option value="flowz">🎯 Chỉ FlowZ</option>
-                            <option value="flowcore">🧠 Chỉ FlowCore Brain AI</option>
+                            <option value="flowcore">🧠 Chỉ FlowCore (dữ liệu cũ)</option>
                             <option value="flowkey">🖱️ Chỉ FlowKey PC</option>
                         </select>
                     </div>
@@ -348,8 +346,8 @@
                     <input id="rstNotice" value="🎁 Admin vừa Reset Day tặng Free PRO 3 Ngày cho mọi thiết bị! Mở app để nhận đếm ngược ngay." />
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-                    <button type="button" class="btn gold" onclick="triggerAutoResetDay()">🚀 Kích Hoạt Auto Reset Day Ngay</button>
-                    <button type="button" class="btn red" onclick="clearAutoResetDay('all')">🛑 Tắt Thông Báo Reset (Cả 5 App)</button>
+
+                    <button type="button" class="btn red" onclick="clearAutoResetDay('all')">🛑 Tắt Thông Báo Reset (Cả 4 App)</button>
                 </div>
                 <div id="resetStatusList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;"></div>
             </div>
@@ -363,7 +361,7 @@
 <div id="tab-maintenance" class="panel">
   <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
     <div>
-      <h3 style="font-size:16px; font-weight:900; color:#f87171;">🛑 Quản Lý Tạm Dừng &amp; Thông Báo Cập Nhật 5 App</h3>
+      <h3 style="font-size:16px; font-weight:900; color:#f87171;">🛑 Quản Lý Tạm Dừng &amp; Thông Báo Cập Nhật 4 App</h3>
       <p style="font-size:12px; color:#94a3b8;">Cho phép ngưng hoạt động 1 app hoặc cả hệ sinh thái để bảo trì, sửa lỗi và cung cấp 2 link tải phân quyền rõ ràng: VIP (Vượt link) &amp; PRO (Tải trực tiếp).</p>
     </div>
     <div style="display:flex; gap:8px;">
@@ -377,7 +375,7 @@
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <div>
         <span class="pill" id="globalMaintBadge" style="background:#22c55e; color:#fff; font-weight:800;">🟢 HỆ THỐNG ĐANG HOẠT ĐỘNG BÌNH THƯỜNG</span>
-        <h4 style="font-size:15px; font-weight:900; color:#fff; margin-top:6px;">⚠️ Ngưng Hoạt Động Toàn Bộ 5 App (Khẩn Cấp Toàn Hệ Thống)</h4>
+        <h4 style="font-size:15px; font-weight:900; color:#fff; margin-top:6px;">⚠️ Ngưng Hoạt Động Toàn Bộ 4 App (Khẩn Cấp Toàn Hệ Thống)</h4>
       </div>
       <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:800; font-size:13px; color:#fca5a5;">
         <input type="checkbox" id="maint_all_active" onchange="updateMaintBadge('all')" style="width:18px; height:18px;">
@@ -417,7 +415,7 @@
   </div>
 
   <!-- INDIVIDUAL 5 APPS GRID -->
-  <h4 style="font-size:14px; font-weight:800; color:#38bdf8; margin-bottom:12px;">🎛️ Cấu Hình Tạm Dừng &amp; Thông Báo Riêng Từng App (5 App Hệ Sinh Thái)</h4>
+  <h4 style="font-size:14px; font-weight:800; color:#38bdf8; margin-bottom:12px;">🎛️ Cấu Hình Tạm Dừng &amp; Thông Báo Riêng Từng App (4 App Hệ Sinh Thái)</h4>
   <div class="grid-2" id="maintAppsGrid"></div>
 </div>
 
@@ -438,14 +436,14 @@
     <script>
         const API_BASE = 'https://bio-seven-nu.vercel.app';
                 const APPS_META = [
-            { id: 'all',          name: 'Combo Full 5 App', prefix: 'FLOWALL' },
+            { id: 'all',          name: 'Combo Full 4 App', prefix: 'FLOWALL' },
             { id: 'flowoptimize', name: 'FlowOptimize',     prefix: 'FLOWOP' },
             { id: 'flows',        name: 'FlowS',            prefix: 'FLOWS' },
             { id: 'flowmax',      name: 'FlowMax',          prefix: 'FLOWMAX' },
             { id: 'flowextra',    name: 'FlowExtra (Legacy)',prefix: 'FLOWEXTRA' },
             { id: 'flowultra',    name: 'FlowUltra (Legacy)',prefix: 'FLOWULTRA' },
             { id: 'flowz',        name: 'FlowZ',            prefix: 'FLOWZ' },
-            { id: 'flowcore',     name: 'FlowCore Brain AI',prefix: 'FLOWCORE' },
+            { id: 'flowcore',     name: 'FlowCore (dữ liệu cũ)',prefix: 'FLOWCORE' },
             { id: 'flowkey',      name: 'FlowKey PC',       prefix: 'FLOWKEY' }
         ];
 
@@ -801,7 +799,7 @@
             });
             const data = await res.json();
             if (data.success) {
-                alert(`✅ Đã ${active ? 'BẬT' : 'TẮT'} Key Event (${key}) cho ${appId === 'all' ? 'cả 5 App' : appId} • Thời hạn: ${durHoursToText(durationHours)}!`);
+                alert(`✅ Đã ${active ? 'BẬT' : 'TẮT'} Key Event (${key}) cho ${appId === 'all' ? 'cả 4 App' : appId} • Thời hạn: ${durHoursToText(durationHours)}!`);
                 await refreshDashboard();
             } else {
                 alert('❌ Lỗi: ' + data.error);
@@ -809,7 +807,7 @@
         }
 
         async function disableAllEvents() {
-            if (!confirm('Tắt Key Event trên cả 5 App?')) return;
+            if (!confirm('Tắt Key Event trên cả 4 App?')) return;
             const res = await fetch(`${API_BASE}/api/admin?action=save_event_key`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': adminPin },
@@ -1077,11 +1075,11 @@ const MAINT_APP_DEFS = {
     defaultPro: 'https://zslowcuong.github.io/bio/FlowZ.apk'
   },
   flowcore: {
-    name: 'FlowCore Brain AI System',
+    name: 'FlowCore (dữ liệu cũ) System',
     icon: '🧠',
     package: 'com.flowengine.core',
     defaultTitle: '🛑 THÔNG BÁO BẢO TRÌ & NÂNG CẤP FLOWCORE BRAIN',
-    defaultNotice: 'FlowCore Brain AI đang nâng cấp hệ thống điều phối 5 app chống xung đột và tối ưu pin ColorOS/HyperOS. Vui lòng cập nhật ngay:',
+    defaultNotice: 'FlowCore (dữ liệu cũ) đang nâng cấp hệ thống điều phối 4 app chống xung đột và tối ưu pin ColorOS/HyperOS. Vui lòng cập nhật ngay:',
     defaultVip: 'https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowCore.apk',
     defaultPro: 'https://zslowcuong.github.io/bio/FlowCore.apk'
   },

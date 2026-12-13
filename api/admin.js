@@ -167,12 +167,12 @@ export default async function handler(req, res) {
         orderCode,
         memo: orderCode,
         appId,
-        appName: isComboAll ? 'Combo Full 5 App (FlowZ, FlowOptimize, FlowS, FlowMax, FlowCore)' : `${APPS[appId].name} (Đơn App)`,
+        appName: isComboAll ? 'Combo Full 4 App (FlowZ, FlowOptimize, FlowS, FlowMax)' : `${APPS[appId].name} (Đơn App)`,
         hwid,
         planCode,
         planName: isComboAll
           ? (planCode === 'LIFE'
-              ? 'Gói Vĩnh Viễn Full 5 App Trọn Đời'
+              ? 'Gói Vĩnh Viễn Full 4 App Trọn Đời'
               : plan.name)
           : `${selectedPlan ? selectedPlan.name : plan.name} • ${APPS[appId].name}`,
         price: finalPrice,
@@ -394,41 +394,8 @@ export default async function handler(req, res) {
       });
     }
 
-    if (action === 'trigger_trial_reset') {
-      const targetIds = resolveTargetAppIds(body);
-      if (targetIds.length === 0) {
-        return res.status(400).json({ success: false, error: 'Sai appId (chọn 1 app hoặc all)' });
-      }
-      const durationHours = Math.max(1, Number(body.duration_hours || body.durationHours || 72));
-      const durLabel = formatDurationLabel(durationHours);
-      const nowUtc = Date.now();
-      const resetId = `RST_${nowUtc.toString(36).toUpperCase()}_${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
-      const windowExpiresUtc = Number(body.window_expires_at_utc || 0);
-      const customTitle = String(body.title || '').trim();
-      const customNotice = String(body.notice || '').trim();
-
-      const currentResets = await getGlobalResetsMap();
-      for (const id of targetIds) {
-        const appName = APPS[id].name;
-        currentResets[id] = {
-          active: true,
-          resetId,
-          duration_hours: durationHours,
-          title: customTitle || `🔄 Reset Day Free PRO ${durLabel} • ${appName}`,
-          notice: customNotice || `🎁 Admin đã Reset Day tặng Free PRO ${durLabel} trên mọi thiết bị dùng ${appName}!`,
-          triggered_at_utc: nowUtc,
-          window_expires_at_utc: windowExpiresUtc,
-        };
-      }
-      await dbSetJson('flowly:global_resets', currentResets);
-
-      return res.status(200).json({
-        success: true,
-        resetId,
-        targetApps: targetIds,
-        durationHours,
-        globalResets: currentResets,
-      });
+    if (action === 'trigger_trial_reset' || (action === 'toggle_trial_system' && body.enabled)) {
+      return res.status(409).json({success:false,error:'Trial đã tắt. Dùng VIP 30 giờ hoặc PRO.'});
     }
 
     if (action === 'clear_trial_reset') {

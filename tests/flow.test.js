@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {transfers,activePlans} from '../api/_policy.js';
+import '../assets/js/checkout.js';
+import {PLANS, getTrialEnabled, VIP_DURATION_MS} from '../api/_shared.js';
+const pending={orderCode:'ORD123456',appId:'all',hwid:'DEVICE-A',planCode:'3D',status:'PENDING'};
+const complete={...pending,status:'COMPLETED',key:'EXAMPLE'};
+test('Only the current paid order can unlock the modal',()=>{
+ const ok={success:true,paid:true,order:complete};
+ assert.ok(FlowCheckout.paid(pending,ok));
+ for(const field of ['orderCode','hwid','appId','planCode','status','key']){
+  assert.equal(FlowCheckout.paid(pending,{...ok,order:{...complete,[field]:field==='key'?'':'DIFFERENT'}}),false,field);
+ }
+ assert.equal(FlowCheckout.paid(pending,{...ok,paid:false,recentPaidOrder:complete}),false);
+ assert.equal(FlowCheckout.left({createdAtUtc:1000},1201000),0);
+});
+test('No other payment is inferred from the same HWID',()=>{
+ for(const p of ['api/shop.js','shop.html'])assert.doesNotMatch(fs.readFileSync(p,'utf8'),/recentPaidOrder/);
+});
+test('Four apps and five PRO plans, no trial',async()=>{
+ assert.deepEqual(activePlans.map(k=>PLANS[k].price),[12000,24000,100000,235000,500000]);
+ assert.equal(await getTrialEnabled(),false);
+ assert.equal(VIP_DURATION_MS,30*3600000);
+ assert.doesNotMatch(fs.readFileSync('shop.html','utf8'),/Full 5 App|Mua Lẻ 1 Ứng Dụng/i);
+});
+test('Transfer limits, event, cooldown and existing single licenses',()=>{
+ const n=Date.now();
+ assert.deepEqual(activePlans.map(planCode=>transfers({planCode,appId:'all'}).remainingFree),[0,1,1,2,3]);
+ assert.equal(transfers({planCode:'LIFE',appId:'flows'}).remainingFree,2);
+ assert.equal(transfers({planCode:'LIFE',noHwidChange:true}).remainingFree,0);
+ assert.equal(transfers({planCode:'90D',changeHwidCount:1}).remainingFree,1);
+ assert.equal(transfers({lastChangedAtUtc:n},n).nextChangeUtc,n+30*86400000);
+ assert.equal(transfers({lastChangedAtUtc:n},n+30*86400000).nextChangeUtc,0);
+});
+test('Bio aliases, APK routing and release catalog',()=>{
+ assert.deepEqual(fs.readFileSync('index.html'),fs.readFileSync('bio.html'));
+ const cfg=JSON.parse(fs.readFileSync('config.json'));
+ const releases=JSON.parse(fs.readFileSync('release.json'));
+ assert.deepEqual(Object.keys(releases),['flowz','flowoptimize','flows','flowmax']);
+ for(const [k,row] of Object.entries(releases)){
+   assert.equal(row.package,cfg[k].package);
+   assert.equal(row.version,cfg[k].version);
+   assert.equal(row.clientBuild,cfg[k].version_code);
+   assert.equal(row.subtounlock_url,cfg.subtounlock[k]);
+   assert.equal(new URL(cfg[k].link4m).searchParams.get('url'),cfg[k].destination_apk);
+   assert.equal(new URL(row.vip_update_url).searchParams.get('tier'),'vip30h');
+   assert.equal(new URL(row.pro_update_url).searchParams.get('app'),k);
+   assert.match(row.sha256,/^[0-9a-f]{64}$/);
+   assert.ok(!row.link4m && !row.destination_apk);
+ }
+});

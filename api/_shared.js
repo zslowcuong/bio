@@ -5,8 +5,8 @@ import path from 'node:path';
 export const ADMIN_HASH = process.env.ADMIN_PIN_HASH || '246942076e3359c83467555088158cca0cff87e60f95b6cd85a6aacabf0b5ac0';
 export const RESP_SIGN_SECRET = process.env.RESP_SIGN_SECRET || 'FLOWENGINE_RESP_HMAC_2026_V3_9F4C';
 export const GATEWAY_SECRET = process.env.GATEWAY_SECRET || 'FLOWLY_GW_TICKET_2026_X9A7';
-export const TRIAL_DURATION_MS = 24 * 3600 * 1000; // 24 hours free trial on first install (anti-reinstall hardware locked)
-export const DEFAULT_TRIAL_HOURS = 24;
+export const TRIAL_DURATION_MS = 0;
+export const DEFAULT_TRIAL_HOURS = 0;
 
 export async function getTrialEnabled() {
   // Trial 24h đã tắt toàn hệ thống: buộc người dùng chưa mua Key PRO phải vượt link lấy Key VIP 30h
@@ -22,15 +22,15 @@ export const BANK_CONFIG = {
 };
 
 export const PLANS = {
-  '1D': { code: '1D', name: 'Combo 1 Ngày Full 5 App (24 Giờ)', days: 1, hours: 24, price: 8000, origPrice: 15000 },
-  '2D': { code: '2D', name: 'Combo 2 Ngày Full 5 App (48 Giờ)', days: 2, hours: 48, price: 10000, origPrice: 20000 },
-  '3D': { code: '3D', name: 'Gói 3 Ngày Full 5 App (72 Giờ)', days: 3, hours: 72, price: 12000, origPrice: 25000 },
-  '7D': { code: '7D', name: 'Gói 1 Tuần Full 5 App (7 Ngày)', days: 7, hours: 168, price: 24000, origPrice: 49000 },
-  '30D': { code: '30D', name: 'Gói 1 Tháng Full 5 App (30 Ngày)', days: 30, hours: 720, price: 100000, origPrice: 159000 },
-  '90D': { code: '90D', name: 'Gói 3 Tháng Full 5 App (90 Ngày)', days: 90, hours: 2160, price: 235000, origPrice: 349000 },
-  '365D': { code: '365D', name: 'Combo 1 Năm Full 5 App (365 Ngày)', days: 365, hours: 8760, price: 399000, origPrice: 599000 },
-  '1Y': { code: '1Y', name: 'Combo 1 Năm Full 5 App (365 Ngày)', days: 365, hours: 8760, price: 399000, origPrice: 599000 },
-  'LIFE': { code: 'LIFE', name: 'Lifetime Bảo Hành Trọn Đời Full 5 App + Early Access Update', days: 36500, hours: 876000, price: 500000, origPrice: 799000 },
+  '1D': { code: '1D', name: 'Combo 1 Ngày Full 4 App (24 Giờ)', days: 1, hours: 24, price: 8000, origPrice: 15000 },
+  '2D': { code: '2D', name: 'Combo 2 Ngày Full 4 App (48 Giờ)', days: 2, hours: 48, price: 10000, origPrice: 20000 },
+  '3D': { code: '3D', name: 'Gói 3 Ngày Full 4 App (72 Giờ)', days: 3, hours: 72, price: 12000, origPrice: 25000 },
+  '7D': { code: '7D', name: 'Gói 1 Tuần Full 4 App (7 Ngày)', days: 7, hours: 168, price: 24000, origPrice: 49000 },
+  '30D': { code: '30D', name: 'Gói 1 Tháng Full 4 App (30 Ngày)', days: 30, hours: 720, price: 100000, origPrice: 159000 },
+  '90D': { code: '90D', name: 'Gói 3 Tháng Full 4 App (90 Ngày)', days: 90, hours: 2160, price: 235000, origPrice: 349000 },
+  '365D': { code: '365D', name: 'Combo 1 Năm Full 4 App (365 Ngày)', days: 365, hours: 8760, price: 399000, origPrice: 599000 },
+  '1Y': { code: '1Y', name: 'Combo 1 Năm Full 4 App (365 Ngày)', days: 365, hours: 8760, price: 399000, origPrice: 599000 },
+  'LIFE': { code: 'LIFE', name: 'Lifetime Bảo Hành Trọn Đời Full 4 App + Early Access Update', days: 36500, hours: 876000, price: 500000, origPrice: 799000 },
 };
 
 export const SINGLE_PLANS = {
@@ -46,7 +46,7 @@ export const SINGLE_PLANS = {
 export const APPS = {
   all: {
     id: 'all',
-    name: 'Combo Toàn Bộ 5 Ứng Dụng (FlowOptimize, FlowS, FlowMax, FlowZ, FlowCore)',
+    name: 'Combo Toàn Bộ 4 Ứng Dụng (FlowOptimize, FlowS, FlowMax, FlowZ)',
     prefix: 'FLOWALL',
     salt: 'FLOWLY_2026_ALL_APPS_SALT_66F0',
     package: 'all',
@@ -287,7 +287,7 @@ export function verifySignedKeyFormat(keyStr, expectedAppId, expectedHwid, optio
         };
       }
 
-      // Tất cả các gói (7D, 30D, LIFE, hoặc random ND) của mã Combo FLOWALL đều mở khóa trọn bộ 5 app (bao gồm FlowZ VIP)
+      // Tất cả các gói (7D, 30D, LIFE, hoặc random ND) của mã Combo FLOWALL đều mở khóa trọn bộ 4 app (bao gồm FlowZ VIP)
       let plan = PLANS[planCode];
       if (!plan) {
         const dm = /^(\d{1,3})D$/.exec(planCode);
@@ -309,7 +309,7 @@ export function verifySignedKeyFormat(keyStr, expectedAppId, expectedHwid, optio
         plan: planCode,
         key,
         isLifetime,
-        isAllApps: true, // Trọn bộ 5 app!
+        isAllApps: true, // Trọn bộ 4 app!
         keyOriginHwid: keyHwid
       };
     }
@@ -837,8 +837,7 @@ export async function completeHwidChangeRequest(changeReq, txId = null, source =
     const kHwids = Array.isArray(k.hwids) ? k.hwids.map((x) => normalizeHwid(x)) : [];
     return (
       (targetKeyUpper && (kKey === targetKeyUpper || kOld === targetKeyUpper || kOlds.includes(targetKeyUpper))) ||
-      (existingReq.orderCodeRef && k.orderCode === existingReq.orderCodeRef) ||
-      (oldHwidNorm && (normalizeHwid(k.hwid) === oldHwidNorm || kHwids.includes(oldHwidNorm)))
+      (existingReq.orderCodeRef && k.orderCode === existingReq.orderCodeRef)
     );
   });
 
@@ -898,11 +897,8 @@ export async function completeHwidChangeRequest(changeReq, txId = null, source =
     const oOlds = Array.isArray(o.oldKeys) ? o.oldKeys.map((x) => String(x || '').toUpperCase()) : [];
     return (
       (record.orderCode && o.orderCode === record.orderCode) ||
-      oKey === prevKey ||
-      oOld === prevKey ||
-      oOlds.includes(prevKey) ||
-      (targetKeyUpper && (oKey === targetKeyUpper || oOld === targetKeyUpper || oOlds.includes(targetKeyUpper))) ||
-      (prevHwid && normalizeHwid(o.hwid) === prevHwid)
+      (prevKey && (oKey === prevKey || oOld === prevKey || oOlds.includes(prevKey))) ||
+      (targetKeyUpper && (oKey === targetKeyUpper || oOld === targetKeyUpper || oOlds.includes(targetKeyUpper)))
     );
   });
   if (orderIdx >= 0) {
@@ -968,8 +964,8 @@ export async function getLifetimePricingTier() {
     totalSlotsInTier: 15,
     soldInTier: 15,
     originalPrice: 799000,
-    tierBadge: 'LIFETIME • 500K BẢO HÀNH TRỌN ĐỜI FULL 5 APP',
-    tierHint: 'Bảng giá chính thức: 3 Ngày 12.000đ • 1 Tuần 24.000đ • 1 Tháng 100.000đ • 3 Tháng 235.000đ • Lifetime Full 5 App + Early Access Update 500.000đ!',
+    tierBadge: 'LIFETIME • 500K BẢO HÀNH TRỌN ĐỜI FULL 4 APP',
+    tierHint: 'Bảng giá chính thức: 3 Ngày 12.000đ • 1 Tuần 24.000đ • 1 Tháng 100.000đ • 3 Tháng 235.000đ • Lifetime Full 4 App + Early Access Update 500.000đ!',
   };
 }
 

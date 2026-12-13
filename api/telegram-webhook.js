@@ -52,7 +52,7 @@ function getMainMenu(name = 'Bạn') {
         { text: '🔄 Đổi Máy HWID / Tra Cứu Key', callback_data: 'faq_lookup' }
       ],
       [
-        { text: '📦 Kho Tải 5 App Flow & VOID ADB', callback_data: 'faq_downloads' },
+        { text: '📦 Kho Tải 4 App Flow & VOID ADB', callback_data: 'faq_downloads' },
         { text: '🛠️ Hướng Dẫn Kích Hoạt Shizuku', callback_data: 'faq_shizuku' }
       ],
       [
@@ -99,13 +99,13 @@ function getFaqContent(topic) {
       return {
         text:
           `🛒 <b>BẢNG GIÁ KEY PRO TRỌN BỘ HỆ SINH THÁI FLOW</b>\n\n` +
-          `Duy nhất 1 Mã Key PRO kích hoạt dùng được <b>TRỌN BỘ 5 APP</b> (FlowOptimize, FlowS Gamer, FlowUltra, FlowExtra & FlowZ VIP):\n\n` +
+          `Duy nhất 1 Mã Key PRO kích hoạt dùng được <b>TRỌN BỘ 4 APP</b> (FlowZ, FlowOp, FlowS & FlowMax):\n\n` +
           `💎 <b>Key 3 Ngày (72 Giờ):</b> <code>12.000đ</code>\n` +
           `💎 <b>Key 1 Tuần (7 Ngày):</b> <code>24.000đ</code>\n` +
           `💎 <b>Key 1 Tháng (30 Ngày):</b> <code>100.000đ</code>\n` +
           `🏆 <b>Key 3 Tháng (90 Ngày):</b> <code>235.000đ</code>\n` +
-          `👑 <b>Lifetime Full 5 App (Bảo hành trọn đời):</b> <code>500.000đ</code>\n` +
-          `<i>(Đặc quyền Lifetime 500K: Bảo hành trọn đời Full 5 App + sử dụng trước mọi bản update mới sau này!).</i>\n\n` +
+          `👑 <b>Lifetime Full 4 App (Bảo hành trọn đời):</b> <code>500.000đ</code>\n` +
+          `<i>(Đặc quyền Lifetime 500K: Bảo hành trọn đời Full 4 App + sử dụng trước mọi bản update mới sau này!).</i>\n\n` +
           `⚡ <b>HỆ THỐNG DUYỆT TIỀN & CẤP KEY TỰ ĐỘNG 24/7 (SEPAY):</b>\n` +
           `1. Truy cập Shop: ${SHOP_URL}\n` +
           `2. Nhập Số điện thoại & Mã HWID máy của bạn ➔ Bấm <b>Tạo Đơn Thanh Toán</b>.\n` +
@@ -122,14 +122,7 @@ function getFaqContent(topic) {
       return {
         text:
           `📦 <b>KHO TẢI ỨNG DỤNG FLOW ECOSYSTEM & VOID ADB VIE</b>\n\n` +
-          `Tất cả ứng dụng hoạt động tối ưu 100% qua Shizuku (Không cần Root):\n\n` +
-          `1. 🚀 <b>FlowOptimize v1.8.1:</b> Tối ưu GPU, hạ độ phân giải riêng từng game & cứu hộ pin trắng.\n` +
-          `2. ⚡ <b>FlowS Gamer v1.4.0:</b> Tối ưu hóa FPS, ổn định combat mượt mà.\n` +
-          `3. 🎮 <b>FlowUltra eSports v1.3.0:</b> Ép xung phần cứng, gia tốc cảm ứng siêu nhạy.\n` +
-          `4. 🃏 <b>FlowExtra 1412 (Kaito Kid):</b> Tinh chỉnh UI & giải phóng RAM trống tối đa.\n` +
-          `5. 🎯 <b>FlowZ VIP:</b> Chỉnh độ nhạy & kéo tâm chuẩn xác.\n` +
-          `6. 🌌 <b>VOID ADB VIE (Mới):</b> Bản Việt Hóa 100%, ép xung GPU & Mod By FlowEngine.\n\n` +
-          `👉 <i>Bạn có thể truy cập kho tải tổng hợp bên dưới:</i>`,
+          `FlowEngine PRO gồm 4 ứng dụng\n\n1. FlowZ · Giao diện và HUD\n2. FlowOp · Quản lý nhiệt và ứng dụng nền\n3. FlowS · Hồ sơ hiệu năng theo game\n4. FlowMax · Quản lý hệ thống\n\nCông cụ bổ trợ gồm Shizuku và VOID ADB VIE. Một số tính năng cần cấp quyền riêng.\n\n👉 <i>Bạn có thể truy cập kho tải tổng hợp bên dưới:</i>`,
         reply_markup: {
           inline_keyboard: [
             [{ text: '🌐 Mở Kho Tải Web Bio', url: BIO_URL }],

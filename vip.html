@@ -497,7 +497,7 @@
             </div>
             <div class="vip-status-row">
                 <span class="vip-label">Gói Cước:</span>
-                <span class="vip-val" id="vPlan" style="color: #38bdf8;">-</span>
+                <span class="vip-val" id="vPlan" style="color: #38bdf8;">-</span><br><small id="flowExpiry"></small>
             </div>
             <div class="vip-status-row">
                 <span class="vip-label">Mã Thiết Bị Khóa (HWID):</span>
@@ -678,7 +678,7 @@
     <div class="modal-box">
         <div style="font-size: 16px; font-weight: 800; color: var(--accent-gold); margin-bottom: 6px;">💳 PHÍ BẢO TRÌ ĐỔI HWID (5.000đ)</div>
         <p style="font-size: 12px; color: #94a3b8; line-height: 1.4;">
-            Bạn đã sử dụng lượt đổi miễn phí lần đầu. Quét mã QR TPBank để thanh toán phí bảo trì <b>5.000đ</b>:
+            Bạn đã sử dụng các lượt đổi miễn phí. Quét mã QR TPBank để thanh toán phí bảo trì <b>5.000đ</b>:
         </p>
         <img id="modalQrImg" class="modal-qr" src="" alt="VietQR 5K">
         <div style="font-size: 12px; color: #fff; margin-bottom: 12px;">
@@ -752,7 +752,7 @@
 
             if (!res.ok) {
                 btn.innerText = '⚡ Xác Thực Bản Quyền PRO';
-                alert(`Lỗi máy chủ xác thực (${res.status}): ${data.error || data.reason || 'Vui lòng thử lại sau'}`);
+                alert(`Lỗi máy chủ xác thực (${res.status}): ${data.error || data.reason || data.message || 'Vui lòng thử lại sau'}`);
                 return;
             }
 
@@ -782,10 +782,16 @@
                 document.getElementById('vKey').innerText = data.key || 'PRO VIP';
                 document.getElementById('vPlan').innerText = data.planName || (data.isLifetime ? 'Vĩnh Viễn Full 4 App' : 'Gói PRO');
                 document.getElementById('vHwid').innerText = data.hwid || 'Đã liên kết';
-                document.getElementById('vHwidChanges').innerText = (data.isEvent2k || data.noHwidChange)
-                    ? '🎁 Key Event 2000 Follower • Khóa cố định 1 thiết bị'
-                    : (data.hwidChanges === 0 ? 'Còn 1 lượt ĐỔI MIỄN PHÍ' : `Đã đổi ${data.hwidChanges} lần (Lần sau 5.000đ)`);
-
+                const expiry = Number(data.expiresAtUtc);
+                const days = Math.ceil((expiry-(data.serverNowUtc || Date.now()))/86400000);
+                const rights = data.noHwidChange || data.isEvent2k ? 'Cố định một máy' :
+                    (data.remainingFree == null ? 'Kiểm tra với hỗ trợ' : 'Còn '+data.remainingFree+' lượt miễn phí') +
+                    (data.nextChangeUtc ? ' • Từ '+new Date(data.nextChangeUtc).toLocaleDateString('vi-VN') : '');
+                document.getElementById('vHwidChanges').innerText = rights;
+                const end = document.getElementById('flowExpiry');
+                end.textContent = data.isLifetime ? 'Trọn đời' : expiry ? (days<=3 ? 'Sắp hết hạn • ' : '') + new Date(expiry).toLocaleString('vi-VN') : 'Chưa có hạn dùng';
+                end.style.color = days<=3 ? '#ffca78' : '#8eeacc';
+                document.getElementById('rowPhone').style.display = 'none';
                 if (data.phone) {
                     document.getElementById('rowPhone').style.display = 'flex';
                     document.getElementById('vPhone').innerText = data.phone;
@@ -820,7 +826,7 @@
 
             } else {
                 isVipAuthenticated = false;
-                let failReason = data.reason || 'Chưa tìm thấy bản quyền PRO cho thông tin này. Bạn có thể bấm vào "Mua PRO" để đăng ký kích hoạt!';
+                let failReason = data.reason || data.message || 'Chưa tìm thấy bản quyền PRO cho thông tin này. Bạn có thể bấm vào "Mua PRO" để đăng ký kích hoạt!';
                 if (failReason.includes('BẢN CŨ ĐÃ HẾT HẠN') || data.error === 'OUTDATED_VERSION_BLOCKED') {
                     failReason = 'Chưa tìm thấy bản quyền PRO tương ứng với thông tin này. Vui lòng kiểm tra lại số điện thoại / HWID / Mã đơn hàng!';
                 }
@@ -1033,5 +1039,13 @@
     }
 </script>
 
+<script>
+fetch('release.json',{cache:'no-store'}).then(r=>r.json()).then(rows=>{
+  for(const [k,r] of Object.entries(rows)){
+    const tag=document.querySelector('#card-'+k+' .app-card-tag');
+    if(tag)tag.textContent=r.version+' · '+r.size+' · Android '+(r.minSdk===30?'11':'7.0')+'+';
+  }
+}).catch(()=>{});
+</script>
 </body>
 </html>

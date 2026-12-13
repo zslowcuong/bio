@@ -1292,7 +1292,7 @@
             box-shadow: 0 0 22px rgba(245, 158, 11, 0.65);
         }
     </style>
-</head>
+<link rel="stylesheet" href="assets/css/flow.css"><script src="assets/js/checkout.js"></script></head>
 
 <body>
     <div class="wrap">
@@ -1314,8 +1314,8 @@
             <h1>Nâng Cấp Key PRO Chuyên Biệt Cho Game</h1>
             <p>
                 Mở khóa toàn bộ tính năng Game PRO (GameSpace, 120Hz/165Hz, Touch 180Hz+, Độ phân giải từng Game, Đồ Họa
-                API Vulkan/ANGLE, Xung CPU/GPU MHz) không giới hạn vượt link. Chỉ hỗ trợ <b>Chuyển khoản VietQR
-                    TPBank</b> để đảm bảo xác thực tiền về chính xác 100%.
+                API Vulkan/ANGLE, Xung CPU/GPU MHz) với một key PRO. Chỉ hỗ trợ <b>Chuyển khoản VietQR
+                    TPBank</b> để đối chiếu giao dịch.
             </p>
         </div>
 
@@ -1365,29 +1365,27 @@
                 <span style="font-size:11px;font-weight:800;color:#34d399;">⚡ Quét QR Tự Cấp Key 5 Giây</span>
             </div>
 
-            <!-- Thanh Gạt Đôi: Combo Full 4 App <-> Mua Lẻ 1 App (Elastic Morph Pill) -->
-            <div class="pricing-mode-switch" role="tablist">
-                <span id="pricingModeMorphPill" class="pricing-mode-morph-pill" aria-hidden="true"></span>
-                <button type="button" class="pmode-btn combo-tab active" id="tabModeCombo" onclick="switchPricingMode('combo')">
-                    👑 Combo Full 5 App<br><span style="font-size:10px;font-weight:700;opacity:0.92;">1 Key FLOWALL • Từ 12.000đ</span>
-                </button>
-                <button type="button" class="pmode-btn single-tab" id="tabModeSingle" onclick="switchPricingMode('single')">
-                    🎯 Mua Lẻ 1 Ứng Dụng<br><span style="font-size:10px;font-weight:700;opacity:0.92;">Đồng giá 12K / 24K / 100K</span>
-                </button>
-            </div>
-
-            <!-- Quyền Lợi Chung Ngắn Gọn -->
+            <section class="fe-plans">
+<h2>FlowEngine PRO <span>4 ứng dụng</span></h2>
+<p>Một key cho FlowZ, FlowOp, FlowS và FlowMax trên cùng thiết bị.</p>
+<details><summary>So sánh VIP 30 giờ với PRO</summary>
+<p><b>VIP 30 giờ</b> · Lấy key miễn phí qua các bước xác thực. Lấy lại khi hết hạn.</p>
+<p><b>PRO</b> · Tải trực tiếp qua cổng VIP, không cần lấy key mỗi 30 giờ. Số lượt đổi máy tùy gói.</p></details>
+<a href="vip.html">Quản lý bản quyền và hạn dùng →</a>
+<button type="button" id="resumeOrder" hidden>Mở lại đơn đang chờ</button>
+</section>
+<!-- Quyền Lợi Chung Ngắn Gọn -->
             <div class="shared-perks-bar">
                 <span>✓ Không vượt link 30h</span>
                 <span>✓ Cổng VIP tải APK 0s chờ</span>
-                <span>✓ Giữ cố định 100% HWID</span>
+                <span>✓ Gắn với HWID của thiết bị</span>
                 <span>✓ Cập nhật miễn phí</span>
             </div>
 
             <!-- ================= PANEL A: COMBO FULL 4 APP (FLOWZ + FLOWOP + FLOWS + FLOWMAX) ================= -->
             <div id="panelCombo4App">
                 <div style="font-size:11.5px;color:#fde68a;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.4;">
-                    🔥 <b>Bảng Giá Chính Thức Full 5 App (FlowZ + FlowOp + FlowS + FlowMax + FlowCore):</b> 1 Key FLOWALL đồng bộ chuẩn 1 HWID, gói Lifetime 500K được bảo hành trọn đời &amp; trải nghiệm trước mọi bản update mới!
+                    🔥 <b>Bảng giá PRO (FlowZ + FlowOp + FlowS + FlowMax):</b> 1 Key FLOWALL đồng bộ chuẩn 1 HWID, gói Lifetime 500K được bảo hành trọn đời &amp; trải nghiệm trước mọi bản update mới!
                 </div>
 
                 <div class="compact-2x2-plans">
@@ -1400,7 +1398,7 @@
                                 <span class="cplan-price" id="price3D">12.000đ</span>
                                 <span class="cplan-old">25K</span>
                             </div>
-                            <div class="cplan-meta">Full 5 App suốt 72 giờ • Cố định 100% HWID</div>
+                            <div class="cplan-meta">Full 4 App suốt 72 giờ • Cố định thiết bị</div>
                         </div>
                         <button type="button" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#059669,#10b981);" onclick="createShopOrder('3D', 'all')">Mua 3 Ngày • 12K</button>
                     </div>
@@ -1414,7 +1412,7 @@
                                 <span class="cplan-price" id="price7D">24.000đ</span>
                                 <span class="cplan-old">49K</span>
                             </div>
-                            <div class="cplan-meta">Full 5 App 7 ngày • Tặng <b>1 lần</b> tự đổi máy</div>
+                            <div class="cplan-meta">Full 4 App 7 ngày • Tặng <b>1 lần</b> tự đổi máy</div>
                         </div>
                         <button type="button" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#0284c7,#38bdf8);" onclick="createShopOrder('7D', 'all')">Mua 1 Tuần • 24K</button>
                     </div>
@@ -1428,7 +1426,7 @@
                                 <span class="cplan-price" id="price30D">100.000đ</span>
                                 <span class="cplan-old">159K</span>
                             </div>
-                            <div class="cplan-meta">Full 5 App 30 ngày • Tải thẳng Cổng VIP 0s • <b>1 lần</b> đổi máy</div>
+                            <div class="cplan-meta">Full 4 App 30 ngày • Tải trực tiếp qua Cổng VIP • <b>1 lần</b> đổi máy</div>
                         </div>
                         <button type="button" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#9333ea,#db2777);box-shadow:0 4px 14px rgba(168,85,247,0.4);" onclick="createShopOrder('30D', 'all')">🔥 Mua 1 Tháng • 100K</button>
                     </div>
@@ -1442,98 +1440,23 @@
                                 <span class="cplan-price" id="priceLIFE">500.000đ</span>
                                 <span class="cplan-old">799K</span>
                             </div>
-                            <div class="cplan-meta"><b>Bảo hành trọn đời Full 5 App</b> • <b>Dùng trước các bản update sau này</b> • 3 lần đổi máy</div>
+                            <div class="cplan-meta"><b>Bảo hành trọn đời Full 4 App</b> • <b>Dùng trước các bản update sau này</b> • 3 lần đổi máy</div>
                         </div>
-                        <button type="button" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#d97706,#f59e0b);box-shadow:0 4px 14px rgba(245,158,11,0.38);" onclick="createShopOrder('LIFE', 'all')">👑 Lifetime Full 5 App • 500K</button>
+                        <button type="button" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#d97706,#f59e0b);box-shadow:0 4px 14px rgba(245,158,11,0.38);" onclick="createShopOrder('LIFE', 'all')">👑 Lifetime Full 4 App • 500K</button>
                     </div>
                 </div>
 
                 <!-- Gói Mùa Rank 3 Tháng gọn 1 dòng -->
                 <div class="season-strip">
                     <div style="font-size:11.5px;color:#ffe4e6;">
-                        🏆 <b>Gói 3 Tháng (90 Ngày • Full 5 App):</b> <b style="color:#fda4af;font-size:14px;" id="price90D">235.000đ</b> <span style="text-decoration:line-through;color:#94a3b8;font-size:10.5px;">349K</span> • Tặng 2 lần đổi máy
+                        🏆 <b>Gói 3 Tháng (90 Ngày • Full 4 App):</b> <b style="color:#fda4af;font-size:14px;" id="price90D">235.000đ</b> <span style="text-decoration:line-through;color:#94a3b8;font-size:10.5px;">349K</span> • Tiết kiệm 65.000đ so với 3 gói tháng • 2 lượt đổi máy
                     </div>
                     <button type="button" class="btn-plan-action" style="width:auto;margin:0;padding:8px 14px;border-radius:9px;border:none;background:linear-gradient(135deg,#e11d48,#f43f5e);color:#fff;font-size:11.5px;font-weight:800;cursor:pointer;" onclick="createShopOrder('90D', 'all')">Mua 3 Tháng • 235K</button>
                 </div>
             </div>
 
-            <!-- ================= PANEL B: MUA LẺ 1 ỨNG DỤNG (4 APP CHÍNH CHỦ) ================= -->
-            <div id="panelSingleApp" style="display:none;">
-                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
-                    <span style="font-size:11.5px;color:#cbd5e1;font-weight:700;">Chọn 1 ứng dụng bạn muốn mua lẻ: <b id="selectedSingleAppName" style="color:#38bdf8;">FlowZ</b></span>
-                    <button type="button" onclick="switchPricingMode('combo')" style="background:none;border:none;color:#fbbf24;font-size:11px;font-weight:800;cursor:pointer;text-decoration:underline;">👑 Đồng giá — Chọn Combo dùng cả 5 App luôn ➔</button>
-                </div>
-
-                <div class="single-app-picker" id="singleAppPicker" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px;">
-                    <button type="button" class="single-app-chip active" style="padding:8px 4px;font-size:11px;text-align:center;" data-app="flowz" onclick="selectSingleApp('flowz')">🌠 FlowZ</button>
-                    <button type="button" class="single-app-chip" style="padding:8px 4px;font-size:11px;text-align:center;" data-app="flowoptimize" onclick="selectSingleApp('flowoptimize')">🌸 FlowOp</button>
-                    <button type="button" class="single-app-chip" style="padding:8px 4px;font-size:11px;text-align:center;" data-app="flows" onclick="selectSingleApp('flows')">⚡ FlowS</button>
-                    <button type="button" class="single-app-chip" style="padding:8px 4px;font-size:11px;text-align:center;" data-app="flowmax" onclick="selectSingleApp('flowmax')">🔥 FlowMax</button>
-                </div>
-
-                <div class="compact-2x2-plans">
-                    <div class="cplan-card">
-                        <div>
-                            <span class="cplan-badge" style="background:rgba(16,185,129,0.18);color:#34d399;border:1px solid rgba(16,185,129,0.4);">3 NGÀY</span>
-                            <div class="cplan-name">Lẻ 3 Ngày • <span class="singleAppInline">FlowZ</span></div>
-                            <div class="cplan-price-row">
-                                <span class="cplan-price">12.000đ</span>
-                                <span class="cplan-old">25K</span>
-                            </div>
-                            <div class="cplan-meta">Mở full PRO 72 giờ cho riêng 1 app đang chọn</div>
-                        </div>
-                        <button type="button" id="btnSingle3D" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#059669,#10b981);" onclick="createShopOrder('3D', selectedSingleApp)">🎯 3 Ngày FlowZ • 12K</button>
-                    </div>
-
-                    <div class="cplan-card">
-                        <div>
-                            <span class="cplan-badge" style="background:rgba(56,189,248,0.18);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4);">1 TUẦN</span>
-                            <div class="cplan-name">Lẻ 1 Tuần • <span class="singleAppInline">FlowZ</span></div>
-                            <div class="cplan-price-row">
-                                <span class="cplan-price">24.000đ</span>
-                                <span class="cplan-old">49K</span>
-                            </div>
-                            <div class="cplan-meta">7 ngày cho 1 app • Tặng <b>1 lần</b> tự đổi máy</div>
-                        </div>
-                        <button type="button" id="btnSingle7D" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#0284c7,#38bdf8);" onclick="createShopOrder('7D', selectedSingleApp)">🎯 1 Tuần FlowZ • 24K</button>
-                    </div>
-
-                    <div class="cplan-card best">
-                        <div>
-                            <span class="cplan-badge" style="background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;">1 THÁNG</span>
-                            <div class="cplan-name">Lẻ 1 Tháng • <span class="singleAppInline">FlowZ</span></div>
-                            <div class="cplan-price-row">
-                                <span class="cplan-price">100.000đ</span>
-                                <span class="cplan-old">159K</span>
-                            </div>
-                            <div class="cplan-meta">30 ngày cho 1 app • Tặng <b>1 lần</b> tự đổi máy</div>
-                        </div>
-                        <button type="button" id="btnSingle30D" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#9333ea,#db2777);" onclick="createShopOrder('30D', selectedSingleApp)">🔥 1 Tháng FlowZ • 100K</button>
-                    </div>
-
-                    <div class="cplan-card life">
-                        <div>
-                            <span class="cplan-badge" style="background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;">LIFETIME</span>
-                            <div class="cplan-name">Lifetime • <span class="singleAppInline">FlowZ</span></div>
-                            <div class="cplan-price-row">
-                                <span class="cplan-price">500.000đ</span>
-                                <span class="cplan-old">799K</span>
-                            </div>
-                            <div class="cplan-meta">Bảo hành trọn đời &amp; dùng trước bản update sau này</div>
-                        </div>
-                        <button type="button" id="btnSingleLIFE" class="cplan-btn btn-plan-action" style="background:linear-gradient(135deg,#d97706,#f59e0b);" onclick="createShopOrder('LIFE', selectedSingleApp)">👑 Lifetime FlowZ • 500K</button>
-                    </div>
-                </div>
-                <div class="season-strip" style="margin-top:8px;">
-                    <div style="font-size:11.5px;color:#ffe4e6;">
-                        🏆 <b>Gói Lẻ 3 Tháng (<span class="singleAppInline">FlowZ</span>):</b> <b style="color:#fda4af;font-size:14px;">235.000đ</b> <span style="text-decoration:line-through;color:#94a3b8;font-size:10.5px;">349K</span>
-                    </div>
-                    <button type="button" id="btnSingle90D" class="btn-plan-action" style="width:auto;margin:0;padding:8px 14px;border-radius:9px;border:none;background:linear-gradient(135deg,#e11d48,#f43f5e);color:#fff;font-size:11.5px;font-weight:800;cursor:pointer;" onclick="createShopOrder('90D', selectedSingleApp)">3 Tháng FlowZ • 235K</button>
-                </div>
             </div>
-        </div>
-
-        <!-- 3. TRA CỨU ĐƠN HÀNG & ĐỔI THIẾT BỊ -->
+<!-- 3. TRA CỨU ĐƠN HÀNG & ĐỔI THIẾT BỊ -->
         <div class="section-card">
             <div class="section-title">3. Tra Cứu Đơn Hàng &amp; Đổi Thiết Bị (HWID)</div>
             <div class="lookup-row">
@@ -1597,7 +1520,7 @@
                             style="background:#701a75;color:#f472b6;border:1px solid #c026d3;border-radius:8px;padding:8px 2px;font-size:11px;font-weight:800;cursor:pointer;">MoMo</button>
                     </div>
                 </div>
-                <div id="modalStatusBox" class="status-box"
+                <div id="flowClock" class="fe-clock"></div><div id="modalStatusBox" class="status-box"
                     style="display:flex;align-items:center;gap:10px;text-align:left;line-height:1.4;">
                     <span style="font-size:22px;">⚡</span>
                     <div>
@@ -1607,7 +1530,7 @@
                     </div>
                 </div>
 
-                <div id="modalKeySuccess" style="display:none;">
+                <div id="modalKeySuccess" style="display:none;"><button id="flowReceipt" type="button">Lưu biên nhận</button>
                     <div style="text-align:center;padding:12px 0 6px;">
                         <div
                             style="display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:rgba(16,185,129,0.2);border:2px solid #10b981;color:#10b981;font-size:28px;margin-bottom:8px;">
@@ -1667,89 +1590,6 @@
             };
 
             const params = new URLSearchParams(window.location.search);
-            const hasExplicitAppParam = Boolean(params.get('app') || params.get('appId'));
-            let rawAppParam = (params.get('app') || params.get('appId') || 'all').trim().toLowerCase();
-            if (rawAppParam === 'flowop' || rawAppParam === 'com.example.gameoptimizer') rawAppParam = 'flowoptimize';
-            if (rawAppParam === 'com.flows.gaming') rawAppParam = 'flows';
-            if (rawAppParam === 'flowextra' || rawAppParam === 'flowultra' || rawAppParam === 'com.flowextra.optimizer' || rawAppParam === 'com.flows.flowultra') rawAppParam = 'flowmax';
-            if (rawAppParam === 'com.nebula.hnx' || rawAppParam === 'com.flows.flowz') rawAppParam = 'flowz';
-            const SINGLE_IDS = ['flowz', 'flowoptimize', 'flows', 'flowmax'];
-            let selectedSingleApp = SINGLE_IDS.includes(rawAppParam) ? rawAppParam : 'flowz';
-            let selectedAppId = rawAppParam === 'all' ? 'all' : selectedSingleApp;
-
-            function movePricingMorphPill(isSingle) {
-                const pill = document.getElementById('pricingModeMorphPill');
-                const btn = document.getElementById(isSingle ? 'tabModeSingle' : 'tabModeCombo');
-                if (!pill || !btn) return;
-                pill.classList.toggle('is-single', isSingle);
-                pill.style.width = `${btn.offsetWidth}px`;
-                pill.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
-            }
-
-            function animateRollingPrices(panelEl) {
-                if (!panelEl) return;
-                if ((navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
-                        || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-                    return;
-                }
-                const els = panelEl.querySelectorAll('.cplan-price, #price90D');
-                els.forEach(el => {
-                    const targetText = (el.dataset.origPrice || el.textContent || '').trim();
-                    el.dataset.origPrice = targetText;
-                    const m = targetText.match(/^(\d[\d.]*)\s*(đ|K|VNĐ)?/i);
-                    if (!m) return;
-                    const targetNum = parseInt(m[1].replace(/\./g, ''), 10);
-                    if (!targetNum || isNaN(targetNum)) return;
-                    const suffix = m[2] || 'đ';
-                    const startNum = Math.round(targetNum * 0.52);
-                    const t0 = performance.now();
-                    const dur = 320;
-                    function step(now) {
-                        const p = Math.min(1, (now - t0) / dur);
-                        const ease = 1 - Math.pow(1 - p, 3);
-                        const cur = Math.round(startNum + (targetNum - startNum) * ease);
-                        el.textContent = p >= 1 ? targetText : (cur.toLocaleString('vi-VN').replace(/,/g, '.') + suffix);
-                        if (p < 1) requestAnimationFrame(step);
-                    }
-                    requestAnimationFrame(step);
-                });
-            }
-
-            function switchPricingMode(mode) {
-                const isSingle = mode === 'single';
-                const tabCombo = document.getElementById('tabModeCombo');
-                const tabSingle = document.getElementById('tabModeSingle');
-                const panelCombo = document.getElementById('panelCombo4App');
-                const panelSingle = document.getElementById('panelSingleApp');
-                if (tabCombo) tabCombo.classList.toggle('active', !isSingle);
-                if (tabSingle) tabSingle.classList.toggle('active', isSingle);
-                if (panelCombo) {
-                    panelCombo.style.display = isSingle ? 'none' : 'block';
-                    panelCombo.classList.toggle('pricing-panel-morph', !isSingle);
-                }
-                if (panelSingle) {
-                    panelSingle.style.display = isSingle ? 'block' : 'none';
-                    panelSingle.classList.toggle('pricing-panel-morph', isSingle);
-                }
-                movePricingMorphPill(isSingle);
-                animateRollingPrices(isSingle ? panelSingle : panelCombo);
-            }
-
-            window.addEventListener('resize', () => {
-                const isSingle = document.getElementById('tabModeSingle')?.classList.contains('active');
-                movePricingMorphPill(!!isSingle);
-            });
-            setTimeout(() => {
-                const isSingle = document.getElementById('tabModeSingle')?.classList.contains('active');
-                movePricingMorphPill(!!isSingle);
-            }, 0);
-            if (document.fonts && document.fonts.ready) {
-                document.fonts.ready.then(() => {
-                    const isSingle = document.getElementById('tabModeSingle')?.classList.contains('active');
-                    movePricingMorphPill(!!isSingle);
-                });
-            }
-
             const hwidParam = (params.get('hwid') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
             if (hwidParam) {
                 document.getElementById('hwidInput').value = hwidParam;
@@ -1769,79 +1609,15 @@
             }
 
             let currentOrder = null;
-            let pollTimer = null;
-
-
-            let currentVipPrice = 500000;
-
-            function startFlashSaleTimer() {
-                let endTime = localStorage.getItem('flow_flash_end');
-                const now = Date.now();
-                if (!endTime || Number(endTime) <= now) {
-                    // Đặt đợt Flash Sale 8 tiếng từ lúc truy cập
-                    endTime = now + (8 * 3600 * 1000);
-                    localStorage.setItem('flow_flash_end', endTime);
-                } else {
-                    endTime = Number(endTime);
-                }
-
-                function updateClock() {
-                    const diff = Math.max(0, endTime - Date.now());
-                    const hours = Math.floor(diff / (3600 * 1000));
-                    const mins = Math.floor((diff % (3600 * 1000)) / (60 * 1000));
-                    const secs = Math.floor((diff % (60 * 1000)) / 1000);
-
-                    const hEl = document.getElementById('flashHours');
-                    const mEl = document.getElementById('flashMins');
-                    const sEl = document.getElementById('flashSecs');
-                    if (hEl) hEl.textContent = String(hours).padStart(2, '0');
-                    if (mEl) mEl.textContent = String(mins).padStart(2, '0');
-                    if (sEl) sEl.textContent = String(secs).padStart(2, '0');
-
-                    if (diff <= 0) {
-                        // Reset thêm chu kỳ mới
-                        localStorage.setItem('flow_flash_end', Date.now() + (6 * 3600 * 1000));
-                    }
-                }
-                updateClock();
-                setInterval(updateClock, 1000);
+            let pollTimer = null, clockTimer = null, modalGeneration=0;
+            function paintClock() {
+                const sec=Math.ceil(FlowCheckout.left(currentOrder)/1000);
+                document.getElementById('flowClock').textContent=sec ?
+                    'Thời gian quét QR đề xuất • '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0') :
+                    'Đã qua 20 phút. Kiểm tra trạng thái trước khi chuyển khoản.';
+                if (!sec) {clearInterval(clockTimer);clearInterval(pollTimer);}
             }
 
-            async function syncDynamicPricing() {
-                // Kept for backward pricing endpoint warmup without overwriting fixed 3M/12M plan cards
-            }
-
-            function selectSingleApp(appId) {
-                if (!SINGLE_IDS.includes(appId)) appId = 'flowz';
-                selectedSingleApp = appId;
-                const appName = APPS[appId]?.name || 'FlowZ';
-                document.querySelectorAll('#singleAppPicker .single-app-chip').forEach(btn => {
-                    btn.classList.toggle('active', btn.dataset.app === appId);
-                });
-                const nameEl = document.getElementById('selectedSingleAppName');
-                if (nameEl) nameEl.textContent = appName;
-                document.querySelectorAll('.singleAppInline').forEach(el => {
-                    el.textContent = appName;
-                });
-                const btn3 = document.getElementById('btnSingle3D');
-                const btn7 = document.getElementById('btnSingle7D');
-                const btn30 = document.getElementById('btnSingle30D');
-                const btn90 = document.getElementById('btnSingle90D');
-                const btnLife = document.getElementById('btnSingleLIFE');
-                if (btn3) btn3.textContent = `🎯 3 Ngày ${appName} • 12K`;
-                if (btn7) btn7.textContent = `🎯 1 Tuần ${appName} • 24K`;
-                if (btn30) btn30.textContent = `🔥 1 Tháng ${appName} • 100K`;
-                if (btn90) btn90.textContent = `3 Tháng ${appName} • 235K`;
-                if (btnLife) btnLife.textContent = `👑 Lifetime ${appName} • 500K`;
-            }
-
-            function selectApp(appId) {
-                if (SINGLE_IDS.includes(appId)) {
-                    selectSingleApp(appId);
-                } else {
-                    selectSingleApp(selectedSingleApp);
-                }
-            }
 
             const lookupOrderCache = {};
 
@@ -1870,15 +1646,18 @@
 
             function openPayModalByCode(code) {
                 const ord = lookupOrderCache[code];
-                if (ord) openPayModal(ord);
+                if (ord) reopen(ord).catch(e=>alert(e.message));
             }
 
             function renderPaidSuccessInModal(order, customSubText) {
-                if (!order || !order.key) return;
+                if (order?.status!=='COMPLETED' || !order.key) return;
+                clearInterval(clockTimer);
+                document.getElementById('flowClock').textContent='';
                 currentOrder = order;
                 if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
                 try {
-                    localStorage.removeItem('flow_active_order');
+                    if (FlowCheckout.same(savedOrder(),order)) localStorage.removeItem('flow_active_order');
+                    refreshResume();
                     if (order.phone) localStorage.setItem('flow_shop_phone', order.phone);
                 } catch (_) { }
                 showOwnedKeyBanner(order.key, order.hwid);
@@ -1921,7 +1700,7 @@
 
             async function createShopOrder(planCode, targetAppId = 'all') {
                 if (isCreatingOrder) return;
-                const orderAppId = targetAppId || 'all';
+                const orderAppId = 'all';
                 const hwid = (document.getElementById('hwidInput').value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
                 const phone = (document.getElementById('phoneInput').value || '').trim();
                 if (!hwid || hwid.length < 4) {
@@ -1937,41 +1716,25 @@
                     return;
                 }
 
-                // Check if an active order for the same HWID + plan within 20 minutes is already PAID
-                try {
-                    const savedRaw = localStorage.getItem('flow_active_order');
-                    if (savedRaw) {
-                        const saved = JSON.parse(savedRaw);
-                        const ageMs = Date.now() - Number(saved?.savedAt || 0);
-                        if (saved && saved.orderCode && saved.hwid === hwid && saved.planCode === planCode && ageMs >= 0 && ageMs < 20 * 60 * 1000) {
-                            const chkRes = await fetch(`${API_BASE}/api/shop?action=check_order&orderCode=${encodeURIComponent(saved.orderCode)}`, { cache: 'no-store' });
-                            if (chkRes.ok) {
-                                const chkData = await chkRes.json();
-                                if (chkData.paid && chkData.order?.key) {
-                                    openPayModal(chkData.order);
-                                    return;
-                                }
-                                if (chkData.recentPaidOrder?.key) {
-                                    openPayModal(chkData.recentPaidOrder);
-                                    return;
-                                }
-                            }
-                        }
-                    }
-                } catch (_) { }
-
+                // Only resume the specific pending invoice for this product and device.
                 isCreatingOrder = true;
                 const buyBtns = document.querySelectorAll('.btn-plan-action, .btn-buy');
                 buyBtns.forEach(b => { b.disabled = true; b.style.opacity = '0.6'; });
 
                 try {
+                    const old = savedOrder();
+                    if (old?.phone===phone && old?.appId===orderAppId && old.hwid===hwid && old.planCode===planCode && FlowCheckout.left(old)>0) {
+                        await reopen(old);
+                        return;
+                    }
                     const res = await fetch(`${API_BASE}/api/shop?action=create_order`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ appId: orderAppId, app: orderAppId, hwid, phone, planCode })
                     });
                     const data = await res.json();
-                    if (!data.success || !data.order) {
+                    if (!res.ok || !data.success || data.order?.status!=='PENDING' ||
+                        !FlowCheckout.same({appId:orderAppId,planCode,hwid,orderCode:data.order?.orderCode},data.order)) {
                         alert('❌ Lỗi tạo đơn: ' + (data.error || 'Không rõ'));
                         return;
                     }
@@ -1985,6 +1748,8 @@
             }
 
             function openPayModal(order) {
+                closePayModal();
+                if (!order || !['PENDING','COMPLETED'].includes(order.status)) return;
                 currentOrder = order;
                 document.getElementById('modalOrderSubtitle').textContent = `${order.appName} • ${order.planName} • HWID: ${order.hwid} • Đơn: ${order.orderCode}`;
                 document.getElementById('qrImg').src = order.qrUrl || '';
@@ -2000,7 +1765,7 @@
                 try {
                     localStorage.setItem('flow_active_order', JSON.stringify({
                         orderCode: order.orderCode,
-                        memo: order.memo,
+                        appId: order.appId, createdAtUtc:order.createdAtUtc, phone:order.phone || document.getElementById('phoneInput').value.trim(),
                         hwid: order.hwid,
                         planCode: order.planCode,
                         savedAt: Date.now()
@@ -2015,9 +1780,16 @@
 
                 if (pollTimer) clearInterval(pollTimer);
                 pollTimer = setInterval(() => checkCurrentOrder(false), 4000);
+                clockTimer = setInterval(paintClock,1000);
+                paintClock();
+                refreshResume();
             }
 
             function closePayModal() {
+                modalGeneration++;
+                clearInterval(clockTimer);
+                document.getElementById('flowClock').textContent='';
+                currentOrder=null;
                 document.getElementById('payModal').classList.remove('show');
                 if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
             }
@@ -2038,19 +1810,16 @@
             }
 
             async function checkCurrentOrder(manualClick) {
-                if (!currentOrder) return;
+                if (!currentOrder || currentOrder.status!=='PENDING') return;
+                const expected=currentOrder, generation=modalGeneration;
                 try {
                     const res = await fetch(`${API_BASE}/api/shop?action=check_order&orderCode=${encodeURIComponent(currentOrder.orderCode)}`, { cache: 'no-store' });
                     const data = await res.json();
-                    if (data.order) currentOrder = data.order;
-                    const box = document.getElementById('modalStatusBox');
-                    if (data.paid && currentOrder.key) {
-                        renderPaidSuccessInModal(currentOrder);
-                    } else if (data.recentPaidOrder && data.recentPaidOrder.key) {
-                        renderPaidSuccessInModal(
-                            data.recentPaidOrder,
-                            `Đã phát hiện thanh toán thành công gần đây cho thiết bị ${data.recentPaidOrder.hwid}. Key PRO của bạn:`
-                        );
+                    if (generation!==modalGeneration || expected!==currentOrder) return;
+                    if (!res.ok || !FlowCheckout.same(expected,data.order)) throw Error('Không xác nhận được đơn này.');
+                    const box=document.getElementById('modalStatusBox');
+                    if (FlowCheckout.paid(expected,data)) {
+                        renderPaidSuccessInModal(data.order);
                     } else if (manualClick) {
                         box.className = 'status-box';
                         box.innerHTML = `<span style="font-size:20px;">🔍</span><div><b>Chưa phát hiện giao dịch khớp:</b><br><span style="font-size:11.5px;color:#cbd5e1;">${escapeHtml(data.message || 'Vui lòng hoàn tất chuyển khoản đúng số tiền và nội dung CK.')}</span></div>`;
@@ -2189,10 +1958,10 @@
                     <div style="background:rgba(30,41,59,0.75);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px;margin-bottom:8px;">
                         <div style="display:flex;justify-content:space-between;font-weight:800;">
                             <span>${escapeHtml(o.appName)} • ${escapeHtml(o.planName)}</span>
-                            <span style="color:${o.status === 'COMPLETED' ? '#34d399' : '#fbbf24'}">${o.status === 'COMPLETED' ? 'ĐÃ CẤP KEY' : 'CHỜ THANH TOÁN'}</span>
+                            <span style="color:${o.status === 'COMPLETED' ? '#34d399' : '#fbbf24'}">${o.status === 'COMPLETED' ? 'ĐÃ CẤP KEY' : o.status==='PENDING' ? 'CHỜ THANH TOÁN' : 'ĐÃ ĐÓNG'}</span>
                         </div>
                         <div style="color:#94a3b8;font-size:11.5px;margin-top:4px;">Đơn: ${safeOrderCode} • CK: ${escapeHtml(o.memo)} • HWID: ${escapeHtml(o.hwid)}</div>
-                        ${o.key ? `<div class="key-display" style="margin:8px 0 6px;">${safeKey}</div><button type="button" class="copy-mini" onclick="copyStr('${safeKey}')">📋 Copy Key</button>` : `<button type="button" class="copy-mini" style="margin-top:8px;" onclick="openPayModalByCode('${safeOrderCode}')">🏦 Mở Lại QR Thanh Toán</button>`}
+                        ${o.status==='COMPLETED' && o.key ? `<div class="key-display" style="margin:8px 0 6px;">${safeKey}</div><button type="button" class="copy-mini" onclick="copyStr('${safeKey}')">📋 Copy Key</button><button class="copy-mini" onclick="FlowCheckout.receipt(lookupOrderCache['${safeOrderCode}'])">Biên nhận</button>` : o.status!=='PENDING' ? '' : `<button type="button" class="copy-mini" style="margin-top:8px;" onclick="openPayModalByCode('${safeOrderCode}')">🏦 Mở Lại QR Thanh Toán</button>`}
                     </div>
                 `;
                     }).join('');
@@ -2206,65 +1975,32 @@
                 navigator.clipboard?.writeText(txt).then(() => alert('📋 Đã sao chép: ' + txt)).catch(() => alert(txt));
             }
 
-            selectApp(selectedAppId);
-            if (hasExplicitAppParam && rawAppParam !== 'all' && SINGLE_IDS.includes(rawAppParam)) {
-                switchPricingMode('single');
-            } else {
-                switchPricingMode('combo');
+            const resume = document.getElementById('resumeOrder');
+            function savedOrder() {
+                try { return JSON.parse(localStorage.getItem('flow_active_order')); } catch { return null; }
             }
-            syncDynamicPricing();
-            // Flash Sale countdown removed per user request
-
-            (async function recoverPendingOrOwnedKeyOnLoad() {
-                try {
-                    const savedProKey = localStorage.getItem('flow_my_pro_key');
-                    const savedProHwid = localStorage.getItem('flow_my_pro_hwid') || '';
-                    if (savedProKey) {
-                        showOwnedKeyBanner(savedProKey, savedProHwid);
-                    }
-                } catch (_) { }
-
-                try {
-                    const activeRaw = localStorage.getItem('flow_active_order');
-                    if (activeRaw) {
-                        const active = JSON.parse(activeRaw);
-                        const ageMs = Date.now() - Number(active?.savedAt || 0);
-                        if (active && active.orderCode && ageMs >= 0 && ageMs < 2 * 3600 * 1000) {
-                            const res = await fetch(`${API_BASE}/api/shop?action=check_order&orderCode=${encodeURIComponent(active.orderCode)}`, { cache: 'no-store' });
-                            if (res.ok) {
-                                const data = await res.json();
-                                if (data.paid && data.order?.key) {
-                                    openPayModal(data.order);
-                                    return;
-                                }
-                                if (data.recentPaidOrder?.key) {
-                                    openPayModal(data.recentPaidOrder);
-                                    return;
-                                }
-                            }
-                        } else {
-                            localStorage.removeItem('flow_active_order');
-                        }
-                    }
-                } catch (_) { }
-
-                try {
-                    const curHwid = (document.getElementById('hwidInput')?.value || '').trim().toUpperCase();
-                    if (curHwid && curHwid.length >= 4) {
-                        const res = await fetch(`${API_BASE}/api/shop?action=lookup&q=${encodeURIComponent(curHwid)}`, { cache: 'no-store' });
-                        if (res.ok) {
-                            const data = await res.json();
-                            const validPaid = (data.orders || []).find(o =>
-                                o && o.status === 'COMPLETED' && o.key && (!Number(o.expiryUtcMs) || Number(o.expiryUtcMs) > Date.now())
-                            );
-                            if (validPaid) {
-                                showOwnedKeyBanner(validPaid.key, validPaid.hwid);
-                            }
-                        }
-                    }
-                } catch (_) { }
-            })();
-        </script>
+            function refreshResume() {
+                const o = savedOrder();
+                resume.hidden = !(o?.orderCode && o.appId && o.phone===document.getElementById('phoneInput').value.trim() && o.hwid === document.getElementById('hwidInput').value.trim().toUpperCase());
+                if (!resume.hidden) resume.textContent = 'Kiểm tra đơn ' + o.orderCode + ' • ' + o.planCode;
+            }
+            async function reopen(o) {
+                const res = await fetch(API_BASE+'/api/shop?action=check_order&orderCode='+encodeURIComponent(o.orderCode),{cache:'no-store'});
+                const data = await res.json();
+                if (!res.ok || !FlowCheckout.same(o,data.order)) throw Error('Đơn không khớp. Hãy tra cứu bằng mã đơn.');
+                if (FlowCheckout.paid(o,data) || (data.success && data.paid===false && data.order.status==='PENDING')) openPayModal(data.order);
+                else throw Error('Đơn không còn chờ thanh toán.');
+            }
+            resume.onclick = async () => {
+                resume.disabled = true;
+                try { await reopen(savedOrder()); } catch (e) { alert(e.message); }
+                finally { resume.disabled=false; }
+            };
+            document.getElementById('hwidInput').addEventListener('input',refreshResume);
+            document.getElementById('phoneInput').addEventListener('input',refreshResume);
+            refreshResume();
+            document.getElementById('flowReceipt').onclick=()=>FlowCheckout.receipt(currentOrder);
+            </script>
 </body>
 
 </html>

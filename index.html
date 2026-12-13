@@ -4596,6 +4596,8 @@
     
     </style>
 
+<link rel="stylesheet" href="assets/css/flow.css">
+<script defer src="assets/js/app-catalog.js"></script>
 </head>
 
 <body>
@@ -4770,7 +4772,16 @@
                 <p class="section-desc" style="font-size: 14.5px; max-width: 660px; margin: 6px auto 0;">Chạm bộ lọc nhu cầu bên dưới để xem hiệu ứng phân loại hoặc bấm <b>📱 Preview</b> dùng thử giao diện thật trước khi tải!</p>
             </div>
 
-            <!-- Sliding Elastic Morph Filter Bar -->
+            <div class="fe-toolbar">
+<input id="feSearch" type="search" aria-label="Tìm ứng dụng" placeholder="Tìm FlowOp, Shizuku, FPS…">
+<button id="feCompare" type="button">So sánh 4 app</button>
+<button id="feMotion" type="button" aria-pressed="false">Giảm hiệu ứng</button>
+<button id="feResume" type="button" hidden>Tiếp tục tải</button>
+<small id="feResults" aria-live="polite"></small>
+</div>
+<dialog id="feDetails" aria-labelledby="feTitle">
+<header><strong id="feTitle">So sánh</strong><button type="button" id="feClose">Đóng</button></header>
+<div id="feContent"></div></dialog>
             <div class="need-filter-bar-wrap">
                 <div class="need-filter-bar" role="tablist" aria-label="Chọn nhanh ứng dụng theo nhu cầu">
                     <span class="need-morph-pill" id="needMorphIndicator" aria-hidden="true"></span>
@@ -8300,12 +8311,15 @@ settings put secure multi_press_timeout 200</code></pre>
             <div class="modal-app-box">
                 <img id="modalAppIcon" src="app_logo.png" alt="App" class="modal-app-img" loading="lazy" decoding="async">
                 <div>
-                    <div id="modalAppTitle" style="font-size: 15px; font-weight: 800; color: #fff;">FlowOptimize v3.1.0</div>
+                    <div id="modalAppTitle" style="font-size: 15px; font-weight: 800; color: #fff;">FlowOp</div>
                     <div id="modalAppSub" style="font-size: 11px; color: var(--text-muted);">Miễn Phí 100% • Không Cần GetKey</div>
                 </div>
             </div>
 
-                        <!-- Warning for TikTok In-App Browser -->
+                        <div class="fe-help">
+<div id="feSteps"></div>
+<details><summary>Gặp lỗi khi tải?</summary>Mở trang bằng trình duyệt ngoài ứng dụng. Nếu bị gián đoạn, quay lại Bio và chọn Tiếp tục tải. Cổng bên ngoài có thể yêu cầu xác thực lại. <a href="vip.html">Đã mua PRO? Mở cổng VIP</a>.</details>
+</div>
             <div id="tiktokBrowserWarning" style="display: none; background: rgba(239, 68, 68, 0.15); border: 1.5px solid rgba(239, 68, 68, 0.45); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 11.5px; color: #fecaca; text-align: left; line-height: 1.45;">
                 ⚠️ <b>MẸO TẢI TRÊN TIKTOK:</b> Bấm dấu <b>[ ⋮ ]</b> góc trên bên phải màn hình ➔ Chọn <b>"Mở bằng trình duyệt ngoài"</b> (Chrome/Safari) để tránh bị TikTok chặn tải file APK!
             </div>
@@ -8755,23 +8769,23 @@ settings put secure multi_press_timeout 200</code></pre>
                 tools: "https://subtounlock.com/flow-tools"
             },
             flows: {
-                destination_apk: "https://zslowcuong.github.io/bio/FlowS.apk?v=280",
+                destination_apk: "https://zslowcuong.github.io/bio/FlowS.apk?v=296",
                 direct_apk: "FlowS.apk"
             },
             flowoptimize: {
-                destination_apk: "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=310",
+                destination_apk: "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=315",
                 direct_apk: "FlowOptimize.apk"
             },
             flowmax: {
-                destination_apk: "https://zslowcuong.github.io/bio/FlowMax.apk?v=330",
+                destination_apk: "https://zslowcuong.github.io/bio/FlowMax.apk?v=346",
                 direct_apk: "FlowMax.apk"
             },
             flowextra: {
-                destination_apk: "https://zslowcuong.github.io/bio/FlowMax.apk?v=330",
+                destination_apk: "https://zslowcuong.github.io/bio/FlowMax.apk?v=346",
                 direct_apk: "FlowMax.apk"
             },
             flowz: {
-                destination_apk: "https://zslowcuong.github.io/bio/FlowZ.apk?v=370",
+                destination_apk: "https://zslowcuong.github.io/bio/FlowZ.apk?v=388",
                 direct_apk: "FlowZ.apk"
             },
             flowcore: {
@@ -8855,7 +8869,7 @@ settings put secure multi_press_timeout 200</code></pre>
                     icon: 'flows_logo.png',
                     title: 'FlowS - Gamer Tuner (v2.9.6 • Miễn Phí)',
                     sub: 'Quét Game Thật • Preset Máy Mạnh • 120Hz',
-                    dest: globalConfig.flows.destination_apk || 'https://zslowcuong.github.io/bio/FlowS.apk?v=280',
+                    dest: globalConfig.flows.destination_apk || 'https://zslowcuong.github.io/bio/FlowS.apk?v=296',
                     prebuiltGateway: '',
                     btnLabel: '⚡ TẢI VỀ FLOWS APK →',
                     bg: 'linear-gradient(135deg, #00ff66 0%, #00cc52 100%)',
@@ -8868,7 +8882,7 @@ settings put secure multi_press_timeout 200</code></pre>
                     icon: 'flowmax_logo.png',
                     title: 'FlowMax - Unified Hardware Suite (v3.4.6 • Miễn Phí)',
                     sub: 'Gộp FlowUltra & FlowExtra • Shappky Deep Doze • Graphics Unlocker • Phantom GameSpace',
-                    dest: (globalConfig.flowmax && globalConfig.flowmax.destination_apk) || (globalConfig.flowextra && globalConfig.flowextra.destination_apk) || 'https://zslowcuong.github.io/bio/FlowMax.apk?v=330',
+                    dest: (globalConfig.flowmax && globalConfig.flowmax.destination_apk) || (globalConfig.flowextra && globalConfig.flowextra.destination_apk) || 'https://zslowcuong.github.io/bio/FlowMax.apk?v=346',
                     prebuiltGateway: '',
                     btnLabel: '⚡ TẢI VỀ FLOWMAX APK →',
                     bg: 'linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)',
@@ -8881,7 +8895,7 @@ settings put secure multi_press_timeout 200</code></pre>
                     icon: 'flowz_logo.png',
                     title: 'FlowZ v3.8.8 — Chống Crack Đa Tầng & Headshot Pro',
                     sub: 'Cosmic Space UI • 2 Dạng Vùng Macro AWM • Auto Keo Tròn 360° • Kéo Tâm Đỏ Liên Hoàn',
-                    dest: (globalConfig.flowz && globalConfig.flowz.destination_apk) || 'https://zslowcuong.github.io/bio/FlowZ.apk?v=370',
+                    dest: (globalConfig.flowz && globalConfig.flowz.destination_apk) || 'https://zslowcuong.github.io/bio/FlowZ.apk?v=388',
                     prebuiltGateway: '',
                     btnLabel: '🌠 TẢI VỀ FLOWZ APK →',
                     bg: 'linear-gradient(135deg, #a855f7 0%, #7c3aed 100%)',
@@ -8893,7 +8907,7 @@ settings put secure multi_press_timeout 200</code></pre>
                     key: 'flowcore',
                     icon: 'app_logo.png',
                     title: 'FlowCore Brain AI (v3.0.1 • Miễn Phí)',
-                    sub: 'Điều phối 5 app chống xung đột • Đồng bộ Key PRO • Tối ưu hệ thống',
+                    sub: 'Công cụ đời cũ • Đồng bộ Key PRO • Tối ưu hệ thống',
                     dest: (globalConfig.flowcore && globalConfig.flowcore.destination_apk) || 'https://zslowcuong.github.io/bio/FlowCore.apk?v=370',
                     prebuiltGateway: '',
                     btnLabel: '🧠 TẢI VỀ FLOWCORE APK →',
@@ -8976,7 +8990,7 @@ settings put secure multi_press_timeout 200</code></pre>
                 const icon = (details && details.icon) || (pillImg && pillImg.getAttribute('src')) || 'app_logo.png';
                 const title = triple.name || (details && details.name) || key.toUpperCase();
                 const sub = (details && details.tag) || (pillDesc && pillDesc.textContent.trim()) || 'Công Cụ Tối Ưu Android • Miễn Phí 100%';
-                const dest = triple.dest || triple.gofile || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=310';
+                const dest = triple.dest || triple.gofile || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=315';
                 return {
                     key,
                     icon,
@@ -8995,7 +9009,7 @@ settings put secure multi_press_timeout 200</code></pre>
                 icon: 'app_logo.png',
                 title: 'FlowOptimize Anime Edition (v3.1.5 • Miễn Phí)',
                 sub: 'VIP 30H & PRO • 7 Theme Anime • Whitelist Tự Động',
-                dest: globalConfig.flowoptimize.destination_apk || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=310',
+                dest: globalConfig.flowoptimize.destination_apk || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=315',
                 prebuiltGateway: '',
                 btnLabel: '🌸 TẢI VỀ FLOWOPTIMIZE APK →',
                 bg: 'linear-gradient(135deg, #f472b6 0%, #ec4899 100%)',
@@ -9059,6 +9073,7 @@ settings put secure multi_press_timeout 200</code></pre>
             try { verifiedAt = Number(localStorage.getItem('flow_sub_verified_at') || 0); } catch (_) {}
             const isToolsUnlocked = !subCfg.isDirectNote && verifiedAt > 0 && (Date.now() - verifiedAt) < 86400000;
 
+            window.flowSteps?.(meta.key,isToolsUnlocked);
             if (isToolsUnlocked) {
                 completeUnlock();
             } else {
