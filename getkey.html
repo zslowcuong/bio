@@ -493,7 +493,7 @@
             try {
                 localStorage.setItem('flow_last_getkey', JSON.stringify({ app: currentAppId, hwid, tk: tk || '', ts: Date.now() }));
             } catch (_) { }
-            // Single query parameter (no '&') so Link4M & TikTok in-app browser never truncate or scramble app/hwid/ticket
+            // Single query parameter (no '&') so redirect gateways & TikTok in-app browser never truncate or scramble app/hwid/ticket
             const packedVal = tk ? `${currentAppId}.${hwid}.${tk}` : `${currentAppId}.${hwid}`;
             const dest = `https://zslowcuong.github.io/bio/showkey.html?p=${encodeURIComponent(packedVal)}`;
             const host = ['li', 'nk', '4m', '.co'].join('');
@@ -608,13 +608,13 @@
 
                 const gwUrl = buildGatewayUrl(hwid, tk);
                 btn.innerHTML = '<span>⏳ ĐANG CHUYỂN ĐẾN CỔNG NHẬN KEY VIP...</span>';
-                setGwStatus('⏳ Đang chuyển hướng sang cổng Link4M... Nếu mạng chậm vui lòng đợi vài giây.', 'info');
+                setGwStatus('⏳ Đang chuyển hướng sang cổng xác thực... Nếu mạng chậm vui lòng đợi vài giây.', 'info');
 
                 navWatchdogTimer = setTimeout(() => {
                     setBtnReadyState(true);
                     setGwStatus(
                         `⚠️ Trình duyệt chuyển trang hơi chậm hoặc bị chặn tự động chuyển.<br>` +
-                        `<a href="${gwUrl}" style="color:#38bdf8;font-weight:800;text-decoration:underline;">Bấm vào đây để mở cổng Link4M thủ công ➔</a>`,
+                        `<a href="${gwUrl}" style="color:#38bdf8;font-weight:800;text-decoration:underline;">Bấm vào đây để mở cổng nhận Key thủ công ➔</a>`,
                         'info'
                     );
                 }, 6000);

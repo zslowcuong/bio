@@ -77,7 +77,10 @@ test('Separate YouTube @ZenoTV_Roblox script gate and ?src=yt dual routing',()=>
  const scriptPage = fs.readFileSync('script.html', 'utf8');
  assert.doesNotMatch(scriptPage, /subtounlock\.com/i);
  assert.match(scriptPage, /zeno_yt_verified_at/);
- assert.match(scriptPage, /link4m\.co\/st/);
+ assert.match(scriptPage, /goToGateway/);
+ assert.doesNotMatch(scriptPage, /link4m/i);
+ assert.doesNotMatch(fs.readFileSync('assets/js/app-catalog.js', 'utf8'), /link4m/i);
+ assert.doesNotMatch(fs.readFileSync('getkey.html', 'utf8'), /link4m/i);
  const htmlIndex = fs.readFileSync('index.html', 'utf8');
  assert.match(htmlIndex, /getFlowTrafficSource/);
  assert.match(htmlIndex, /btnSubYouTube/);

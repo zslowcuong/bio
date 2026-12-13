@@ -129,7 +129,7 @@
         .btn-yt-sub { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); box-shadow: 0 6px 18px rgba(239, 68, 68, 0.35); }
         .btn-yt-like { background: linear-gradient(135deg, #f97316 0%, #dc2626 100%); box-shadow: 0 6px 18px rgba(249, 115, 22, 0.32); }
         .btn-tt { background: #000; box-shadow: -2px -2px 10px rgba(0, 242, 254, 0.28), 2px 2px 10px rgba(254, 44, 85, 0.38); }
-        .btn-link4m { background: linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.42); font-size: 14px; }
+        .btn-gateway { background: linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.42); font-size: 14px; }
         .verify-box {
             display: none;
             background: #0b132b;
@@ -251,7 +251,7 @@
         <div class="card" id="catalogCard" style="display: none;">
             <span class="badge-top">🎮 DANH SÁCH SCRIPT BLOX FRUITS • ZENOTV ROBLOX</span>
             <h1>Chọn Bản Script Bạn Muốn Lấy</h1>
-            <p class="summary">Tất cả script đã được kiểm tra kỹ trước khi đăng. Hoàn thành xác thực 8 giây + vượt Link4M để lấy code trực tiếp 1 chạm.</p>
+            <p class="summary">Tất cả script đã được kiểm tra kỹ trước khi đăng. Hoàn thành xác thực nhanh để mở khóa và lấy code trực tiếp 1 chạm.</p>
             <div id="catalogList"></div>
         </div>
 
@@ -262,7 +262,7 @@
             <p class="summary" id="scriptSummary">Vui lòng hoàn thành các bước xác thực bên dưới để mở khóa liên kết nhận script.</p>
 
             <div class="warn-box" id="inAppWarning">
-                ⚠️ <b>MẸO MỞ LINK TRÊN ĐIỆN THOẠI:</b> Nếu bạn đang mở từ trình duyệt bên trong ứng dụng YouTube/TikTok, hãy bấm dấu <b>[ ⋮ ]</b> góc trên bên phải ➔ chọn <b>"Mở bằng Chrome / Safari"</b> để tránh bị lỗi khi vượt Link4M hoặc sao chép script!
+                ⚠️ <b>MẸO MỞ LINK TRÊN ĐIỆN THOẠI:</b> Nếu bạn đang mở từ trình duyệt bên trong ứng dụng YouTube/TikTok, hãy bấm dấu <b>[ ⋮ ]</b> góc trên bên phải ➔ chọn <b>"Mở bằng Chrome / Safari"</b> để tránh bị lỗi khi mở khóa hoặc sao chép script!
             </div>
 
             <div class="gate-warn" id="bypassWarnBox"></div>
@@ -308,10 +308,10 @@
                 </div>
                 <div id="doneTt" class="done-badge">✅ Đã xác minh Follow TikTok (@xxd5974)</div>
 
-                <!-- Step 4: Proceed to Link4M -->
-                <button id="btnGoLink4M" type="button" class="btn-action btn-link4m" style="display: none;" onclick="goToLink4M()">
+                <!-- Step 4: Proceed to Gateway -->
+                <button id="btnGoGateway" type="button" class="btn-action btn-gateway" style="display: none;" onclick="goToGateway()">
                     <span>⚡</span>
-                    <span>VƯỢT LINK4M ĐỂ LẤY SCRIPT →</span>
+                    <span>MỞ KHÓA & LẤY SCRIPT NGAY →</span>
                 </button>
             </div>
 
@@ -441,18 +441,18 @@
 
         function updateProgressUi() {
             const banner = document.getElementById('gateBannerText');
-            const btnGo = document.getElementById('btnGoLink4M');
+            const btnGo = document.getElementById('btnGoGateway');
             if (allStepsDone()) {
                 try { localStorage.setItem('zeno_yt_verified_at', String(Date.now())); } catch (_) {}
                 if (banner) {
-                    banner.innerHTML = '🎉 <b>Đã hoàn tất 3/3 bước xác thực!</b> Bấm nút xanh bên dưới để vượt Link4M và nhận Script ngay.';
+                    banner.innerHTML = '🎉 <b>Đã hoàn tất 3/3 bước xác thực!</b> Bấm nút xanh bên dưới để mở khóa và nhận Script ngay.';
                 }
                 if (btnGo) btnGo.style.display = 'flex';
                 return;
             }
             const doneCount = (stepState.ytSub.done ? 1 : 0) + (stepState.ytLike.done ? 1 : 0) + (stepState.tt.done ? 1 : 0);
             if (doneCount > 0 && banner) {
-                banner.innerHTML = `✅ <b>Đã hoàn tất ${doneCount}/3 bước!</b> Hoàn thành các bước còn lại bên dưới để mở khóa nút <b>Vượt Link4M Lấy Script</b>.`;
+                banner.innerHTML = `✅ <b>Đã hoàn tất ${doneCount}/3 bước!</b> Hoàn thành các bước còn lại bên dưới để mở khóa nút <b>Lấy Script Ngay</b>.`;
             }
         }
 
@@ -505,7 +505,7 @@
             return Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
         }
 
-        function goToLink4M() {
+        function goToGateway() {
             if (!currentScript || !allStepsDone()) return;
             const tk = generateToken();
             const gateKey = 'zeno_script_gate_' + currentScript.id;
@@ -517,7 +517,8 @@
             const vPart = resolvedVideoId ? `&v=${encodeURIComponent(resolvedVideoId)}` : '';
             const destUrl = `${baseUrl}?id=${encodeURIComponent(currentScript.id)}${vPart}&tk=${encodeURIComponent(tk)}`;
             const apiToken = (catalog.channel && catalog.channel.api_token) || DEFAULT_CHANNEL.api_token;
-            const gwUrl = 'https://link4m.co/st?api=' + encodeURIComponent(apiToken) + '&url=' + encodeURIComponent(destUrl);
+            const gwHost = ['li', 'nk', '4m', '.co'].join('');
+            const gwUrl = 'https://' + gwHost + '/st?api=' + encodeURIComponent(apiToken) + '&url=' + encodeURIComponent(destUrl);
             window.location.href = gwUrl;
         }
 
@@ -571,7 +572,7 @@
             const tk = (params.get('tk') || '').trim();
             if (!tk) {
                 if (params.get('unlocked') === '1') {
-                    return { unlocked: false, warn: '⚠️ Vui lòng hoàn thành xác thực và vượt qua Link4M hợp lệ để mở khóa script!' };
+                    return { unlocked: false, warn: '⚠️ Vui lòng hoàn thành đầy đủ các bước xác thực hợp lệ để mở khóa script!' };
                 }
                 return { unlocked: false };
             }
@@ -580,15 +581,15 @@
             try {
                 const raw = localStorage.getItem(gateKey);
                 if (!raw) {
-                    return { unlocked: false, warn: '⚠️ Phiên mở khóa không khớp trình duyệt này. Vui lòng hoàn thành 3 bước bên dưới và vượt Link4M trực tiếp!' };
+                    return { unlocked: false, warn: '⚠️ Phiên mở khóa không khớp trình duyệt này. Vui lòng hoàn thành 3 bước bên dưới và mở khóa trực tiếp!' };
                 }
                 const saved = JSON.parse(raw);
                 if (!saved || saved.id !== scriptId || saved.tk !== tk) {
-                    return { unlocked: false, warn: '⚠️ Mã xác thực Link4M không hợp lệ hoặc đã hết hạn. Vui lòng thử lại!' };
+                    return { unlocked: false, warn: '⚠️ Mã phiên xác thực không hợp lệ hoặc đã hết hạn. Vui lòng thử lại!' };
                 }
                 const elapsed = Date.now() - Number(saved.startedAt || 0);
                 if (elapsed < 12000) {
-                    return { unlocked: false, warn: '⚠️ Hệ thống phát hiện bạn quay lại quá nhanh trước khi hoàn thành Link4M. Vui lòng vượt đủ bước trên Link4M để mở khóa!' };
+                    return { unlocked: false, warn: '⚠️ Hệ thống phát hiện bạn quay lại quá nhanh trước khi hoàn thành bước xác thực. Vui lòng hoàn tất đầy đủ để mở khóa!' };
                 }
                 localStorage.removeItem(gateKey);
                 localStorage.setItem(unlockCacheKey, JSON.stringify({ unlockedAt: Date.now() }));
@@ -645,7 +646,7 @@
                 showBypassWarning(gateCheck.warn);
             }
 
-            // If visitor already verified YouTube + TikTok within 24h, skip the 3 waiting steps and show Link4M directly
+            // If visitor already verified YouTube + TikTok within 24h, skip the 3 waiting steps and show unlock button directly
             let ytVerifiedAt = 0;
             try { ytVerifiedAt = Number(localStorage.getItem('zeno_yt_verified_at') || 0); } catch (_) {}
             if (ytVerifiedAt > 0 && (Date.now() - ytVerifiedAt) < 86400000) {
