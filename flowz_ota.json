@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "hotfix_version": 3,
-  "hotfix_name": "OTA 3.9.4 · Kéo Tâm AI 1-Chạm, Fix HUD Hybrid, M1887 Gần/Xa & Low-End Mode",
+  "hotfix_version": 4,
+  "hotfix_name": "OTA 3.9.5 · Video Intro Morph/Fade + Fix Low-End Mode X/Y & Khôi Phục Gốc",
   "updated_at": "2026-12-14",
-  "min_apk_version_code": 124,
+  "min_apk_version_code": 125,
   "force_apk_update": false,
   "direct_apk_url": "https://zslowcuong.github.io/bio/FlowZ.apk",
   "fallback_apk_url": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk",
   "announcement": {
-    "id": "ota-394-unified-aim",
-    "title": "Cập Nhật Mới FlowZ v3.9.4",
-    "message": "Gộp Full Kéo Tâm AI 1-Chạm (Gần & Xa, phá khóa ngực M1887 không huốt đầu), fix lệch HUD Hybrid, thêm Low-End Mode 1 chạm tự cân X/Y và tự trả gốc khi thoát app/tắt màn.",
+    "id": "ota-395-intro-lowend-fix",
+    "title": "Cập Nhật Mới FlowZ v3.9.5",
+    "message": "Thêm Video Intro Morph/Fade toàn màn hình khi mở app, fix chuẩn Low-End Mode tự cân X/Y ngay khi hạ độ phân giải và sửa dứt điểm lỗi mất độ nhạy sau khi khôi phục gốc.",
     "show_popup": false
   },
   "aim_presets": [
