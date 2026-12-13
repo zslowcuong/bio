@@ -5059,6 +5059,32 @@
                         </div>
                     </div>
 
+                    <!-- 6. FlowMod v18.5 Anime -->
+                    <div class="bento-app-card b-comp-purple">
+                        <div>
+                            <div class="bento-top">
+                                <img src="icon_flowmod.png" alt="FlowMod v18.5 Anime" class="bento-icon" style="border-color:#ec4899;" loading="lazy">
+                                <div>
+                                    <div class="bento-name" style="color:#f5d0fe;">FlowMod Anime</div>
+                                    <span class="bento-ver" style="background:rgba(236,72,153,0.2);color:#f9a8d4;border:1px solid rgba(244,114,182,0.45);">v18.5 ANIME</span>
+                                </div>
+                            </div>
+                            <div class="bento-role" style="background:rgba(236,72,153,0.14);color:#f9a8d4;border:1px solid rgba(244,114,182,0.34);">
+                                ✨ Turbo Game Booster &amp; Mod Pack Anime
+                            </div>
+                            <div class="bento-points">
+                                • <b>Giao diện Anime tinh chỉnh 23 layout</b> + tối ưu Liên Quân &amp; PUBG.<br>
+                                • <b>Turbo Engine + Custom Pack</b> giảm lag, bung FPS mượt không Root.
+                            </div>
+                        </div>
+                        <div class="bento-actions">
+                            <button type="button" onclick="openUnlockModal('flowmod')" class="btn-bento-dl-sub sub-purple">
+                                <span>⬇️ Tải FlowMod v18.5</span>
+                            </button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('flowmod')">📖 Chi tiết &amp; Hướng dẫn</button>
+                        </div>
+                    </div>
+
                     <!-- 6. +30 App Tối Ưu Khác -->
                     <div class="bento-app-card b-comp-amber">
                         <div>
@@ -8901,6 +8927,10 @@ settings put secure multi_press_timeout 200</code></pre>
                 destination_apk: "https://zslowcuong.github.io/bio/SetEdit++.apk",
                 direct_apk: "SetEdit++.apk"
             },
+            flowmod: {
+                destination_apk: "https://zslowcuong.github.io/bio/FlowMod.apk?v=185",
+                direct_apk: "FlowMod.apk"
+            },
 
             brotx: {
                 destination_apk: "https://zslowcuong.github.io/bio/BrotX-v8.apk",
@@ -8941,6 +8971,7 @@ settings put secure multi_press_timeout 200</code></pre>
                         if (data.tools_store.shizukunext) Object.assign(globalConfig.shizukunext, data.tools_store.shizukunext, { destination_apk: data.tools_store.shizukunext.destination_apk || globalConfig.shizukunext.destination_apk });
                         if (data.tools_store.voidadb) Object.assign(globalConfig.voidadb, data.tools_store.voidadb, { destination_apk: data.tools_store.voidadb.destination_apk || globalConfig.voidadb.destination_apk });
                         if (data.tools_store.setedit) Object.assign(globalConfig.setedit, data.tools_store.setedit, { destination_apk: data.tools_store.setedit.destination_apk || globalConfig.setedit.destination_apk });
+                        if (data.tools_store.flowmod) Object.assign(globalConfig.flowmod, data.tools_store.flowmod, { destination_apk: data.tools_store.flowmod.destination_apk || globalConfig.flowmod.destination_apk });
                         if (data.tools_store.toolpc) Object.assign(globalConfig.toolpc, data.tools_store.toolpc, { destination_apk: data.tools_store.toolpc.destination_apk || globalConfig.toolpc.destination_apk });
                     }
                 }
@@ -9045,6 +9076,19 @@ settings put secure multi_press_timeout 200</code></pre>
                     prebuiltGateway: '',
                     btnLabel: '🚀 TẢI VỀ VOID ADB VIE APK →',
                     bg: 'linear-gradient(135deg, #a855f7 0%, #7c3aed 100%)',
+                    color: '#fff'
+                };
+            }
+            if (key === 'flowmod') {
+                return {
+                    key,
+                    icon: 'icon_flowmod.png',
+                    title: 'FlowMod v18.5 Anime Edition (Miễn Phí)',
+                    sub: 'Turbo Game Booster • Custom Mod Pack Anime • No Root',
+                    dest: (globalConfig.flowmod && globalConfig.flowmod.destination_apk) || 'https://zslowcuong.github.io/bio/FlowMod.apk?v=185',
+                    prebuiltGateway: '',
+                    btnLabel: '✨ TẢI VỀ FLOWMOD v18.5 APK →',
+                    bg: 'linear-gradient(135deg, #a855f7 0%, #ec4899 100%)',
                     color: '#fff'
                 };
             }
@@ -9818,6 +9862,27 @@ settings put secure multi_press_timeout 200</code></pre>
         ],
         "command": "pm grant com.voidadb.gpu moe.shizuku.manager.permission.API_V23"
     },
+    "flowmod": {
+        "name": "FlowMod v18.5 Anime Edition",
+        "icon": "icon_flowmod.png",
+        "tag": "✨ TURBO GAME BOOSTER • ANIME v18.5",
+        "tagClass": "pill-tag-hot",
+        "required": "🔌 App hỗ trợ: Shizuku (UID 2000) hoặc chế độ Boost chuẩn No Root",
+        "source": "FlowMod 18.5 Anime • Custom Mod Pack",
+        "features": [
+            "Giao diện Anime tùy biến sâu (23 layout + hình nền Anime bầu trời FlowMod)",
+            "Tích hợp Turbo Game Booster (libdnturbo1/libdnturbo2) tối ưu Liên Quân, PUBG Mobile",
+            "Custom Pack Manager cho phép bật các gói tăng tốc & tinh chỉnh khung hình",
+            "Hỗ trợ Android 5.0+ (API 21–36), hoạt động mượt không cần Root"
+        ],
+        "guide": [
+            "<b>Bước 1:</b> Tải và cài đặt file <code>FlowMod.apk</code> (v18.5 Anime).",
+            "<b>Bước 2:</b> Mở Shizuku nếu muốn chạy các tối ưu hệ thống sâu qua UID 2000.",
+            "<b>Bước 3:</b> Mở <b>FlowMod</b>, chọn game (Liên Quân, PUBG, Free Fire...) trong danh sách.",
+            "<b>Bước 4:</b> Kích hoạt Turbo Boost hoặc Custom Pack trước khi vào trận."
+        ],
+        "command": "pm grant com.modaov.turbogamebooster moe.shizuku.manager.permission.API_V23"
+    },
 
     "brotx": {
         "name": "BrotX Optimizer v8",
@@ -9970,6 +10035,27 @@ settings put secure multi_press_timeout 200</code></pre>
             "<b>Bước 4:</b> Bật các tính năng tối ưu GPU & Game mong muốn."
         ],
         "command": "pm grant com.voidadb.gpu moe.shizuku.manager.permission.API_V23"
+    },
+    "flowmod": {
+        "name": "FlowMod v18.5 Anime Edition",
+        "icon": "icon_flowmod.png",
+        "tag": "✨ TURBO GAME BOOSTER • ANIME v18.5",
+        "tagClass": "pill-tag-hot",
+        "required": "🔌 App hỗ trợ: Shizuku (UID 2000) hoặc chế độ Boost chuẩn No Root",
+        "source": "FlowMod 18.5 Anime • Custom Mod Pack",
+        "features": [
+            "Giao diện Anime tùy biến sâu (23 layout + hình nền Anime bầu trời FlowMod)",
+            "Tích hợp Turbo Game Booster (libdnturbo1/libdnturbo2) tối ưu Liên Quân, PUBG Mobile",
+            "Custom Pack Manager cho phép bật các gói tăng tốc & tinh chỉnh khung hình",
+            "Hỗ trợ Android 5.0+ (API 21–36), hoạt động mượt không cần Root"
+        ],
+        "guide": [
+            "<b>Bước 1:</b> Tải và cài đặt file <code>FlowMod.apk</code> (v18.5 Anime).",
+            "<b>Bước 2:</b> Mở Shizuku nếu muốn chạy các tối ưu hệ thống sâu qua UID 2000.",
+            "<b>Bước 3:</b> Mở <b>FlowMod</b>, chọn game (Liên Quân, PUBG, Free Fire...) trong danh sách.",
+            "<b>Bước 4:</b> Kích hoạt Turbo Boost hoặc Custom Pack trước khi vào trận."
+        ],
+        "command": "pm grant com.modaov.turbogamebooster moe.shizuku.manager.permission.API_V23"
     },
 
     "brotx": {
@@ -11177,7 +11263,7 @@ settings put secure multi_press_timeout 200</code></pre>
             await fetchConfig();
             const params = new URLSearchParams(window.location.search);
             const dl = (params.get('dl') || params.get('app') || '').trim().toLowerCase();
-            if (dl && (['flowz', 'flowcore', 'flowbrain', 'flows', 'flowoptimize', 'flowop', 'flowmax', 'flowextra', 'flowultra', 'brotx', 'voidadb', 'setedit', 'shizukunext', 'shizuku', 'toolpc'].includes(dl) || (typeof APP_TRIPLE_LINKS !== 'undefined' && APP_TRIPLE_LINKS[dl]))) {
+            if (dl && (['flowz', 'flowcore', 'flowbrain', 'flows', 'flowoptimize', 'flowop', 'flowmax', 'flowextra', 'flowultra', 'brotx', 'voidadb', 'setedit', 'flowmod', 'shizukunext', 'shizuku', 'toolpc'].includes(dl) || (typeof APP_TRIPLE_LINKS !== 'undefined' && APP_TRIPLE_LINKS[dl]))) {
                 openUnlockModal(dl);
             }
         });
