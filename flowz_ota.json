@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "hotfix_version": 2,
-  "hotfix_name": "OTA 3.9.2 · An Toàn Cảm Ứng Khi Thoát App & Tắt Màn",
+  "hotfix_version": 3,
+  "hotfix_name": "OTA 3.9.4 · Kéo Tâm AI 1-Chạm, Fix HUD Hybrid, M1887 Gần/Xa & Low-End Mode",
   "updated_at": "2026-12-14",
-  "min_apk_version_code": 123,
+  "min_apk_version_code": 124,
   "force_apk_update": false,
   "direct_apk_url": "https://zslowcuong.github.io/bio/FlowZ.apk",
   "fallback_apk_url": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk",
   "announcement": {
-    "id": "ota-392-safety",
-    "title": "Cập Nhật Tự Động FlowZ v3.9.2",
-    "message": "Tự động vô hiệu hóa hoàn toàn dịch vụ và nhả cảm ứng ngay khi thoát app hoặc tắt màn hình.",
+    "id": "ota-394-unified-aim",
+    "title": "Cập Nhật Mới FlowZ v3.9.4",
+    "message": "Gộp Full Kéo Tâm AI 1-Chạm (Gần & Xa, phá khóa ngực M1887 không huốt đầu), fix lệch HUD Hybrid, thêm Low-End Mode 1 chạm tự cân X/Y và tự trả gốc khi thoát app/tắt màn.",
     "show_popup": false
   },
   "aim_presets": [

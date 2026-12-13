@@ -181,8 +181,8 @@
   "flowz": {
     "release_date": "2026-12-14",
     "name": "FlowZ",
-    "version": "v3.9.3",
-    "version_code": 123,
+    "version": "v3.9.4",
+    "version_code": 124,
     "min_version_code": 118,
     "force_update": false,
     "ota_url": "https://zslowcuong.github.io/bio/flowz_ota.json",
@@ -191,9 +191,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
     "package": "com.nebula.hnx",
-    "changelog": "Giữ ổn định nút mở Menu nổi khi vào Free Fire VN & tự động tắt dịch vụ, nhả cảm ứng khi thoát ra Home hoặc tắt màn hình.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=393",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D393",
+    "changelog": "Gộp 1 chạm Full Kéo Tâm AI (Gần & Xa, phá khóa ngực M1887 không huốt đầu), fix chuẩn lệch nút HUD Hybrid, thêm Low-End Mode 1 chạm tự cân X/Y + Phản hồi + Cảm ứng và tự trả gốc khi thoát app/tắt màn.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=394",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D394",
     "direct_apk": "FlowZ.apk"
   },
   "flowcore": {

@@ -1,18 +1,18 @@
 {
   "flowz": {
     "package": "com.nebula.hnx",
-    "versionCode": 123,
-    "versionName": "3.9.3",
+    "versionCode": 124,
+    "versionName": "3.9.4",
     "minSdk": 30,
     "bytes": 13323925,
     "size": "12.7 MiB",
-    "sha256": "75f2c5f3dc7d3ecb435f685e47cfa5fbdd5631a13b6b550057800a1f3a0d2ee0",
+    "sha256": "57d1962c62c3dfc3797ccef5cc1c68e3f03bb9f0ad35640068ebbf8d47e77f2d",
     "certificate": "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
-    "version": "v3.9.3",
-    "changelog": "Giữ ổn định nút mở Menu nổi khi vào Free Fire VN & tự động tắt dịch vụ, nhả cảm ứng khi thoát ra Home hoặc tắt màn hình.",
+    "version": "v3.9.4",
+    "changelog": "Gộp 1 chạm Full Kéo Tâm AI (Gần & Xa, phá khóa ngực M1887 không huốt đầu), fix chuẩn lệch nút HUD Hybrid, thêm Low-End Mode 1 chạm tự cân X/Y + Phản hồi + Cảm ứng và tự trả gốc khi thoát app/tắt màn.",
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
-    "clientBuild": 123,
+    "clientBuild": 124,
     "released": "2026-12-14"
   },
   "flowoptimize": {
