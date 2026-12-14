@@ -9127,7 +9127,6 @@ settings put secure multi_press_timeout 200</code></pre>
             const tiktokWarn = document.getElementById('tiktokBrowserWarning');
             if (tiktokWarn) tiktokWarn.style.display = isTikTok ? 'block' : 'none';
 
-            const isYtSource = getFlowTrafficSource() === 'yt';
             const tt = getFlowTikTokInfo();
             const btnTtSpan = btnTikTok ? btnTikTok.querySelector('span:last-child') : null;
             if (btnTtSpan) btnTtSpan.textContent = `THEO DÕI TIKTOK ĐỂ MỞ KHÓA (${tt.upper})`;

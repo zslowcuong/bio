@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 import {execFileSync} from 'node:child_process';
 import {transfers,activePlans} from '../api/_policy.js';
 import '../assets/js/checkout.js';
@@ -114,4 +115,22 @@ test('FlowZ Hot-OTA manifest and direct no-Link4M update contract',()=>{
  }
  const dexEntries = JSON.parse(execFileSync('python', ['-c', "import zipfile,json; print(json.dumps([n for n in zipfile.ZipFile('FlowZ.apk').namelist() if n.endswith('.dex')]))"], {encoding: 'utf8'}));
  assert.deepEqual(dexEntries, ['classes.dex']);
+});
+test('Inline HTML scripts parse without SyntaxError and ?src=fe branding works',()=>{
+ for (const htmlPath of ['index.html', 'bio.html', 'fe.html', 'script.html']) {
+   const html = fs.readFileSync(htmlPath, 'utf8');
+   const re = /<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi;
+   let m;
+   let idx = 0;
+   while ((m = re.exec(html)) !== null) {
+     idx += 1;
+     const body = m[1].trim();
+     if (!body) continue;
+     assert.doesNotThrow(() => new vm.Script(body, {filename: `${htmlPath}#script-${idx}`}), `${htmlPath} script #${idx} syntax error`);
+   }
+ }
+ const htmlIndex = fs.readFileSync('index.html', 'utf8');
+ assert.match(htmlIndex, /getFlowTikTokInfo/);
+ assert.match(htmlIndex, /@flowengine\.tech/);
+ assert.doesNotMatch(fs.readFileSync('fe.html', 'utf8'), /link4m/i);
 });
