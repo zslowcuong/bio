@@ -336,11 +336,11 @@
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fgofile.io%2Fd%2F2gc6ZgYP"
   },
   "flowoptimize": {
-    "name": "FlowOp v3.1.6",
-    "dest": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=316",
-    "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=316",
+    "name": "FlowOp v3.3.0",
+    "dest": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=330",
+    "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=330",
     "direct_apk": "FlowOptimize.apk",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D316"
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D330"
   },
   "flows": {
     "name": "FlowS v2.9.7",
@@ -350,11 +350,11 @@
     "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowS.apk%3Fv%3D297"
   },
   "flowz": {
-    "name": "FlowZ v3.8.9",
-    "dest": "https://zslowcuong.github.io/bio/FlowZ.apk?v=389",
-    "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=389",
+    "name": "FlowZ v3.9.9",
+    "dest": "https://zslowcuong.github.io/bio/FlowZ.apk?v=399",
+    "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=399",
     "direct_apk": "FlowZ.apk",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D389"
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D399"
   },
   "voidadb": {
     "name": "VOID ADB VIE (Mod By FlowEngine)",

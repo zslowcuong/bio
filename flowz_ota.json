@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "hotfix_version": 7,
-  "hotfix_name": "OTA 3.9.8 · Múa Flo 0 Khựng + Low-End Mode Global (Mọi Game)",
-  "updated_at": "2026-12-14",
-  "min_apk_version_code": 128,
+  "hotfix_name": "Web Bio / Cổng VIP PRO (Đã tắt cập nhật tự động trong app)",
+  "updated_at": "2026-12-15",
+  "min_apk_version_code": 0,
   "force_apk_update": false,
-  "direct_apk_url": "https://zslowcuong.github.io/bio/FlowZ.apk",
-  "fallback_apk_url": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk",
+  "direct_apk_url": "",
+  "fallback_apk_url": "",
   "announcement": {
     "id": "ota-398-mua-flo-lowend-global",
     "title": "Cập Nhật Mới FlowZ v3.9.8",

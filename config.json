@@ -145,10 +145,10 @@
     }
   },
   "flowoptimize": {
-    "release_date": "2026-12-14",
+    "release_date": "2026-12-15",
     "name": "FlowOptimize HyperCore",
-    "version": "v3.1.9",
-    "version_code": 29,
+    "version": "v3.3.0",
+    "version_code": 34,
     "min_version_code": 13,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize&tier=vip30h#download",
@@ -156,9 +156,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowoptimize",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
     "package": "com.example.gameoptimizer",
-    "changelog": "Tích hợp Mở Khóa 60/90/120 FPS Liên Quân (chuẩn FMod + Nội suy khung hình + Fix Xiaomi) trực tiếp trong Trợ Lý & nút nổi F+.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=319",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D319",
+    "changelog": "Hạ nhiệt Zero-Heat triệt để, Giám sát 100% tiến trình nền & app hệ thống đa hãng (Stop tạm thời / Tắt vĩnh viễn + gạt bật lại / Refresh), nút Ngủ app FlowEngine thừa, khôi phục nền Anime sáng mượt.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=330",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D330",
     "direct_apk": "FlowOptimize.apk"
   },
   "flows": {
@@ -179,21 +179,20 @@
     "direct_apk": "FlowS.apk"
   },
   "flowz": {
-    "release_date": "2026-12-14",
+    "release_date": "2026-12-15",
     "name": "FlowZ",
-    "version": "v3.9.8",
-    "version_code": 128,
+    "version": "v3.9.9",
+    "version_code": 129,
     "min_version_code": 118,
     "force_update": false,
-    "ota_url": "https://zslowcuong.github.io/bio/flowz_ota.json",
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
     "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
     "package": "com.nebula.hnx",
-    "changelog": "Cập nhật Độ Nhạy Múa Flo 360° Siêu Mượt (0 khựng đảo chiều, 0ms deadzone) + Fix triệt để Low-End Mode Global (hạ phân giải thật qua Shizuku + tự bù nhạy mượt cho TẤT CẢ game).",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=398",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D398",
+    "changelog": "Bỏ cập nhật tự động trong app — đồng bộ tải qua Web Bio (Free/VIP 30h) và Cổng VIP tải thẳng 0s (Key PRO), giữ nguyên Múa Flo 0 khựng & Low-End Mode Global.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=399",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D399",
     "direct_apk": "FlowZ.apk"
   },
   "flowcore": {
