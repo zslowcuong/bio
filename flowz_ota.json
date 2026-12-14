@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "hotfix_version": 5,
-  "hotfix_name": "OTA 3.9.6 · Video Intro Gojo Tràn Viền 100% + Fix Low-End Mode X/Y",
+  "hotfix_version": 6,
+  "hotfix_name": "OTA 3.9.7 · Mở Khóa 60/90/120 FPS Liên Quân + Intro Gojo Tràn Viền",
   "updated_at": "2026-12-14",
-  "min_apk_version_code": 126,
+  "min_apk_version_code": 127,
   "force_apk_update": false,
   "direct_apk_url": "https://zslowcuong.github.io/bio/FlowZ.apk",
   "fallback_apk_url": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk",
   "announcement": {
-    "id": "ota-396-intro-fullscreen",
-    "title": "Cập Nhật Mới FlowZ v3.9.6",
-    "message": "Video Intro Gojo hiển thị tràn viền full màn hình 100% (Center-Crop) kèm hiệu ứng Morph/Fade vào app mượt mà + tối ưu Low-End Mode X/Y.",
+    "id": "ota-397-lq-unlock-fps",
+    "title": "Cập Nhật Mới FlowZ v3.9.7",
+    "message": "Tích hợp Mở Khóa 60/90/120 FPS Liên Quân chuẩn FMod (kèm Nội suy khung hình & Fix FPS Xiaomi) ngay trong nút nổi F+ cùng Video Intro Gojo full màn hình.",
     "show_popup": false
   },
   "aim_presets": [
