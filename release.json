@@ -1,18 +1,18 @@
 {
   "flowz": {
     "package": "com.nebula.hnx",
-    "versionCode": 127,
-    "versionName": "3.9.7",
+    "versionCode": 128,
+    "versionName": "3.9.8",
     "minSdk": 30,
     "bytes": 16076504,
     "size": "15.3 MiB",
-    "sha256": "5695f2bf2e2d84f9251885547eec7ad55d22898b5b7beb0db115a4c4bf0bcb32",
+    "sha256": "db64f5f5496dfd4399b557daac36b834e9370db0f4461ea3bd5d30724f042064",
     "certificate": "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
-    "version": "v3.9.7",
-    "changelog": "Tích hợp Mở Khóa 60/90/120 FPS Liên Quân (chuẩn FMod + Nội suy khung hình + Fix Xiaomi) trong nút nổi F+ + giữ chuẩn Low-End Mode X/Y & Video Intro Gojo full màn.",
+    "version": "v3.9.8",
+    "changelog": "Cập nhật Độ Nhạy Múa Flo 360° Siêu Mượt (0 khựng đảo chiều, 0ms deadzone) + Fix triệt để Low-End Mode Global (hạ phân giải thật qua Shizuku + tự bù nhạy mượt cho TẤT CẢ game).",
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
-    "clientBuild": 127,
+    "clientBuild": 128,
     "released": "2026-12-14"
   },
   "flowoptimize": {

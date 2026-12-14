@@ -181,8 +181,8 @@
   "flowz": {
     "release_date": "2026-12-14",
     "name": "FlowZ",
-    "version": "v3.9.7",
-    "version_code": 127,
+    "version": "v3.9.8",
+    "version_code": 128,
     "min_version_code": 118,
     "force_update": false,
     "ota_url": "https://zslowcuong.github.io/bio/flowz_ota.json",
@@ -191,9 +191,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
     "package": "com.nebula.hnx",
-    "changelog": "Tích hợp Mở Khóa 60/90/120 FPS Liên Quân (chuẩn FMod + Nội suy khung hình + Fix Xiaomi) trong nút nổi F+ + giữ chuẩn Low-End Mode X/Y & Video Intro Gojo full màn.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=397",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D397",
+    "changelog": "Cập nhật Độ Nhạy Múa Flo 360° Siêu Mượt (0 khựng đảo chiều, 0ms deadzone) + Fix triệt để Low-End Mode Global (hạ phân giải thật qua Shizuku + tự bù nhạy mượt cho TẤT CẢ game).",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=398",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D398",
     "direct_apk": "FlowZ.apk"
   },
   "flowcore": {

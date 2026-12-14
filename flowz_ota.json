@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "hotfix_version": 6,
-  "hotfix_name": "OTA 3.9.7 · Mở Khóa 60/90/120 FPS Liên Quân + Intro Gojo Tràn Viền",
+  "hotfix_version": 7,
+  "hotfix_name": "OTA 3.9.8 · Múa Flo 0 Khựng + Low-End Mode Global (Mọi Game)",
   "updated_at": "2026-12-14",
-  "min_apk_version_code": 127,
+  "min_apk_version_code": 128,
   "force_apk_update": false,
   "direct_apk_url": "https://zslowcuong.github.io/bio/FlowZ.apk",
   "fallback_apk_url": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk",
   "announcement": {
-    "id": "ota-397-lq-unlock-fps",
-    "title": "Cập Nhật Mới FlowZ v3.9.7",
-    "message": "Tích hợp Mở Khóa 60/90/120 FPS Liên Quân chuẩn FMod (kèm Nội suy khung hình & Fix FPS Xiaomi) ngay trong nút nổi F+ cùng Video Intro Gojo full màn hình.",
+    "id": "ota-398-mua-flo-lowend-global",
+    "title": "Cập Nhật Mới FlowZ v3.9.8",
+    "message": "Múa Flo 360° Siêu Mượt (0 khựng đảo chiều) + Fix Low-End Mode Global (hạ phân giải thật + tự bù độ nhạy cho mọi game FF, Liên Quân, PUBG, Roblox).",
     "show_popup": false
   },
   "aim_presets": [
