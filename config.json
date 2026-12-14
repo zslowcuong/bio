@@ -242,13 +242,13 @@
   },
   "tools_store": {
     "brotx": {
-      "name": "BrotX Optimizer v8 🔥",
+      "name": "BrotX Optimizer v10 🔥",
       "tag": "HOT & NEW",
-      "desc": "Siêu công cụ dọn dẹp UAD & tối ưu hóa gaming qua ADB",
-      "file": "BrotX-v8.apk",
+      "desc": "Bản nâng cấp v10.0.0 — Bung xung CPU/GPU, dọn dẹp UAD & tối ưu gaming qua Shizuku/ADB",
+      "file": "BrotX-v10.apk",
       "gofile": "https://gofile.io/d/RaSXG0aV",
-      "destination_apk": "https://zslowcuong.github.io/bio/BrotX-v8.apk",
-      "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FBrotX-v8.apk"
+      "destination_apk": "https://zslowcuong.github.io/bio/BrotX-v10.apk",
+      "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FBrotX-v10.apk"
     },
     "shizuku": {
       "name": "Shizuku Official 🐱",

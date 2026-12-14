@@ -61,7 +61,7 @@ test('Bio aliases, APK routing and release catalog',()=>{
    flowmax: 'FlowMax.apk',
    shizuku: 'Shizuku.apk',
    shizukunext: 'Shizuku-Next.apk',
-   brotx: 'BrotX-v8.apk',
+   brotx: 'BrotX-v10.apk',
    voidadb: 'VOID_ADB_VIE.apk',
    setedit: 'SetEdit++.apk'
  };

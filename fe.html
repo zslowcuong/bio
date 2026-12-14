@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowEngine — Trung Tâm Tải App Tối Ưu Android (@flowengine.tech)</title>
+    <script>
+        (function () {
+            var q = new URLSearchParams(window.location.search || '');
+            if (!q.get('src')) q.set('src', 'fe');
+            var h = window.location.hash || '';
+            window.location.replace('./?' + q.toString() + h);
+        })();
+    </script>
+</head>
+<body style="background:#050814;color:#e2e8f0;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;">
+    <p>Đang chuyển hướng tới FlowEngine Bio (@flowengine.tech)... <a href="./?src=fe" style="color:#38bdf8;">Nhấn vào đây nếu trang không tự chuyển</a></p>
+</body>
+</html>

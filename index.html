@@ -4850,14 +4850,14 @@
                         </div>
                     </div>
 
-                    <!-- 3. BrotX V8 -->
+                    <!-- 3. BrotX V10 -->
                     <div class="bento-app-card b-comp-red">
                         <div class="pill-app-main">
-                            <img src="icon_brotx.png" alt="BrotX V8" class="bento-icon" style="border-color:#f87171;" loading="lazy">
+                            <img src="icon_brotx.png" alt="BrotX V10" class="bento-icon" style="border-color:#f87171;" loading="lazy">
                             <div class="pill-app-copy">
                                 <div class="pill-title-row">
-                                    <span class="bento-name" style="color:#fecaca;">BrotX V8</span>
-                                    <span class="bento-ver" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(248,113,113,0.45);">V8 PRO</span>
+                                    <span class="bento-name" style="color:#fecaca;">BrotX V10</span>
+                                    <span class="bento-ver" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(248,113,113,0.45);">V10 MỚI</span>
                                 </div>
                                 <div class="pill-app-sub">🔥 Bung xung CPU/GPU, chống tụt xung &amp; tối ưu UAD Shader</div>
                             </div>
@@ -8688,10 +8688,48 @@ settings put secure multi_press_timeout 200</code></pre>
         function getFlowTrafficSource() {
             try {
                 const p = new URLSearchParams(window.location.search);
-                return (p.get('src') || '').trim().toLowerCase() === 'yt' ? 'yt' : 'tiktok';
+                const src = (p.get('src') || '').trim().toLowerCase();
+                if (src === 'yt') return 'yt';
+                if (src === 'fe' || src === 'flowengine') return 'fe';
+                return 'tiktok';
             } catch (_) {
                 return 'tiktok';
             }
+        }
+
+        function getFlowTikTokInfo() {
+            if (getFlowTrafficSource() === 'fe') {
+                return {
+                    handle: '@flowengine.tech',
+                    upper: '@FLOWENGINE.TECH',
+                    url: 'https://www.tiktok.com/@flowengine.tech'
+                };
+            }
+            return {
+                handle: '@xxd5974',
+                upper: '@XXD5974',
+                url: globalConfig.tiktok || 'https://www.tiktok.com/@xxd5974'
+            };
+        }
+
+        function applyFlowSourceBranding() {
+            if (getFlowTrafficSource() !== 'fe') return;
+            const tt = getFlowTikTokInfo();
+            const profName = document.querySelector('.profile-name');
+            if (profName) profName.textContent = 'FlowEngine ⚙️';
+            const profHandle = document.querySelector('.profile-handle');
+            if (profHandle) profHandle.textContent = tt.handle;
+            document.querySelectorAll('a.btn-tiktok-pill').forEach((a) => {
+                a.href = tt.url;
+                const spans = a.querySelectorAll('span');
+                if (spans[1]) spans[1].textContent = 'KÊNH TIKTOK: ' + tt.handle;
+            });
+            document.querySelectorAll('a[href*="tiktok.com/@xxd5974"]').forEach((a) => {
+                a.href = tt.url;
+                if (a.textContent && a.textContent.includes('@xxd5974')) {
+                    a.textContent = a.textContent.replace('@xxd5974', tt.handle);
+                }
+            });
         }
 
         function getFlowYtVideoUrl() {
@@ -8749,8 +8787,8 @@ settings put secure multi_press_timeout 200</code></pre>
             },
 
             brotx: {
-                destination_apk: "https://zslowcuong.github.io/bio/BrotX-v8.apk",
-                direct_apk: "BrotX-v8.apk"
+                destination_apk: "https://zslowcuong.github.io/bio/BrotX-v10.apk",
+                direct_apk: "BrotX-v10.apk"
             },
             shizukunext: {
                 destination_apk: "https://zslowcuong.github.io/bio/Shizuku-Next.apk",
@@ -8912,11 +8950,11 @@ settings put secure multi_press_timeout 200</code></pre>
                 return {
                     key,
                     icon: 'icon_brotx.png',
-                    title: 'BrotX V8 Gaming Engine (Miễn Phí)',
-                    sub: 'Chống tụt xung • Ép xung CPU/GPU • Max FPS',
-                    dest: globalConfig.brotx.destination_apk || 'https://zslowcuong.github.io/bio/BrotX-v8.apk',
+                    title: 'BrotX V10 Gaming Engine (Miễn Phí)',
+                    sub: 'Bản mới v10.0.0 • Chống tụt xung • Ép xung CPU/GPU • Max FPS',
+                    dest: globalConfig.brotx.destination_apk || 'https://zslowcuong.github.io/bio/BrotX-v10.apk',
                     prebuiltGateway: '',
-                    btnLabel: '🔥 TẢI VỀ BROTX V8 APK →',
+                    btnLabel: '🔥 TẢI VỀ BROTX V10 APK →',
                     bg: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
                     color: '#fff'
                 };
@@ -9078,6 +9116,12 @@ settings put secure multi_press_timeout 200</code></pre>
             const tiktokWarn = document.getElementById('tiktokBrowserWarning');
             if (tiktokWarn) tiktokWarn.style.display = isTikTok ? 'block' : 'none';
 
+            const isYtSource = getFlowTrafficSource() === 'yt';
+            const tt = getFlowTikTokInfo();
+            const btnTtSpan = btnTikTok ? btnTikTok.querySelector('span:last-child') : null;
+            if (btnTtSpan) btnTtSpan.textContent = `THEO DÕI TIKTOK ĐỂ MỞ KHÓA (${tt.upper})`;
+            if (badgeTikTok) badgeTikTok.textContent = `✅ Đã xác minh Follow TikTok (${tt.handle})`;
+
             if (isYtSource) {
                 if (btnTelegram) btnTelegram.style.display = 'none';
                 let ytVerifiedAt = 0;
@@ -9096,7 +9140,7 @@ settings put secure multi_press_timeout 200</code></pre>
                     if (btnYtLike) btnYtLike.style.display = 'flex';
                     if (btnTikTok) btnTikTok.style.display = 'flex';
                     if (banner) {
-                        banner.innerHTML = `Hoàn thành 3 bước bên dưới: <b>Đăng ký YouTube (@ZenoTV_Roblox)</b>, <b>Like Video</b> và <b>Follow TikTok (@xxd5974)</b> để mở khóa liên kết tải <b>${escHtml(meta.title)}</b>!`;
+                        banner.innerHTML = `Hoàn thành 3 bước bên dưới: <b>Đăng ký YouTube (@ZenoTV_Roblox)</b>, <b>Like Video</b> và <b>Follow TikTok (${tt.handle})</b> để mở khóa liên kết tải <b>${escHtml(meta.title)}</b>!`;
                     }
                     window.flowSteps?.(meta.key, false);
                 }
@@ -9106,7 +9150,7 @@ settings put secure multi_press_timeout 200</code></pre>
                 if (btnTikTok) btnTikTok.style.display = 'flex';
                 if (btnTelegram) btnTelegram.style.display = 'flex';
                 if (banner) {
-                    banner.innerHTML = `Hoàn thành 2 bước bên dưới: <b>Follow TikTok (@xxd5974)</b> và <b>Tham gia nhóm Telegram</b> để tự động mở khóa liên kết tải <b>${escHtml(meta.title)}</b>!`;
+                    banner.innerHTML = `Hoàn thành 2 bước bên dưới: <b>Follow TikTok (${tt.handle})</b> và <b>Tham gia nhóm Telegram</b> để tự động mở khóa liên kết tải <b>${escHtml(meta.title)}</b>!`;
                 }
                 window.flowSteps?.(meta.key, false);
             }
@@ -9156,7 +9200,7 @@ settings put secure multi_press_timeout 200</code></pre>
             if (tiktokVerified && !telegramVerified && !telegramVerifying) {
                 banner.innerHTML = '✅ <b>Bước 1/2 hoàn tất!</b> Nhấn nút bên dưới để <b>Tham gia nhóm Telegram</b> và mở khóa nút tải về!';
             } else if (telegramVerified && !tiktokVerified && !tiktokVerifying) {
-                banner.innerHTML = '✅ <b>Bước 1/2 hoàn tất!</b> Nhấn nút bên dưới để <b>Follow TikTok (@xxd5974)</b> và mở khóa nút tải về!';
+                banner.innerHTML = `✅ <b>Bước 1/2 hoàn tất!</b> Nhấn nút bên dưới để <b>Follow TikTok (${getFlowTikTokInfo().handle})</b> và mở khóa nút tải về!`;
             }
         }
 
@@ -9270,15 +9314,16 @@ settings put secure multi_press_timeout 200</code></pre>
             tiktokVerifying = true;
             if (tiktokTimerInterval) clearInterval(tiktokTimerInterval);
             const isYtSource = getFlowTrafficSource() === 'yt';
+            const tt = getFlowTikTokInfo();
             tiktokTimerInterval = startSocialVerifyStep({
-                url: globalConfig.tiktok || 'https://www.tiktok.com/@xxd5974',
+                url: tt.url,
                 btnId: 'btnFollowTikTok',
                 boxId: 'unlockVerifyingBoxTikTok',
                 barId: 'unlockProgressBarTikTok',
                 badgeId: 'badgeTikTokDone',
                 bannerHtml: isYtSource
-                    ? '✨ <b>Đang xác nhận Follow TikTok (@xxd5974)...</b> Nhớ hoàn thành <b>Đăng ký &amp; Like YouTube</b> để mở khóa tải về!'
-                    : '✨ <b>Đang xác nhận Follow TikTok (@xxd5974)...</b> Đừng quên <b>Tham gia nhóm Telegram</b> bên dưới để hoàn tất mở khóa!',
+                    ? `✨ <b>Đang xác nhận Follow TikTok (${tt.handle})...</b> Nhớ hoàn thành <b>Đăng ký &amp; Like YouTube</b> để mở khóa tải về!`
+                    : `✨ <b>Đang xác nhận Follow TikTok (${tt.handle})...</b> Đừng quên <b>Tham gia nhóm Telegram</b> bên dưới để hoàn tất mở khóa!`,
                 onDone: () => {
                     tiktokTimerInterval = null;
                     tiktokVerifying = false;
@@ -9329,13 +9374,14 @@ settings put secure multi_press_timeout 200</code></pre>
             if (telegramVerified || telegramVerifying) return;
             telegramVerifying = true;
             if (telegramTimerInterval) clearInterval(telegramTimerInterval);
+            const tt = getFlowTikTokInfo();
             telegramTimerInterval = startSocialVerifyStep({
                 url: globalConfig.telegram || 'https://t.me/+dtVBEzwuN2Q4NmI9',
                 btnId: 'btnFollowTelegram',
                 boxId: 'unlockVerifyingBoxTelegram',
                 barId: 'unlockProgressBarTelegram',
                 badgeId: 'badgeTelegramDone',
-                bannerHtml: '✈️ <b>Đang xác nhận tham gia nhóm Telegram...</b> Đừng quên <b>Follow TikTok (@xxd5974)</b> để hoàn tất mở khóa!',
+                bannerHtml: `✈️ <b>Đang xác nhận tham gia nhóm Telegram...</b> Đừng quên <b>Follow TikTok (${tt.handle})</b> để hoàn tất mở khóa!`,
                 onDone: () => {
                     telegramTimerInterval = null;
                     telegramVerifying = false;
@@ -9701,10 +9747,10 @@ settings put secure multi_press_timeout 200</code></pre>
     },
 
     "brotx": {
-        "name": "BrotX Optimizer v8",
-        "dest": "https://zslowcuong.github.io/bio/BrotX-v8.apk",
+        "name": "BrotX Optimizer v10",
+        "dest": "https://zslowcuong.github.io/bio/BrotX-v10.apk",
         "gofile": "https://gofile.io/d/RaSXG0aV",
-        "direct_apk": "BrotX-v8.apk"
+        "direct_apk": "BrotX-v10.apk"
     },
     "magictuner": {
         "name": "Magic Tuner Premium",
@@ -9875,20 +9921,20 @@ settings put secure multi_press_timeout 200</code></pre>
     },
 
     "brotx": {
-        "name": "BrotX Optimizer v8",
+        "name": "BrotX Optimizer v10",
         "icon": "icon_brotx.png",
-        "tag": "🔥 CỰC HOT",
+        "tag": "🔥 BẢN MỚI V10",
         "tagClass": "pill-tag-hot",
         "required": "🔌 App yêu cầu: Shizuku hoặc Shizuku-Next",
-        "source": "BrotX Optimizer (v8.0.0)",
+        "source": "BrotX Optimizer (v10.0.0)",
         "features": [
-            "Bản nâng cấp v8 mới nhất tối ưu hóa hiệu năng và dọn dẹp hệ thống chuyên sâu",
+            "Bản nâng cấp v10.0.0 mới nhất tối ưu hóa hiệu năng và dọn dẹp hệ thống chuyên sâu",
             "Tích hợp Universal Android Debloater (UAD) gỡ bỏ bloatware rác an toàn 100%",
             "Tối ưu xung nhịp CPU/GPU qua Shizuku, giảm giật lag triệt để cho game thủ",
-            "Giao diện hiện đại, trực quan, hỗ trợ đầy đủ từ Android 9 đến Android 15"
+            "Giao diện hiện đại, trực quan, hỗ trợ đầy đủ từ Android 9 đến Android 16"
         ],
         "guide": [
-            "<b>Bước 1:</b> Tải và cài đặt file <code>BrotX-v8.apk</code>.",
+            "<b>Bước 1:</b> Tải và cài đặt file <code>BrotX-v10.apk</code>.",
             "<b>Bước 2:</b> Mở ứng dụng và cấp quyền <b>Shizuku</b> khi được yêu cầu.",
             "<b>Bước 3:</b> Chọn các danh mục cần tối ưu hoặc chạy tính năng UAD Debloater để dọn sạch ứng dụng rác.",
             "<b>Bước 4:</b> Khởi động game và tận hưởng hiệu năng mượt mà không còn giật lag."
@@ -11076,7 +11122,9 @@ settings put secure multi_press_timeout 200</code></pre>
         });
 
         document.addEventListener('DOMContentLoaded', async () => {
+            applyFlowSourceBranding();
             await fetchConfig();
+            applyFlowSourceBranding();
             const params = new URLSearchParams(window.location.search);
             const dl = (params.get('dl') || params.get('app') || '').trim().toLowerCase();
             if (dl && (['flowz', 'flowcore', 'flowbrain', 'flows', 'flowoptimize', 'flowop', 'flowmax', 'flowextra', 'flowultra', 'brotx', 'voidadb', 'setedit', 'flowmod', 'shizukunext', 'shizuku', 'toolpc'].includes(dl) || (typeof APP_TRIPLE_LINKS !== 'undefined' && APP_TRIPLE_LINKS[dl]))) {
