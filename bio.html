@@ -8715,6 +8715,17 @@ settings put secure multi_press_timeout 200</code></pre>
         function applyFlowSourceBranding() {
             if (getFlowTrafficSource() !== 'fe') return;
             const tt = getFlowTikTokInfo();
+            document.title = 'FlowEngine — Trung Tâm Tải App Tối Ưu Android (@flowengine.tech)';
+            const fav = document.querySelector('link[rel*="icon"]');
+            if (fav) fav.href = 'flowengine_logo.png';
+            document.querySelectorAll('.avatar-img').forEach((img) => {
+                img.src = 'flowengine_logo.png';
+                img.alt = 'FlowEngine Avatar';
+            });
+            document.querySelectorAll('.nav-logo').forEach((img) => {
+                img.src = 'flowengine_logo.png';
+                img.alt = 'FlowEngine';
+            });
             const profName = document.querySelector('.profile-name');
             if (profName) profName.textContent = 'FlowEngine ⚙️';
             const profHandle = document.querySelector('.profile-handle');
