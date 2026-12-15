@@ -4754,9 +4754,9 @@
                         <div class="pill-app-copy">
                             <div class="pill-title-row">
                                 <span class="bento-name">FlowOp</span>
-                                <span class="bento-ver" style="background:rgba(236,72,153,0.22);color:#fbcfe8;border:1px solid rgba(236,72,153,0.45);">v3.3.0</span>
+                                <span class="bento-ver" style="background:rgba(236,72,153,0.22);color:#fbcfe8;border:1px solid rgba(236,72,153,0.45);">v3.4.1</span>
                             </div>
-                            <div class="pill-app-sub">❄️ AI Tự Hạ Nhiệt 24/7 • Dọn RAM • Dynamic Island</div>
+                            <div class="pill-app-sub">❄️ AI Hạ Nhiệt • Game Space LQ/FF • FlowNet Gaming VPN</div>
                         </div>
                     </div>
                     <div class="bento-actions">
@@ -8765,7 +8765,7 @@ settings put secure multi_press_timeout 200</code></pre>
                 direct_apk: "FlowS.apk"
             },
             flowoptimize: {
-                destination_apk: "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=330",
+                destination_apk: "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=341",
                 direct_apk: "FlowOptimize.apk"
             },
             flowmax: {
@@ -9019,7 +9019,7 @@ settings put secure multi_press_timeout 200</code></pre>
                 const icon = (details && details.icon) || (pillImg && pillImg.getAttribute('src')) || 'app_logo.png';
                 const title = triple.name || (details && details.name) || key.toUpperCase();
                 const sub = (details && details.tag) || (pillDesc && pillDesc.textContent.trim()) || 'Công Cụ Tối Ưu Android • Miễn Phí 100%';
-                const dest = triple.dest || triple.gofile || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=330';
+                const dest = triple.dest || triple.gofile || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=341';
                 return {
                     key,
                     icon,
@@ -9036,9 +9036,9 @@ settings put secure multi_press_timeout 200</code></pre>
             return {
                 key: 'flowoptimize',
                 icon: 'app_logo.png',
-                title: 'FlowOptimize Anime Edition (v3.3.0 • Miễn Phí)',
-                sub: 'VIP 30H & PRO • Full Process Manager Multi-OEM • Zero-Heat • Whitelist Tự Động',
-                dest: globalConfig.flowoptimize.destination_apk || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=330',
+                title: 'FlowOptimize Anime Edition (v3.4.1 • Miễn Phí)',
+                sub: 'VIP 30H & PRO • Game Space LQ/FF • FlowNet Gaming VPN 2 Chặng • Zero-Heat',
+                dest: globalConfig.flowoptimize.destination_apk || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=341',
                 prebuiltGateway: '',
                 btnLabel: '🌸 TẢI VỀ FLOWOPTIMIZE APK →',
                 bg: 'linear-gradient(135deg, #f472b6 0%, #ec4899 100%)',
@@ -9767,9 +9767,9 @@ settings put secure multi_press_timeout 200</code></pre>
         "dest": "https://gofile.io/d/2gc6ZgYP"
     },
     "flowoptimize": {
-        "name": "FlowOptimize v3.3.0 (Miễn Phí)",
-        "dest": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=330",
-        "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=330",
+        "name": "FlowOptimize v3.4.1 (Miễn Phí)",
+        "dest": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=341",
+        "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=341",
         "direct_apk": "FlowOptimize.apk"
     },
     "flows": {
@@ -9827,18 +9827,17 @@ settings put secure multi_press_timeout 200</code></pre>
         "command": ""
     },
     "flowoptimize": {
-        "name": "FlowOptimize (FlowOp) v3.3.0",
+        "name": "FlowOptimize (FlowOp) v3.4.1",
         "icon": "app_logo.png",
-        "tag": "❄️ ZERO-HEAT + FULL PROCESS MANAGER ĐA HÃNG",
+        "tag": "🎮 GAME SPACE LQ/FF + FLOWNET GAMING VPN + ZERO-HEAT",
         "tagClass": "pill-tag-hot",
         "required": "⚡ Yêu cầu: Shizuku (UID 2000) • 100% No Root",
         "source": "FlowEngine Official Ecosystem",
         "features": [
-            "<b>Hạ Nhiệt Zero-Heat Triệt Để:</b> Gỡ toàn bộ cờ ép xung ẩn gây nóng máy, tự cân bằng CPU WebView/Canvas 0.0% khi thoát nền.",
-            "<b>Giám Sát Tiến Trình Toàn Diện (Task Manager Đa Hãng):</b> Quét 100% app chạy ngầm kể cả app hệ thống OPPO, Xiaomi, Samsung, Vivo... (QT &amp; Nội địa), phân luồng rõ ràng + bảo vệ cứng chống treo máy.",
-            "<b>End Task Tạm Thời &amp; Tắt Vĩnh Viễn (Có Cần Gạt Bật Lại):</b> Nút <code>⏹ Stop</code> dừng ngay lập tức, cần gạt <code>Tắt VV / Bật lại</code> đóng băng 0MB RAM, kèm nút <code>🔄 Refresh</code> thủ công không tốn pin.",
-            "<b>Chống Xung Đột Hệ Sinh Thái:</b> Nút 1 chạm cho ngủ các app FlowEngine chạy ngầm thừa (FlowS / FlowMax / FMod) khi đang dùng FlowOp.",
-            "<b>Dynamic Island &amp; Khôi Phục Gốc 1 Chạm:</b> Theo dõi nhiệt độ/RAM, giữ nguyên cuộc gọi Zalo/Messenger và nút Khôi Phục mọi thông số về mặc định."
+            "<b>Game Space Chuyên Biệt (Liên Quân &amp; Free Fire VN/Thường/MAX):</b> Mở khóa 60/90/120 FPS + Nội suy LQ; Tâm ảo 8 kiểu, Quét nhạy X/Y + Ghìm tâm Sens-Brake &amp; Hạ màn tự hoàn gốc 100% khi thoát game/tắt màn.",
+            "<b>FlowNet Gaming VPN v2 (Chống Nhảy Ping 999+):</b> Đo Ping Game 2 chặng (UDP/TCP thật trên mạng gốc), Split-Tunnel chỉ định tuyến Game, ưu tiên máy chủ UDP Châu Á tốc độ cao &amp; kiểm tra thông mạch tự động.",
+            "<b>Hạ Nhiệt Zero-Heat &amp; Giám Sát Tiến Trình Đa Hãng:</b> Quét 100% tiến trình ngầm OPPO/Xiaomi/Samsung/Vivo..., nút <code>⏹ Stop</code> và cần gạt <code>Tắt VV / Bật lại</code> an toàn không đụng CapCut/Zalo/Messenger.",
+            "<b>Nút Nổi Gaming F+ &amp; Dynamic Island:</b> Điều khiển nhanh ngay trên màn hình, theo dõi nhiệt độ/RAM thời gian thực và Khôi Phục Gốc 1 chạm."
         ],
         "guide": [
             "<b>Bước 1:</b> Cài đặt <code>FlowOptimize.apk</code> và mở Shizuku cấp quyền.",

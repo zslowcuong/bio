@@ -145,10 +145,10 @@
     }
   },
   "flowoptimize": {
-    "release_date": "2026-12-15",
+    "release_date": "2026-12-16",
     "name": "FlowOptimize HyperCore",
-    "version": "v3.3.0",
-    "version_code": 34,
+    "version": "v3.4.1",
+    "version_code": 36,
     "min_version_code": 13,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize&tier=vip30h#download",
@@ -156,9 +156,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowoptimize",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
     "package": "com.example.gameoptimizer",
-    "changelog": "Hạ nhiệt Zero-Heat triệt để, Giám sát 100% tiến trình nền & app hệ thống đa hãng (Stop tạm thời / Tắt vĩnh viễn + gạt bật lại / Refresh), nút Ngủ app FlowEngine thừa, khôi phục nền Anime sáng mượt.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=330",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D330",
+    "changelog": "Tích hợp Game Space chuyên biệt (Liên Quân & Free Fire VN/Thường/MAX: Tâm ảo, Quét nhạy X/Y + Ghìm tâm Sens-Brake, Hạ màn tự hoàn gốc) + FlowNet Gaming VPN v2 (Đo Ping Game 2 chặng UDP/TCP thật, Split-Tunnel riêng cho Game, chống nhảy ping 999+ & bảo vệ CapCut).",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=341",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D341",
     "direct_apk": "FlowOptimize.apk"
   },
   "flows": {

@@ -17,19 +17,19 @@
   },
   "flowoptimize": {
     "package": "com.example.gameoptimizer",
-    "versionCode": 34,
-    "versionName": "v3.3.0",
+    "versionCode": 36,
+    "versionName": "v3.4.1",
     "minSdk": 24,
-    "bytes": 7298234,
-    "size": "7.0 MiB",
-    "sha256": "bd37649bb8452e8e3fd64ab3b41fb8f26d9a6c4c380a6e4184251aca5b62dd04",
+    "bytes": 43639503,
+    "size": "41.6 MiB",
+    "sha256": "f6a0865ab4d45180c600edbb6c6dd2489d00e0a4160b2eed2f392feafe528bb7",
     "certificate": "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
-    "version": "v3.3.0",
-    "changelog": "Hạ nhiệt Zero-Heat triệt để, Giám sát 100% tiến trình nền & app hệ thống đa hãng (Stop tạm thời / Tắt vĩnh viễn + gạt bật lại / Refresh), nút Ngủ app FlowEngine thừa, khôi phục nền Anime sáng mượt.",
+    "version": "v3.4.1",
+    "changelog": "Tích hợp Game Space chuyên biệt (Liên Quân & Free Fire VN/Thường/MAX: Tâm ảo, Quét nhạy X/Y + Ghìm tâm Sens-Brake, Hạ màn tự hoàn gốc) + FlowNet Gaming VPN v2 (Đo Ping Game 2 chặng UDP/TCP thật, Split-Tunnel riêng cho Game, chống nhảy ping 999+ & bảo vệ CapCut).",
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowoptimize",
     "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize&tier=vip30h#download",
-    "clientBuild": 34,
-    "released": "2026-12-15"
+    "clientBuild": 36,
+    "released": "2026-12-16"
   },
   "flows": {
     "package": "com.flows.gaming",
