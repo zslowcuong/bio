@@ -3,15 +3,28 @@ import {
   BANK_CONFIG,
   buildVietQrUrl,
   checkRateLimit,
+  dbGetJson,
+  dbSetJson,
   dbHgetJson,
   dbHsetJson,
   dbSetNx,
   getClientIp,
   handlePreflight,
+  isAdminAuthorized,
   normalizeTextForMatch,
   parseBody,
   sendTelegram,
 } from './_shared.js';
+
+function isFlowFruitAdmin(req, body = {}) {
+  if (isAdminAuthorized(req, body)) return true;
+  const customPass = String(process.env.FLOWFRUIT_ADMIN_PASSWORD || '').trim();
+  if (!customPass) return false;
+  const rawPin = String(req.headers['x-admin-pin'] || body.pin || req.query?.pin || '').trim();
+  const a = Buffer.from(rawPin, 'utf8');
+  const b = Buffer.from(customPass, 'utf8');
+  return a.length > 0 && a.length === b.length && crypto.timingSafeEqual(a, b);
+}
 
 const FF_PLANS = {
   WEEK: { code: 'WEEK', name: 'FlowFruit VIP Tuần (7 Ngày)', days: 7, price: 15000 },
@@ -90,6 +103,86 @@ export default async function handler(req, res) {
         plans: FF_PLANS,
         sepayConfigured: Boolean(sepayApiKey),
       });
+    }
+
+    if (action === 'catalog') {
+      const [executors, scripts, updatedAt] = await Promise.all([
+        dbGetJson('flowfruit:catalog_executors', null),
+        dbGetJson('flowfruit:catalog_scripts', null),
+        dbGetJson('flowfruit:catalog_updated_at', null),
+      ]);
+      res.setHeader('Cache-Control', 'no-store, max-age=0');
+      return res.status(200).json({
+        success: true,
+        executors: Array.isArray(executors) ? executors : null,
+        scripts: Array.isArray(scripts) ? scripts : null,
+        updatedAt: updatedAt || null,
+      });
+    }
+
+    if (action === 'image') {
+      const imgId = String(req.query?.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      if (!imgId) return res.status(400).send('Missing image id');
+      const rec = await dbGetJson(`flowfruit:img:${imgId}`, null);
+      if (!rec || !rec.b64 || !rec.mime) return res.status(404).send('Image not found');
+      const buf = Buffer.from(rec.b64, 'base64');
+      res.setHeader('Content-Type', rec.mime);
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      return res.status(200).send(buf);
+    }
+
+    if (action === 'admin_login') {
+      const clientIp = getClientIp(req);
+      const rl = await checkRateLimit(`ff_admin:${clientIp}`, 15, 300);
+      if (!rl.allowed) {
+        return res.status(429).json({ success: false, error: `Thử sai quá nhiều lần, đợi ${rl.retryAfterSec}s.` });
+      }
+      if (!isFlowFruitAdmin(req, body)) {
+        return res.status(401).json({ success: false, error: 'Sai mật khẩu Admin.' });
+      }
+      return res.status(200).json({ success: true, authorized: true });
+    }
+
+    if (action === 'admin_save_catalog') {
+      if (!isFlowFruitAdmin(req, body)) {
+        return res.status(401).json({ success: false, error: 'Chưa đăng nhập Admin.' });
+      }
+      const nowIso = new Date().toISOString();
+      if (Array.isArray(body.executors)) {
+        await dbSetJson('flowfruit:catalog_executors', body.executors);
+      }
+      if (Array.isArray(body.scripts)) {
+        await dbSetJson('flowfruit:catalog_scripts', body.scripts);
+      }
+      await dbSetJson('flowfruit:catalog_updated_at', nowIso);
+      return res.status(200).json({
+        success: true,
+        updatedAt: nowIso,
+        executorsCount: Array.isArray(body.executors) ? body.executors.length : undefined,
+        scriptsCount: Array.isArray(body.scripts) ? body.scripts.length : undefined,
+      });
+    }
+
+    if (action === 'admin_upload_image') {
+      if (!isFlowFruitAdmin(req, body)) {
+        return res.status(401).json({ success: false, error: 'Chưa đăng nhập Admin.' });
+      }
+      const dataUrl = String(body.dataUrl || '').trim();
+      const match = dataUrl.match(/^data:(image\/(?:png|jpeg|jpg|webp));base64,([A-Za-z0-9+/=]+)$/);
+      if (!match) {
+        return res.status(400).json({ success: false, error: 'Định dạng ảnh không hợp lệ (chỉ nhận PNG/JPG/WebP).' });
+      }
+      const mime = match[1] === 'image/jpg' ? 'image/jpeg' : match[1];
+      const b64 = match[2];
+      if (b64.length > 1200000) {
+        return res.status(413).json({ success: false, error: 'Ảnh sau nén quá lớn (>900KB), vui lòng chọn ảnh nhẹ hơn.' });
+      }
+      const imgId = 'img_' + Date.now().toString(36) + '_' + crypto.randomBytes(4).toString('hex');
+      await dbSetJson(`flowfruit:img:${imgId}`, { mime, b64, createdAtUtc: Date.now() });
+      const proto = req.headers['x-forwarded-proto'] || 'https';
+      const host = req.headers['x-forwarded-host'] || req.headers.host || 'bio-seven-nu.vercel.app';
+      const url = `${proto}://${host}/api/flowfruit?action=image&id=${imgId}`;
+      return res.status(200).json({ success: true, id: imgId, url });
     }
 
     if (action === 'create_order') {
