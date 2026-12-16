@@ -1616,14 +1616,14 @@ export default async function handler(req, res) {
         return {
           flowz: {
             name: `FlowZ VIP Macro Pro (${fz.version || 'v3.9.9'} • Chống Crack Đa Tầng)`,
-            directApk: fz.destination_apk || 'https://zslowcuong.github.io/bio/FlowZ.apk?v=399',
-            gofile: toRaw(fz.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=399'),
+            directApk: fz.destination_apk || 'https://zslowcuong.github.io/bio/FlowZ.apk?v=399b',
+            gofile: toRaw(fz.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=399b'),
             giftNotice: '🎁 Tặng kèm miễn phí dành riêng cho khách hàng mua KEY PRO!',
           },
           flowoptimize: {
-            name: `FlowOptimize Anime Edition (${fo.version || 'v3.4.1'} PRO Suite)`,
-            directApk: fo.destination_apk || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=341',
-            gofile: toRaw(fo.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=341'),
+            name: `FlowOptimize Anime Edition (${fo.version || 'v3.4.2'} PRO Suite)`,
+            directApk: fo.destination_apk || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=342',
+            gofile: toRaw(fo.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=342'),
           },
           flows: {
             name: `FlowS Gamer Tuner (${fs.version || 'v3.0.0'} PRO)`,
