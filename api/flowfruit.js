@@ -185,6 +185,27 @@ export default async function handler(req, res) {
       return res.status(200).json({ success: true, id: imgId, url });
     }
 
+    if (action === 'admin_shorten_link') {
+      if (!isFlowFruitAdmin(req, body)) {
+        return res.status(401).json({ success: false, error: 'Chưa đăng nhập Admin.' });
+      }
+      const targetUrl = String(body.url || '').trim();
+      if (!/^https?:\/\//i.test(targetUrl)) {
+        return res.status(400).json({ success: false, error: 'URL đích phải bắt đầu bằng https://' });
+      }
+      const token = String(process.env.LINK4M_API_TOKEN || '').trim();
+      if (!token) {
+        return res.status(503).json({ success: false, error: 'Chưa cấu hình biến LINK4M_API_TOKEN trên Vercel.' });
+      }
+      const apiUrl = `https://link4m.co/api-shorten/v2?api=${encodeURIComponent(token)}&url=${encodeURIComponent(targetUrl)}`;
+      const r = await fetch(apiUrl);
+      const data = await r.json();
+      if (data?.status === 'success' && data?.shortenedUrl) {
+        return res.status(200).json({ success: true, shortenedUrl: data.shortenedUrl });
+      }
+      return res.status(400).json({ success: false, error: data?.message || 'Link4M không rút gọn được link này.' });
+    }
+
     if (action === 'create_order') {
       const clientIp = getClientIp(req);
       const rl = await checkRateLimit(`ff_ord:${clientIp}`, 12, 600);
