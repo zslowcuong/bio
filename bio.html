@@ -513,181 +513,233 @@
             font-size: 12.5px;
             color: #94a3b8;
         }
-        .bento-4apps-grid,
-        .companion-bento-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+        /* === PREMIUM BENTO GLASSMORPHIC DOWNLOAD SHOWCASE (v2) === */
+        .bento-4apps-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
             width: 100%;
-            max-width: 720px;
+            max-width: 920px;
+            margin: 0 auto 28px;
+        }
+        .companion-bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            width: 100%;
+            max-width: 920px;
             margin: 0 auto 22px;
         }
+        .companion-bento-grid .bento-app-card.b-comp-amber {
+            grid-column: 1 / -1;
+        }
+
         .bento-app-card {
             --mx: 50%;
             --my: 50%;
+            --card-accent: #38bdf8;
+            --card-glow: rgba(56, 189, 248, 0.22);
             width: 100%;
-            min-height: 76px;
-            background: linear-gradient(135deg, rgba(17, 27, 48, 0.96) 0%, rgba(10, 16, 32, 0.98) 100%);
-            border: 1.5px solid rgba(56, 189, 248, 0.36);
-            border-radius: 999px;
-            padding: 11px 16px 11px 12px;
+            background: linear-gradient(155deg, rgba(19, 30, 56, 0.94) 0%, rgba(9, 15, 29, 0.98) 100%);
+            border: 1.5px solid rgba(56, 189, 248, 0.28);
+            border-radius: 22px;
+            padding: 18px 18px 16px;
             display: flex;
-            flex-direction: row;
-            align-items: center;
+            flex-direction: column;
+            align-items: stretch;
             justify-content: space-between;
-            gap: 12px;
+            gap: 14px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 5px 0 rgba(12, 42, 74, 0.92), 0 10px 24px rgba(2, 6, 23, 0.45);
-            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, opacity 0.24s ease, box-shadow 0.24s ease;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, opacity 0.24s ease, box-shadow 0.26s ease;
         }
+        /* Top signature neon bar + radial spotlight */
         .bento-app-card::before {
             content: "";
             position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, var(--card-accent) 50%, transparent 100%);
+            opacity: 0.85;
+            pointer-events: none;
+        }
+        .bento-app-card::after {
+            content: "";
+            position: absolute;
             inset: 0;
-            background: radial-gradient(320px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.14), transparent 70%);
-            opacity: 0;
+            background:
+                radial-gradient(260px circle at 12% 10%, var(--card-glow), transparent 65%),
+                radial-gradient(300px circle at var(--mx) var(--my), var(--card-glow), transparent 70%);
+            opacity: 0.55;
             pointer-events: none;
             transition: opacity 0.25s ease;
         }
-        .bento-app-card:hover::before { opacity: 1; }
+        .bento-app-card:hover::after { opacity: 1; }
         .bento-app-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 7px 0 rgba(12, 42, 74, 0.98), 0 14px 30px rgba(56, 189, 248, 0.22);
+            transform: translateY(-4px);
+            border-color: var(--card-accent);
+            box-shadow: 0 18px 42px rgba(2, 6, 23, 0.72), 0 0 28px var(--card-glow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
         }
-        .bento-app-card:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(12, 42, 74, 0.92); }
-        .bento-app-card.dimmed { opacity: 0.34; transform: scale(0.98); filter: saturate(0.65); }
+        .bento-app-card:active { transform: translateY(-1px) scale(0.99); }
+        .bento-app-card.dimmed { opacity: 0.32; transform: scale(0.98); filter: saturate(0.6); }
         .bento-app-card.morph-collapsed { opacity: 0.26; transform: scale(0.96); filter: blur(0.3px) saturate(0.5); }
         .bento-app-card.highlighted,
         .bento-app-card.morph-focus {
-            transform: translateY(-2px) scale(1.01);
-            box-shadow: 0 6px 0 rgba(14, 116, 144, 0.95), 0 14px 32px rgba(56, 189, 248, 0.3);
+            transform: translateY(-4px) scale(1.015);
+            border-color: var(--card-accent);
+            box-shadow: 0 18px 42px rgba(2, 6, 23, 0.7), 0 0 32px var(--card-glow);
         }
-        .bento-app-card.b-flowz { border-color: rgba(192, 132, 252, 0.56); box-shadow: 0 5px 0 rgba(76, 29, 149, 0.85), 0 10px 24px rgba(2, 6, 23, 0.45); }
-        .bento-app-card.b-flowopt { border-color: rgba(236, 72, 153, 0.52); box-shadow: 0 5px 0 rgba(131, 24, 67, 0.82), 0 10px 24px rgba(2, 6, 23, 0.45); }
-        .bento-app-card.b-flows { border-color: rgba(34, 197, 94, 0.5); box-shadow: 0 5px 0 rgba(20, 83, 45, 0.85), 0 10px 24px rgba(2, 6, 23, 0.45); }
-        .bento-app-card.b-flowmax { border-color: rgba(56, 189, 248, 0.54); box-shadow: 0 5px 0 rgba(12, 74, 110, 0.88), 0 10px 24px rgba(2, 6, 23, 0.45); }
-        .bento-app-card.b-comp-sky { border-color: rgba(56, 189, 248, 0.48); }
-        .bento-app-card.b-comp-indigo { border-color: rgba(129, 140, 248, 0.48); box-shadow: 0 5px 0 rgba(49, 46, 129, 0.84), 0 10px 24px rgba(2, 6, 23, 0.45); }
-        .bento-app-card.b-comp-red { border-color: rgba(248, 113, 113, 0.48); box-shadow: 0 5px 0 rgba(127, 29, 29, 0.84), 0 10px 24px rgba(2, 6, 23, 0.45); }
-        .bento-app-card.b-comp-purple { border-color: rgba(192, 132, 252, 0.48); box-shadow: 0 5px 0 rgba(88, 28, 135, 0.84), 0 10px 24px rgba(2, 6, 23, 0.45); }
-        .bento-app-card.b-comp-emerald { border-color: rgba(52, 211, 153, 0.48); box-shadow: 0 5px 0 rgba(6, 78, 59, 0.84), 0 10px 24px rgba(2, 6, 23, 0.45); }
-        .bento-app-card.b-comp-amber { border-color: rgba(251, 191, 36, 0.5); border-style: dashed; box-shadow: 0 5px 0 rgba(120, 53, 15, 0.84), 0 10px 24px rgba(2, 6, 23, 0.45); }
+
+        /* Signature color themes per card */
+        .bento-app-card.b-flowz   { --card-accent: #c084fc; --card-glow: rgba(168, 85, 247, 0.28); border-color: rgba(192, 132, 252, 0.48); }
+        .bento-app-card.b-flowopt { --card-accent: #f472b6; --card-glow: rgba(236, 72, 153, 0.26); border-color: rgba(244, 114, 182, 0.46); }
+        .bento-app-card.b-flows   { --card-accent: #4ade80; --card-glow: rgba(34, 197, 94, 0.25);  border-color: rgba(74, 222, 128, 0.44); }
+        .bento-app-card.b-flowmax { --card-accent: #38bdf8; --card-glow: rgba(56, 189, 248, 0.28); border-color: rgba(56, 189, 248, 0.48); }
+        .bento-app-card.b-comp-sky     { --card-accent: #38bdf8; --card-glow: rgba(56, 189, 248, 0.2);  border-color: rgba(56, 189, 248, 0.36); padding: 15px 16px; }
+        .bento-app-card.b-comp-indigo  { --card-accent: #818cf8; --card-glow: rgba(129, 140, 248, 0.2); border-color: rgba(129, 140, 248, 0.36); padding: 15px 16px; }
+        .bento-app-card.b-comp-red     { --card-accent: #f87171; --card-glow: rgba(248, 113, 113, 0.2); border-color: rgba(248, 113, 113, 0.36); padding: 15px 16px; }
+        .bento-app-card.b-comp-purple  { --card-accent: #c084fc; --card-glow: rgba(192, 132, 252, 0.2); border-color: rgba(192, 132, 252, 0.36); padding: 15px 16px; }
+        .bento-app-card.b-comp-emerald { --card-accent: #34d399; --card-glow: rgba(52, 211, 153, 0.2);  border-color: rgba(52, 211, 153, 0.36); padding: 15px 16px; }
+        .bento-app-card.b-comp-amber   { --card-accent: #fbbf24; --card-glow: rgba(251, 191, 36, 0.22); border-color: rgba(251, 191, 36, 0.5); border-style: dashed; padding: 16px 18px; }
 
         .pill-app-main {
             display: flex;
-            align-items: center;
-            gap: 12px;
+            align-items: flex-start;
+            gap: 14px;
             min-width: 0;
             flex: 1;
             position: relative;
-            z-index: 1;
+            z-index: 2;
+        }
+        .bento-4apps-grid .bento-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid var(--card-accent);
+            background: #0b1324;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 16px var(--card-glow);
         }
         .bento-icon {
             width: 48px;
             height: 48px;
-            border-radius: 50%;
+            border-radius: 14px;
             object-fit: cover;
             flex-shrink: 0;
-            border: 2px solid rgba(255, 255, 255, 0.28);
+            border: 1.8px solid rgba(255, 255, 255, 0.28);
             background: #0f172a;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
         }
         .bento-emoji-icon {
             width: 48px;
             height: 48px;
-            border-radius: 50%;
+            border-radius: 14px;
             flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 22px;
-            background: rgba(245, 158, 11, 0.16);
-            border: 2px solid rgba(251, 191, 36, 0.55);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(180, 83, 9, 0.32));
+            border: 1.8px solid rgba(251, 191, 36, 0.6);
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.22);
         }
         .pill-app-copy {
             min-width: 0;
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 3px;
+            gap: 6px;
         }
         .pill-title-row {
             display: flex;
             align-items: center;
             gap: 8px;
             min-width: 0;
-            flex-wrap: nowrap;
+            flex-wrap: wrap;
+        }
+        .bento-4apps-grid .bento-name {
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: -0.3px;
         }
         .bento-name {
             font-size: 15.5px;
             font-weight: 900;
             color: #fff;
             line-height: 1.2;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
         .bento-ver {
             display: inline-flex;
             align-items: center;
             font-size: 10.5px;
             font-weight: 800;
-            padding: 2px 8px;
+            padding: 3px 9px;
             border-radius: 999px;
             flex-shrink: 0;
-            line-height: 1.3;
+            line-height: 1.25;
+            letter-spacing: 0.2px;
         }
         .pill-app-sub {
-            font-size: 12px;
-            font-weight: 600;
+            font-size: 12.5px;
+            font-weight: 500;
             color: #cbd5e1;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            line-height: 1.48;
+            white-space: normal;
+            overflow: visible;
         }
         .bento-actions {
             display: flex;
             flex-direction: row;
             align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
+            gap: 8px;
+            flex-wrap: wrap;
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            padding-top: 12px;
+            border-top: 1px solid rgba(148, 163, 184, 0.14);
         }
         .btn-bento-dl-sub {
-            width: auto;
-            min-width: 90px;
-            border-radius: 999px;
-            padding: 9px 14px;
+            flex: 1 1 115px;
+            border-radius: 13px;
+            padding: 10px 16px;
             font-family: var(--font-main);
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 800;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
-            background: rgba(255, 255, 255, 0.08);
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.1);
             border: 1.2px solid rgba(148, 163, 184, 0.42);
-            color: #f8fafc;
+            color: #ffffff;
             white-space: nowrap;
             text-decoration: none;
-            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
         }
-        .btn-bento-dl-sub:hover { transform: translateY(-1px); filter: brightness(1.12); }
-        .btn-bento-dl-sub.sub-pink { background: linear-gradient(135deg, rgba(236, 72, 153, 0.34), rgba(190, 24, 93, 0.44)); border-color: rgba(244, 114, 182, 0.65); color: #fdf2f8; }
-        .btn-bento-dl-sub.sub-green { background: linear-gradient(135deg, rgba(34, 197, 94, 0.32), rgba(21, 128, 61, 0.44)); border-color: rgba(74, 222, 128, 0.62); color: #f0fdf4; }
-        .btn-bento-dl-sub.sub-sky { background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(3, 105, 161, 0.48)); border-color: rgba(125, 211, 252, 0.65); color: #f0f9ff; }
-        .btn-bento-dl-sub.sub-red { background: linear-gradient(135deg, rgba(239, 68, 68, 0.34), rgba(185, 28, 28, 0.46)); border-color: rgba(248, 113, 113, 0.65); color: #fef2f2; }
-        .btn-bento-dl-sub.sub-purple { background: linear-gradient(135deg, rgba(168, 85, 247, 0.38), rgba(109, 40, 217, 0.5)); border-color: rgba(192, 132, 252, 0.68); color: #faf5ff; }
-        .btn-bento-dl-sub.sub-emerald { background: linear-gradient(135deg, rgba(16, 185, 129, 0.32), rgba(4, 120, 87, 0.46)); border-color: rgba(52, 211, 153, 0.65); color: #ecfdf5; }
-        .btn-bento-dl-sub.sub-amber { background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(180, 83, 9, 0.46)); border-color: rgba(251, 191, 36, 0.68); color: #fffbeb; }
+        .btn-bento-dl-sub:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 18px var(--card-glow);
+        }
+        .btn-bento-dl-sub.sub-pink    { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); border-color: rgba(249, 168, 212, 0.55); color: #fff; }
+        .btn-bento-dl-sub.sub-green   { background: linear-gradient(135deg, #22c55e 0%, #15803d 100%); border-color: rgba(134, 239, 172, 0.55); color: #fff; }
+        .btn-bento-dl-sub.sub-sky     { background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%); border-color: rgba(125, 211, 252, 0.55); color: #fff; }
+        .btn-bento-dl-sub.sub-red     { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); border-color: rgba(252, 165, 165, 0.55); color: #fff; }
+        .btn-bento-dl-sub.sub-purple  { background: linear-gradient(135deg, #a855f7 0%, #6d28d9 100%); border-color: rgba(216, 180, 254, 0.55); color: #fff; }
+        .btn-bento-dl-sub.sub-emerald { background: linear-gradient(135deg, #10b981 0%, #047857 100%); border-color: rgba(110, 231, 183, 0.55); color: #fff; }
+        .btn-bento-dl-sub.sub-amber   { background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%); border-color: rgba(253, 224, 71, 0.55); color: #fff; }
 
         .btn-bento-mini {
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 999px;
-            padding: 8px 11px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            border-radius: 12px;
+            padding: 9px 12px;
             font-family: var(--font-main);
             font-size: 12px;
             font-weight: 700;
@@ -696,39 +748,41 @@
             text-align: center;
             white-space: nowrap;
             text-decoration: none;
-            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
         }
-        .btn-bento-mini:hover { background: rgba(56, 189, 248, 0.2); color: #fff; border-color: #38bdf8; }
+        .btn-bento-mini:hover { background: rgba(56, 189, 248, 0.2); color: #fff; border-color: #38bdf8; transform: translateY(-1px); }
 
         #download .bento-app-card .bento-actions .fe-meta {
             width: auto;
-            min-height: 35px;
-            padding: 6px 10px;
-            border-radius: 999px;
-            border: 1px solid rgba(148, 163, 184, 0.28);
-            background: rgba(15, 23, 42, 0.72);
+            min-height: 36px;
+            padding: 6px 11px;
+            border-radius: 11px;
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            background: rgba(6, 11, 22, 0.78);
             font-size: 11px;
-            color: #cbd5e1;
+            font-weight: 700;
+            color: #94a3b8;
             white-space: nowrap;
         }
 
         .companion-section-wrap {
-            margin-top: 24px;
-            padding-top: 22px;
+            margin-top: 30px;
+            padding-top: 26px;
             border-top: 1px dashed rgba(56, 189, 248, 0.28);
         }
 
-        @media (max-width: 640px) {
-            .bento-app-card {
-                flex-wrap: wrap;
-                border-radius: 22px;
-                padding: 12px 13px;
-                gap: 10px;
+        @media (max-width: 720px) {
+            .bento-4apps-grid,
+            .companion-bento-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
             }
-            .pill-app-main { width: 100%; }
-            .bento-icon, .bento-emoji-icon { width: 44px; height: 44px; }
-            .bento-actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
-            .btn-bento-dl-sub { flex: 1 1 auto; }
+            .bento-app-card {
+                border-radius: 20px;
+                padding: 15px 14px;
+                gap: 12px;
+            }
+            .bento-4apps-grid .bento-icon { width: 52px; height: 52px; }
         }
 
         /* 4-App Live Preview Tabs & Morph Frame */
