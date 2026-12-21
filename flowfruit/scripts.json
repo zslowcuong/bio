@@ -1,0 +1,324 @@
+{
+  "updatedAt": "2026-12-17",
+  "scripts": [
+    {
+      "id": "bf-realkid-hub",
+      "title": "RealKid Hub Main — Auto Farm, Hop Fruit, Pirate Raid & Fix Lag",
+      "game": "Blox Fruits",
+      "gameSlug": "blox-fruits",
+      "badge": "NEW 17/12",
+      "keyRequired": false,
+      "imageUrl": "assets/cover_blox_fruits.jpg",
+      "tags": [
+        "No Key",
+        "Full Tiếng Việt",
+        "Auto Hop",
+        "Mobile OK"
+      ],
+      "updatedAt": "17/12/2026",
+      "copies": 21540,
+      "features": [
+        "Auto Farm Level, Mastery Sword/CDK, Auto Stats & Observation",
+        "Menu Auto Hop riêng: Pirate Raid, Fruits, Rip Indra, Dough King, Cake Prince",
+        "Auto Buy Random, Store Fruits, Auto Tween Fruits + Fast Mode Fix Lag"
+      ],
+      "code": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua\"))()",
+      "downloadUrlVn": "https://link4m.org/VWJqda",
+      "downloadUrlGlobal": "https://link4m.org/VWJqda"
+    },
+    {
+      "id": "sae-realkid-main",
+      "title": "RealKid Main Script — Steal An Egg Full Auto",
+      "game": "Steal An Egg",
+      "gameSlug": "steal-an-egg",
+      "badge": "NEW 17/12",
+      "keyRequired": false,
+      "imageUrl": "assets/cover_steal_an_egg.jpg",
+      "tags": [
+        "No Key",
+        "Steal An Egg",
+        "Mobile OK",
+        "RealKid Main"
+      ],
+      "updatedAt": "17/12/2026",
+      "copies": 8450,
+      "features": [
+        "Dùng bản RealKid Main Script chính thức cho Steal An Egg",
+        "Tự động hỗ trợ farm & nhặt trứng nhanh, nhẹ máy",
+        "Hỗ trợ mượt trên Delta X, Codex, Cryptic & Solara PC"
+      ],
+      "code": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua\"))()",
+      "downloadUrlVn": "https://link4m.net/O5rFo",
+      "downloadUrlGlobal": "https://link4m.net/O5rFo"
+    },
+    {
+      "id": "bf-realkid-kaitun",
+      "title": "RealKid Hub — Blox Fruits Kaitun Full (CDK, Skull Guitar, V4)",
+      "game": "Blox Fruits",
+      "gameSlug": "blox-fruits",
+      "badge": "KAITUN",
+      "keyRequired": false,
+      "imageUrl": "assets/cover_blox_fruits.jpg",
+      "tags": [
+        "Kaitun",
+        "Auto CDK",
+        "Boost FPS",
+        "Mobile OK"
+      ],
+      "updatedAt": "17/12/2026",
+      "copies": 16290,
+      "features": [
+        "Cấu hình Kaitun full sẵn: Auto Evo Race V1/V2, RGB Haki, Pull Lever, Auto Active Race V4",
+        "Tự động lấy full Melee, Sword (CDK, Yama, Tushita, Rengoku...) & Gun (Skull Guitar, Soul Guitar...)",
+        "Tích hợp sẵn FPS Limit 60, Boost FPS, Auto Hop Fruits 1M & Webhook Discord"
+      ],
+      "code": "getgenv().Configs = {\n    [\"Key\"] = \"\", -- Để trống để dùng key đã lưu hoặc nhập qua UI\n    [\"Quest\"] = {\n        [\"Evo Race V1\"] = true,\n        [\"Evo Race V2\"] = true,\n        [\"RGB Haki\"] = true,\n        [\"Pull Lerver\"] = true\n    },\n    GetMelee = true, -- false để bỏ qua mua võ và cày mastery võ\n    Sword = {\n        \"Dual-Headed Blade\", \"Smoke Admiral\", \"Wardens Sword\", \"Cutlass\", \"Katana\",\n        \"Dual Katana\", \"Triple Katana\", \"Iron Mace\", \"Saber\", \"Pole (1st Form)\",\n        \"Gravity Blade\", \"Longsword\", \"Rengoku\", \"Midnight Blade\", \"Soul Cane\",\n        \"Bisento\", \"Yama\", \"Tushita\", \"Cursed Dual Katana\"\n    },\n    Gun = {\n        \"Skull Guitar\", \"Kabucha\", \"Venom Bow\", \"Musket\", \"Flintlock\",\n        \"Refined Slingshot\", \"Magma Blaster\", \"Dual Flintlock\", \"Cannon\",\n        \"Bizarre Revolver\", \"Bazooka\"\n    },\n    [\"Auto Active Race V4\"] = true,\n    [\"FPS Limit\"] = 60,\n    [\"Auto Load\"] = true,\n    [\"Boost FPS\"] = true,\n    [\"Hop Fruits\"] = true, -- Bật để hop tìm trái 1M lên sea 3\n    [\"Hop Near\"] = {Enabled = false, Distance = 500},\n    [\"Webhook\"] = {\n        [\"URL\"] = \"\", -- Discord webhook URL, để trống để tắt\n        [\"Interval\"] = 300 -- Gửi báo cáo mỗi 300 giây\n    }\n}\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/kaitun.lua\"))()",
+      "downloadUrlVn": "https://link4m.org/symUg",
+      "downloadUrlGlobal": "https://link4m.org/symUg"
+    },
+    {
+      "id": "bf-realkid-leviathan",
+      "title": "RealKid Hub — Kaitun Leviathan & Sự Kiện Biển",
+      "game": "Blox Fruits",
+      "gameSlug": "blox-fruits",
+      "badge": "LEVIATHAN",
+      "keyRequired": false,
+      "imageUrl": "assets/cover_blox_fruits.jpg",
+      "tags": [
+        "Leviathan",
+        "Sea Event",
+        "Mobile OK"
+      ],
+      "updatedAt": "17/12/2026",
+      "copies": 11320,
+      "features": [
+        "Hỗ trợ săn Leviathan và toàn bộ sự kiện biển Sea 3 tự động",
+        "Tự động di chuyển thuyền, né vật cản & đánh quái biển",
+        "Tùy chỉnh vũ khí và kỹ năng chiến đấu cực gọn"
+      ],
+      "code": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/kaitunlevi.lua\"))()",
+      "downloadUrlVn": "https://link4m.net/Evjnu5",
+      "downloadUrlGlobal": "https://link4m.net/Evjnu5"
+    },
+    {
+      "id": "bf-realkid-kaitun-v4",
+      "title": "RealKid Hub — Kaitun V4 (Auto Trial & Nâng Cấp Tộc V4)",
+      "game": "Blox Fruits",
+      "gameSlug": "blox-fruits",
+      "badge": "RACE V4",
+      "keyRequired": false,
+      "imageUrl": "assets/cover_blox_fruits.jpg",
+      "tags": [
+        "Kaitun V4",
+        "Auto Trial",
+        "Full Tiếng Việt",
+        "Mobile OK"
+      ],
+      "updatedAt": "17/12/2026",
+      "copies": 12840,
+      "features": [
+        "Hỗ trợ luyện tộc, Auto Trial và nâng cấp Gear V4 cho acc chính & acc phụ",
+        "Tự động Hop Full Moon, tùy chọn Tier 5 & cấu hình Gear A-B-A",
+        "Hỗ trợ ngôn ngữ Tiếng Việt (vi), giới hạn FPS 60 & Hop Near tránh người"
+      ],
+      "code": "getgenv().config = {\n    Key = \"\", -- Paste your key here\n    Language = \"vi\", -- \"vi\" / \"en\"\n    Enabled = true,\n    FPS = 60,\n    TweenSpeed = 200, -- Maximum 200\n    Team = \"Marines\",\n    AutoTrial = true,\n    AutoUpgradeRace = true,\n    Main = {\n        Account = { \"\" }, -- Usernames ex: {\"ccc\",\"lol\"}\n        Tier = 5,\n        Gear = \"A-B-A\" -- A = Red, B = Blue\n    },\n    Help = { Account = { \"\", \"\" }, Reset = false },\n    Fruit = { Random = false, Store = false },\n    Webhook = { Enabled = false, Url = \"\", PingMode = \"Không ping\", UserId = \"\" },\n    trainingAreas = \"Bone\", -- \"Bone\" or \"Cake\"\n    HopNear = true,\n    HopFullMoon = true\n}\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/RealKidKaiTunV4.lua\"))()",
+      "downloadUrlVn": "https://link4m.net/egVW4Af",
+      "downloadUrlGlobal": "https://link4m.net/egVW4Af"
+    },
+    {
+      "id": "bf-realkid-hop",
+      "title": "RealKid Hop Script — Blox Fruits Hop Server & Săn Boss",
+      "game": "Blox Fruits",
+      "gameSlug": "blox-fruits",
+      "badge": "AUTO HOP",
+      "keyRequired": false,
+      "imageUrl": "assets/cover_blox_fruits.jpg",
+      "tags": [
+        "Auto Hop",
+        "Săn Boss",
+        "Pirate Raid",
+        "Mobile OK"
+      ],
+      "updatedAt": "17/12/2026",
+      "copies": 14980,
+      "features": [
+        "Bản chuyên dụng Hop Server siêu tốc: Pirate Raid, Rip Indra, Dough King, Darkbeard",
+        "Hỗ trợ Hop Fruits, Berries, Haki Colors, Cake Queen, Cake Prince & Elite Hunter",
+        "Nhẹ máy, kết hợp cực tốt với Fast Mode"
+      ],
+      "code": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/RealKidHop.lua\"))()",
+      "downloadUrlVn": "https://link4m.net/3vEJTNl2",
+      "downloadUrlGlobal": "https://link4m.net/3vEJTNl2"
+    },
+    {
+      "id": "bf-redz-hub",
+      "title": "Redz Hub — Blox Fruits Full Auto Farm",
+      "game": "Blox Fruits",
+      "gameSlug": "blox-fruits",
+      "badge": "HOT",
+      "keyRequired": false,
+      "imageUrl": "assets/cover_blox_fruits.jpg",
+      "tags": [
+        "No Key",
+        "Mobile OK",
+        "Auto Farm",
+        "Verified"
+      ],
+      "updatedAt": "17/12/2026",
+      "copies": 18420,
+      "features": [
+        "Auto Farm Level, Mastery, Boss, Sea Event & Mirage Island",
+        "Auto Raid, Auto Awaken, Auto Race V4 siêu mượt",
+        "100% No Key, chạy cực nhẹ trên Delta & Codex"
+      ],
+      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/realredz/BloxFruits/refs/heads/main/Source.lua\"))()",
+      "downloadUrlVn": "https://link4m.net/CCOp7N6t",
+      "downloadUrlGlobal": "https://link4m.net/CCOp7N6t"
+    },
+    {
+      "id": "bf-w-azure",
+      "title": "W-Azure True V2 — Auto Bounty & Sea Event",
+      "game": "Blox Fruits",
+      "gameSlug": "blox-fruits",
+      "badge": "POPULAR",
+      "keyRequired": false,
+      "imageUrl": "assets/cover_blox_fruits.jpg",
+      "tags": [
+        "No Key",
+        "Mobile OK",
+        "PvP / Bounty",
+        "Verified"
+      ],
+      "updatedAt": "17/12/2026",
+      "copies": 14210,
+      "features": [
+        "Auto Hunt Bounty, Aimbot Skill, Fast Attack không kick",
+        "Hỗ trợ Sea Beast, Leviathan, Kitsune Shrine",
+        "Tối ưu FPS giảm lag cho máy Android tầm trung"
+      ],
+      "code": "getgenv().Team = \"Pirates\"\ngetgenv().FixCrash = true\nloadstring(game:HttpGet(\"https://api.luarmor.net/files/v3/loaders/3b2169cf53bc6104dabe8e19562e5cc2.lua\"))()",
+      "downloadUrlVn": "https://link4m.net/xPttUFj",
+      "downloadUrlGlobal": "https://link4m.net/xPttUFj"
+    },
+    {
+      "id": "bf-hoho-hub",
+      "title": "HoHo Hub V4 — Full Tính Năng + Auto V4",
+      "game": "Blox Fruits",
+      "gameSlug": "blox-fruits",
+      "badge": "FULL FEATURE",
+      "keyRequired": true,
+      "imageUrl": "assets/cover_blox_fruits.jpg",
+      "tags": [
+        "Key 24h",
+        "Mobile OK",
+        "Auto Farm",
+        "Full Feature"
+      ],
+      "updatedAt": "16/12/2026",
+      "copies": 9830,
+      "features": [
+        "Đầy đủ tính năng nhất cho Blox Fruits bản mới",
+        "Auto Kaitun từ Lv1 lên Max + Auto CDK / Soul Guitar",
+        "Hỗ trợ Webhook Discord theo dõi tiến độ treo máy"
+      ],
+      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/acsu123/HOHO_H/main/Loading_UI\"))()",
+      "downloadUrlVn": "https://link4m.org/jFLeqZ9F",
+      "downloadUrlGlobal": "https://link4m.org/jFLeqZ9F"
+    },
+    {
+      "id": "fisch-speed-hub",
+      "title": "Speed Hub X — Fisch Auto Cast & Shake",
+      "game": "Fisch",
+      "gameSlug": "fisch",
+      "badge": "HOT",
+      "keyRequired": false,
+      "tags": [
+        "No Key",
+        "Mobile OK",
+        "Auto Farm",
+        "Verified"
+      ],
+      "updatedAt": "17/12/2026",
+      "copies": 11540,
+      "features": [
+        "Auto Cast, Instant Shake, Auto Reel 100% Perfect Catch",
+        "Auto Sell, Teleport tất cả đảo & khu câu hiếm",
+        "Anti-AFK treo qua đêm không bị kick"
+      ],
+      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua\", true))()",
+      "downloadUrlVn": "https://link4m.org/w4QAbr",
+      "downloadUrlGlobal": "https://link4m.org/w4QAbr"
+    },
+    {
+      "id": "dead-rails-auto-bond",
+      "title": "FlowFruit Vault — Dead Rails Auto Bond & Win",
+      "game": "Dead Rails",
+      "gameSlug": "dead-rails",
+      "badge": "NEW",
+      "keyRequired": false,
+      "tags": [
+        "No Key",
+        "Mobile OK",
+        "Auto Bond",
+        "ESP"
+      ],
+      "updatedAt": "17/12/2026",
+      "copies": 7690,
+      "features": [
+        "Auto Collect Bond siêu nhanh, tự động gom vật phẩm giá trị",
+        "ESP Quái / Nhà / Rương + Bring Items + Kill Aura",
+        "Chạy mượt trên Delta X, Codex, Solara PC"
+      ],
+      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/THAY-LINK-SCRIPT-DEAD-RAILS/main/loader.lua\"))()",
+      "downloadUrlVn": "https://link4m.net/6R99F",
+      "downloadUrlGlobal": "https://link4m.net/6R99F"
+    },
+    {
+      "id": "anime-vanguards-macro",
+      "title": "AV Hub — Anime Vanguards Auto Farm & Macro",
+      "game": "Anime Vanguards",
+      "gameSlug": "anime-vanguards",
+      "badge": "VERIFIED",
+      "keyRequired": false,
+      "tags": [
+        "No Key",
+        "Mobile OK",
+        "Macro",
+        "Auto Replay"
+      ],
+      "updatedAt": "16/12/2026",
+      "copies": 6420,
+      "features": [
+        "Ghi & phát lại Macro đặt tướng, nâng cấp tự động",
+        "Auto Join Story / Legend / Infinite & Auto Replay",
+        "Tự động claim nhiệm vụ & mở banner"
+      ],
+      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/THAY-LINK-SCRIPT-AV/main/loader.lua\"))()",
+      "downloadUrlVn": "https://link4m.org/liBtUW3",
+      "downloadUrlGlobal": "https://link4m.org/liBtUW3"
+    },
+    {
+      "id": "grow-a-garden-hub",
+      "title": "Garden X — Grow a Garden Auto Buy & Harvest",
+      "game": "Grow a Garden",
+      "gameSlug": "grow-a-garden",
+      "badge": "TRENDING",
+      "keyRequired": false,
+      "tags": [
+        "No Key",
+        "Mobile OK",
+        "Auto Farm"
+      ],
+      "updatedAt": "17/12/2026",
+      "copies": 8910,
+      "features": [
+        "Auto Buy Seed hiếm ngay khi restock + Auto Plant",
+        "Auto Harvest & Auto Sell thông minh giữ lại quả đột biến",
+        "Nhẹ máy, treo 24/7 không tụt FPS"
+      ],
+      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/THAY-LINK-SCRIPT-GARDEN/main/loader.lua\"))()",
+      "downloadUrlVn": "https://link4m.net/zk7Lx",
+      "downloadUrlGlobal": "https://link4m.net/zk7Lx"
+    }
+  ]
+}

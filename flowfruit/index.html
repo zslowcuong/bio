@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>FlowFruit — Kho Script Roblox &amp; Executor Android/PC Cập Nhật Nhanh Nhất</title>
+  <meta name="description" content="FlowFruit Hub — Tải Executor Delta X, Codex, Cryptic, Arceus X, Solara mới nhất (Working 24/7) và kho Script Blox Fruits, Fisch, Dead Rails, Anime Vanguards No Key 1 chạm." />
+  <meta name="theme-color" content="#060a12" />
+  <meta property="og:title" content="FlowFruit — Script Vault &amp; Executor Hub" />
+  <meta property="og:description" content="Kho Script No Key &amp; Executor cập nhật nhanh nhất chuẩn hệ sinh thái Flow." />
+  <meta property="og:image" content="assets/flowfruit_logo.png" />
+  <link rel="icon" type="image/png" href="assets/flowfruit_logo_dark.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #060a12;
+      --bg-surface: #0a1120;
+      --bg-card: rgba(13, 22, 38, 0.88);
+      --bg-glass: rgba(15, 23, 42, 0.92);
+      --brand-mint: #36e2c6;
+      --brand-cyan: #38bdf8;
+      --brand-blue: #3b82f6;
+      --brand-purple: #8b5cf6;
+      --brand-violet: #a855f7;
+      --neon-green: #00ff66;
+      --neon-amber: #f59e0b;
+      --neon-red: #f43f5e;
+      --border-subtle: rgba(56, 189, 248, 0.18);
+      --border-hover: rgba(56, 189, 248, 0.55);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --text-muted: #64748b;
+      --font-main: 'Montserrat', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --grad-brand: linear-gradient(135deg, #36e2c6 0%, #38bdf8 45%, #8b5cf6 100%);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(54, 226, 198, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(139, 92, 246, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 50% 78%, rgba(56, 189, 248, 0.07) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    /* Top Neon Scroll Progress Bar (zslowcuong signature) */
+    #scrollProgressBar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3.5px; width: 0%;
+      background: linear-gradient(90deg, #36e2c6 0%, #38bdf8 45%, #8b5cf6 80%, #ec4899 100%);
+      z-index: 9999;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+      transition: width 0.1s ease-out;
+    }
+
+    /* Sticky Glassmorphic Header */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(6, 10, 18, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 11px 20px;
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+    }
+
+    .nav-brand-title {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.4px;
+      color: #fff;
+    }
+
+    .nav-brand-title span {
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-actions::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .nav-pill:hover, .nav-pill.active {
+      color: #fff;
+      border-color: var(--border-hover);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .nav-pill.vip-btn {
+      color: #fef08a;
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(168, 85, 247, 0.18));
+    }
+    .nav-pill.vip-btn.unlocked {
+      color: #052e16;
+      background: linear-gradient(135deg, #36e2c6, #00ff66);
+      border-color: transparent;
+    }
+
+    /* Ticker bar */
+    .ticker-bar {
+      background: linear-gradient(90deg, rgba(54, 226, 198, 0.1), rgba(56, 189, 248, 0.1), rgba(139, 92, 246, 0.12));
+      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+      padding: 8px 16px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .ticker-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--neon-green);
+      box-shadow: 0 0 8px var(--neon-green);
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 20px 12px 26px;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4.6vw, 44px);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: -0.8px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 .grad {
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 22px;
+      color: var(--text-sub);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    /* Search & Quick Controls */
+    .search-wrap {
+      max-width: 640px;
+      margin: 0 auto 18px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 48px 14px 46px;
+      border-radius: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(13, 22, 38, 0.92);
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .search-input:focus {
+      border-color: var(--brand-cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18), 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 16px;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: rgba(255,255,255,0.08);
+      color: var(--text-sub);
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+    .search-clear.show { display: inline-flex; }
+
+    /* Hero Stats + Region */
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .stat-chip strong { color: #fff; }
+
+    .region-toggle {
+      cursor: pointer;
+      border-color: rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+    }
+    .region-toggle:hover { background: rgba(56, 189, 248, 0.14); }
+
+    /* Main Tabs */
+    .main-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px 0 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 11px 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: rgba(13, 22, 38, 0.85);
+      color: var(--text-sub);
+      font-family: var(--font-main);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-hover);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--grad-brand);
+      color: #04101d;
+      border-color: transparent;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+    }
+
+    .tab-count {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22);
+      font-weight: 800;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-sub);
+      font-family: var(--font-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .chip:hover { color: #fff; border-color: var(--border-hover); }
+    .chip.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--brand-cyan);
+      color: #e0f2fe;
+    }
+
+    .toggle-nokey {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-nokey input {
+      accent-color: var(--brand-mint);
+      width: 16px; height: 16px;
+      cursor: pointer;
+    }
+
+    /* Grouped Executor Sections (Delta X / Arceus X / Android / Fix Lag / iOS) */
+    .exec-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .exec-brand-box {
+      background: rgba(10, 17, 32, 0.88);
+      border: 1.5px solid rgba(56, 189, 248, 0.28);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+    .exec-brand-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    .exec-brand-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .exec-brand-title span {
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .exec-subgroup {
+      margin-bottom: 18px;
+    }
+    .exec-subgroup:last-child { margin-bottom: 0; }
+    .exec-sub-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.2px;
+    }
+    .exec-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .exec-row {
+      background: rgba(15, 25, 45, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 15px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.18s ease;
+    }
+    .exec-row:hover {
+      border-color: var(--border-hover);
+      background: rgba(19, 32, 58, 0.96);
+      transform: translateY(-1px);
+    }
+    .exec-row-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      flex: 1;
+    }
+    .exec-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #111c33, #1e293b);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #7dd3fc;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .exec-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .exec-row-info { min-width: 0; }
+    .exec-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .exec-row-name { font-size: 15px; font-weight: 800; color: #fff; }
+    .exec-row-ver { font-size: 12px; color: var(--text-sub); font-weight: 600; }
+    .exec-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .exec-row { flex-direction: column; align-items: stretch; }
+      .exec-row-actions { width: 100%; }
+      .exec-row-actions .btn { flex: 1; }
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 22px rgba(56, 189, 248, 0.12);
+    }
+
+    .card-cover {
+      width: calc(100% + 36px);
+      margin: -18px -18px 2px -18px;
+      height: 156px;
+      background: #040811;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+      overflow: hidden;
+    }
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gate-cover {
+      width: 100%;
+      height: 170px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: #040811;
+    }
+    .gate-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title-wrap { min-width: 0; }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .status-working {
+      background: rgba(0, 255, 102, 0.12);
+      color: #4ade80;
+      border: 1px solid rgba(0, 255, 102, 0.35);
+    }
+    .status-updating {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .status-patched {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fb7185;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    .status-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+    .tag.mint { color: #5eead4; border-color: rgba(54, 226, 198, 0.3); background: rgba(54, 226, 198, 0.09); }
+    .tag.purple { color: #c4b5fd; border-color: rgba(139, 92, 246, 0.32); background: rgba(139, 92, 246, 0.11); }
+    .tag.amber { color: #fcd34d; border-color: rgba(245, 158, 11, 0.32); background: rgba(245, 158, 11, 0.11); }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .feature-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+    .feature-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--brand-cyan);
+      font-weight: 800;
+    }
+
+    /* Code Preview Box (VIP) & Locked Script Box (Free) */
+    .code-box {
+      background: #040811;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #7dd3fc;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 76px;
+      overflow-y: auto;
+      line-height: 1.45;
+    }
+
+    .locked-script-box {
+      background: linear-gradient(135deg, rgba(6, 11, 22, 0.96), rgba(17, 24, 48, 0.92));
+      border: 1px dashed rgba(56, 189, 248, 0.32);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .locked-script-box strong { color: #e2e8f0; }
+
+    /* VietQR Payment Modal Styles */
+    .qr-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px;
+      width: 224px;
+      margin: 0 auto 14px;
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.2);
+    }
+    .qr-box img { width: 100%; height: auto; display: block; border-radius: 10px; }
+
+    .pay-info {
+      background: #060b16;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+    }
+    .pay-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pay-row span { color: var(--text-sub); }
+    .pay-row strong { color: #fff; font-family: var(--font-mono); }
+    .copy-mini {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-main);
+    }
+    .pay-status {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #7dd3fc;
+    }
+    .pay-status.paid {
+      background: rgba(0, 255, 102, 0.12);
+      border-color: rgba(0, 255, 102, 0.45);
+      color: #4ade80;
+    }
+    .issued-key-box {
+      background: #04120c;
+      border: 1.5px solid #22c55e;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .issued-key-box code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 800;
+      color: #4ade80;
+      letter-spacing: 0.6px;
+      margin: 6px 0 10px;
+    }
+
+    /* Roblox-Community 3-Step Script Unlock Gate Modal */
+    .gate-modal {
+      width: 100%;
+      max-width: 500px;
+      background: linear-gradient(165deg, #0b162d 0%, #070d1b 55%, #110d24 100%);
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.25), 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 36px rgba(56, 189, 248, 0.18);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .gate-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .gate-game-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(139, 92, 246, 0.24));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    .gate-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.28;
+    }
+    .gate-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .gate-close:hover { background: rgba(244, 63, 94, 0.22); color: #fff; border-color: rgba(244, 63, 94, 0.45); }
+
+    .gate-progress-wrap {
+      margin: 12px 0 14px;
+    }
+    .gate-progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .gate-progress-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .gate-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #36e2c6, #38bdf8, #00ff66);
+      box-shadow: 0 0 12px rgba(54, 226, 198, 0.7);
+      transition: width 0.35s ease;
+    }
+
+    .gate-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .gate-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1.5px solid rgba(148, 163, 184, 0.2);
+      transition: all 0.2s ease;
+    }
+    .gate-step.tiktok { border-color: rgba(236, 72, 153, 0.35); }
+    .gate-step.youtube { border-color: rgba(239, 68, 68, 0.38); }
+    .gate-step.telegram { border-color: rgba(56, 189, 248, 0.38); }
+    .gate-step.done {
+      border-color: rgba(0, 255, 102, 0.52);
+      background: rgba(5, 46, 22, 0.42);
+    }
+
+    .gate-step-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .gate-step-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .gate-step.tiktok .gate-step-icon { background: linear-gradient(135deg, #ec4899, #06b6d4); color: #fff; }
+    .gate-step.youtube .gate-step-icon { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
+    .gate-step.telegram .gate-step-icon { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; }
+    .gate-step.done .gate-step-icon { background: linear-gradient(135deg, #22c55e, #10b981); color: #052e16; }
+
+    .gate-step-text { min-width: 0; }
+    .gate-step-title { font-size: 13px; font-weight: 800; color: #fff; }
+    .gate-step-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; font-weight: 600; }
+
+    .gate-step-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: none;
+      font-family: var(--font-main);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: rgba(56, 189, 248, 0.18);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      transition: all 0.18s ease;
+    }
+    .gate-step-btn:hover { filter: brightness(1.15); }
+    .gate-step-btn.waiting {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde047;
+      border-color: rgba(245, 158, 11, 0.48);
+      cursor: wait;
+    }
+    .gate-step-btn.done {
+      background: rgba(34, 197, 94, 0.22);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.5);
+      cursor: default;
+    }
+
+    .gate-vip-strip {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(168, 85, 247, 0.18));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #fef08a;
+      font-weight: 700;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      font-family: var(--font-main);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--grad-brand);
+      color: #04101d;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-vip {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(168, 85, 247, 0.22));
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+    }
+    .btn-vip:hover { background: linear-gradient(135deg, rgba(245, 158, 11, 0.32), rgba(168, 85, 247, 0.34)); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .btn-ghost:hover { border-color: var(--border-hover); background: rgba(56, 189, 248, 0.12); }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* VIP Pricing Section */
+    .vip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .vip-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+
+    .vip-card.popular {
+      border-color: rgba(56, 189, 248, 0.65);
+      background: linear-gradient(180deg, rgba(16, 30, 54, 0.96) 0%, rgba(13, 22, 38, 0.94) 100%);
+      box-shadow: 0 16px 40px rgba(56, 189, 248, 0.15);
+    }
+
+    .vip-ribbon {
+      position: absolute;
+      top: 14px; right: 14px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--grad-brand);
+      color: #04101d;
+    }
+
+    .vip-price {
+      font-size: 30px;
+      font-weight: 900;
+      background: var(--grad-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .vip-price span {
+      font-size: 13px;
+      font-weight: 600;
+      -webkit-text-fill-color: var(--text-sub);
+    }
+
+    /* Subtle 1-way Cross Promo Banner to FlowEngine */
+    .cross-promo {
+      margin-top: 42px;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(13, 22, 38, 0.92), rgba(22, 18, 46, 0.9));
+      border: 1px solid rgba(139, 92, 246, 0.32);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cross-promo h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .cross-promo p { font-size: 13px; color: var(--text-sub); max-width: 680px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 24px 18px 36px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .footer-links a {
+      color: var(--text-sub);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .footer-links a:hover { color: var(--brand-cyan); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: #0c1424;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .modal p { font-size: 13px; color: var(--text-sub); margin-bottom: 14px; line-height: 1.5; }
+    .modal input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: #060b16;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .modal-actions { display: flex; gap: 8px; }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f1c32;
+      color: #fff;
+      border: 1px solid var(--brand-mint);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 3000;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-sub);
+      background: rgba(13, 22, 38, 0.5);
+      border-radius: 16px;
+      border: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+
+    @media (max-width: 640px) {
+      .site-nav { padding: 10px 12px; }
+      .nav-brand-title { font-size: 15px; }
+      .grid { grid-template-columns: 1fr; }
+      .tab-btn { padding: 9px 14px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgressBar"></div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#executors" onclick="switchTab('executors')">
+        <img class="nav-logo" src="assets/flowfruit_logo_dark.png" alt="FlowFruit Logo" />
+        <div class="nav-brand-title">Flow<span>Fruit</span></div>
+      </a>
+      <div class="nav-actions">
+        <button class="nav-pill active" id="nav-executors" onclick="switchTab('executors')">⚡ Executors</button>
+        <button class="nav-pill" id="nav-scripts" onclick="switchTab('scripts')">📜 Scripts</button>
+        <button class="nav-pill vip-btn" id="nav-vip" onclick="openVipModal()">👑 VIP Keyless</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker-bar" id="tickerBar">
+    <span class="ticker-dot"></span><span id="tickerText">Đang tải trạng thái hệ thống FlowFruit...</span>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge">⚡ CẬP NHẬT LIÊN TỤC 24/7 · ANDROID · PC · IOS</div>
+      <h1>Kho <span class="grad">Script &amp; Executor</span> Chuẩn<br />Tốc Độ Cao — An Toàn</h1>
+      <p>Kiểm tra trạng thái Executor Working theo thời gian thực, tải bản mới nhất chỉ 1 chạm và copy kho Script Blox Fruits, Fisch, Dead Rails, Anime Vanguards đã kiểm duyệt.</p>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="globalSearch" class="search-input" placeholder="Tìm Executor (Delta, Codex, Solara...) hoặc Script (Blox Fruits, Fisch...)" autocomplete="off" />
+        <button id="clearSearch" class="search-clear" title="Xóa tìm kiếm">✕</button>
+      </div>
+
+      <div class="hero-meta">
+        <div class="stat-chip">🟢 Working: <strong id="statWorking">0/0</strong></div>
+        <div class="stat-chip">📜 Scripts: <strong id="statScripts">0</strong></div>
+        <button class="stat-chip region-toggle" id="regionBtn" onclick="toggleRegion()">🇻🇳 Server: <strong>Việt Nam</strong></button>
+        <a class="stat-chip" id="tgUpdateChip" href="#" target="_blank" rel="noopener" style="text-decoration:none;">📢 Kênh Update</a>
+      </div>
+    </section>
+
+    <div class="main-tabs">
+      <button class="tab-btn active" id="tab-executors" onclick="switchTab('executors')">
+        ⚡ Executors <span class="tab-count" id="countExecutors">0</span>
+      </button>
+      <button class="tab-btn" id="tab-scripts" onclick="switchTab('scripts')">
+        📜 Script Vault <span class="tab-count" id="countScripts">0</span>
+      </button>
+      <button class="tab-btn" id="tab-vip" onclick="switchTab('vip')">
+        👑 VIP Keyless
+      </button>
+    </div>
+
+    <!-- TAB 1: EXECUTORS -->
+    <section id="panel-executors">
+      <div class="filter-bar">
+        <div class="filter-chips" id="platformFilters">
+          <button class="chip active" data-platform="all">Tất cả</button>
+          <button class="chip" data-platform="Android">🤖 Android</button>
+          <button class="chip" data-platform="Android Fix Lag">🚀 Fix Lag</button>
+          <button class="chip" data-platform="iOS">🍎 iOS (IPA)</button>
+          <button class="chip" data-platform="PC">💻 PC Windows</button>
+        </div>
+        <label class="toggle-nokey">
+          <input type="checkbox" id="onlyWorkingToggle" />
+          Chỉ hiện 🟢 Đang hoạt động
+        </label>
+      </div>
+      <div class="exec-groups" id="executorsGrid"></div>
+    </section>
+
+    <!-- TAB 2: SCRIPTS -->
+    <section id="panel-scripts" class="hidden">
+      <div class="filter-bar" style="margin-bottom:10px;">
+        <div class="filter-chips" id="scriptPlatformFilters">
+          <button class="chip active" data-splatform="all">📱 Tất cả thiết bị</button>
+          <button class="chip" data-splatform="Android">🤖 Script Android</button>
+          <button class="chip" data-splatform="iOS">🍎 Script iOS</button>
+          <button class="chip" data-splatform="PC">💻 Script PC</button>
+        </div>
+        <label class="toggle-nokey">
+          <input type="checkbox" id="onlyNoKeyToggle" />
+          Chỉ hiện No Key
+        </label>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-chips" id="gameFilters"></div>
+      </div>
+      <div class="grid" id="scriptsGrid"></div>
+    </section>
+
+    <!-- TAB 3: VIP KEYLESS -->
+    <section id="panel-vip" class="hidden">
+      <div style="text-align:center; margin-bottom:20px;">
+        <h2 style="font-size:22px; font-weight:900; margin-bottom:6px;">FlowFruit <span style="background:var(--grad-brand);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">VIP Keyless</span></h2>
+        <p style="color:var(--text-sub); font-size:13.5px;">Bỏ qua 100% link rút gọn, tải Executor tốc độ gốc và mở khóa toàn bộ Script không quảng cáo.</p>
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" style="flex:none; padding:10px 20px;" onclick="openVipModal()">🔑 Đã có mã VIP? Kích hoạt ngay</button>
+        </div>
+      </div>
+      <div class="vip-grid" id="vipGrid"></div>
+    </section>
+
+    <!-- Subtle 1-Way Cross Promo to FlowEngine -->
+    <section class="cross-promo" id="crossPromo">
+      <div>
+        <h3 id="cpTitle">Treo Farm 24/7 Không Nóng Máy, Không Văng Game?</h3>
+        <p id="cpSub">Dùng bộ tối ưu Android FlowOptimize &amp; FlowZ từ hệ sinh thái FlowEngine (No Root · Shizuku ADB).</p>
+      </div>
+      <a class="btn btn-primary" id="cpLink" href="https://zslowcuong.github.io/bio/" target="_blank" rel="noopener" style="flex:none; min-width:170px;">🚀 Mở FlowEngine</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a id="ftUpdate" href="#" target="_blank" rel="noopener">Telegram Update</a>
+      <a id="ftChat" href="#" target="_blank" rel="noopener">Nhóm Chat Thảo Luận</a>
+      <a id="ftSupport" href="#" target="_blank" rel="noopener">Hỗ Trợ VIP</a>
+      <a href="https://zslowcuong.github.io/bio/" target="_blank" rel="noopener">Hệ Sinh Thái FlowEngine</a>
+    </div>
+    <div>© 2026 <strong>FlowFruit</strong> — Powered by Flow Ecosystem.</div>
+  </footer>
+
+  <!-- Roblox-Style Direct Script Unlock Gate Modal (?script=...) -->
+  <div class="modal-backdrop" id="scriptGateModal">
+    <div class="gate-modal">
+      <div class="gate-header">
+        <div>
+          <div class="gate-game-pill" id="gateGameBadge">🎮 BLOX FRUITS · NO KEY</div>
+          <div class="gate-title" id="gateScriptTitle">RealKid Hub</div>
+        </div>
+        <button class="gate-close" onclick="closeScriptGate()" title="Đóng">✕</button>
+      </div>
+
+      <div class="gate-cover hidden" id="gateCoverWrap"><img id="gateCoverImg" src="" alt="Script Preview" /></div>
+      <ul class="feature-list" id="gateFeatures" style="margin-bottom:12px;"></ul>
+
+      <!-- VIP Instant Code View (shown only when VIP is active) -->
+      <div id="gateVipUnlocked" class="hidden">
+        <div class="pay-status paid" style="margin-bottom:10px;">👑 FlowFruit VIP Keyless — Bỏ qua toàn bộ nhiệm vụ &amp; mở khóa trực tiếp!</div>
+        <div class="code-box" id="gateVipCode" style="max-height:110px; margin-bottom:12px;"></div>
+        <button class="btn btn-primary" style="width:100%;" onclick="copyGateVipScript()">📋 Copy Script Ngay (VIP 1-Chạm)</button>
+      </div>
+
+      <!-- Free 3-Step Social Unlock View -->
+      <div id="gateFreeWrap">
+        <div class="gate-progress-wrap">
+          <div class="gate-progress-top">
+            <span>🔓 Xác nhận cộng đồng để mở khóa Script</span>
+            <span id="gateProgressLabel" style="color:#36e2c6;">0/3 bước</span>
+          </div>
+          <div class="gate-progress-bar">
+            <div class="gate-progress-fill" id="gateProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="gate-steps">
+          <div class="gate-step tiktok" id="step-tiktok">
+            <div class="gate-step-left">
+              <div class="gate-step-icon">🎵</div>
+              <div class="gate-step-text">
+                <div class="gate-step-title" id="lbl-tiktok">1. Follow TikTok</div>
+                <div class="gate-step-sub">Bấm theo dõi &amp; đợi xác nhận 8 giây</div>
+              </div>
+            </div>
+            <button class="gate-step-btn" id="btn-tiktok" onclick="runSocialStep('tiktok')">Thực hiện</button>
+          </div>
+
+          <div class="gate-step youtube" id="step-youtube">
+            <div class="gate-step-left">
+              <div class="gate-step-icon">▶</div>
+              <div class="gate-step-text">
+                <div class="gate-step-title" id="lbl-youtube">2. Đăng ký kênh YouTube</div>
+                <div class="gate-step-sub">Bấm đăng ký kênh &amp; đợi xác nhận 8 giây</div>
+              </div>
+            </div>
+            <button class="gate-step-btn" id="btn-youtube" onclick="runSocialStep('youtube')">Thực hiện</button>
+          </div>
+
+          <div class="gate-step telegram" id="step-telegram">
+            <div class="gate-step-left">
+              <div class="gate-step-icon">✈</div>
+              <div class="gate-step-text">
+                <div class="gate-step-title" id="lbl-telegram">3. Vào Telegram FlowFruit (Thông báo)</div>
+                <div class="gate-step-sub">Tham gia kênh nhận bản update &amp; đợi 8 giây</div>
+              </div>
+            </div>
+            <button class="gate-step-btn" id="btn-telegram" onclick="runSocialStep('telegram')">Thực hiện</button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="gateFinalBtn" style="width:100%; padding:13px;" disabled onclick="proceedGateDownload()">🔒 Hoàn thành 3 bước trên để mở khóa Script (0/3)</button>
+
+        <div class="gate-vip-strip">
+          <span>👑 Muốn tải thẳng không cần làm bước?</span>
+          <button class="btn btn-vip" style="flex:none; padding:7px 12px; font-size:11.5px;" onclick="closeScriptGate(); switchTab('vip');">Mở VIP 15K</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIP Activation Modal -->
+  <div class="modal-backdrop" id="vipModal">
+    <div class="modal">
+      <h3>👑 Kích Hoạt FlowFruit VIP</h3>
+      <p id="vipModalDesc">Nhập mã VIP Key (`FFVIP-...`) đã mua để mở khóa tải trực tiếp cả Executor lẫn Script không cần vượt link.</p>
+      <input type="text" id="vipKeyInput" placeholder="VD: FFVIP-XXXX-XXXX-XXXX" />
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnVerifyVip" onclick="activateVipKey()">Kích hoạt</button>
+        <button class="btn btn-ghost" onclick="closeVipModal()">Đóng</button>
+      </div>
+      <div id="vipInfoStatus" class="hidden" style="margin-top:10px; font-size:12px; color:#4ade80; text-align:center; font-weight:700;"></div>
+      <div id="vipLogoutWrap" class="hidden" style="margin-top:10px; text-align:center;">
+        <button class="btn btn-ghost" style="width:100%; font-size:12px;" onclick="deactivateVip()">Đăng xuất chế độ VIP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VietQR SePay Auto-Payment Modal -->
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal" style="max-width:440px;">
+      <h3 id="payModalTitle">⚡ Thanh Toán VietQR Tự Động</h3>
+      <p id="payModalSub">Quét mã QR bằng app ngân hàng bất kỳ — hệ thống SePay tự động xác nhận và cấp VIP Key trong 5 giây.</p>
+
+      <div id="payLoading" style="text-align:center; padding:26px 0; color:#7dd3fc; font-weight:700;">⏳ Đang tạo mã VietQR...</div>
+
+      <div id="payBody" class="hidden">
+        <div class="qr-box">
+          <img id="payQrImg" src="" alt="VietQR TPBank" />
+        </div>
+        <div class="pay-info">
+          <div class="pay-row"><span>Ngân hàng:</span><strong id="payBankName">TPBANK</strong></div>
+          <div class="pay-row">
+            <span>Số tài khoản:</span>
+            <div><strong id="payAccNo">10006503497</strong> <button class="copy-mini" onclick="copyText(document.getElementById('payAccNo').textContent, 'số tài khoản')">Copy</button></div>
+          </div>
+          <div class="pay-row"><span>Chủ tài khoản:</span><strong id="payAccName">TRAN CHI CUONG</strong></div>
+          <div class="pay-row"><span>Số tiền:</span><strong id="payAmount" style="color:#fde047;">0đ</strong></div>
+          <div class="pay-row">
+            <span>Nội dung CK:</span>
+            <div><strong id="payMemo" style="color:#4ade80;">FFR000000</strong> <button class="copy-mini" onclick="copyText(document.getElementById('payMemo').textContent, 'nội dung chuyển khoản')">Copy</button></div>
+          </div>
+        </div>
+        <div class="pay-status" id="payStatus">🔄 Đang tự động chờ tiền về tài khoản (kiểm tra mỗi 4 giây)...</div>
+      </div>
+
+      <div id="paySuccessBox" class="issued-key-box hidden">
+        <div style="font-size:13px; color:#bbf7d0; font-weight:700;">🎉 Thanh toán thành công! VIP Keyless đã tự kích hoạt:</div>
+        <code id="issuedVipKey">FFVIP-XXXX-XXXX-XXXX</code>
+        <button class="btn btn-primary" style="width:100%;" onclick="copyText(document.getElementById('issuedVipKey').textContent, 'mã VIP Key')">📋 Copy &amp; Lưu Mã VIP Key</button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnCheckNow" onclick="checkPaymentNow()">🔍 Kiểm tra thanh toán</button>
+        <button class="btn btn-ghost" onclick="closePayModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast">✓ Đã copy!</div>
+
+  <script>
+    const state = {
+      config: null,
+      executors: [],
+      scripts: [],
+      tab: 'executors',
+      platform: 'all',
+      scriptPlatform: 'all',
+      onlyWorking: false,
+      game: 'all',
+      onlyNoKey: false,
+      query: '',
+      region: (navigator.language || '').toLowerCase().startsWith('vi') ? 'vn' : 'global',
+      vipKey: localStorage.getItem('flowfruit_vip_key') || '',
+      vipMeta: null,
+      activeOrder: null,
+      pollTimer: null,
+      activeScript: null,
+      activeExecutor: null,
+      gateMode: 'script',
+      socialDone: {},
+      socialTimers: {}
+    };
+
+    // Scroll progress bar
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      document.getElementById('scrollProgressBar').style.width = Math.min(100, Math.max(0, pct)) + '%';
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function isVipActive() {
+      return Boolean(state.vipKey);
+    }
+
+    function updateVipUi() {
+      const btn = document.getElementById('nav-vip');
+      if (isVipActive()) {
+        btn.classList.add('unlocked');
+        btn.textContent = '✓ VIP ACTIVE';
+      } else {
+        btn.classList.remove('unlocked');
+        btn.textContent = '👑 VIP Keyless';
+      }
+      document.getElementById('vipLogoutWrap').classList.toggle('hidden', !isVipActive());
+    }
+
+    function updateRegionUi() {
+      const el = document.getElementById('regionBtn');
+      el.innerHTML = state.region === 'vn'
+        ? '🇻🇳 Server: <strong>Việt Nam</strong>'
+        : '🌐 Server: <strong>Quốc Tế</strong>';
+    }
+
+    function toggleRegion() {
+      state.region = state.region === 'vn' ? 'global' : 'vn';
+      updateRegionUi();
+      renderExecutors();
+      renderScripts();
+      showToast(state.region === 'vn' ? 'Đã chuyển sang Server Việt Nam' : 'Switched to Global Server');
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      ['executors', 'scripts', 'vip'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+        const nav = document.getElementById('nav-' + t);
+        if (nav && t !== 'vip') nav.classList.toggle('active', t === tab);
+      });
+      if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function renderExecutors() {
+      const container = document.getElementById('executorsGrid');
+      const q = state.query.toLowerCase();
+      const list = state.executors.filter(e => {
+        const sub = e.subGroup || e.platform || 'Android';
+        if (state.platform !== 'all') {
+          if (state.platform === 'Android Fix Lag') {
+            if (sub !== 'Android Fix Lag') return false;
+          } else if (state.platform === 'Android') {
+            if (e.platform !== 'Android') return false;
+          } else if (e.platform !== state.platform) {
+            return false;
+          }
+        }
+        if (state.onlyWorking && e.status !== 'working') return false;
+        if (q && !(e.name + ' ' + (e.group || '') + ' ' + sub + ' ' + e.platform + ' ' + e.version + ' ' + (e.highlights || []).join(' ')).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!list.length) {
+        container.innerHTML = '<div class="empty-state">Không tìm thấy Executor phù hợp. Thử xóa bộ lọc hoặc từ khóa tìm kiếm.</div>';
+        return;
+      }
+
+      // Group logically by Brand (Delta X, Arceus X, ...) -> SubGroup (Android, Android Fix Lag, iOS, PC)
+      const byBrand = new Map();
+      list.forEach(e => {
+        const brand = e.group || e.name.split(' ')[0] || 'Khác';
+        const sub = e.subGroup || (e.platform === 'PC' ? 'PC Windows' : e.platform) || 'Android';
+        if (!byBrand.has(brand)) byBrand.set(brand, new Map());
+        const subMap = byBrand.get(brand);
+        if (!subMap.has(sub)) subMap.set(sub, []);
+        subMap.get(sub).push(e);
+      });
+
+      const subOrder = ['Android', 'Android Fix Lag', 'iOS', 'PC Windows'];
+      const subLabels = {
+        'Android': '🤖 Phiên Bản Android (APK)',
+        'Android Fix Lag': '🚀 Phiên Bản Android Fix Lag (Siêu Nhẹ)',
+        'iOS': '🍎 Phiên Bản iOS (IPA — ESign / Scarlet)',
+        'PC Windows': '💻 Phiên Bản PC Windows'
+      };
+
+      const vip = isVipActive();
+      let html = '';
+      byBrand.forEach((subMap, brand) => {
+        const orderedSubs = [...subMap.keys()].sort((a, b) => {
+          const ia = subOrder.indexOf(a);
+          const ib = subOrder.indexOf(b);
+          return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        });
+        const totalInBrand = orderedSubs.reduce((acc, k) => acc + subMap.get(k).length, 0);
+
+        html += `
+          <div class="exec-brand-box">
+            <div class="exec-brand-head">
+              <div class="exec-brand-title">⚡ Tải <span>${escapeHtml(brand)}</span> Mới Nhất</div>
+              <span class="tag mint">${totalInBrand} phiên bản</span>
+            </div>
+            ${orderedSubs.map(sub => {
+              const rows = subMap.get(sub);
+              return `
+                <div class="exec-subgroup">
+                  <div class="exec-sub-title">${subLabels[sub] || escapeHtml(sub)}</div>
+                  <div class="exec-rows">
+                    ${rows.map(e => {
+                      const stClass = e.status === 'working' ? 'status-working' : e.status === 'updating' ? 'status-updating' : 'status-patched';
+                      const stLabel = e.status === 'working' ? 'Đang hoạt động' : e.status === 'updating' ? 'Đang cập nhật' : 'Bảo trì';
+                      const dlUrl = vip ? e.directVipUrl : (state.region === 'vn' ? e.downloadUrlVn : e.downloadUrlGlobal);
+                      const dlLabel = vip ? '⚡ Tải Gốc VIP' : (state.region === 'vn' ? '⬇ Tải Xuống' : '⬇ Download');
+                      const initials = (e.name || 'EX').slice(0, 2).toUpperCase();
+                      return `
+                        <div class="exec-row">
+                          <div class="exec-row-left">
+                            <div class="exec-icon">
+                              ${e.imageUrl ? `<img src="${escapeHtml(e.imageUrl)}" alt="${escapeHtml(e.name)}" loading="lazy" />` : escapeHtml(initials)}
+                            </div>
+                            <div class="exec-row-info">
+                              <div class="exec-row-top">
+                                <span class="exec-row-name">${escapeHtml(e.name)}</span>
+                                <span class="status-badge ${stClass}"><span class="status-dot"></span>${stLabel}</span>
+                                ${e.badge ? `<span class="tag purple">${escapeHtml(e.badge)}</span>` : ''}
+                              </div>
+                              <div class="exec-row-ver">${escapeHtml(e.version)}${e.size ? ' · ' + escapeHtml(e.size) : ''}${e.unc ? ' · ' + escapeHtml(e.unc) : ''}</div>
+                            </div>
+                          </div>
+                          <div class="exec-row-actions">
+                            ${vip
+                              ? `<a class="btn btn-primary" style="flex:none; min-width:132px;" href="${escapeHtml(e.directVipUrl || dlUrl)}" target="_blank" rel="noopener">⚡ Tải Gốc VIP</a>`
+                              : `<button class="btn btn-primary" style="flex:none; min-width:132px;" onclick="openExecutorGate('${escapeHtml(e.id)}')">${dlLabel}</button>
+                                 <button class="btn btn-vip" style="flex:none;" onclick="switchTab('vip')" title="Tải gốc 1 chạm không cần làm bước">👑 VIP</button>`
+                            }
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderGameFilters() {
+      const games = [...new Set(state.scripts.map(s => s.game))];
+      const el = document.getElementById('gameFilters');
+      el.innerHTML = `<button class="chip ${state.game === 'all' ? 'active' : ''}" data-game="all">Tất cả Game</button>` +
+        games.map(g => `<button class="chip ${state.game === g ? 'active' : ''}" data-game="${escapeHtml(g)}">${escapeHtml(g)}</button>`).join('');
+      el.querySelectorAll('.chip').forEach(btn => {
+        btn.onclick = () => {
+          state.game = btn.dataset.game;
+          renderGameFilters();
+          renderScripts();
+        };
+      });
+    }
+
+    function renderScripts() {
+      const grid = document.getElementById('scriptsGrid');
+      const q = state.query.toLowerCase();
+      const list = state.scripts.filter(s => {
+        const plats = Array.isArray(s.platforms) && s.platforms.length ? s.platforms : ['Android', 'iOS', 'PC'];
+        if (state.scriptPlatform !== 'all' && !plats.includes(state.scriptPlatform)) return false;
+        if (state.game !== 'all' && s.game !== state.game) return false;
+        if (state.onlyNoKey && s.keyRequired) return false;
+        if (q && !(s.title + ' ' + s.game + ' ' + s.tags.join(' ') + ' ' + s.features.join(' ')).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty-state">Không tìm thấy Script phù hợp. Thử chọn game khác hoặc tắt lọc No Key.</div>';
+        return;
+      }
+
+      const vip = isVipActive();
+      grid.innerHTML = list.map(s => {
+        const dlUrl = state.region === 'vn' ? (s.downloadUrlVn || s.downloadUrlGlobal) : (s.downloadUrlGlobal || s.downloadUrlVn);
+        const dlBtnLabel = state.region === 'vn' ? '⬇ Tải Script' : '⬇ Get Script';
+        return `
+          <article class="card">
+            ${s.imageUrl ? `<div class="card-cover"><img src="${escapeHtml(s.imageUrl)}" alt="${escapeHtml(s.title)}" loading="lazy" /></div>` : ''}
+            <div class="card-top">
+              <div class="card-title-wrap">
+                <div class="card-title">${escapeHtml(s.title)}</div>
+                <div class="card-sub">🎮 ${escapeHtml(s.game)} · 🕒 ${escapeHtml(s.updatedAt)} · 📋 ${Number(s.copies).toLocaleString('vi-VN')} lượt dùng</div>
+              </div>
+              <span class="tag ${vip ? 'mint' : (s.keyRequired ? 'amber' : 'mint')}">${vip ? 'VIP UNLOCKED' : (s.keyRequired ? 'KEY 24H' : 'NO KEY')}</span>
+            </div>
+            <div class="meta-row">
+              ${(Array.isArray(s.platforms) && s.platforms.length ? s.platforms : ['Android', 'iOS', 'PC']).map(p => `<span class="tag purple">${p === 'Android' ? '🤖 Android' : p === 'iOS' ? '🍎 iOS' : '💻 PC'}</span>`).join('')}
+              ${s.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+            </div>
+            <ul class="feature-list">
+              ${s.features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
+            </ul>
+            ${vip
+              ? `<div class="code-box">${escapeHtml(s.code)}</div>`
+              : `<div class="locked-script-box">
+                   <div>🔒 <strong>Script đã được ẩn</strong> — Bấm tải hoặc mở khóa trực tiếp bằng VIP Keyless</div>
+                 </div>`
+            }
+            <div class="card-actions">
+              ${vip
+                ? `<button class="btn btn-primary" onclick="copyScript('${escapeHtml(s.id)}')">📋 Copy Script (VIP 1-Chạm)</button>`
+                : `<button class="btn btn-primary" onclick="openScriptGate('${escapeHtml(s.id)}')">${dlBtnLabel}</button>
+                   <button class="btn btn-vip" style="flex:0 0 auto;" onclick="switchTab('vip')" title="Mở khóa toàn bộ Script &amp; Executor không cần làm bước">👑 VIP</button>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function copyText(text, label) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('✓ Đã copy ' + (label || ''));
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('✓ Đã copy ' + (label || ''));
+      });
+    }
+
+    function copyScript(id) {
+      if (!isVipActive()) {
+        openScriptGate(id);
+        return;
+      }
+      const s = state.scripts.find(x => x.id === id);
+      if (!s) return;
+      copyText(s.code, s.title);
+    }
+
+    function resetSocialGate() {
+      Object.keys(state.socialTimers).forEach(k => {
+        clearInterval(state.socialTimers[k]);
+        delete state.socialTimers[k];
+      });
+      state.socialDone = {};
+    }
+
+    function openScriptGate(scriptId) {
+      const s = state.scripts.find(x => x.id === scriptId);
+      if (!s) return;
+      resetSocialGate();
+      state.gateMode = 'script';
+      state.activeScript = s;
+      state.activeExecutor = null;
+      const nextUrl = new URL(location.href);
+      nextUrl.searchParams.delete('executor');
+      nextUrl.searchParams.set('script', s.id);
+      history.replaceState(null, '', nextUrl.pathname + nextUrl.search);
+
+      document.getElementById('gateGameBadge').textContent = `🎮 ${s.game} · ${s.keyRequired ? 'KEY 24H' : 'NO KEY'}`;
+      document.getElementById('gateScriptTitle').textContent = s.title;
+      const covWrap = document.getElementById('gateCoverWrap');
+      const covImg = document.getElementById('gateCoverImg');
+      if (s.imageUrl) {
+        covImg.src = s.imageUrl;
+        covWrap.classList.remove('hidden');
+      } else {
+        covWrap.classList.add('hidden');
+      }
+      document.getElementById('gateFeatures').innerHTML = (s.features || []).map(f => `<li>${escapeHtml(f)}</li>`).join('');
+
+      const soc = (state.config && state.config.social) || {};
+      document.getElementById('lbl-tiktok').textContent = '1. ' + (soc.tiktokLabel || 'Follow TikTok');
+      document.getElementById('lbl-youtube').textContent = '2. ' + (soc.youtubeLabel || 'Đăng ký kênh YouTube');
+      document.getElementById('lbl-telegram').textContent = '3. ' + (soc.telegramLabel || 'Vào nhóm Telegram FlowFruit (Thông báo)');
+      document.getElementById('step-telegram').classList.remove('hidden');
+
+      const vip = isVipActive();
+      document.getElementById('gateVipUnlocked').classList.toggle('hidden', !vip);
+      document.getElementById('gateFreeWrap').classList.toggle('hidden', vip);
+      if (vip) {
+        document.getElementById('gateVipCode').textContent = s.code;
+      } else {
+        refreshGateStepsUi();
+      }
+      document.getElementById('scriptGateModal').classList.add('open');
+    }
+
+    function openExecutorGate(execId) {
+      const e = state.executors.find(x => x.id === execId);
+      if (!e) return;
+      if (isVipActive()) {
+        window.open(e.directVipUrl || e.downloadUrlVn || e.downloadUrlGlobal, '_blank', 'noopener');
+        return;
+      }
+      resetSocialGate();
+      state.gateMode = 'executor';
+      state.activeExecutor = e;
+      state.activeScript = null;
+      const nextUrl = new URL(location.href);
+      nextUrl.searchParams.delete('script');
+      nextUrl.searchParams.set('executor', e.id);
+      history.replaceState(null, '', nextUrl.pathname + nextUrl.search);
+
+      document.getElementById('gateGameBadge').textContent = `⚡ ${e.platform} · ${e.version}${e.unc ? ' · ' + e.unc : ''}`;
+      document.getElementById('gateScriptTitle').textContent = e.name;
+      const covWrap = document.getElementById('gateCoverWrap');
+      const covImg = document.getElementById('gateCoverImg');
+      if (e.imageUrl) {
+        covImg.src = e.imageUrl;
+        covWrap.classList.remove('hidden');
+      } else {
+        covWrap.classList.add('hidden');
+      }
+      document.getElementById('gateFeatures').innerHTML = (e.highlights || []).map(f => `<li>${escapeHtml(f)}</li>`).join('');
+
+      const soc = (state.config && state.config.social) || {};
+      document.getElementById('lbl-tiktok').textContent = '1. ' + (soc.tiktokLabel || 'Follow TikTok');
+      document.getElementById('lbl-youtube').textContent = '2. ' + (soc.youtubeLabel || 'Đăng ký kênh YouTube');
+      document.getElementById('step-telegram').classList.add('hidden');
+
+      document.getElementById('gateVipUnlocked').classList.add('hidden');
+      document.getElementById('gateFreeWrap').classList.remove('hidden');
+      refreshGateStepsUi();
+      document.getElementById('scriptGateModal').classList.add('open');
+    }
+
+    function closeScriptGate() {
+      resetSocialGate();
+      document.getElementById('scriptGateModal').classList.remove('open');
+      const nextUrl = new URL(location.href);
+      if (nextUrl.searchParams.has('script') || nextUrl.searchParams.has('executor')) {
+        nextUrl.searchParams.delete('script');
+        nextUrl.searchParams.delete('executor');
+        history.replaceState(null, '', nextUrl.pathname + (nextUrl.search || '') + '#' + state.tab);
+      }
+    }
+
+    function copyGateVipScript() {
+      if (state.activeScript) copyText(state.activeScript.code, state.activeScript.title);
+    }
+
+    function refreshGateStepsUi() {
+      const keys = state.gateMode === 'executor' ? ['tiktok', 'youtube'] : ['tiktok', 'youtube', 'telegram'];
+      const total = keys.length;
+      let doneCount = 0;
+      keys.forEach(k => {
+        const done = Boolean(state.socialDone[k]);
+        if (done) doneCount++;
+        const row = document.getElementById('step-' + k);
+        const btn = document.getElementById('btn-' + k);
+        if (!row || !btn) return;
+        row.classList.toggle('done', done);
+        if (done) {
+          btn.className = 'gate-step-btn done';
+          btn.textContent = '✓ Đã xác nhận';
+          btn.disabled = true;
+        } else if (!state.socialTimers[k]) {
+          btn.className = 'gate-step-btn';
+          btn.textContent = 'Thực hiện';
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('gateProgressLabel').textContent = `${doneCount}/${total} bước`;
+      document.getElementById('gateProgressFill').style.width = `${Math.round((doneCount / total) * 100)}%`;
+
+      const finalBtn = document.getElementById('gateFinalBtn');
+      if (doneCount >= total) {
+        finalBtn.disabled = false;
+        finalBtn.textContent = state.gateMode === 'executor'
+          ? '🚀 Mở Khóa & Tải Executor Ngay'
+          : '🚀 Mở Khóa & Lấy Script Ngay';
+      } else {
+        finalBtn.disabled = true;
+        finalBtn.textContent = state.gateMode === 'executor'
+          ? `🔒 Hoàn thành ${total} bước trên để mở khóa link tải (${doneCount}/${total})`
+          : `🔒 Hoàn thành ${total} bước trên để mở khóa Script (${doneCount}/${total})`;
+      }
+    }
+
+    function runSocialStep(stepKey) {
+      if (state.socialDone[stepKey] || state.socialTimers[stepKey]) return;
+      const soc = (state.config && state.config.social) || {};
+      const tg = (state.config && state.config.telegram) || {};
+      const urls = {
+        tiktok: soc.tiktok || 'https://www.tiktok.com/@xxd5974',
+        youtube: soc.youtube || 'https://www.youtube.com/@ZenoTV_Roblox',
+        telegram: soc.telegram || tg.updateChannel || 'https://t.me/+ch906taJ5w9iNjY1'
+      };
+      window.open(urls[stepKey], '_blank', 'noopener');
+
+      let left = Number(soc.waitSeconds || 8);
+      const btn = document.getElementById('btn-' + stepKey);
+      btn.className = 'gate-step-btn waiting';
+      btn.disabled = true;
+      btn.textContent = `⏳ Chờ ${left}s...`;
+
+      state.socialTimers[stepKey] = setInterval(() => {
+        left--;
+        if (left <= 0) {
+          clearInterval(state.socialTimers[stepKey]);
+          delete state.socialTimers[stepKey];
+          state.socialDone[stepKey] = true;
+          refreshGateStepsUi();
+          showToast('✓ Đã xác nhận xong bước ' + stepKey.toUpperCase());
+        } else {
+          btn.textContent = `⏳ Chờ ${left}s...`;
+        }
+      }, 1000);
+    }
+
+    function proceedGateDownload() {
+      if (state.gateMode === 'executor') {
+        if (!state.activeExecutor) return;
+        const doneExec = ['tiktok', 'youtube'].every(k => Boolean(state.socialDone[k]));
+        if (!doneExec && !isVipActive()) {
+          showToast('Vui lòng hoàn thành đủ 2 bước xác nhận trước');
+          return;
+        }
+        const e = state.activeExecutor;
+        const dlUrl = isVipActive()
+          ? (e.directVipUrl || e.downloadUrlVn || e.downloadUrlGlobal)
+          : (state.region === 'vn' ? (e.downloadUrlVn || e.downloadUrlGlobal) : (e.downloadUrlGlobal || e.downloadUrlVn));
+        window.open(dlUrl, '_blank', 'noopener');
+        return;
+      }
+      if (!state.activeScript) return;
+      const doneAll = ['tiktok', 'youtube', 'telegram'].every(k => Boolean(state.socialDone[k]));
+      if (!doneAll && !isVipActive()) {
+        showToast('Vui lòng hoàn thành đủ 3 bước xác nhận trước');
+        return;
+      }
+      const s = state.activeScript;
+      const dlUrl = state.region === 'vn' ? (s.downloadUrlVn || s.downloadUrlGlobal) : (s.downloadUrlGlobal || s.downloadUrlVn);
+      window.open(dlUrl, '_blank', 'noopener');
+    }
+
+    function renderVipPlans() {
+      const grid = document.getElementById('vipGrid');
+      const cfg = state.config.vip;
+      grid.innerHTML = cfg.plans.map(p => `
+        <div class="vip-card ${p.popular ? 'popular' : ''}">
+          ${p.badge ? `<span class="vip-ribbon">${escapeHtml(p.badge)}</span>` : ''}
+          <div>
+            <div style="font-size:17px;font-weight:800;margin-bottom:6px;">${escapeHtml(p.name)}</div>
+            <div class="vip-price">${escapeHtml(p.price)} <span>${escapeHtml(p.period)}</span></div>
+          </div>
+          <ul class="feature-list">
+            ${p.features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
+          </ul>
+          <div class="card-actions">
+            <button class="btn btn-primary" onclick="startVietQrCheckout('${escapeHtml(p.id)}', '${escapeHtml(p.name)}')">⚡ Mua ${escapeHtml(p.name)} (VietQR)</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getApiBase() {
+      return (state.config && state.config.apiBase) || 'https://bio-seven-nu.vercel.app/api/flowfruit';
+    }
+
+    async function startVietQrCheckout(planCode, planName) {
+      stopPolling();
+      state.activeOrder = null;
+      document.getElementById('payModalTitle').textContent = '⚡ Thanh Toán ' + planName;
+      document.getElementById('payLoading').classList.remove('hidden');
+      document.getElementById('payBody').classList.add('hidden');
+      document.getElementById('paySuccessBox').classList.add('hidden');
+      document.getElementById('btnCheckNow').classList.remove('hidden');
+      document.getElementById('payModal').classList.add('open');
+
+      try {
+        const res = await fetch(`${getApiBase()}?action=create_order`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ planCode })
+        });
+        const data = await res.json();
+        if (!data.success || !data.order) {
+          throw new Error(data.error || 'Không tạo được đơn hàng VietQR');
+        }
+        const o = data.order;
+        state.activeOrder = o;
+        document.getElementById('payQrImg').src = o.qrUrl;
+        document.getElementById('payBankName').textContent = o.bank?.bankName || 'TPBANK';
+        document.getElementById('payAccNo').textContent = o.bank?.accountNo || '10006503497';
+        document.getElementById('payAccName').textContent = o.bank?.accountName || 'TRAN CHI CUONG';
+        document.getElementById('payAmount').textContent = Number(o.price).toLocaleString('vi-VN') + 'đ';
+        document.getElementById('payMemo').textContent = o.memo;
+        const stEl = document.getElementById('payStatus');
+        stEl.classList.remove('paid');
+        stEl.textContent = '🔄 Đang tự động chờ tiền về tài khoản (tự kiểm tra mỗi 4 giây)...';
+
+        document.getElementById('payLoading').classList.add('hidden');
+        document.getElementById('payBody').classList.remove('hidden');
+
+        state.pollTimer = setInterval(() => checkPaymentNow(true), 4000);
+      } catch (err) {
+        document.getElementById('payLoading').textContent = '❌ ' + (err.message || 'Lỗi kết nối cổng thanh toán');
+      }
+    }
+
+    async function checkPaymentNow(isAuto = false) {
+      if (!state.activeOrder) return;
+      const stEl = document.getElementById('payStatus');
+      if (!isAuto) stEl.textContent = '⏳ Đang kiểm tra biến động số dư TPBank...';
+      try {
+        const res = await fetch(`${getApiBase()}?action=check_order&orderCode=${encodeURIComponent(state.activeOrder.orderCode)}`);
+        const data = await res.json();
+        if (data.success && data.paid && data.key) {
+          stopPolling();
+          stEl.classList.add('paid');
+          stEl.textContent = '✅ Đã nhận thanh toán & cấp VIP Key thành công!';
+          document.getElementById('issuedVipKey').textContent = data.key;
+          document.getElementById('paySuccessBox').classList.remove('hidden');
+          document.getElementById('btnCheckNow').classList.add('hidden');
+
+          // Auto-activate VIP Keyless immediately
+          state.vipKey = data.key;
+          state.vipMeta = {
+            planName: state.activeOrder.planName,
+            expiresAtUtc: data.expiresAtUtc,
+            isLifetime: state.activeOrder.planCode === 'LIFETIME'
+          };
+          localStorage.setItem('flowfruit_vip_key', data.key);
+          updateVipUi();
+          renderExecutors();
+          renderScripts();
+          showToast('👑 FlowFruit VIP Keyless đã được kích hoạt tự động!');
+        } else if (!isAuto) {
+          stEl.textContent = data.message || '⏳ Chưa thấy giao dịch về TPBank, vui lòng đợi vài giây rồi thử lại.';
+        }
+      } catch {
+        if (!isAuto) stEl.textContent = '⚠️ Lỗi mạng tạm thời, đang thử lại...';
+      }
+    }
+
+    function stopPolling() {
+      if (state.pollTimer) {
+        clearInterval(state.pollTimer);
+        state.pollTimer = null;
+      }
+    }
+
+    function closePayModal() {
+      stopPolling();
+      document.getElementById('payModal').classList.remove('open');
+    }
+
+    function openVipModal() {
+      document.getElementById('vipKeyInput').value = state.vipKey;
+      const info = document.getElementById('vipInfoStatus');
+      if (isVipActive() && state.vipMeta) {
+        const expText = state.vipMeta.isLifetime
+          ? 'Vĩnh viễn'
+          : (state.vipMeta.expiresAtUtc ? ('Hết hạn: ' + new Date(state.vipMeta.expiresAtUtc).toLocaleDateString('vi-VN')) : '');
+        info.textContent = `✓ Đang kích hoạt: ${state.vipMeta.planName || 'VIP Keyless'} ${expText ? '· ' + expText : ''}`;
+        info.classList.remove('hidden');
+      } else {
+        info.classList.add('hidden');
+      }
+      document.getElementById('vipModal').classList.add('open');
+    }
+    function closeVipModal() {
+      document.getElementById('vipModal').classList.remove('open');
+    }
+
+    async function verifyKeyWithServer(rawKey, silent = false) {
+      const btn = document.getElementById('btnVerifyVip');
+      if (!silent && btn) btn.textContent = '⏳ Đang kiểm tra...';
+      try {
+        const res = await fetch(`${getApiBase()}?action=verify_key&key=${encodeURIComponent(rawKey)}`);
+        const data = await res.json();
+        if (data.success && data.valid) {
+          state.vipKey = data.key || rawKey;
+          state.vipMeta = data;
+          localStorage.setItem('flowfruit_vip_key', state.vipKey);
+          updateVipUi();
+          renderExecutors();
+          renderScripts();
+          if (!silent) {
+            closeVipModal();
+            showToast('👑 Kích hoạt FlowFruit VIP thành công!');
+          }
+          return true;
+        } else {
+          if (silent) {
+            state.vipKey = '';
+            state.vipMeta = null;
+            localStorage.removeItem('flowfruit_vip_key');
+            updateVipUi();
+          } else {
+            showToast('❌ ' + (data.error || 'Mã VIP Key không hợp lệ hoặc đã hết hạn'));
+          }
+          return false;
+        }
+      } catch {
+        if (!silent) showToast('⚠️ Không kết nối được máy chủ xác thực VIP');
+        return false;
+      } finally {
+        if (!silent && btn) btn.textContent = 'Kích hoạt';
+      }
+    }
+
+    async function activateVipKey() {
+      const val = document.getElementById('vipKeyInput').value.trim().toUpperCase();
+      if (!val) {
+        showToast('Vui lòng nhập mã VIP Key');
+        return;
+      }
+      await verifyKeyWithServer(val, false);
+    }
+
+    function deactivateVip() {
+      state.vipKey = '';
+      state.vipMeta = null;
+      localStorage.removeItem('flowfruit_vip_key');
+      updateVipUi();
+      renderExecutors();
+      renderScripts();
+      closeVipModal();
+      showToast('Đã tắt chế độ VIP');
+    }
+
+    async function init() {
+      try {
+        const [cfg, ex, sc] = await Promise.all([
+          fetch('config.json?v=7').then(r => r.json()),
+          fetch('executors.json?v=7').then(r => r.json()),
+          fetch('scripts.json?v=7').then(r => r.json())
+        ]);
+        state.config = cfg;
+        const liveCatalog = await fetch(`${cfg.apiBase || 'https://bio-seven-nu.vercel.app/api/flowfruit'}?action=catalog`).then(r => r.json()).catch(() => ({}));
+        state.executors = Array.isArray(liveCatalog.executors) ? liveCatalog.executors : (ex.executors || []);
+        state.scripts = Array.isArray(liveCatalog.scripts) ? liveCatalog.scripts : (sc.scripts || []);
+
+        document.getElementById('tickerText').textContent = cfg.announcement || cfg.tagline;
+        const workingCount = state.executors.filter(e => e.status === 'working').length;
+        document.getElementById('statWorking').textContent = `${workingCount}/${state.executors.length}`;
+        document.getElementById('statScripts').textContent = String(state.scripts.length);
+        document.getElementById('countExecutors').textContent = String(state.executors.length);
+        document.getElementById('countScripts').textContent = String(state.scripts.length);
+
+        document.getElementById('tgUpdateChip').href = cfg.telegram.updateChannel;
+        document.getElementById('ftUpdate').href = cfg.telegram.updateChannel;
+        document.getElementById('ftChat').href = cfg.telegram.chatGroup;
+        document.getElementById('ftSupport').href = cfg.telegram.supportBot;
+
+        if (cfg.crossPromo && cfg.crossPromo.enabled) {
+          document.getElementById('cpTitle').textContent = cfg.crossPromo.title;
+          document.getElementById('cpSub').textContent = cfg.crossPromo.subtitle;
+          document.getElementById('cpLink').href = cfg.crossPromo.url;
+          document.getElementById('cpLink').textContent = '🚀 ' + cfg.crossPromo.cta;
+        } else {
+          document.getElementById('crossPromo').classList.add('hidden');
+        }
+
+        updateRegionUi();
+        updateVipUi();
+        renderGameFilters();
+        renderExecutors();
+        renderScripts();
+        renderVipPlans();
+
+        if (state.vipKey) {
+          verifyKeyWithServer(state.vipKey, true);
+        }
+
+        // Direct deep-link support: ?script=... or ?executor=...
+        const params = new URLSearchParams(location.search);
+        const directScriptId = params.get('script');
+        const directExecId = params.get('executor');
+        if (directScriptId && state.scripts.some(x => x.id === directScriptId)) {
+          switchTab('scripts');
+          openScriptGate(directScriptId);
+        } else if (directExecId && state.executors.some(x => x.id === directExecId)) {
+          switchTab('executors');
+          openExecutorGate(directExecId);
+        } else {
+          const hash = (location.hash || '').replace('#', '');
+          if (['executors', 'scripts', 'vip'].includes(hash)) switchTab(hash);
+        }
+      } catch (err) {
+        document.getElementById('tickerText').textContent = 'Lỗi tải dữ liệu JSON — vui lòng chạy qua web server hoặc GitHub Pages.';
+        console.error(err);
+      }
+    }
+
+    // Event bindings
+    document.getElementById('platformFilters').querySelectorAll('.chip').forEach(btn => {
+      btn.onclick = () => {
+        document.getElementById('platformFilters').querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.platform = btn.dataset.platform;
+        renderExecutors();
+      };
+    });
+
+    document.getElementById('scriptPlatformFilters').querySelectorAll('.chip').forEach(btn => {
+      btn.onclick = () => {
+        document.getElementById('scriptPlatformFilters').querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.scriptPlatform = btn.dataset.splatform;
+        renderScripts();
+      };
+    });
+
+    document.getElementById('onlyWorkingToggle').onchange = e => {
+      state.onlyWorking = e.target.checked;
+      renderExecutors();
+    };
+
+    document.getElementById('onlyNoKeyToggle').onchange = e => {
+      state.onlyNoKey = e.target.checked;
+      renderScripts();
+    };
+
+    const searchInput = document.getElementById('globalSearch');
+    const clearBtn = document.getElementById('clearSearch');
+    searchInput.addEventListener('input', () => {
+      state.query = searchInput.value.trim();
+      clearBtn.classList.toggle('show', Boolean(state.query));
+      renderExecutors();
+      renderScripts();
+    });
+    clearBtn.onclick = () => {
+      searchInput.value = '';
+      state.query = '';
+      clearBtn.classList.remove('show');
+      renderExecutors();
+      renderScripts();
+    };
+
+    document.getElementById('vipModal').addEventListener('click', e => {
+      if (e.target.id === 'vipModal') closeVipModal();
+    });
+    document.getElementById('payModal').addEventListener('click', e => {
+      if (e.target.id === 'payModal') closePayModal();
+    });
+    document.getElementById('scriptGateModal').addEventListener('click', e => {
+      if (e.target.id === 'scriptGateModal') closeScriptGate();
+    });
+
+    init();
+  </script>
+</body>
+</html>

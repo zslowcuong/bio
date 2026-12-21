@@ -1,0 +1,76 @@
+{
+  "brand": "FlowFruit",
+  "tagline": "Kho Script Roblox & Executor Android/PC Cập Nhật Nhanh Nhất",
+  "version": "1.1.0",
+  "updatedAt": "2026-12-17",
+  "apiBase": "https://bio-seven-nu.vercel.app/api/flowfruit",
+  "social": {
+    "tiktok": "https://www.tiktok.com/@xxd5974",
+    "tiktokLabel": "Follow TikTok (@xxd5974)",
+    "youtube": "https://www.youtube.com/@ZenoTV_Roblox",
+    "youtubeLabel": "Đăng ký kênh YouTube (@ZenoTV_Roblox)",
+    "telegram": "https://t.me/+ch906taJ5w9iNjY1",
+    "telegramLabel": "Vào nhóm Telegram FlowFruit (Thông báo)",
+    "waitSeconds": 8
+  },
+  "telegram": {
+    "updateChannel": "https://t.me/+ch906taJ5w9iNjY1",
+    "chatGroup": "https://t.me/+ch906taJ5w9iNjY1",
+    "supportBot": "https://t.me/FlowCSKH_bot"
+  },
+  "crossPromo": {
+    "enabled": true,
+    "title": "Treo Farm 24/7 Không Nóng Máy, Không Văng Game?",
+    "subtitle": "Dùng bộ tối ưu Android FlowOptimize & FlowZ từ hệ sinh thái FlowEngine (No Root · Shizuku ADB).",
+    "url": "https://zslowcuong.github.io/bio/",
+    "cta": "Mở FlowEngine"
+  },
+  "vip": {
+    "contactUrl": "https://t.me/FlowCSKH_bot",
+    "plans": [
+      {
+        "id": "WEEK",
+        "name": "VIP Tuần",
+        "price": "15.000đ",
+        "priceNum": 15000,
+        "period": "/ 7 ngày",
+        "badge": "",
+        "features": [
+          "Bỏ qua 100% vượt link rút gọn",
+          "Tải mọi Executor 1 chạm tốc độ gốc",
+          "Hiện & Copy trực tiếp toàn bộ Script"
+        ]
+      },
+      {
+        "id": "MONTH",
+        "name": "VIP Tháng",
+        "price": "39.000đ",
+        "priceNum": 39000,
+        "period": "/ 30 ngày",
+        "badge": "PHỔ BIẾN NHẤT",
+        "popular": true,
+        "features": [
+          "Tất cả quyền lợi VIP Tuần",
+          "Tự động cấp Key qua VietQR trong 5 giây",
+          "Mở khóa trực tiếp cả Executor lẫn Script",
+          "Hỗ trợ cài đặt 1-1 qua Telegram"
+        ]
+      },
+      {
+        "id": "LIFETIME",
+        "name": "VIP Vĩnh Viễn",
+        "price": "99.000đ",
+        "priceNum": 99000,
+        "period": "/ trọn đời",
+        "badge": "TIẾT KIỆM NHẤT",
+        "features": [
+          "Mở khóa vĩnh viễn không cần gia hạn",
+          "Tải Executor + Copy Script không giới hạn",
+          "Tắt 100% quảng cáo & vượt link trọn đời",
+          "Ưu tiên cập nhật Script & Executor mới nhất"
+        ]
+      }
+    ]
+  },
+  "announcement": "Cập nhật 17/12: Đã thêm RealKid Hub (Auto Farm, Hop Fruit, Pirate Raid, Fix Lag) & hỗ trợ mua VIP Keyless tự động qua VietQR 24/7!"
+}

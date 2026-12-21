@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>FlowFruit Admin — Quản Lý Script, Executor &amp; Hình Ảnh</title>
+  <link rel="icon" type="image/png" href="assets/flowfruit_logo_dark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060a12;
+      --surface: #0b1324;
+      --card: rgba(13, 22, 38, 0.92);
+      --border: rgba(56, 189, 248, 0.22);
+      --border-hi: rgba(56, 189, 248, 0.55);
+      --mint: #36e2c6;
+      --cyan: #38bdf8;
+      --purple: #8b5cf6;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #f43f5e;
+      --text: #f8fafc;
+      --sub: #94a3b8;
+      --grad: linear-gradient(135deg, #36e2c6 0%, #38bdf8 45%, #8b5cf6 100%);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(54, 226, 198, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(139, 92, 246, 0.1) 0%, transparent 45%);
+    }
+    .hidden { display: none !important; }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1.5px solid var(--border-hi);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+    .login-card img { width: 58px; height: 58px; border-radius: 14px; margin-bottom: 12px; border: 1px solid var(--border-hi); }
+    .login-card h1 { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
+    .login-card p { font-size: 12.5px; color: var(--sub); margin-bottom: 18px; line-height: 1.5; }
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #060b16;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.18s;
+    }
+    .input:focus { border-color: var(--cyan); }
+    textarea.input { resize: vertical; min-height: 82px; line-height: 1.45; }
+    textarea.mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7dd3fc; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--grad); color: #04101d; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-green { background: linear-gradient(135deg, #22c55e, #10b981); color: #052e16; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.06); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.22); }
+    .btn-ghost:hover { border-color: var(--border-hi); background: rgba(56, 189, 248, 0.12); }
+    .btn-danger { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.28); }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
+
+    /* Admin Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 10, 18, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 16px; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; }
+    .brand span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 22px 18px 60px; }
+
+    .tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .tab-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--sub);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--grad); color: #04101d; border-color: transparent; }
+
+    .dirty-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde047;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .item-cover {
+      width: 100%;
+      height: 148px;
+      background: #060b16;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sub);
+      font-size: 12px;
+      font-weight: 700;
+      overflow: hidden;
+    }
+    .item-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .item-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .item-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .item-title { font-size: 15px; font-weight: 800; line-height: 1.3; }
+    .item-meta { font-size: 11.5px; color: var(--sub); font-weight: 600; }
+    .pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pill.working { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .pill.updating { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .pill.patched { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .item-actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #0c1424;
+      border: 1.5px solid var(--border-hi);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+    .modal h2 { font-size: 18px; font-weight: 900; margin-bottom: 14px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 11.5px; font-weight: 800; color: #cbd5e1; }
+    .img-preview-row { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+    .img-preview {
+      width: 110px; height: 64px;
+      border-radius: 10px;
+      background: #060b16;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      display: block;
+    }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(148, 163, 184, 0.14); }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f1c32;
+      color: #fff;
+      border: 1px solid var(--mint);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s;
+      z-index: 2000;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .list-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN GATE -->
+  <div class="login-wrap" id="loginView">
+    <div class="login-card">
+      <img src="assets/flowfruit_logo_dark.png" alt="FlowFruit" />
+      <h1>FlowFruit Admin CMS</h1>
+      <p>Nhập mật khẩu quản trị (dùng chung mật khẩu Admin FlowEngine) để quản lý Executor, Script, Ảnh và Link tải.</p>
+      <div class="field" style="text-align:left;">
+        <input type="password" id="adminPinInput" class="input" placeholder="Nhập mật khẩu Admin..." onkeydown="if(event.key==='Enter') doLogin()" />
+      </div>
+      <button class="btn btn-primary" style="width:100%; padding:12px;" id="btnLogin" onclick="doLogin()">🔐 Đăng nhập Quản trị</button>
+      <div id="loginErr" style="color:#fda4af; font-size:12px; font-weight:700; margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="adminView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="assets/flowfruit_logo_dark.png" alt="FlowFruit" />
+          <div>Flow<span>Fruit</span> Admin</div>
+        </div>
+        <div class="top-actions">
+          <button class="btn btn-green" id="btnPublish" onclick="saveAllToServer()">💾 Lưu &amp; Xuất Bản Ngay</button>
+          <a class="btn btn-ghost" href="index.html" target="_blank">🌐 Mở Web Live</a>
+          <button class="btn btn-danger" onclick="logout()">🚪 Đăng xuất</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="dirtyBanner" class="dirty-banner hidden">
+        <span>⚠️ Bạn có thay đổi chưa xuất bản lên web live.</span>
+        <button class="btn btn-green btn-sm" onclick="saveAllToServer()">💾 Xuất bản ngay</button>
+      </div>
+
+      <div class="tabs">
+        <div class="tab-group">
+          <button class="tab-btn active" id="tabExec" onclick="switchTab('executors')">⚡ Executors (<span id="cntExec">0</span>)</button>
+          <button class="tab-btn" id="tabScripts" onclick="switchTab('scripts')">📜 Scripts (<span id="cntScripts">0</span>)</button>
+        </div>
+        <div>
+          <button class="btn btn-primary" id="btnAddNew" onclick="openCreateModal()">➕ Thêm Executor Mới</button>
+        </div>
+      </div>
+
+      <div class="list-grid" id="itemsGrid"></div>
+    </main>
+  </div>
+
+  <!-- EXECUTOR EDITOR MODAL -->
+  <div class="modal-bg" id="execModal">
+    <div class="modal">
+      <h2 id="execModalTitle">Thêm / Sửa Executor</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>Tên Executor *</label>
+          <input id="ex_name" class="input" placeholder="VD: Delta X Quốc Tế Fix" />
+        </div>
+        <div class="field">
+          <label>Nhóm Hãng (Group)</label>
+          <input id="ex_group" class="input" placeholder="VD: Delta X, Arceus X, Codex &amp; Cryptic" />
+        </div>
+        <div class="field">
+          <label>Nền tảng</label>
+          <select id="ex_platform" class="input">
+            <option value="Android">Android</option>
+            <option value="iOS">iOS</option>
+            <option value="PC">PC</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Phân mục hiển thị</label>
+          <select id="ex_subGroup" class="input">
+            <option value="Android">🤖 Android (APK)</option>
+            <option value="Android Fix Lag">🚀 Android Fix Lag</option>
+            <option value="iOS">🍎 iOS (IPA)</option>
+            <option value="PC Windows">💻 PC Windows</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Phiên bản</label>
+          <input id="ex_version" class="input" placeholder="VD: v2.655 (Latest)" />
+        </div>
+        <div class="field">
+          <label>Trạng thái</label>
+          <select id="ex_status" class="input">
+            <option value="working">🟢 Working</option>
+            <option value="updating">🟡 Updating</option>
+            <option value="patched">🔴 Patched</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>UNC / Tương thích</label>
+          <input id="ex_unc" class="input" placeholder="VD: 99% UNC" />
+        </div>
+        <div class="field">
+          <label>Hệ thống Key / Dung lượng</label>
+          <input id="ex_keySystem" class="input" placeholder="VD: 1-Step Key" />
+        </div>
+        <div class="field">
+          <label>Dung lượng file</label>
+          <input id="ex_size" class="input" placeholder="VD: 148 MB" />
+        </div>
+        <div class="field">
+          <label>Nhãn nổi bật (Badge)</label>
+          <input id="ex_badge" class="input" placeholder="VD: HOT · BEST MOBILE" />
+        </div>
+
+        <div class="field full">
+          <label>Hình ảnh Executor (Up từ máy hoặc dán URL)</label>
+          <div style="display:flex; gap:8px;">
+            <input id="ex_imageUrl" class="input" placeholder="https://... (để trống nếu không cần ảnh)" oninput="previewImg('ex_imageUrl','ex_imgPrev')" />
+            <label class="btn btn-ghost" style="cursor:pointer;">
+              🖼 Up Ảnh
+              <input type="file" accept="image/*" style="display:none;" onchange="uploadCoverImage(this, 'ex_imageUrl', 'ex_imgPrev')" />
+            </label>
+          </div>
+          <div class="img-preview-row">
+            <img id="ex_imgPrev" class="img-preview hidden" alt="Preview" />
+          </div>
+        </div>
+
+        <div class="field full">
+          <label>Mô tả / Tính năng nổi bật (mỗi dòng 1 ý)</label>
+          <textarea id="ex_highlights" class="input" placeholder="Ổn định nhất trên Android&#10;Tích hợp sẵn Script Hub"></textarea>
+        </div>
+
+        <div class="field full">
+          <label>Link tải Free (Việt Nam — tự rút gọn từ Link Gốc VIP bên dưới)</label>
+          <div style="display:flex; gap:8px;">
+            <input id="ex_dlVn" class="input" placeholder="https://link4m.net/..." />
+            <button type="button" class="btn btn-ghost" onclick="autoShortenLink('ex_dlVip', 'ex_dlVn')">⚡ Tự Rút Gọn</button>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Link tải Free (Quốc tế — LootLabs / Work.ink)</label>
+          <input id="ex_dlGlobal" class="input" placeholder="https://loot-link.com/..." />
+        </div>
+        <div class="field full">
+          <label>Link tải GỐC cho VIP 1-Chạm (MediaFire / Gofile / hoặc Up thẳng file bên cạnh)</label>
+          <div style="display:flex; gap:8px;">
+            <input id="ex_dlVip" class="input" placeholder="https://gofile.io/d/... hoặc MediaFire" />
+            <label class="btn btn-ghost" style="cursor:pointer;">
+              ☁️ Up APK/EXE
+              <input type="file" accept=".apk,.exe,.zip,.ipa,.rar" style="display:none;" onchange="uploadToGofile(this, 'ex_dlVip')" />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('execModal')">Hủy</button>
+        <button class="btn btn-primary" onclick="saveExecutorForm()">✓ Lưu vào danh sách</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT EDITOR MODAL -->
+  <div class="modal-bg" id="scriptModal">
+    <div class="modal">
+      <h2 id="scriptModalTitle">Thêm / Sửa Script</h2>
+      <div class="form-grid">
+        <div class="field full">
+          <label>Tiêu đề Script *</label>
+          <input id="sc_title" class="input" placeholder="VD: RealKid Hub — Auto Farm, Hop Fruit &amp; Pirate Raid" />
+        </div>
+        <div class="field">
+          <label>Tên Game *</label>
+          <input id="sc_game" class="input" placeholder="VD: Blox Fruits" />
+        </div>
+        <div class="field">
+          <label>ID đường dẫn (?script=...) — tự tạo nếu trống</label>
+          <input id="sc_id" class="input" placeholder="VD: bf-realkid-hub" />
+        </div>
+        <div class="field">
+          <label>Yêu cầu Key của Script</label>
+          <select id="sc_keyReq" class="input">
+            <option value="false">No Key</option>
+            <option value="true">Key 24h</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tags (cách nhau bằng dấu phẩy)</label>
+          <input id="sc_tags" class="input" placeholder="No Key, Full Tiếng Việt, Mobile OK" />
+        </div>
+        <div class="field full">
+          <label>Hỗ trợ nền tảng (Phân luồng Android / iOS / PC)</label>
+          <div style="display:flex; gap:16px; flex-wrap:wrap; padding:8px 12px; background:#060b16; border:1px solid var(--border); border-radius:12px; font-size:13px; font-weight:700;">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="sc_plat_android" checked /> 🤖 Android</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="sc_plat_ios" checked /> 🍎 iOS</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="sc_plat_pc" checked /> 💻 PC</label>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label>Hình ảnh / Thumbnail Script (Up từ máy hoặc dán URL)</label>
+          <div style="display:flex; gap:8px;">
+            <input id="sc_imageUrl" class="input" placeholder="https://... (hiện trên thẻ Script &amp; cổng mở khóa)" oninput="previewImg('sc_imageUrl','sc_imgPrev')" />
+            <label class="btn btn-ghost" style="cursor:pointer;">
+              🖼 Up Ảnh
+              <input type="file" accept="image/*" style="display:none;" onchange="uploadCoverImage(this, 'sc_imageUrl', 'sc_imgPrev')" />
+            </label>
+          </div>
+          <div class="img-preview-row">
+            <img id="sc_imgPrev" class="img-preview hidden" alt="Preview" />
+          </div>
+        </div>
+
+        <div class="field full">
+          <label>Mô tả tính năng (mỗi dòng 1 ý)</label>
+          <textarea id="sc_features" class="input" placeholder="Auto Farm Level &amp; Mastery&#10;Auto Hop Pirate Raid &amp; Fruits"></textarea>
+        </div>
+
+        <div class="field full">
+          <label style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Code Script (chỉ hiện cho VIP Keyless)</span>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              📂 Nạp từ file .lua / .txt
+              <input type="file" accept=".lua,.txt" style="display:none;" onchange="importScriptFile(this)" />
+            </label>
+          </label>
+          <textarea id="sc_code" class="input mono" placeholder='loadstring(game:HttpGet("https://..."))()'></textarea>
+        </div>
+
+        <div class="field full">
+          <label>Link tải Free (Việt Nam — tự rút gọn link trang nhận Script)</label>
+          <div style="display:flex; gap:8px;">
+            <input id="sc_dlVn" class="input" placeholder="https://link4m.net/..." />
+            <button type="button" class="btn btn-ghost" onclick="autoShortenScriptLink()">⚡ Tự Rút Gọn</button>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Link tải Free (Quốc tế — LootLabs / Work.ink)</label>
+          <input id="sc_dlGlobal" class="input" placeholder="https://loot-link.com/..." />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('scriptModal')">Hủy</button>
+        <button class="btn btn-primary" onclick="saveScriptForm()">✓ Lưu vào danh sách</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast">✓ Đã lưu!</div>
+
+  <script>
+    const API_BASE = 'https://bio-seven-nu.vercel.app/api/flowfruit';
+    const SITE_BASE = 'https://zslowcuong.github.io/bio/flowfruit/';
+
+    const adminState = {
+      pin: sessionStorage.getItem('flowfruit_admin_pin') || '',
+      tab: 'executors',
+      executors: [],
+      scripts: [],
+      editingIndex: -1,
+      dirty: false
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function markDirty(flag = true) {
+      adminState.dirty = flag;
+      document.getElementById('dirtyBanner').classList.toggle('hidden', !flag);
+    }
+
+    async function doLogin() {
+      const pin = document.getElementById('adminPinInput').value.trim();
+      const err = document.getElementById('loginErr');
+      if (!pin) { err.textContent = 'Vui lòng nhập mật khẩu Admin.'; return; }
+      document.getElementById('btnLogin').textContent = '⏳ Đang xác thực...';
+      err.textContent = '';
+      try {
+        const res = await fetch(`${API_BASE}?action=admin_login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-admin-pin': pin },
+          body: JSON.stringify({ pin })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          err.textContent = data.error || 'Sai mật khẩu Admin.';
+          return;
+        }
+        adminState.pin = pin;
+        sessionStorage.setItem('flowfruit_admin_pin', pin);
+        await enterDashboard();
+      } catch (e) {
+        err.textContent = 'Không kết nối được máy chủ Vercel.';
+      } finally {
+        document.getElementById('btnLogin').textContent = '🔐 Đăng nhập Quản trị';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('flowfruit_admin_pin');
+      adminState.pin = '';
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+      document.getElementById('adminPinInput').value = '';
+    }
+
+    async function enterDashboard() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('adminView').classList.remove('hidden');
+      await loadCatalog();
+    }
+
+    async function loadCatalog() {
+      try {
+        const [live, fallbackEx, fallbackSc] = await Promise.all([
+          fetch(`${API_BASE}?action=catalog`).then(r => r.json()).catch(() => ({})),
+          fetch('executors.json?v=' + Date.now()).then(r => r.json()).catch(() => ({ executors: [] })),
+          fetch('scripts.json?v=' + Date.now()).then(r => r.json()).catch(() => ({ scripts: [] }))
+        ]);
+        adminState.executors = Array.isArray(live.executors) ? live.executors : (fallbackEx.executors || []);
+        adminState.scripts = Array.isArray(live.scripts) ? live.scripts : (fallbackSc.scripts || []);
+        markDirty(false);
+        renderList();
+      } catch (e) {
+        showToast('❌ Lỗi tải dữ liệu catalog');
+      }
+    }
+
+    function switchTab(tab) {
+      adminState.tab = tab;
+      document.getElementById('tabExec').classList.toggle('active', tab === 'executors');
+      document.getElementById('tabScripts').classList.toggle('active', tab === 'scripts');
+      document.getElementById('btnAddNew').textContent = tab === 'executors' ? '➕ Thêm Executor Mới' : '➕ Thêm Script Mới';
+      renderList();
+    }
+
+    function renderList() {
+      document.getElementById('cntExec').textContent = adminState.executors.length;
+      document.getElementById('cntScripts').textContent = adminState.scripts.length;
+      const grid = document.getElementById('itemsGrid');
+
+      if (adminState.tab === 'executors') {
+        grid.innerHTML = adminState.executors.map((e, i) => `
+          <div class="item-card">
+            <div class="item-cover">
+              ${e.imageUrl ? `<img src="${escapeHtml(e.imageUrl)}" alt="${escapeHtml(e.name)}" />` : `<span>⚡ ${escapeHtml(e.name)} (Chưa có ảnh)</span>`}
+            </div>
+            <div class="item-body">
+              <div class="item-head">
+                <div>
+                  <div class="item-title">${escapeHtml(e.name)}</div>
+                  <div class="item-meta">${escapeHtml(e.platform)} · ${escapeHtml(e.version)} · ${escapeHtml(e.size || '')}</div>
+                </div>
+                <span class="pill ${escapeHtml(e.status)}">${escapeHtml((e.status || 'working').toUpperCase())}</span>
+              </div>
+              <div class="item-meta" style="word-break:break-all;">🔗 VN: ${escapeHtml(e.downloadUrlVn || 'Chưa gắn')}</div>
+              <div class="item-actions">
+                <button class="btn btn-ghost btn-sm" onclick="cycleStatus(${i})">🔄 Đổi trạng thái</button>
+                <button class="btn btn-primary btn-sm" onclick="editExecutor(${i})">✏️ Sửa</button>
+                <button class="btn btn-ghost btn-sm" onclick="moveItem('executors', ${i}, -1)" title="Đẩy lên">↑</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteItem('executors', ${i})">🗑</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        grid.innerHTML = adminState.scripts.map((s, i) => {
+          const directLink = `${SITE_BASE}?script=${encodeURIComponent(s.id)}`;
+          return `
+            <div class="item-card">
+              <div class="item-cover">
+                ${s.imageUrl ? `<img src="${escapeHtml(s.imageUrl)}" alt="${escapeHtml(s.title)}" />` : `<span>📜 ${escapeHtml(s.game)} (Chưa có ảnh)</span>`}
+              </div>
+              <div class="item-body">
+                <div class="item-head">
+                  <div>
+                    <div class="item-title">${escapeHtml(s.title)}</div>
+                    <div class="item-meta">🎮 ${escapeHtml(s.game)} · ?script=${escapeHtml(s.id)}</div>
+                  </div>
+                  <span class="pill ${s.keyRequired ? 'updating' : 'working'}">${s.keyRequired ? 'KEY 24H' : 'NO KEY'}</span>
+                </div>
+                <div class="item-meta" style="word-break:break-all;">🔗 VN: ${escapeHtml(s.downloadUrlVn || 'Chưa gắn')}</div>
+                <div class="item-actions">
+                  <button class="btn btn-ghost btn-sm" onclick="copyLink('${escapeHtml(directLink)}')">🔗 Copy Link YouTube</button>
+                  <button class="btn btn-primary btn-sm" onclick="editScript(${i})">✏️ Sửa</button>
+                  <button class="btn btn-ghost btn-sm" onclick="moveItem('scripts', ${i}, -1)" title="Đẩy lên">↑</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteItem('scripts', ${i})">🗑</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function copyLink(url) {
+      navigator.clipboard.writeText(url).then(() => showToast('✓ Đã copy link trực tiếp: ' + url));
+    }
+
+    function cycleStatus(i) {
+      const order = ['working', 'updating', 'patched'];
+      const cur = adminState.executors[i].status || 'working';
+      adminState.executors[i].status = order[(order.indexOf(cur) + 1) % order.length];
+      adminState.executors[i].updatedAt = new Date().toLocaleDateString('vi-VN');
+      markDirty(true);
+      renderList();
+    }
+
+    function moveItem(type, idx, delta) {
+      const arr = adminState[type];
+      const next = idx + delta;
+      if (next < 0 || next >= arr.length) return;
+      [arr[idx], arr[next]] = [arr[next], arr[idx]];
+      markDirty(true);
+      renderList();
+    }
+
+    function deleteItem(type, idx) {
+      if (!confirm('Xóa mục này khỏi danh sách?')) return;
+      adminState[type].splice(idx, 1);
+      markDirty(true);
+      renderList();
+    }
+
+    function previewImg(inputId, imgId) {
+      const val = document.getElementById(inputId).value.trim();
+      const img = document.getElementById(imgId);
+      if (val) {
+        img.src = val;
+        img.classList.remove('hidden');
+      } else {
+        img.classList.add('hidden');
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openCreateModal() {
+      adminState.editingIndex = -1;
+      if (adminState.tab === 'executors') {
+        document.getElementById('execModalTitle').textContent = '➕ Thêm Executor Mới';
+        ['ex_name','ex_group','ex_version','ex_unc','ex_keySystem','ex_size','ex_badge','ex_imageUrl','ex_highlights','ex_dlVn','ex_dlGlobal','ex_dlVip'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('ex_platform').value = 'Android';
+        document.getElementById('ex_subGroup').value = 'Android';
+        document.getElementById('ex_status').value = 'working';
+        previewImg('ex_imageUrl', 'ex_imgPrev');
+        document.getElementById('execModal').classList.add('open');
+      } else {
+        document.getElementById('scriptModalTitle').textContent = '➕ Thêm Script Mới';
+        ['sc_title','sc_game','sc_id','sc_tags','sc_imageUrl','sc_features','sc_code','sc_dlVn','sc_dlGlobal'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('sc_keyReq').value = 'false';
+        document.getElementById('sc_plat_android').checked = true;
+        document.getElementById('sc_plat_ios').checked = true;
+        document.getElementById('sc_plat_pc').checked = true;
+        previewImg('sc_imageUrl', 'sc_imgPrev');
+        document.getElementById('scriptModal').classList.add('open');
+      }
+    }
+
+    function editExecutor(i) {
+      adminState.editingIndex = i;
+      const e = adminState.executors[i];
+      document.getElementById('execModalTitle').textContent = '✏️ Sửa Executor: ' + e.name;
+      document.getElementById('ex_name').value = e.name || '';
+      document.getElementById('ex_group').value = e.group || '';
+      document.getElementById('ex_platform').value = e.platform || 'Android';
+      document.getElementById('ex_subGroup').value = e.subGroup || (e.platform === 'PC' ? 'PC Windows' : e.platform) || 'Android';
+      document.getElementById('ex_version').value = e.version || '';
+      document.getElementById('ex_status').value = e.status || 'working';
+      document.getElementById('ex_unc').value = e.unc || '';
+      document.getElementById('ex_keySystem').value = e.keySystem || '';
+      document.getElementById('ex_size').value = e.size || '';
+      document.getElementById('ex_badge').value = e.badge || '';
+      document.getElementById('ex_imageUrl').value = e.imageUrl || '';
+      document.getElementById('ex_highlights').value = (e.highlights || []).join('\n');
+      document.getElementById('ex_dlVn').value = e.downloadUrlVn || '';
+      document.getElementById('ex_dlGlobal').value = e.downloadUrlGlobal || '';
+      document.getElementById('ex_dlVip').value = e.directVipUrl || '';
+      previewImg('ex_imageUrl', 'ex_imgPrev');
+      document.getElementById('execModal').classList.add('open');
+    }
+
+    function saveExecutorForm() {
+      const name = document.getElementById('ex_name').value.trim();
+      if (!name) { showToast('Vui lòng nhập tên Executor'); return; }
+      const prev = adminState.editingIndex >= 0 ? adminState.executors[adminState.editingIndex] : {};
+      const item = {
+        id: prev.id || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString(36).slice(-3),
+        group: document.getElementById('ex_group').value.trim() || name.split(' ').slice(0, 2).join(' '),
+        subGroup: document.getElementById('ex_subGroup').value || 'Android',
+        name,
+        platform: document.getElementById('ex_platform').value,
+        version: document.getElementById('ex_version').value.trim() || 'Latest',
+        status: document.getElementById('ex_status').value,
+        unc: document.getElementById('ex_unc').value.trim() || '98% UNC',
+        keySystem: document.getElementById('ex_keySystem').value.trim() || '1-Step Key',
+        size: document.getElementById('ex_size').value.trim() || '140 MB',
+        badge: document.getElementById('ex_badge').value.trim(),
+        imageUrl: document.getElementById('ex_imageUrl').value.trim(),
+        updatedAt: new Date().toLocaleDateString('vi-VN'),
+        highlights: document.getElementById('ex_highlights').value.split('\n').map(x => x.trim()).filter(Boolean),
+        downloadUrlVn: document.getElementById('ex_dlVn').value.trim(),
+        downloadUrlGlobal: document.getElementById('ex_dlGlobal').value.trim(),
+        directVipUrl: document.getElementById('ex_dlVip').value.trim()
+      };
+      if (adminState.editingIndex >= 0) adminState.executors[adminState.editingIndex] = item;
+      else adminState.executors.unshift(item);
+      markDirty(true);
+      closeModal('execModal');
+      renderList();
+      showToast('✓ Đã cập nhật — Bấm "Lưu & Xuất Bản Ngay" để lên web!');
+    }
+
+    function editScript(i) {
+      adminState.editingIndex = i;
+      const s = adminState.scripts[i];
+      document.getElementById('scriptModalTitle').textContent = '✏️ Sửa Script: ' + s.title;
+      document.getElementById('sc_title').value = s.title || '';
+      document.getElementById('sc_game').value = s.game || '';
+      document.getElementById('sc_id').value = s.id || '';
+      document.getElementById('sc_keyReq').value = String(Boolean(s.keyRequired));
+      document.getElementById('sc_tags').value = (s.tags || []).join(', ');
+      const plats = Array.isArray(s.platforms) && s.platforms.length ? s.platforms : ['Android', 'iOS', 'PC'];
+      document.getElementById('sc_plat_android').checked = plats.includes('Android');
+      document.getElementById('sc_plat_ios').checked = plats.includes('iOS');
+      document.getElementById('sc_plat_pc').checked = plats.includes('PC');
+      document.getElementById('sc_imageUrl').value = s.imageUrl || '';
+      document.getElementById('sc_features').value = (s.features || []).join('\n');
+      document.getElementById('sc_code').value = s.code || '';
+      document.getElementById('sc_dlVn').value = s.downloadUrlVn || '';
+      document.getElementById('sc_dlGlobal').value = s.downloadUrlGlobal || '';
+      previewImg('sc_imageUrl', 'sc_imgPrev');
+      document.getElementById('scriptModal').classList.add('open');
+    }
+
+    function saveScriptForm() {
+      const title = document.getElementById('sc_title').value.trim();
+      const game = document.getElementById('sc_game').value.trim() || 'Blox Fruits';
+      if (!title) { showToast('Vui lòng nhập tiêu đề Script'); return; }
+      const prev = adminState.editingIndex >= 0 ? adminState.scripts[adminState.editingIndex] : {};
+      let slugId = document.getElementById('sc_id').value.trim().toLowerCase().replace(/[^a-z0-9-_]+/g, '-');
+      if (!slugId) slugId = (game.slice(0,2) + '-' + title).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').slice(0, 32);
+      const platforms = [];
+      if (document.getElementById('sc_plat_android').checked) platforms.push('Android');
+      if (document.getElementById('sc_plat_ios').checked) platforms.push('iOS');
+      if (document.getElementById('sc_plat_pc').checked) platforms.push('PC');
+      const item = {
+        id: slugId,
+        title,
+        game,
+        gameSlug: game.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        badge: prev.badge || 'NEW',
+        keyRequired: document.getElementById('sc_keyReq').value === 'true',
+        platforms: platforms.length ? platforms : ['Android', 'iOS', 'PC'],
+        tags: document.getElementById('sc_tags').value.split(',').map(x => x.trim()).filter(Boolean),
+        imageUrl: document.getElementById('sc_imageUrl').value.trim(),
+        updatedAt: new Date().toLocaleDateString('vi-VN'),
+        copies: prev.copies || 1200,
+        features: document.getElementById('sc_features').value.split('\n').map(x => x.trim()).filter(Boolean),
+        code: document.getElementById('sc_code').value.trim(),
+        downloadUrlVn: document.getElementById('sc_dlVn').value.trim(),
+        downloadUrlGlobal: document.getElementById('sc_dlGlobal').value.trim()
+      };
+      if (adminState.editingIndex >= 0) adminState.scripts[adminState.editingIndex] = item;
+      else adminState.scripts.unshift(item);
+      markDirty(true);
+      closeModal('scriptModal');
+      renderList();
+      showToast('✓ Đã cập nhật — Bấm "Lưu & Xuất Bản Ngay" để lên web!');
+    }
+
+    // Compress & Upload cover image to Vercel Redis API
+    async function uploadCoverImage(fileInput, targetInputId, prevImgId) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      showToast('⏳ Đang nén & tải ảnh lên...');
+      try {
+        const dataUrl = await compressImageToDataUrl(file, 960, 0.84);
+        const res = await fetch(`${API_BASE}?action=admin_upload_image`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-admin-pin': adminState.pin },
+          body: JSON.stringify({ dataUrl })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Upload thất bại');
+        document.getElementById(targetInputId).value = data.url;
+        previewImg(targetInputId, prevImgId);
+        showToast('✓ Đã tải ảnh lên thành công!');
+      } catch (e) {
+        showToast('❌ ' + (e.message || 'Lỗi tải ảnh'));
+      } finally {
+        fileInput.value = '';
+      }
+    }
+
+    function compressImageToDataUrl(file, maxW, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/webp', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Import .lua / .txt script file directly into code textarea
+    function importScriptFile(fileInput) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('sc_code').value = String(reader.result || '').trim();
+        showToast('✓ Đã nạp code từ file ' + file.name);
+      };
+      reader.readAsText(file, 'utf-8');
+      fileInput.value = '';
+    }
+
+    // Upload APK/EXE directly to Gofile.io to get a clean direct download page link
+    async function uploadToGofile(fileInput, targetInputId) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      showToast(`⏳ Đang upload ${file.name} lên Gofile...`);
+      try {
+        const srvRes = await fetch('https://api.gofile.io/servers');
+        const srvData = await srvRes.json();
+        const server = srvData?.data?.servers?.[0]?.name || 'store1';
+        const fd = new FormData();
+        fd.append('file', file);
+        const upRes = await fetch(`https://${server}.gofile.io/contents/uploadfile`, { method: 'POST', body: fd });
+        const upData = await upRes.json();
+        const link = upData?.data?.downloadPage;
+        if (!link) throw new Error('Không lấy được link từ Gofile');
+        document.getElementById(targetInputId).value = link;
+        showToast('✓ Upload thành công! Đã điền link vào ô VIP');
+      } catch (e) {
+        showToast('❌ Upload Gofile lỗi: ' + (e.message || 'thử up MediaFire rồi dán link'));
+      } finally {
+        fileInput.value = '';
+      }
+    }
+
+    async function autoShortenLink(sourceInputId, targetInputId) {
+      const dest = document.getElementById(sourceInputId).value.trim();
+      if (!/^https?:\/\//i.test(dest)) {
+        showToast('Vui lòng nhập Link Gốc VIP (https://...) trước');
+        return;
+      }
+      await callShortenApi(dest, targetInputId);
+    }
+
+    async function autoShortenScriptLink() {
+      const title = document.getElementById('sc_title').value.trim();
+      const game = document.getElementById('sc_game').value.trim() || 'Blox Fruits';
+      let slugId = document.getElementById('sc_id').value.trim().toLowerCase().replace(/[^a-z0-9-_]+/g, '-');
+      if (!slugId && title) {
+        slugId = (game.slice(0,2) + '-' + title).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').slice(0, 32);
+        document.getElementById('sc_id').value = slugId;
+      }
+      if (!slugId) { showToast('Nhập Tiêu đề hoặc ID Script trước'); return; }
+      const dest = `${SITE_BASE}script.html?id=${encodeURIComponent(slugId)}&unlock=1`;
+      await callShortenApi(dest, 'sc_dlVn');
+    }
+
+    async function callShortenApi(destUrl, targetInputId) {
+      showToast('⏳ Đang tự động rút gọn link...');
+      try {
+        const res = await fetch(`${API_BASE}?action=admin_shorten_link`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-admin-pin': adminState.pin },
+          body: JSON.stringify({ url: destUrl })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Rút gọn thất bại');
+        document.getElementById(targetInputId).value = data.shortenedUrl;
+        showToast('✓ Đã tạo link rút gọn thành công!');
+      } catch (e) {
+        showToast('❌ ' + (e.message || 'Lỗi rút gọn link'));
+      }
+    }
+
+    async function saveAllToServer() {
+      const btn = document.getElementById('btnPublish');
+      btn.textContent = '⏳ Đang xuất bản...';
+      try {
+        const res = await fetch(`${API_BASE}?action=admin_save_catalog`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-admin-pin': adminState.pin },
+          body: JSON.stringify({
+            executors: adminState.executors,
+            scripts: adminState.scripts
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Lưu thất bại');
+        markDirty(false);
+        showToast('🚀 Đã xuất bản LIVE lên FlowFruit thành công!');
+      } catch (e) {
+        showToast('❌ ' + (e.message || 'Lỗi lưu dữ liệu'));
+      } finally {
+        btn.textContent = '💾 Lưu & Xuất Bản Ngay';
+      }
+    }
+
+    // Auto-resume session if already logged in during this browser session
+    if (adminState.pin) {
+      enterDashboard();
+    }
+  </script>
+</body>
+</html>

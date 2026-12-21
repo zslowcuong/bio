@@ -1,0 +1,181 @@
+{
+  "updatedAt": "2026-12-17",
+  "executors": [
+    {
+      "id": "delta-qt-android",
+      "group": "Delta X (Phone)",
+      "subGroup": "Android",
+      "name": "Delta X Quốc Tế",
+      "platform": "Android",
+      "version": "V2.750 APK (Có Antiban)",
+      "status": "working",
+      "keySystem": "1-Step Key",
+      "size": "161 MB",
+      "updatedAt": "17/12/2026",
+      "badge": "HOT · QUỐC TẾ",
+      "unc": "99% UNC",
+      "imageUrl": "assets/logo_delta.jpg",
+      "highlights": [
+        "Bản Delta X Quốc Tế V2.750 ổn định nhất Android",
+        "Hỗ trợ đầy đủ RealKid Hub, Redz Hub, Auto Hop không văng"
+      ],
+      "downloadUrlVn": "https://link4m.net/q7QSDSte",
+      "downloadUrlGlobal": "https://link4m.net/q7QSDSte",
+      "directVipUrl": "https://drive.google.com/uc?export=download&id=1fC8Z8VBOGgAz2qpftYH1CYFgQmvgg4Ny"
+    },
+    {
+      "id": "delta-vng-android",
+      "group": "Delta X (Phone)",
+      "subGroup": "Android",
+      "name": "Delta X VNG Chính Thức",
+      "platform": "Android",
+      "version": "V2.750 APK (Có Antiban)",
+      "status": "working",
+      "keySystem": "1-Step Key",
+      "size": "161 MB",
+      "updatedAt": "17/12/2026",
+      "badge": "VNG CHÍNH THỨC",
+      "unc": "99% UNC",
+      "imageUrl": "assets/logo_delta.jpg",
+      "highlights": [
+        "Bản Delta X VNG V2.750 dành riêng cho tài khoản Roblox VNG",
+        "Chạy mượt mọi script Blox Fruits, Steal An Egg, Fisch"
+      ],
+      "downloadUrlVn": "https://link4m.net/IPWyahA",
+      "downloadUrlGlobal": "https://link4m.net/IPWyahA",
+      "directVipUrl": "https://drive.google.com/uc?export=download&id=1Gugglo6VL6r0HKp-jmqb-DS7SZAQXOeK"
+    },
+    {
+      "id": "delta-vng-login-android",
+      "group": "Delta X (Phone)",
+      "subGroup": "Android",
+      "name": "Delta X VNG Login",
+      "platform": "Android",
+      "version": "V2.750 APK (Hỗ Trợ Login VNG)",
+      "status": "working",
+      "keySystem": "1-Step Key",
+      "size": "161 MB",
+      "updatedAt": "17/12/2026",
+      "badge": "VNG LOGIN",
+      "unc": "99% UNC",
+      "imageUrl": "assets/logo_delta.jpg",
+      "highlights": [
+        "Bản Delta X V2.750 tối ưu đăng nhập tài khoản VNG không lỗi",
+        "Tích hợp sẵn Antiban & ổn định khi treo farm"
+      ],
+      "downloadUrlVn": "https://link4m.net/GDKQr",
+      "downloadUrlGlobal": "https://link4m.net/GDKQr",
+      "directVipUrl": "https://drive.google.com/uc?export=download&id=10DOT0IaudVkGlfZkJFAQsmiwEyffMjMb"
+    },
+    {
+      "id": "login-vng-android",
+      "group": "Delta X (Phone)",
+      "subGroup": "Android",
+      "name": "Login VNG Hỗ Trợ Đăng Nhập",
+      "platform": "Android",
+      "version": "V2.750 APK",
+      "status": "working",
+      "keySystem": "Không cần Key",
+      "size": "257 MB",
+      "updatedAt": "17/12/2026",
+      "badge": "HỖ TRỢ LOGIN",
+      "unc": "VNG V2.750",
+      "imageUrl": "assets/logo_delta.jpg",
+      "highlights": [
+        "File hỗ trợ đăng nhập tài khoản Roblox VNG V2.750",
+        "Dùng khi cần xác thực login trước khi cài đè Delta VNG"
+      ],
+      "downloadUrlVn": "https://link4m.org/kdsAGc7",
+      "downloadUrlGlobal": "https://link4m.org/kdsAGc7",
+      "directVipUrl": "https://drive.google.com/uc?export=download&id=11Tf-ZS3hFOWDTAuns9enHOL6lGlRSSRu"
+    },
+    {
+      "id": "delta-qt-ios",
+      "group": "Delta X (Phone)",
+      "subGroup": "iOS",
+      "name": "Delta X iOS (IPA)",
+      "platform": "iOS",
+      "version": "V2.750.2046 IPA (Đã Update)",
+      "status": "working",
+      "keySystem": "1-Step Key",
+      "size": "152 MB",
+      "updatedAt": "17/12/2026",
+      "badge": "IOS IPA",
+      "unc": "99% UNC",
+      "imageUrl": "assets/logo_delta.jpg",
+      "highlights": [
+        "File Delta IPA V2.750.2046 mới nhất cho iPhone / iPad",
+        "Cài qua ESign / Scarlet / Sideloadly không cần Jailbreak"
+      ],
+      "downloadUrlVn": "https://link4m.net/aVJpxw",
+      "downloadUrlGlobal": "https://link4m.net/aVJpxw",
+      "directVipUrl": "https://drive.google.com/uc?export=download&id=1jpDbpt6ZDb4qhrnMiNlbn0_biqfHYoSA"
+    },
+    {
+      "id": "arceus-qt-android",
+      "group": "Arceus X (Phone)",
+      "subGroup": "Android",
+      "name": "Arceus X Quốc Tế",
+      "platform": "Android",
+      "version": "V2.749 APK",
+      "status": "working",
+      "keySystem": "2-Step Key",
+      "size": "149 MB",
+      "updatedAt": "17/12/2026",
+      "badge": "QUỐC TẾ",
+      "unc": "96% UNC",
+      "imageUrl": "assets/logo_arceus.jpg",
+      "highlights": [
+        "Arceus X V2.749 Quốc Tế giao diện mới mượt mà",
+        "Tích hợp sẵn kho script, dễ sử dụng trên Android"
+      ],
+      "downloadUrlVn": "https://link4m.org/rQY0I",
+      "downloadUrlGlobal": "https://link4m.org/rQY0I",
+      "directVipUrl": "https://drive.google.com/uc?export=download&id=1IHYTPck0BAfH57enuWuvhZZugNWbq9CF"
+    },
+    {
+      "id": "arceus-vng-android",
+      "group": "Arceus X (Phone)",
+      "subGroup": "Android",
+      "name": "Arceus X VNG Chính Thức",
+      "platform": "Android",
+      "version": "V2.749 APK",
+      "status": "working",
+      "keySystem": "2-Step Key",
+      "size": "149 MB",
+      "updatedAt": "17/12/2026",
+      "badge": "VNG",
+      "unc": "96% UNC",
+      "imageUrl": "assets/logo_arceus.jpg",
+      "highlights": [
+        "Arceus X V2.749 VNG ổn định cho tài khoản Roblox Việt Nam",
+        "Hỗ trợ treo farm & chạy tốt script Blox Fruits"
+      ],
+      "downloadUrlVn": "https://link4m.net/ARhyh",
+      "downloadUrlGlobal": "https://link4m.net/ARhyh",
+      "directVipUrl": "https://drive.google.com/uc?export=download&id=14fI_bPLstzktMfXLuUhAd0r4LbFK-HP6"
+    },
+    {
+      "id": "real-executor-pc",
+      "group": "Real Executor (PC)",
+      "subGroup": "PC Windows",
+      "name": "Real Executor PC",
+      "platform": "PC",
+      "version": "Latest Windows (.EXE)",
+      "status": "working",
+      "keySystem": "Working 100%",
+      "size": "17 MB",
+      "updatedAt": "17/12/2026",
+      "badge": "100% UNC · PC",
+      "unc": "100% UNC",
+      "imageUrl": "assets/logo_real.png",
+      "highlights": [
+        "Executor PC duy nhất được chọn lọc: Working 100% UNC thực tế",
+        "Chạy full mọi script nặng (RealKid Hub, Kaitun V4, Leviathan) siêu mượt trên Windows"
+      ],
+      "downloadUrlVn": "https://link4m.net/SjZtlRD2",
+      "downloadUrlGlobal": "https://link4m.net/SjZtlRD2",
+      "directVipUrl": "https://drive.google.com/uc?export=download&id=1YnM-Fup78MP8UZ2S92dCwslR4aGgwoJ8"
+    }
+  ]
+}
