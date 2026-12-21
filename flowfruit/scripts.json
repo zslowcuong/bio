@@ -1,6 +1,31 @@
 {
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-21",
   "scripts": [
+    {
+      "id": "bf-yin-hub",
+      "title": "YIN HUB Full Tiếng Việt — Auto Farm, Raid, Leviathan & Đảo Tiền Sử",
+      "game": "Blox Fruits",
+      "gameSlug": "blox-fruits",
+      "badge": "NEW 21/12",
+      "keyRequired": false,
+      "imageUrl": "assets/cover_blox_fruits.jpg",
+      "tags": [
+        "No Key",
+        "Full Tiếng Việt",
+        "Auto Leviathan",
+        "Đảo Tiền Sử"
+      ],
+      "updatedAt": "21/12/2026",
+      "copies": 14820,
+      "features": [
+        "Giao diện Dark Glass Full Tiếng Việt siêu mượt cho Mobile & PC (100% No Key)",
+        "Auto Farm Level, Mastery (CDK, Dragon Talon), Tự cộng Chỉ Số, Vật Phẩm & Auto Raid dọn sạch đảo",
+        "Tích hợp tab Biển (Auto Leviathan, Tìm & Kéo Tim Leviathan) + tab Đảo Tiền Sử & Cấu Hình Fix Lag"
+      ],
+      "code": "loadstring(game:HttpGet(\"https://cdn.luaprotect.dev/u/650e68/nbRQ5w751LxOVVqr\"))()",
+      "downloadUrlVn": "https://link4m.org/s7Yud",
+      "downloadUrlGlobal": "https://link4m.org/s7Yud"
+    },
     {
       "id": "bf-realkid-hub",
       "title": "RealKid Hub Main — Auto Farm, Hop Fruit, Pirate Raid & Fix Lag",
