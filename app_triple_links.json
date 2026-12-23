@@ -1,4 +1,18 @@
 {
+  "flowflo": {
+    "name": "FlowFlo v1.0.1 (Múa Flo + Macro Bán Đồ + DPI)",
+    "dest": "https://zslowcuong.github.io/bio/FlowFlo.apk?v=101",
+    "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowFlo.apk?v=101",
+    "direct_apk": "FlowFlo.apk",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowFlo.apk%3Fv%3D101"
+  },
+  "flownet": {
+    "name": "FlowNet VPN v1.1.0 (Gaming Ping 25-40ms)",
+    "dest": "https://zslowcuong.github.io/bio/FlowNetVPN.apk?v=110",
+    "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowNetVPN.apk?v=110",
+    "direct_apk": "FlowNetVPN.apk",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowNetVPN.apk%3Fv%3D110"
+  },
   "shizuku": {
     "name": "Shizuku",
     "dest": "https://zslowcuong.github.io/bio/Shizuku.apk",

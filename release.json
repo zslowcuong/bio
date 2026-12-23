@@ -62,5 +62,37 @@
     "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowmax&tier=vip30h#download",
     "clientBuild": 24,
     "released": "2026-12-22"
+  },
+  "flowflo": {
+    "package": "vn.flowengine.flowflo",
+    "versionCode": 2,
+    "versionName": "v1.0.1",
+    "minSdk": 24,
+    "bytes": 5214831,
+    "size": "4.97 MiB",
+    "sha256": "62f03a701eef6fd277e35d75e82dc0ba24cd5890bdddfd0f9f4c070340be6a68",
+    "certificate": "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
+    "version": "v1.0.1",
+    "changelog": "App chuyên biệt Múa Florentino qua Shizuku: Độ nhạy chuẩn gốc (+5 • 400ms • 3 nấc tăng tốc), Nút nổi Macro Bán Đồ 0.2s thu gọn 42dp kéo thả 4 điểm tọa độ, Hạ độ phân giải & Custom DPI tự hoàn tác 10s, Tối ưu RAM nhẹ 0°C.",
+    "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowflo",
+    "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowflo#download",
+    "clientBuild": 2,
+    "released": "2026-12-23"
+  },
+  "flownet": {
+    "package": "vn.flowengine.flownet",
+    "versionCode": 2,
+    "versionName": "v1.1.0",
+    "minSdk": 24,
+    "bytes": 42111551,
+    "size": "40.16 MiB",
+    "sha256": "fc24bd91f4355fb22bd5c610a069f095d9e105db187a71460c20e6bf0bd2d062",
+    "certificate": "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
+    "version": "v1.1.0",
+    "changelog": "Gaming OpenVPN 3 Độc lập (100% No Root • Không cần Shizuku): Thanh kéo thả tùy chỉnh mức Ping mục tiêu 25–300ms, bộ lọc chuẩn vùng 25–40ms (VN/SG/MY UDP), Split-Tunnel chỉ định tuyến Game không làm chậm Zalo/YouTube.",
+    "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flownet",
+    "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flownet#download",
+    "clientBuild": 2,
+    "released": "2026-12-23"
   }
 }

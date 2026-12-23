@@ -5,10 +5,12 @@ import {
   dbGetJson,
   dbSetJson,
   dbHgetAllJson,
+  dbHsetJson,
   dbSetNx,
   handlePreflight,
   normalizeTextForMatch,
   parseBody,
+  sendTelegram,
   BANK_CONFIG,
 } from './_shared.js';
 
@@ -118,6 +120,47 @@ export default async function handler(req, res) {
         newHwid: completedChange.newHwid || null,
         error: completedChange.error || undefined,
       });
+    }
+
+    // 3. Check FlowAI WebADB Orders (flowai:orders_map - memo FAIxxxxxx)
+    const aiOrdersMap = (await dbHgetAllJson('flowai:orders_map')) || {};
+    const targetAi = Object.values(aiOrdersMap).find((o) => {
+      if (!o || o.status === 'COMPLETED') return false;
+      const memoUpper = String(o.memo || '').toUpperCase();
+      return memoUpper && compactContent.includes(memoUpper) && amountIn >= Number(o.price || 19000);
+    });
+    if (targetAi) {
+      const acquired = await dbSetNx(`flowai:claim_tx:${txId}`, JSON.stringify({ orderCode: targetAi.orderCode, claimedAtUtc: Date.now() }), 86400 * 30);
+      if (acquired) {
+        const nowUtc = Date.now();
+        const seg = () => crypto.randomBytes(2).toString('hex').toUpperCase();
+        const key = `FAIVIP-${seg()}-${seg()}-${seg()}`;
+        const expiresAtUtc = nowUtc + Number(targetAi.days || 1) * 86400 * 1000;
+        const doneAi = { ...targetAi, status: 'COMPLETED', key, txId, verifiedBy: 'SEPAY_WEBHOOK', completedAtUtc: nowUtc, expiresAtUtc };
+        await dbHsetJson('flowai:orders_map', targetAi.orderCode, doneAi);
+        await dbHsetJson('flowai:keys_map', key, {
+          key,
+          planCode: targetAi.planCode,
+          planName: targetAi.planName,
+          isLifetime: targetAi.planCode === 'LIFETIME',
+          orderCode: targetAi.orderCode,
+          txId,
+          deviceModel: targetAi.deviceModel || '',
+          contact: targetAi.contact || '',
+          createdAtUtc: nowUtc,
+          expiresAtUtc,
+        });
+        try {
+          await sendTelegram(
+            `🤖 <b>[FLOWAI WEBADB — WEBHOOK DUYỆT TỨC THÌ]</b>\n\n` +
+            `📦 <b>Mã đơn:</b> <code>${targetAi.orderCode}</code>\n` +
+            `💎 <b>Gói:</b> ${targetAi.planName}\n` +
+            `💰 <b>Số tiền:</b> <b>${Number(targetAi.price).toLocaleString('vi-VN')}đ</b>\n` +
+            `🔑 <b>Mã FlowAI:</b> <code>${key}</code>`
+          );
+        } catch {}
+        return res.status(200).json({ success: true, matched: true, type: 'FLOWAI_ORDER', autoApproved: true, orderCode: targetAi.orderCode, key });
+      }
     }
 
     // Do NOT claim txId when unmatched so retries or delayed order creation still work

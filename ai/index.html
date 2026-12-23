@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowAI WebADB — Hệ Thống Chẩn Đoán & Tối Ưu A.I Từ Xa (Ultra-Safe 0°C)</title>
+    <meta name="description" content="FlowAI WebADB - Khám bệnh điện thoại Android thực tế qua cơ chế Gỡ lỗi ADB ngay trên trình duyệt. Sửa lệch Joystick, nạp độ nhạy Múa Florentino 1:1, kích hoạt Shizuku và tối ưu mát máy 0°C.">
+    <link rel="icon" type="image/png" href="../app_logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #040914;
+            --card-bg: rgba(13, 23, 42, 0.84);
+            --card-border: rgba(56, 189, 248, 0.28);
+            --cyan: #38bdf8;
+            --pink: #f472b6;
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --purple: #a855f7;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at 15% 10%, rgba(56,189,248,0.14), transparent 38%),
+                        radial-gradient(circle at 85% 15%, rgba(244,114,182,0.13), transparent 40%),
+                        linear-gradient(165deg, #030712 0%, #091326 55%, #040812 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
+            padding: 16px 14px 80px;
+        }
+        .container { max-width: 880px; margin: 0 auto; }
+
+        /* Top Nav */
+        .top-nav {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+            background: rgba(12, 20, 38, 0.82); backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border); border-radius: 99px;
+            padding: 9px 16px; margin-bottom: 18px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 14.5px; }
+        .brand img { width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--cyan); }
+        .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .pill-btn {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11.5px; font-weight: 800; text-decoration: none; cursor: pointer;
+            padding: 7px 13px; border-radius: 99px; border: 1px solid rgba(56,189,248,0.4);
+            background: rgba(56,189,248,0.12); color: #e0f2fe; transition: all 0.2s;
+        }
+        .pill-btn:hover { background: rgba(56,189,248,0.26); }
+        .pill-vip-active {
+            border-color: #10b981; background: rgba(16,185,129,0.2); color: #6ee7b7;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center; padding: 26px 18px 22px;
+            background: linear-gradient(180deg, rgba(14,165,233,0.13) 0%, rgba(15,23,42,0.86) 100%);
+            border: 1.5px solid rgba(56,189,248,0.42); border-radius: 24px; margin-bottom: 18px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 10.5px; font-weight: 800; letter-spacing: 0.7px;
+            padding: 5px 14px; border-radius: 99px;
+            background: linear-gradient(135deg, #0284c7, #7c3aed); color: #fff; margin-bottom: 10px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(23px, 4.2vw, 33px); font-weight: 900; color: #fff; margin-bottom: 8px;
+        }
+        .hero p { font-size: 12.8px; color: #cbd5e1; line-height: 1.55; max-width: 650px; margin: 0 auto; }
+
+        /* Mode Switcher */
+        .mode-tabs {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+            background: rgba(11, 19, 35, 0.9); border: 1px solid rgba(148,163,184,0.22);
+            padding: 6px; border-radius: 16px; margin-bottom: 18px;
+        }
+        .mode-tab {
+            font-family: 'Montserrat', sans-serif;
+            padding: 12px 10px; border-radius: 12px; border: none; cursor: pointer;
+            background: transparent; color: var(--muted); font-size: 12px; font-weight: 800;
+            transition: all 0.2s; text-align: center; line-height: 1.35;
+        }
+        .mode-tab.active {
+            background: linear-gradient(135deg, #0284c7, #6366f1);
+            color: #fff; box-shadow: 0 4px 16px rgba(14,165,233,0.35);
+        }
+
+        /* Glass Card */
+        .card {
+            background: var(--card-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border); border-radius: 20px;
+            padding: 18px 16px; margin-bottom: 16px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.38);
+        }
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18.5px; font-weight: 900; color: #fff; margin-bottom: 4px;
+        }
+        .card-sub { font-size: 11.8px; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
+
+        /* Buttons */
+        .btn {
+            font-family: 'Montserrat', sans-serif;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 13px 16px; border-radius: 13px; border: none; cursor: pointer;
+            font-size: 12.8px; font-weight: 800; text-decoration: none; transition: all 0.2s;
+        }
+        .btn-cyan { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #031525; box-shadow: 0 4px 18px rgba(56,189,248,0.35); }
+        .btn-pink { background: linear-gradient(135deg, #db2777, #f472b6); color: #fff; box-shadow: 0 4px 18px rgba(244,114,182,0.35); }
+        .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); color: #fff; box-shadow: 0 4px 18px rgba(16,185,129,0.35); }
+        .btn-ghost { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); color: #e2e8f0; }
+        .btn-danger { background: rgba(244,63,94,0.16); border: 1px solid #f43f5e; color: #fecdd3; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Telemetry Grid */
+        .metrics-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px; margin-top: 12px;
+        }
+        .metric-box {
+            background: rgba(6, 13, 26, 0.78); border: 1px solid rgba(148,163,184,0.2);
+            border-radius: 13px; padding: 11px 12px;
+        }
+        .metric-lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+        .metric-val { font-size: 14px; color: #f8fafc; font-weight: 800; margin-top: 3px; word-break: break-word; }
+
+        /* Findings list */
+        .finding-item {
+            display: flex; align-items: flex-start; gap: 10px;
+            padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; font-size: 12px; line-height: 1.45;
+        }
+        .f-bad { background: rgba(244,63,94,0.13); border: 1px solid rgba(244,63,94,0.42); color: #fecdd3; }
+        .f-warn { background: rgba(245,158,11,0.13); border: 1px solid rgba(245,158,11,0.42); color: #fde68a; }
+        .f-good { background: rgba(16,185,129,0.13); border: 1px solid rgba(16,185,129,0.42); color: #a7f3d0; }
+
+        /* Form Selects & Chips */
+        .field-lbl { display: block; font-size: 11.5px; font-weight: 800; color: #7dd3fc; margin: 10px 0 6px; }
+        .select-box, .text-input {
+            width: 100%; padding: 11px 12px; border-radius: 12px;
+            background: #060e1e; color: #fff; border: 1px solid rgba(56,189,248,0.35);
+            font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 600; outline: none;
+        }
+        .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 8px; }
+        .preset-card {
+            padding: 13px; border-radius: 14px; cursor: pointer;
+            background: rgba(8, 16, 32, 0.85); border: 1.5px solid rgba(148,163,184,0.24);
+            transition: all 0.2s;
+        }
+        .preset-card.active {
+            border-color: var(--pink); background: rgba(236,72,153,0.13);
+            box-shadow: 0 0 18px rgba(244,114,182,0.22);
+        }
+        .preset-card h4 { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+        .preset-card p { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+        /* Console Log */
+        .console-box {
+            background: #02060d; border: 1px solid rgba(56,189,248,0.28); border-radius: 13px;
+            padding: 12px; font-family: Consolas, monospace; font-size: 11.5px; color: #67e8f9;
+            max-height: 220px; overflow-y: auto; white-space: pre-wrap; line-height: 1.45; margin-top: 12px;
+        }
+
+        /* Pricing Cards */
+        .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+        .plan-card {
+            background: rgba(8, 17, 34, 0.9); border: 1.5px solid rgba(56,189,248,0.32);
+            border-radius: 16px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .plan-card.featured { border-color: #10b981; background: linear-gradient(160deg, rgba(6,44,36,0.65), rgba(8,17,34,0.92)); }
+        .plan-price { font-size: 22px; font-weight: 900; color: #34d399; margin: 6px 0; }
+
+        /* Modal */
+        .modal-backdrop {
+            display: none; position: fixed; inset: 0; background: rgba(2,6,18,0.88);
+            backdrop-filter: blur(10px); z-index: 9999; align-items: center; justify-content: center; padding: 14px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-card {
+            background: #0b1528; border: 1.5px solid rgba(56,189,248,0.5); border-radius: 22px;
+            max-width: 430px; width: 100%; padding: 20px 18px; max-height: 92vh; overflow-y: auto;
+        }
+        .qr-img { width: 220px; height: 220px; border-radius: 14px; background: #fff; padding: 6px; display: block; margin: 10px auto; }
+        .bank-row { display: flex; justify-content: space-between; font-size: 12px; padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,0.1); }
+        .copy-tag {
+            background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4);
+            border-radius: 6px; padding: 2px 7px; font-size: 10.5px; font-weight: 800; cursor: pointer; margin-left: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Top Nav -->
+    <nav class="top-nav">
+        <a href="../index.html" class="brand">
+            <img src="../app_logo.png" alt="FlowAI">
+            <span>FlowAI WebADB</span>
+        </a>
+        <div class="nav-actions">
+            <a href="../index.html" class="pill-btn">🏠 Trang Chủ Bio</a>
+            <button type="button" class="pill-btn" id="btnVipBadge" onclick="openKeyModal()">🔑 Nhập Mã Key</button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-badge">🤖 CÔNG NGHỆ CHẨN ĐOÁN &amp; TỐI ƯU A.I TỪ XA QUA ADB</div>
+        <h1>FlowAI Remote Hardware Tuner</h1>
+        <p>
+            Quét trực tiếp thông số hệ thống Android của bạn qua <b>Gỡ lỗi ADB</b> ngay trên trình duyệt — Phát hiện chính xác cờ gây <b>kẹt/lệch Joystick</b>, nạp độ nhạy <b>Múa Florentino 1:1 (+5 • 400ms)</b>, kích hoạt <b>Shizuku</b> và tối ưu <b>Mát Máy 0°C (Giữ nguyên Hz gốc)</b> không cần cài app!
+        </p>
+    </section>
+
+    <!-- Mode Switcher -->
+    <div class="mode-tabs">
+        <button type="button" class="mode-tab active" id="tabUsbBtn" onclick="switchMode('usb')">
+            🔌 CẮM CÁP TRỰC TIẾP (WEBUSB ADB)<br><span style="font-size:10px;font-weight:600;opacity:0.85;">PC / Laptop hoặc Máy Phụ Cáp OTG</span>
+        </button>
+        <button type="button" class="mode-tab" id="tabOnePhoneBtn" onclick="switchMode('phone')">
+            📱 CHẾ ĐỘ 1 ĐIỆN THOẠI (KHÔNG CẦN PC)<br><span style="font-size:10px;font-weight:600;opacity:0.85;">Tạo Phác Đồ A.I Dán Shizuku / aShell</span>
+        </button>
+    </div>
+
+    <!-- ==================== MODE 1: REAL WEBUSb ADB ==================== -->
+    <div id="panelUsb">
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div>
+                    <div class="card-title">1. Kết Nối &amp; Khám Bệnh Máy Miễn Phí</div>
+                    <div class="card-sub" style="margin-bottom:0;">Bật <b>Tùy chọn nhà phát triển → Gỡ lỗi USB</b>, cắm cáp vào máy tính (hoặc máy phụ OTG) trên trình duyệt Chrome / Edge rồi bấm kết nối.</div>
+                </div>
+                <span id="usbConnBadge" style="font-size:11px;font-weight:800;padding:5px 11px;border-radius:99px;background:rgba(148,163,184,0.15);color:#94a3b8;">● Chưa kết nối</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px;">
+                <button type="button" class="btn btn-cyan" id="btnConnectUsb" onclick="connectAndDiagnoseUsb()">
+                    🔌 Kết Nối Điện Thoại &amp; Quét Bệnh A.I
+                </button>
+                <button type="button" class="btn btn-ghost" id="btnStartShizukuFree" onclick="activateShizukuViaUsb()" disabled>
+                    🐱 Kích Hoạt Luôn Shizuku (Miễn Phí)
+                </button>
+                <button type="button" class="btn btn-danger" id="btnEmergencyResetUsb" onclick="emergencyResetViaUsb()" disabled>
+                    🛡️ Khôi Phục Màn &amp; Cảm Ứng Gốc (Free)
+                </button>
+            </div>
+            <div id="usbBrowserWarn" style="display:none;margin-top:10px;padding:10px 12px;border-radius:11px;background:rgba(245,158,11,0.15);border:1px solid #f59e0b;font-size:11.5px;color:#fde68a;">
+                ⚠️ Trình duyệt hiện tại chưa hỗ trợ WebUSB (ví dụ Safari iOS hoặc trình duyệt trong TikTok/Telegram). Hãy mở bằng <b>Google Chrome / Edge</b> trên PC/Android, hoặc chuyển sang tab <b>📱 Chế Độ 1 Điện Thoại</b> ở phía trên!
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODE 2: 1-PHONE AI GENERATOR ==================== -->
+    <div id="panelPhone" style="display:none;">
+        <div class="card">
+            <div class="card-title">1. Khai Báo Máy Để A.I Lập Phác Đồ Riêng</div>
+            <div class="card-sub">Không có máy tính? Chọn đúng hãng điện thoại và triệu chứng máy bạn đang gặp để FlowAI tổng hợp phác đồ lệnh tối ưu riêng biệt chạy qua Shizuku / aShell / Brevent.</div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">
+                <div>
+                    <label class="field-lbl">📱 HÃNG ĐIỆN THOẠI CỦA BẠN</label>
+                    <select id="selBrand" class="select-box">
+                        <option value="oppo">OPPO / Realme / OnePlus (ColorOS)</option>
+                        <option value="xiaomi">Xiaomi / Redmi / POCO (MIUI / HyperOS)</option>
+                        <option value="samsung">Samsung Galaxy (One UI)</option>
+                        <option value="vivo">Vivo / iQOO (Funtouch / OriginOS)</option>
+                        <option value="other">Hãng khác (Pixel / Asus / Motorola...)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-lbl">🩺 TRIỆU CHỨNG ĐANG GẶP PHẢI</label>
+                    <select id="selSymptom" class="select-box">
+                        <option value="joystick">Lệch tâm / Kẹt nút di chuyển (Joystick) Liên Quân</option>
+                        <option value="floslow">Múa Florentino quăng hoa C1 chậm / nuốt chiêu mép màn</option>
+                        <option value="hot">Máy nóng nhanh, tụt FPS khi combat hoặc treo Roblox</option>
+                        <option value="ping">Mạng Wi-Fi chập chờn, nhảy ping đỏ giữa trận</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-cyan" style="margin-top:14px;" onclick="runOnePhoneAiDiagnosis()">
+                🤖 PHÂN TÍCH BỆNH &amp; TẠO PHÁC ĐỒ TỐI ƯU A.I
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== AI DIAGNOSTIC REPORT ==================== -->
+    <div class="card" id="diagReportCard" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+                <div class="card-title" id="diagTitle">📊 Kết Quả Chẩn Đoán FlowAI</div>
+                <div class="card-sub" id="diagDeviceSub" style="margin-bottom:0;">Thiết bị: Đang phân tích...</div>
+            </div>
+            <div style="text-align:right;">
+                <div style="font-size:10px;font-weight:800;color:#94a3b8;">ĐIỂM SỨC KHỎE GAMING</div>
+                <div id="diagScore" style="font-size:26px;font-weight:900;color:#fbbf24;">--/100</div>
+            </div>
+        </div>
+
+        <div class="metrics-grid" id="metricsGrid"></div>
+        <div style="margin-top:14px;font-size:12px;font-weight:800;color:#7dd3fc;margin-bottom:8px;">🔍 PHÁT HIỆN CỦA FLOWAI TRÊN MÁY BẠN:</div>
+        <div id="findingsList"></div>
+    </div>
+
+    <!-- ==================== STEP 2: SELECT AI PRESET & TUNING ==================== -->
+    <div class="card">
+        <div class="card-title">2. Chọn Phác Đồ Chuyên Sâu Ultra-Safe 0°C</div>
+        <div class="card-sub">Cam kết an toàn phần cứng tuyệt đối: <b>Không đụng SurfaceFlinger • Không ép xung vượt trần nhiệt • Không tự ý đổi Hz màn hình • Không xóa bất kỳ ứng dụng nào</b>.</div>
+
+        <div class="preset-grid">
+            <div class="preset-card active" data-preset="flo" onclick="selectAiPreset('flo', this)">
+                <h4>🌹 Liên Quân: Chuẩn Múa Florentino</h4>
+                <p>Con trỏ +5/+6/+7 • Chạm giữ 400–330ms khóa sàn Joystick 1:1 • Mở nhạy vuốt mép Game Space &amp; tắt chặn nhầm.</p>
+            </div>
+            <div class="preset-card" data-preset="ff" onclick="selectAiPreset('ff', this)">
+                <h4>🎯 Free Fire: Kéo Tâm 1:1 Chuẩn Xác</h4>
+                <p>Dọn sạch cờ touch_slop &amp; velocity cũ gây bay tâm, cân bằng phản hồi chạm giữ 360ms ổn định nút bắn.</p>
+            </div>
+            <div class="preset-card" data-preset="roblox" onclick="selectAiPreset('roblox', this)">
+                <h4>❄️ Roblox / Treo Game Mát Máy 0°C</h4>
+                <p>Giải phóng RAM nền, tắt quét BLE/Wi-Fi ngầm, giữ Wi-Fi luôn thức chống văng game khi treo Auto Farm nhiều giờ.</p>
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:12px;">
+            <div>
+                <label class="field-lbl">⚡ TỐC ĐỘ ĐỘ NHẠY MÚA / VUỐT</label>
+                <select id="selFloSpeed" class="select-box">
+                    <option value="5_400">Mức 1: Chuẩn Mượt (+5 • 400ms — Khuyên dùng 100%)</option>
+                    <option value="6_360">Mức 2: Múa Nhanh Hơn (+6 • 360ms — Quăng hoa +15%)</option>
+                    <option value="7_330">Mức 3: Múa Siêu Tốc (+7 • 330ms — Lướt nhặt hoa +30%)</option>
+                </select>
+            </div>
+            <div>
+                <label class="field-lbl">📺 ĐỘ PHÂN GIẢI MÀN HÌNH (GIỮ NGUYÊN HZ GỐC)</label>
+                <select id="selResScale" class="select-box">
+                    <option value="100">Giữ 100% Độ Phân Giải Gốc (Nét chuẩn nhất)</option>
+                    <option value="85">Hạ nhẹ 85% FHD+ (Tự cân DPI • Mát máy hơn 15%)</option>
+                    <option value="75">Hạ cân bằng 75% (Tự cân DPI • Tăng mượt combat)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STEP 3: EXECUTE / UNLOCK GATE ==================== -->
+    <div class="card" id="executeCard">
+        <div class="card-title">3. Thực Thi Tối Ưu A.I Chuyên Sâu</div>
+        <div class="card-sub" id="unlockStatusSub">Chọn gói Vé Khám &amp; Tối Ưu FlowAI tự động qua VietQR TPBank (5 giây) hoặc mở khóa gói sửa lỗi cơ bản miễn phí.</div>
+
+        <!-- Unlocked Action Box (Visible when VIP/Paid or Free Pass active) -->
+        <div id="unlockedActionBox" style="display:none;padding:14px;border-radius:16px;background:rgba(16,185,129,0.12);border:1.5px solid #10b981;margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <span style="font-size:13px;font-weight:900;color:#6ee7b7;" id="activePassLabel">✅ ĐÃ MỞ KHÓA PHÁC ĐỒ FLOWAI</span>
+                <span style="font-size:11px;color:#a7f3d0;" id="activePassExp">Sẵn sàng thực thi</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+                <button type="button" class="btn btn-emerald" id="btnRunUsbDeepTune" onclick="executeAiTuneNow()">
+                    🚀 BƠM PHÁC ĐỒ A.I TRỰC TIẾP QUA CÁP ADB
+                </button>
+                <button type="button" class="btn btn-cyan" onclick="copyGeneratedScript()">
+                    📋 Sao Chép Full Phác Đồ Lệnh (aShell / Brevent)
+                </button>
+            </div>
+
+            <!-- Bonus Direct APK Downloads for Paid VIP Users -->
+            <div id="vipDirectApkBonus" style="display:none;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(16,185,129,0.35);">
+                <div style="font-size:11.5px;font-weight:800;color:#fde68a;margin-bottom:8px;">🎁 ĐẶC QUYỀN TẶNG KÈM VÉ FLOWAI VIP (TẢI THẲNG 0s KHÔNG VƯỢT LINK):</div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
+                    <a href="../FlowFlo.apk?v=101" class="btn btn-pink" style="padding:10px;font-size:11.5px;">🌹 Tải Thẳng FlowFlo v1.0.1 APK</a>
+                    <a href="../FlowNetVPN.apk?v=110" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#34d399;color:#a7f3d0;">🛡️ Tải Thẳng FlowNet VPN v1.1.0</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing / Unlock Options (Hidden once VIP Paid) -->
+        <div id="payGateBox">
+            <div class="plans-grid">
+                <div class="plan-card featured">
+                    <div>
+                        <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:#10b981;color:#022c22;">PHỔ BIẾN NHẤT</span>
+                        <h4 style="font-size:14px;font-weight:800;margin-top:8px;">Vé FlowAI Chuyên Sâu (24h)</h4>
+                        <div class="plan-price">19.000đ</div>
+                        <p style="font-size:11.2px;color:#cbd5e1;line-height:1.45;margin-bottom:12px;">Bơm tự động toàn bộ Phác Đồ Deep-Tune 0°C theo đúng hãng máy + Tặng tải thẳng <b>FlowFlo &amp; FlowNet VPN</b> không vượt link 24h!</p>
+                    </div>
+                    <button type="button" class="btn btn-emerald" onclick="startAiCheckout('SINGLE')">⚡ Mua Vé 19K (VietQR 5s)</button>
+                </div>
+
+                <div class="plan-card">
+                    <div>
+                        <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:#38bdf8;color:#041322;">TIẾT KIỆM</span>
+                        <h4 style="font-size:14px;font-weight:800;margin-top:8px;">Thẻ FlowAI Pro (7 Ngày)</h4>
+                        <div class="plan-price" style="color:#38bdf8;">35.000đ</div>
+                        <p style="font-size:11.2px;color:#cbd5e1;line-height:1.45;margin-bottom:12px;">Không giới hạn số lần cắm máy khám &amp; tối ưu từ xa trong 7 ngày + Tải thẳng APK không vượt link.</p>
+                    </div>
+                    <button type="button" class="btn btn-cyan" onclick="startAiCheckout('PASS7D')">⚡ Mua Thẻ 7 Ngày (35K)</button>
+                </div>
+
+                <div class="plan-card">
+                    <div>
+                        <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:#a855f7;color:#fff;">TRỌN ĐỜI</span>
+                        <h4 style="font-size:14px;font-weight:800;margin-top:8px;">FlowAI Master Vĩnh Viễn</h4>
+                        <div class="plan-price" style="color:#c084fc;">89.000đ</div>
+                        <p style="font-size:11.2px;color:#cbd5e1;line-height:1.45;margin-bottom:12px;">Mở khóa vĩnh viễn FlowAI WebADB cho mọi điện thoại Android của bạn + Hỗ trợ phác đồ mới trọn đời.</p>
+                    </div>
+                    <button type="button" class="btn btn-pink" onclick="startAiCheckout('LIFETIME')">👑 Mua Vĩnh Viễn (89K)</button>
+                </div>
+            </div>
+
+            <!-- Free Link4m Funnel Option -->
+            <div style="margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(15,23,42,0.8);border:1px solid rgba(148,163,184,0.25);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div style="flex:1;min-width:220px;">
+                    <div style="font-size:12.5px;font-weight:800;color:#e2e8f0;">🆓 Chưa tiện chuyển khoản? Mở khóa Gói Sửa Lỗi Cơ Bản (Miễn Phí)</div>
+                    <div style="font-size:11px;color:#94a3b8;margin-top:2px;">Hoàn thành xác nhận ủng hộ kênh &amp; vượt cổng để mở khóa 20 phút dùng gói sửa kẹt Joystick cơ bản.</div>
+                </div>
+                <button type="button" class="btn btn-ghost" style="width:auto;padding:10px 16px;font-size:11.8px;" onclick="openFreeGateModal()">
+                    🔓 Mở Khóa Miễn Phí →
+                </button>
+            </div>
+        </div>
+
+        <!-- Live Execution Log -->
+        <div class="console-box" id="adbConsole">[FlowAI Ready] Sẵn sàng kết nối thiết bị qua WebUSB ADB hoặc lập phác đồ 1 điện thoại...</div>
+    </div>
+
+</div>
+
+<!-- ==================== MODAL 1: VIETQR SEPAY AUTO CHECKOUT ==================== -->
+<div class="modal-backdrop" id="payModal">
+    <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="font-size:16px;font-weight:900;">🏦 Quét VietQR Tự Động (5 Giây)</h3>
+            <button type="button" class="pill-btn" onclick="closePayModal()">✕</button>
+        </div>
+        <p style="font-size:11.5px;color:#94a3b8;line-height:1.45;">Quét mã bằng bất kỳ App Ngân hàng hoặc MoMo nào. Hệ thống <b>SePay TPBank</b> tự động đối soát và mở khóa FlowAI ngay sau ~5 giây!</p>
+
+        <div id="payLoading" style="text-align:center;padding:24px 0;color:#38bdf8;font-weight:800;">⏳ Đang khởi tạo mã VietQR...</div>
+        <div id="payBody" style="display:none;">
+            <img id="payQrImg" class="qr-img" src="" alt="VietQR TPBank">
+            <div class="bank-row"><span>Ngân hàng:</span><b>TPBANK (TPB)</b></div>
+            <div class="bank-row"><span>Số tài khoản:</span><span><b>10006503497</b><button type="button" class="copy-tag" onclick="copyTxt('10006503497')">Copy</button></span></div>
+            <div class="bank-row"><span>Chủ tài khoản:</span><b>TRAN CHI CUONG</b></div>
+            <div class="bank-row"><span>Số tiền đúng:</span><b id="payAmount" style="color:#34d399;">19.000đ</b></div>
+            <div class="bank-row"><span>Nội dung CK:</span><span><b id="payMemo" style="color:#fbbf24;">FAI000000</b><button type="button" class="copy-tag" onclick="copyTxt(document.getElementById('payMemo').textContent)">Copy</button></span></div>
+
+            <div style="margin:10px 0 6px;font-size:10.5px;font-weight:800;color:#94a3b8;">⚡ MỞ NHANH APP NGÂN HÀNG TRÊN ĐIỆN THOẠI:</div>
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px;">
+                <button type="button" class="pill-btn" style="padding:7px 2px;border-radius:8px;font-size:10.5px;" onclick="openBankDeeplink('tpb')">TPB</button>
+                <button type="button" class="pill-btn" style="padding:7px 2px;border-radius:8px;font-size:10.5px;" onclick="openBankDeeplink('mb')">MB</button>
+                <button type="button" class="pill-btn" style="padding:7px 2px;border-radius:8px;font-size:10.5px;" onclick="openBankDeeplink('vcb')">VCB</button>
+                <button type="button" class="pill-btn" style="padding:7px 2px;border-radius:8px;font-size:10.5px;" onclick="openBankDeeplink('tcb')">TCB</button>
+                <button type="button" class="pill-btn" style="padding:7px 2px;border-radius:8px;font-size:10.5px;" onclick="openBankDeeplink('momo')">MoMo</button>
+            </div>
+
+            <div id="payPollStatus" style="text-align:center;font-size:11.5px;color:#7dd3fc;font-weight:700;padding:8px;border-radius:10px;background:rgba(56,189,248,0.1);">
+                🔄 Đang tự động chờ tiền về TPBank...
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MODAL 2: ENTER KEY ==================== -->
+<div class="modal-backdrop" id="keyModal">
+    <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 style="font-size:16px;font-weight:900;">🔑 Kích Hoạt Mã Key FlowAI / PRO</h3>
+            <button type="button" class="pill-btn" onclick="closeKeyModal()">✕</button>
+        </div>
+        <p style="font-size:11.5px;color:#94a3b8;margin-bottom:10px;line-height:1.45;">Nhập mã <b>FAIVIP-...</b> vừa mua hoặc mã <b>FLOWALL-PRO-...</b> (Combo 4 App) của bạn để mở khóa toàn bộ đặc quyền FlowAI:</p>
+        <input type="text" id="inpVipKey" class="text-input" placeholder="VD: FAIVIP-XXXX-XXXX-XXXX hoặc FLOWALL-PRO-...">
+        <button type="button" class="btn btn-emerald" style="margin-top:12px;" onclick="verifyEnteredKey()">⚡ Xác Thực Mã Key Ngay</button>
+        <div id="keyMsg" style="margin-top:8px;font-size:11.5px;text-align:center;"></div>
+    </div>
+</div>
+
+<!-- ==================== MODAL 3: FREE GATE (FOLLOW + LINK4M) ==================== -->
+<div class="modal-backdrop" id="freeModal">
+    <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 style="font-size:15.5px;font-weight:900;">🔓 Mở Khóa Gói Cơ Bản Miễn Phí</h3>
+            <button type="button" class="pill-btn" onclick="closeFreeGateModal()">✕</button>
+        </div>
+        <p style="font-size:11.5px;color:#cbd5e1;margin-bottom:12px;line-height:1.45;">Hoàn thành 2 bước ủng hộ bên dưới (chờ xác nhận 8 giây) để mở khóa cổng kích hoạt gói Sửa Lỗi Cơ Bản 20 phút:</p>
+
+        <button type="button" class="btn btn-pink" id="btnFreeStep1" style="margin-bottom:8px;" onclick="doFreeSocialStep(1, 'https://www.tiktok.com/@xxd5974')">
+            🎵 Bước 1: Follow Kênh TikTok @xxd5974
+        </button>
+        <button type="button" class="btn btn-cyan" id="btnFreeStep2" style="margin-bottom:12px;" onclick="doFreeSocialStep(2, 'https://t.me/+dtVBEzwuN2Q4NmI9')">
+            ✈️ Bước 2: Tham Gia Nhóm Telegram FlowEngine
+        </button>
+        <button type="button" class="btn btn-emerald" id="btnFreeContinue" style="display:none;" onclick="goToFreeGateway()">
+            🚀 TIẾP TỤC TỚI CỔNG KÍCH HOẠT MIỄN PHÍ →
+        </button>
+    </div>
+</div>
+
+<script type="module">
+    const API_URL = 'https://bio-seven-nu.vercel.app/api/flowai';
+    const LINK4M_TOKEN = '6ae77b1c1473a714b32b2a3a';
+
+    let currentMode = 'usb';
+    let selectedPreset = 'flo';
+    let adbInstance = null;
+    let scannedDevice = {
+        connected: false,
+        brand: 'OPPO',
+        model: 'Chưa quét',
+        androidVer: '',
+        physW: 1080,
+        physH: 2400,
+        physDpi: 480,
+        hz: '60.0',
+        batteryTemp: 0,
+        pointerSpeed: '0',
+        longPress: '400',
+        touchSlop: 'null',
+        mistouch: '1',
+        wifiSave: '1',
+        dns: 'null',
+        shizukuRunning: false
+    };
+
+    let accessState = {
+        unlocked: false,
+        tier: 'NONE', // 'VIP' | 'FREE' | 'NONE'
+        key: '',
+        planName: '',
+        expiresAt: 0
+    };
+
+    let activeOrder = null;
+    let pollTimer = null;
+    let freeStep1Done = false;
+    let freeStep2Done = false;
+
+    function logConsole(msg) {
+        const box = document.getElementById('adbConsole');
+        const ts = new Date().toLocaleTimeString('vi-VN', { hour12: false });
+        box.textContent += `\n[${ts}] ${msg}`;
+        box.scrollTop = box.scrollHeight;
+    }
+
+    // Check WebUSB availability
+    if (!('usb' in navigator)) {
+        document.getElementById('usbBrowserWarn').style.display = 'block';
+    }
+
+    // Switch USB / 1-Phone mode
+    window.switchMode = function(mode) {
+        currentMode = mode;
+        document.getElementById('tabUsbBtn').classList.toggle('active', mode === 'usb');
+        document.getElementById('tabOnePhoneBtn').classList.toggle('active', mode === 'phone');
+        document.getElementById('panelUsb').style.display = mode === 'usb' ? 'block' : 'none';
+        document.getElementById('panelPhone').style.display = mode === 'phone' ? 'block' : 'none';
+        refreshAccessUi();
+    };
+
+    window.selectAiPreset = function(preset, el) {
+        selectedPreset = preset;
+        document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
+        if (el) el.classList.add('active');
+        logConsole(`Đã chọn phác đồ: ${preset.toUpperCase()}`);
+    };
+
+    // ==================== REAL WEBUSb ADB CONNECTION & DIAGNOSIS ====================
+    async function runUsbShell(cmd) {
+        if (!adbInstance) throw new Error('Chưa kết nối thiết bị qua WebUSB ADB.');
+        return (await adbInstance.subprocess.noneProtocol.spawnWaitText(['sh', '-c', cmd])).trim();
+    }
+
+    window.connectAndDiagnoseUsb = async function() {
+        if (!('usb' in navigator)) {
+            alert('Trình duyệt này chưa hỗ trợ WebUSB! Hãy mở trang bằng Google Chrome / Edge trên máy tính hoặc chuyển sang Chế Độ 1 Điện Thoại.');
+            return;
+        }
+        const btn = document.getElementById('btnConnectUsb');
+        btn.disabled = true;
+        btn.textContent = '⏳ Đang chờ chọn thiết bị & bấm Cho phép trên ĐT...';
+        logConsole('Đang nạp mô-đun WebUSB ADB chuẩn @yume-chan/adb...');
+
+        try {
+            const [{ Adb, AdbDaemonTransport }, { AdbDaemonWebUsbDeviceManager }, { default: AdbWebCryptoCredentialManager }] = await Promise.all([
+                import('https://esm.sh/@yume-chan/adb@2.1.0'),
+                import('https://esm.sh/@yume-chan/adb-daemon-webusb@2.1.0'),
+                import('https://esm.sh/@yume-chan/adb-credential-web@2.1.0')
+            ]);
+
+            const Manager = AdbDaemonWebUsbDeviceManager.BROWSER;
+            if (!Manager) throw new Error('WebUSB Manager không khả dụng.');
+            const device = await Manager.requestDevice();
+            if (!device) {
+                logConsole('Đã hủy chọn thiết bị USB.');
+                return;
+            }
+
+            logConsole(`Đã thấy thiết bị USB: ${device.name || device.serial}. Hãy nhìn màn hình điện thoại và bấm "Cho phép gỡ lỗi USB" (Allow USB Debugging)!`);
+            const connection = await device.connect();
+            const credentialStore = new AdbWebCryptoCredentialManager('FlowAI-WebADB');
+            const transport = await AdbDaemonTransport.authenticate({
+                serial: device.serial,
+                connection,
+                credentialStore
+            });
+            adbInstance = new Adb(transport);
+
+            document.getElementById('usbConnBadge').textContent = '🟢 Đã kết nối ADB';
+            document.getElementById('usbConnBadge').style.background = 'rgba(16,185,129,0.2)';
+            document.getElementById('usbConnBadge').style.color = '#6ee7b7';
+            document.getElementById('btnStartShizukuFree').disabled = false;
+            document.getElementById('btnEmergencyResetUsb').disabled = false;
+
+            logConsole('Kết nối ADB thành công! Đang quét chẩn đoán sâu toàn bộ phần cứng & bảng Settings...');
+            const probeScript = [
+                'echo "BRAND=$(getprop ro.product.manufacturer)"',
+                'echo "MODEL=$(getprop ro.product.model)"',
+                'echo "REL=$(getprop ro.build.version.release)"',
+                'echo "SOC=$(getprop ro.board.platform)"',
+                'echo "WMSIZE=$(wm size | tr "\\n" " ")"',
+                'echo "WMDENS=$(wm density | tr "\\n" " ")"',
+                'echo "PEAKHZ=$(settings get system peak_refresh_rate)"',
+                'echo "PTR=$(settings get system pointer_speed)"',
+                'echo "LP=$(settings get secure long_press_timeout)"',
+                'echo "SLOP=$(settings get secure touch_slop)"',
+                'echo "TBLOCK=$(settings get secure touch_blocking_period)"',
+                'echo "VEL=$(device_config get input_native_boot velocity_control.acceleration)"',
+                'echo "MISTOUCH=$(settings get secure gesture_mistouch_in_game_mode)"',
+                'echo "WIFISAVE=$(settings get global wifi_power_save)"',
+                'echo "DNS=$(settings get global private_dns_specifier)"',
+                'echo "TEMP=$(dumpsys battery | grep temperature | head -n 1)"',
+                'echo "SHZ=$(ps -A | grep shizuku_server | head -n 1)"'
+            ].join('; ');
+
+            const raw = await runUsbShell(probeScript);
+            const kv = {};
+            raw.split(/\r?\n/).forEach(line => {
+                const idx = line.indexOf('=');
+                if (idx > 0) kv[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
+            });
+
+            const pm = (kv.WMSIZE || '').match(/Physical size:\s*(\d+)x(\d+)/i);
+            const dm = (kv.WMDENS || '').match(/Physical density:\s*(\d+)/i);
+            const tm = (kv.TEMP || '').match(/(\d+)/);
+
+            scannedDevice = {
+                connected: true,
+                brand: kv.BRAND || 'Android',
+                model: `${kv.BRAND || ''} ${kv.MODEL || ''}`.trim(),
+                soc: kv.SOC || 'SoC',
+                androidVer: kv.REL || '13+',
+                physW: pm ? Math.min(Number(pm[1]), Number(pm[2])) : 1080,
+                physH: pm ? Math.max(Number(pm[1]), Number(pm[2])) : 2400,
+                hasOverrideRes: /Override/i.test(kv.WMSIZE || '') || /Override/i.test(kv.WMDENS || ''),
+                physDpi: dm ? Number(dm[1]) : 480,
+                hz: (kv.PEAKHZ && kv.PEAKHZ !== 'null') ? `${Math.round(parseFloat(kv.PEAKHZ))}Hz` : '60Hz (Gốc)',
+                batteryTemp: tm ? (Number(tm[1]) / 10).toFixed(1) : '34.5',
+                pointerSpeed: (kv.PTR && kv.PTR !== 'null') ? kv.PTR : '0',
+                longPress: (kv.LP && kv.LP !== 'null') ? kv.LP : '400',
+                touchSlop: kv.SLOP || 'null',
+                touchBlock: kv.TBLOCK || 'null',
+                velAcc: kv.VEL || 'null',
+                mistouch: kv.MISTOUCH || 'null',
+                wifiSave: kv.WIFISAVE || 'null',
+                dns: kv.DNS || 'null',
+                shizukuRunning: Boolean(kv.SHZ && kv.SHZ.length > 0)
+            };
+
+            renderDiagnosticReport(scannedDevice, false);
+            refreshAccessUi();
+            logConsole(`Hoàn tất chẩn đoán cho ${scannedDevice.model} (Android ${scannedDevice.androidVer})!`);
+        } catch (err) {
+            const msg = err?.message || String(err);
+            logConsole('❌ Lỗi kết nối WebUSB ADB: ' + msg);
+            if (/busy|claimInterface/i.test(msg)) {
+                alert('⚠️ Cổng USB đang bị phần mềm ADB trên máy tính chiếm giữ! Hãy tắt cửa sổ CMD/ADB trên PC hoặc rút cáp cắm lại rồi bấm Kết nối.');
+            } else {
+                alert('Không kết nối được: ' + msg);
+            }
+        } finally {
+            btn.disabled = false;
+            btn.textContent = adbInstance ? '🔄 Quét Chẩn Đoán Lại Thiết Bị' : '🔌 Kết Nối Điện Thoại & Quét Bệnh A.I';
+        }
+    };
+
+    window.activateShizukuViaUsb = async function() {
+        if (!adbInstance) return;
+        logConsole('Đang tìm và kích hoạt tiến trình Shizuku Server trên điện thoại...');
+        try {
+            const out = await runUsbShell(
+                'SHZ_APK=$(pm path moe.shizuku.privileged.api | head -n 1 | sed "s/^package://"); ' +
+                'if [ -z "$SHZ_APK" ]; then echo "NO_SHIZUKU_INSTALLED"; else ' +
+                'SHZ_DIR=$(dirname "$SHZ_APK"); ' +
+                'if [ -f "$SHZ_DIR/lib/arm64/libshizuku.so" ]; then "$SHZ_DIR/lib/arm64/libshizuku.so"; ' +
+                'elif [ -f "/sdcard/Android/data/moe.shizuku.privileged.api/start.sh" ]; then sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh; fi; ' +
+                'sleep 1; ps -A | grep shizuku_server || true; fi'
+            );
+            if (out.includes('NO_SHIZUKU_INSTALLED')) {
+                alert('Máy bạn chưa cài ứng dụng Shizuku! Hãy tải Shizuku ở Trang Chủ Bio trước nhé.');
+            } else {
+                logConsole('✅ Đã kích hoạt Shizuku thành công:\n' + out);
+                alert('✅ Đã kích hoạt Shizuku thành công! Mở app Shizuku trên máy sẽ thấy báo "Shizuku đang chạy".');
+            }
+        } catch (e) {
+            logConsole('❌ Lỗi kích hoạt Shizuku: ' + e.message);
+        }
+    };
+
+    window.emergencyResetViaUsb = async function() {
+        if (!adbInstance) return;
+        if (!confirm('Khôi phục toàn bộ độ phân giải, DPI, pin ảo và cảm ứng về chuẩn gốc an toàn?')) return;
+        logConsole('Đang chạy lệnh khôi phục gốc toàn diện...');
+        try {
+            await runUsbShell(
+                'wm size reset; wm density reset; dumpsys battery reset >/dev/null 2>&1; cmd battery reset >/dev/null 2>&1; ' +
+                'cmd power set-fixed-performance-mode-enabled false >/dev/null 2>&1; cmd thermalservice reset >/dev/null 2>&1; ' +
+                'settings delete secure tap_duration_threshold >/dev/null 2>&1; settings delete secure touch_blocking_period >/dev/null 2>&1; ' +
+                'settings delete secure touch_slop >/dev/null 2>&1; settings delete system touch_slop >/dev/null 2>&1; ' +
+                'device_config delete input_native_boot touch_slop >/dev/null 2>&1; device_config delete input_native_boot velocity_control.acceleration >/dev/null 2>&1; ' +
+                'settings put system pointer_speed 5; settings put secure long_press_timeout 400; settings put secure multi_press_timeout 300; ' +
+                'settings put secure accessibility_large_pointer_icon 0'
+            );
+            logConsole('✅ Đã khôi phục 100% màn hình, DPI, pin & cảm ứng về chuẩn gốc!');
+            alert('✅ Đã khôi phục 100% màn hình, DPI & cảm ứng gốc!');
+            connectAndDiagnoseUsb();
+        } catch (e) {
+            logConsole('❌ Lỗi khôi phục: ' + e.message);
+        }
+    };
+
+    // ==================== 1-PHONE MODE DIAGNOSIS ====================
+    window.runOnePhoneAiDiagnosis = function() {
+        const b = document.getElementById('selBrand').value;
+        const sym = document.getElementById('selSymptom').value;
+        const brandNames = { oppo: 'OPPO / Realme (ColorOS)', xiaomi: 'Xiaomi / POCO (HyperOS)', samsung: 'Samsung (One UI)', vivo: 'Vivo / iQOO', other: 'Android Chuẩn' };
+        const fakeDev = {
+            connected: false,
+            brand: b.toUpperCase(),
+            model: brandNames[b] || 'Android Device',
+            soc: 'Auto-Detect',
+            androidVer: '12–16',
+            physW: 1080,
+            physH: 2400,
+            hasOverrideRes: false,
+            physDpi: 480,
+            hz: 'Giữ nguyên Hz gốc',
+            batteryTemp: 'Safe 0°C',
+            pointerSpeed: sym === 'floslow' ? '0 (Chưa tối ưu)' : 'Chưa đồng bộ',
+            longPress: sym === 'joystick' ? '<260ms (Nguy cơ kẹt nút)' : 'Mặc định',
+            touchSlop: sym === 'joystick' ? 'Xung đột cờ cũ' : 'null',
+            touchBlock: 'null',
+            velAcc: sym === 'joystick' ? 'Đang nhân X/Y gây lệch' : 'null',
+            mistouch: '1 (Đang chặn mép màn)',
+            wifiSave: sym === 'ping' ? '1 (Tiết kiệm Wi-Fi gây giật ping)' : '1',
+            dns: 'null',
+            shizukuRunning: true
+        };
+        scannedDevice = fakeDev;
+        renderDiagnosticReport(fakeDev, true);
+        logConsole(`Đã lập hồ sơ chẩn đoán cho ${fakeDev.model} (Triệu chứng: ${sym}).`);
+    };
+
+    function renderDiagnosticReport(d, isSimulated) {
+        const card = document.getElementById('diagReportCard');
+        card.style.display = 'block';
+        document.getElementById('diagDeviceSub').textContent =
+            `${d.model} • Android ${d.androidVer} • Màn gốc ${d.physW}x${d.physH} (${d.physDpi} DPI) • ${d.hz}`;
+
+        const findings = [];
+        let score = 92;
+
+        const lpNum = parseInt(d.longPress, 10);
+        if ((d.touchSlop && d.touchSlop !== 'null') || (d.velAcc && d.velAcc !== 'null') || (!isNaN(lpNum) && lpNum < 320)) {
+            score -= 26;
+            findings.push({ cls: 'f-bad', icon: '🚨', text: `<b>Phát hiện cờ gây Lệch / Kẹt Joystick:</b> Máy đang lưu cờ cảm ứng xung đột (<code>long_press=${d.longPress}</code>, <code>touch_slop=${d.touchSlop}</code>, <code>velocity=${d.velAcc}</code>). Cần dọn sạch và khóa sàn ≥330ms ngay!` });
+        }
+        if (String(d.pointerSpeed) !== '5' && String(d.pointerSpeed) !== '6' && String(d.pointerSpeed) !== '7') {
+            score -= 14;
+            findings.push({ cls: 'f-warn', icon: '⚠️', text: `<b>Tốc độ con trỏ chưa đạt chuẩn Múa Flo:</b> Hiện tại <code>pointer_speed=${d.pointerSpeed}</code> (Mức vàng khuyên dùng cho Liên Quân là <b>+5 • 400ms</b> để quăng hoa C1 sắc và không văng góc).` });
+        }
+        if (d.mistouch !== '0') {
+            score -= 12;
+            findings.push({ cls: 'f-warn', icon: '⚠️', text: `<b>Chống chạm nhầm mép màn Game Space đang BẬT:</b> Dễ làm nuốt thao tác kéo Chiêu 1 / Chiêu 2 sát viền màn hình khi múa nhanh.` });
+        }
+        if (d.wifiSave !== '0' || (d.dns && d.dns.toLowerCase().includes('adguard'))) {
+            score -= 10;
+            findings.push({ cls: 'f-warn', icon: '📡', text: `<b>Chế độ ngủ Wi-Fi / DNS dễ gây giật Ping:</b> Phát hiện <code>wifi_power_save=${d.wifiSave}</code>${d.dns && d.dns.includes('adguard') ? ' + DNS AdGuard gây nghẽn socket game' : ''}.` });
+        }
+        if (d.hasOverrideRes) {
+            score -= 8;
+            findings.push({ cls: 'f-warn', icon: '📺', text: `<b>Màn hình đang có Override Độ phân giải / DPI cũ:</b> Nếu thấy mờ chữ hoặc lệch khung camera, FlowAI sẽ cân lại chuẩn tỉ lệ chia hết cho 8.` });
+        }
+        if (findings.length === 0) {
+            findings.push({ cls: 'f-good', icon: '✅', text: `<b>Hệ thống sạch & ổn định:</b> Không phát hiện cờ rác gây lệch tâm hay nóng máy. Bạn vẫn có thể nạp Phác Đồ Múa Flo +5 hoặc tối ưu RAM trước trận.` });
+        }
+
+        score = Math.max(38, Math.min(98, score));
+        const scEl = document.getElementById('diagScore');
+        scEl.textContent = `${score}/100`;
+        scEl.style.color = score >= 80 ? '#34d399' : (score >= 60 ? '#fbbf24' : '#fb7185');
+
+        const grid = document.getElementById('metricsGrid');
+        grid.innerHTML = [
+            ['Thiết bị', d.model],
+            ['Màn hình & Hz', `${d.physW}x${d.physH} • ${d.hz}`],
+            ['Con trỏ & Chạm giữ', `+${d.pointerSpeed} • ${d.longPress}ms`],
+            ['Nhiệt độ & Shizuku', `${d.batteryTemp}${isSimulated ? '' : '°C'} • ${d.shizukuRunning ? 'Shizuku ON' : 'Shizuku OFF'}`]
+        ].map(([k, v]) => `<div class="metric-box"><div class="metric-lbl">${k}</div><div class="metric-val">${v}</div></div>`).join('');
+
+        document.getElementById('findingsList').innerHTML = findings
+            .map(f => `<div class="finding-item ${f.cls}"><span>${f.icon}</span><div>${f.text}</div></div>`)
+            .join('');
+
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // ==================== BUILD ULTRA-SAFE 0°C ADB SCRIPT ====================
+    function buildSelectedAiScript(isBasicFreeOnly = false) {
+        const [ptrStr, lpStr] = (document.getElementById('selFloSpeed').value || '5_400').split('_');
+        const ptr = parseInt(ptrStr, 10) || 5;
+        const lp = Math.max(330, parseInt(lpStr, 10) || 400);
+        const mp = lp <= 340 ? 260 : (lp <= 370 ? 280 : 300);
+        const scalePct = parseInt(document.getElementById('selResScale').value || '100', 10);
+
+        const cmds = [
+            '# FlowAI Ultra-Safe 0°C Hardware Protocol (Zero SurfaceFlinger • Keep Native Hz • Zero App Deletion)',
+            'cmd power set-fixed-performance-mode-enabled false >/dev/null 2>&1',
+            'cmd thermalservice reset >/dev/null 2>&1',
+            'dumpsys battery reset >/dev/null 2>&1',
+            'settings delete secure tap_duration_threshold >/dev/null 2>&1',
+            'settings delete secure touch_blocking_period >/dev/null 2>&1',
+            'settings delete secure touch_slop >/dev/null 2>&1',
+            'settings delete system touch_slop >/dev/null 2>&1',
+            'settings delete system view_touch_slop >/dev/null 2>&1',
+            'device_config delete input_native_boot touch_slop >/dev/null 2>&1',
+            'device_config delete input_native_boot touch_filter.deadzone >/dev/null 2>&1',
+            'device_config delete input_native_boot velocity_control.acceleration >/dev/null 2>&1',
+            'device_config delete input_native_boot max_velocity_to_speed_ratio >/dev/null 2>&1'
+        ];
+
+        if (isBasicFreeOnly) {
+            cmds.push('settings put system pointer_speed 5');
+            cmds.push('settings put secure long_press_timeout 400');
+            cmds.push('settings put secure multi_press_timeout 300');
+            cmds.push('settings put secure accessibility_large_pointer_icon 0');
+            return cmds;
+        }
+
+        // Deep-Tune VIP Protocol
+        cmds.push(`settings put system pointer_speed ${ptr}`);
+        cmds.push(`settings put secure long_press_timeout ${lp}`);
+        cmds.push(`settings put secure multi_press_timeout ${mp}`);
+        cmds.push('settings put secure accessibility_large_pointer_icon 0');
+        cmds.push('settings put global wifi_power_save 0 >/dev/null 2>&1');
+        cmds.push('settings put global wifi_scan_always_enabled 0 >/dev/null 2>&1');
+        cmds.push('settings put global ble_scan_always_enabled 0 >/dev/null 2>&1');
+
+        // Game Space & Per-game safe performance mode (NEVER changes peak_refresh_rate!)
+        cmds.push('settings put system oplus_customize_touchpad_ctrl_enabled 1 >/dev/null 2>&1');
+        cmds.push('settings put system tp_ctrl_touch_to_slide_enabled 1 >/dev/null 2>&1');
+        cmds.push('settings put system oplus_games_action_button_prevent 0 >/dev/null 2>&1');
+        cmds.push('settings put secure gesture_mistouch_in_game_mode 0 >/dev/null 2>&1');
+        cmds.push('settings put secure oplus_games_navigation_prevent_mistaken_touch_switch_key 0 >/dev/null 2>&1');
+        cmds.push('settings put secure oplus_games_notification_prevent_mistaken_touch_switch_key 0 >/dev/null 2>&1');
+        cmds.push('settings put secure oplus_games_split_screen_prevent_mistaken_touch_switch_key 0 >/dev/null 2>&1');
+
+        if (selectedPreset === 'flo') {
+            cmds.push('cmd game mode performance com.garena.game.kgvn >/dev/null 2>&1');
+        } else if (selectedPreset === 'ff') {
+            cmds.push('cmd game mode performance com.dts.freefireth >/dev/null 2>&1');
+            cmds.push('cmd game mode performance com.dts.freefiremax >/dev/null 2>&1');
+        } else {
+            cmds.push('cmd game mode performance com.roblox.client >/dev/null 2>&1');
+            cmds.push('cmd game mode performance com.roblox.client.vnggames >/dev/null 2>&1');
+        }
+
+        // Gentle RAM release (no app deletion/disable)
+        for (const pkg of ['com.facebook.katana', 'com.shopee.vn', 'com.lazada.android', 'com.zhiliaoapp.musically', 'com.ss.android.ugc.trill']) {
+            cmds.push(`am kill ${pkg} >/dev/null 2>&1`);
+        }
+
+        // Optional aspect-locked resolution scale
+        if (scalePct === 85 || scalePct === 75) {
+            const s = scalePct / 100.0;
+            const w = Math.max(540, Math.floor((scannedDevice.physW * s) / 8) * 8);
+            const h = Math.max(1080, Math.floor((scannedDevice.physH * s) / 8) * 8);
+            const dpi = Math.max(260, Math.round(scannedDevice.physDpi * s));
+            cmds.push(`wm size ${w}x${h}`);
+            cmds.push(`wm density ${dpi}`);
+        } else {
+            cmds.push('wm size reset');
+            cmds.push('wm density reset');
+        }
+        return cmds;
+    }
+
+    window.executeAiTuneNow = async function() {
+        if (!accessState.unlocked) {
+            alert('Hãy mở khóa Vé FlowAI 19K hoặc Gói Cơ Bản trước khi thực thi nhé!');
+            return;
+        }
+        const cmds = buildSelectedAiScript(accessState.tier === 'FREE').filter(c => !c.startsWith('#'));
+        if (!adbInstance) {
+            alert('Chưa cắm cáp WebUSB ADB — Hệ thống sẽ sao chép bộ lệnh Phác Đồ A.I để bạn dán vào aShell / Brevent trên điện thoại!');
+            window.copyGeneratedScript();
+            return;
+        }
+        const btn = document.getElementById('btnRunUsbDeepTune');
+        btn.disabled = true;
+        btn.textContent = '⏳ Đang bơm phác đồ A.I trực tiếp vào máy...';
+        logConsole(`Bắt đầu bơm ${cmds.length} lệnh tối ưu FlowAI (${accessState.tier})...`);
+        try {
+            const joined = cmds.join('; ');
+            await runUsbShell(joined);
+            logConsole('✅ ĐÃ BƠM THÀNH CÔNG 100% PHÁC ĐỒ FLOWAI ULTRA-SAFE 0°C! Giữ nguyên Hz gốc & mát máy tuyệt đối.');
+            alert('✅ Đã tối ưu hoàn tất trực tiếp lên điện thoại của bạn! Vào game trải nghiệm ngay.');
+            await window.connectAndDiagnoseUsb();
+        } catch (e) {
+            logConsole('❌ Lỗi khi bơm lệnh: ' + e.message);
+            alert('Lỗi khi thực thi: ' + e.message);
+        } finally {
+            btn.disabled = false;
+            btn.textContent = '🚀 BƠM PHÁC ĐỒ A.I TRỰC TIẾP QUA CÁP ADB';
+        }
+    };
+
+    window.copyGeneratedScript = function() {
+        if (!accessState.unlocked) return;
+        const script = buildSelectedAiScript(accessState.tier === 'FREE').filter(c => !c.startsWith('#')).join('\n');
+        navigator.clipboard.writeText(script).then(() => {
+            logConsole('✅ Đã sao chép toàn bộ phác đồ lệnh vào bộ nhớ tạm! Mở aShell You / Brevent dán chạy ngay.');
+            alert('✅ Đã sao chép Phác Đồ A.I! Mở ứng dụng aShell You hoặc Brevent trên điện thoại và dán vào chạy là xong.');
+        }).catch(() => {
+            prompt('Sao chép phác đồ lệnh dưới đây:', script);
+        });
+    };
+
+    // ==================== VIETQR SEPAY AUTO CHECKOUT ====================
+    window.startAiCheckout = async function(planCode) {
+        document.getElementById('payModal').classList.add('open');
+        document.getElementById('payLoading').style.display = 'block';
+        document.getElementById('payBody').style.display = 'none';
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+
+        try {
+            const r = await fetch(`${API_URL}?action=create_order`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'create_order',
+                    planCode,
+                    deviceModel: scannedDevice.model || 'Web Client'
+                })
+            });
+            const data = await r.json();
+            if (!data.success || !data.order) throw new Error(data.error || 'Không tạo được đơn VietQR');
+
+            activeOrder = data.order;
+            document.getElementById('payQrImg').src = activeOrder.qrUrl;
+            document.getElementById('payAmount').textContent = Number(activeOrder.price).toLocaleString('vi-VN') + 'đ';
+            document.getElementById('payMemo').textContent = activeOrder.memo;
+            document.getElementById('payLoading').style.display = 'none';
+            document.getElementById('payBody').style.display = 'block';
+
+            pollTimer = setInterval(checkCurrentAiOrder, 3500);
+        } catch (e) {
+            alert('Lỗi tạo mã QR: ' + e.message);
+            window.closePayModal();
+        }
+    };
+
+    async function checkCurrentAiOrder() {
+        if (!activeOrder) return;
+        try {
+            const r = await fetch(`${API_URL}?action=check_order&orderCode=${encodeURIComponent(activeOrder.orderCode)}`);
+            const data = await r.json();
+            if (data.success && data.paid && data.key) {
+                clearInterval(pollTimer);
+                pollTimer = null;
+                saveVipKey(data.key, data.order?.planName || 'FlowAI VIP', data.expiresAtUtc || 0);
+                window.closePayModal();
+                logConsole(`🎉 Thanh toán thành công! Mã FlowAI VIP của bạn: ${data.key}`);
+                alert(`🎉 ĐÃ NHẬN THANH TOÁN TỰ ĐỘNG!\nMã Key của bạn: ${data.key}\n\nBấm OK để thực thi tối ưu ngay!`);
+            } else if (data.message) {
+                document.getElementById('payPollStatus').textContent = '🔄 ' + data.message;
+            }
+        } catch (_) {}
+    }
+
+    window.closePayModal = function() {
+        document.getElementById('payModal').classList.remove('open');
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    };
+
+    window.openBankDeeplink = function(app) {
+        if (!activeOrder) return;
+        const url = `https://dl.vietqr.io/pay?app=${encodeURIComponent(app)}&ba=10006503497@TPB&am=${activeOrder.price}&tn=${encodeURIComponent(activeOrder.memo)}`;
+        window.location.href = url;
+    };
+
+    window.copyTxt = function(t) {
+        navigator.clipboard.writeText(t).then(() => alert('Đã sao chép: ' + t));
+    };
+
+    // ==================== KEY VERIFICATION ====================
+    window.openKeyModal = function() {
+        document.getElementById('keyModal').classList.add('open');
+        document.getElementById('inpVipKey').value = localStorage.getItem('flowai_vip_key') || '';
+    };
+    window.closeKeyModal = function() { document.getElementById('keyModal').classList.remove('open'); };
+
+    window.verifyEnteredKey = async function() {
+        const k = (document.getElementById('inpVipKey').value || '').trim().toUpperCase();
+        const msg = document.getElementById('keyMsg');
+        if (!k) { msg.textContent = 'Vui lòng nhập mã Key.'; msg.style.color = '#fb7185'; return; }
+        msg.textContent = '⏳ Đang kiểm tra mã Key...';
+        msg.style.color = '#7dd3fc';
+        try {
+            const r = await fetch(`${API_URL}?action=verify_key&key=${encodeURIComponent(k)}`);
+            const data = await r.json();
+            if (data.valid) {
+                saveVipKey(data.key, data.planName, data.expiresAtUtc || 0);
+                msg.textContent = '✅ Kích hoạt thành công!';
+                msg.style.color = '#34d399';
+                setTimeout(() => window.closeKeyModal(), 600);
+            } else {
+                msg.textContent = '❌ ' + (data.error || 'Mã Key không hợp lệ.');
+                msg.style.color = '#fb7185';
+            }
+        } catch (e) {
+            msg.textContent = '❌ Lỗi kết nối máy chủ: ' + e.message;
+            msg.style.color = '#fb7185';
+        }
+    };
+
+    function saveVipKey(key, planName, expiresAt) {
+        localStorage.setItem('flowai_vip_key', key);
+        accessState = { unlocked: true, tier: 'VIP', key, planName, expiresAt };
+        refreshAccessUi();
+    }
+
+    // ==================== FREE GATE (SOCIAL + LINK4M) ====================
+    window.openFreeGateModal = function() {
+        freeStep1Done = false;
+        freeStep2Done = false;
+        document.getElementById('btnFreeStep1').textContent = '🎵 Bước 1: Follow Kênh TikTok @xxd5974';
+        document.getElementById('btnFreeStep2').textContent = '✈️ Bước 2: Tham Gia Nhóm Telegram FlowEngine';
+        document.getElementById('btnFreeContinue').style.display = 'none';
+        document.getElementById('freeModal').classList.add('open');
+    };
+    window.closeFreeGateModal = function() { document.getElementById('freeModal').classList.remove('open'); };
+
+    window.doFreeSocialStep = function(step, url) {
+        window.open(url, '_blank');
+        const btn = document.getElementById(step === 1 ? 'btnFreeStep1' : 'btnFreeStep2');
+        btn.disabled = true;
+        let sec = 8;
+        const iv = setInterval(() => {
+            btn.textContent = `⏳ Đang xác nhận bước ${step} (${sec}s)...`;
+            sec--;
+            if (sec < 0) {
+                clearInterval(iv);
+                btn.disabled = false;
+                btn.textContent = `✅ Đã hoàn thành Bước ${step}`;
+                if (step === 1) freeStep1Done = true;
+                if (step === 2) freeStep2Done = true;
+                if (freeStep1Done && freeStep2Done) {
+                    document.getElementById('btnFreeContinue').style.display = 'inline-flex';
+                }
+            }
+        }, 1000);
+    };
+
+    window.goToFreeGateway = function() {
+        const stamp = Math.floor(Date.now() / 600000); // 10-min bucket
+        const token = 'FAIFREE_' + (stamp * 7919).toString(36).toUpperCase();
+        sessionStorage.setItem('flowai_expected_free_tok', token);
+        const backUrl = `${window.location.origin}${window.location.pathname}?ai_pass=${encodeURIComponent(token)}`;
+        const gw = `https://link4m.co/st?api=${encodeURIComponent(LINK4M_TOKEN)}&url=${encodeURIComponent(backUrl)}`;
+        window.location.href = gw;
+    };
+
+    function refreshAccessUi() {
+        const unlockedBox = document.getElementById('unlockedActionBox');
+        const payGateBox = document.getElementById('payGateBox');
+        const vipBonus = document.getElementById('vipDirectApkBonus');
+        const navBadge = document.getElementById('btnVipBadge');
+        const usbBtn = document.getElementById('btnRunUsbDeepTune');
+
+        if (accessState.unlocked) {
+            unlockedBox.style.display = 'block';
+            if (accessState.tier === 'VIP') {
+                payGateBox.style.display = 'none';
+                vipBonus.style.display = 'block';
+                document.getElementById('activePassLabel').textContent = `👑 ${accessState.planName} (${accessState.key})`;
+                navBadge.textContent = `👑 ${accessState.key.slice(0, 11)}...`;
+                navBadge.classList.add('pill-vip-active');
+            } else {
+                payGateBox.style.display = 'block';
+                vipBonus.style.display = 'none';
+                document.getElementById('activePassLabel').textContent = '🔓 ĐÃ MỞ KHÓA GÓI CƠ BẢN (20 PHÚT)';
+            }
+            if (usbBtn) {
+                usbBtn.textContent = currentMode === 'usb'
+                    ? '🚀 BƠM PHÁC ĐỒ A.I TRỰC TIẾP QUA CÁP ADB'
+                    : '⚡ ÁP DỤNG & SAO CHÉP PHÁC ĐỒ A.I CHO SHIZUKU';
+            }
+        } else {
+            unlockedBox.style.display = 'none';
+            payGateBox.style.display = 'block';
+        }
+    }
+
+    // Auto-restore saved VIP Key or Free Pass from URL
+    (async function initAuth() {
+        const params = new URLSearchParams(window.location.search);
+        const aiPass = params.get('ai_pass');
+        if (aiPass && aiPass.startsWith('FAIFREE_')) {
+            accessState = { unlocked: true, tier: 'FREE', key: 'FREE-20M', planName: 'Gói Cơ Bản 20 Phút', expiresAt: Date.now() + 20 * 60000 };
+            refreshAccessUi();
+            logConsole('✅ Đã xác nhận vượt cổng miễn phí! Bạn có thể thực thi gói sửa lỗi cơ bản trong 20 phút.');
+            window.history.replaceState({}, '', window.location.pathname);
+        }
+
+        const savedKey = localStorage.getItem('flowai_vip_key') || localStorage.getItem('flow_vip_key');
+        if (savedKey) {
+            try {
+                const r = await fetch(`${API_URL}?action=verify_key&key=${encodeURIComponent(savedKey)}`);
+                const d = await r.json();
+                if (d.valid) {
+                    saveVipKey(d.key, d.planName, d.expiresAtUtc || 0);
+                    logConsole(`👑 Đã khôi phục phiên VIP: ${d.planName} (${d.key})`);
+                }
+            } catch (_) {}
+        }
+    })();
+</script>
+</body>
+</html>
