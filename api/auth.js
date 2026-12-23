@@ -16,28 +16,27 @@ const AUTH_SECRET = `${RESP_SIGN_SECRET}:AUTH`;
 const REWARD_MILESTONES = {
   1: {
     milestone: 1,
-    planCode: 'PASS7D',
-    planName: 'Thẻ FlowAI Pro 7 Ngày (Quà Mời Bạn)',
-    days: 7,
+    planCode: 'SINGLE',
+    planName: 'Vé FlowAI Chuyên Sâu 24h (Quà Mời Bạn)',
+    days: 1,
     isLifetime: false,
     isComboAll: false,
   },
   2: {
     milestone: 2,
-    planCode: 'LIFETIME',
-    planName: 'FlowAI Master Trọn Đời (Quà Mời Bạn)',
-    days: 36500,
-    isLifetime: true,
+    planCode: 'PASS30D',
+    planName: 'Thẻ FlowAI Pro 30 Ngày (Quà Mời Bạn)',
+    days: 30,
+    isLifetime: false,
     isComboAll: false,
   },
   3: {
     milestone: 3,
-    planCode: 'ALL_IN_ONE',
-    planName: 'Combo Web VIP Vĩnh Viễn (FlowAI + FlowFruit VIP — Quà Mời Bạn)',
+    planCode: 'LIFETIME',
+    planName: 'FlowAI Master Vĩnh Viễn (Quà Mời Bạn)',
     days: 36500,
     isLifetime: true,
-    isComboAll: true,
-    isAllInOne: true,
+    isComboAll: false,
   },
 };
 
@@ -402,7 +401,6 @@ export default async function handler(req, res) {
         planName: reward.planName,
         isLifetime: reward.isLifetime,
         isComboAll: reward.isComboAll,
-        isAllInOne: Boolean(reward.isAllInOne),
         orderCode: `REWARD_M${milestone}_${refCode}`,
         txId: 'REFERRAL_REWARD',
         deviceModel: 'Account Reward',
@@ -411,20 +409,6 @@ export default async function handler(req, res) {
         expiresAtUtc,
       };
       await dbHsetJson('flowai:keys_map', key, keyRecord);
-      if (reward.isAllInOne) {
-        await dbHsetJson('flowfruit:keys_map', key, {
-          key,
-          planCode: 'ALL_IN_ONE',
-          planName: reward.planName,
-          isLifetime: true,
-          isAllInOne: true,
-          orderCode: `REWARD_M${milestone}_${refCode}`,
-          txId: 'REFERRAL_REWARD',
-          contact: user.username,
-          createdAtUtc: nowUtc,
-          expiresAtUtc,
-        });
-      }
 
       const keys = Array.isArray(user.keys) ? [...user.keys] : [];
       keys.push(key);

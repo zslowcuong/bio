@@ -204,7 +204,6 @@ export default async function handler(req, res) {
           planName: targetAi.planName,
           isLifetime: ['LIFETIME', 'COMBO_ALL', 'ALL_IN_ONE'].includes(targetAi.planCode),
           isComboAll: ['COMBO_ALL', 'ALL_IN_ONE'].includes(targetAi.planCode),
-          isAllInOne: targetAi.planCode === 'ALL_IN_ONE',
           orderCode: targetAi.orderCode,
           txId,
           deviceModel: targetAi.deviceModel || '',
@@ -214,21 +213,6 @@ export default async function handler(req, res) {
           createdAtUtc: nowUtc,
           expiresAtUtc,
         });
-        // Combo Web VIP 149K also unlocks FlowFruit VIP Keyless Lifetime with the exact same key
-        if (targetAi.planCode === 'ALL_IN_ONE') {
-          await dbHsetJson('flowfruit:keys_map', key, {
-            key,
-            planCode: 'ALL_IN_ONE',
-            planName: 'Combo Web VIP Vĩnh Viễn (FlowAI + FlowFruit VIP)',
-            isLifetime: true,
-            isAllInOne: true,
-            orderCode: targetAi.orderCode,
-            txId,
-            contact: targetAi.contact || '',
-            createdAtUtc: nowUtc,
-            expiresAtUtc,
-          });
-        }
         // Auto-bind newly issued key to buyer's logged-in account
         if (targetAi.accountUser) {
           try {
