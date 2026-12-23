@@ -138,25 +138,54 @@ export default async function handler(req, res) {
         const key = `FAIVIP-${seg()}-${seg()}-${seg()}`;
         const expiresAtUtc = nowUtc + Number(targetAi.days || 1) * 86400 * 1000;
         const refCode = String(targetAi.refCode || '').trim().toUpperCase().replace(/[^A-Z0-9_]/g, '');
+        const validRef = refCode.length >= 3 && refCode.length <= 24;
+        const buyerUser = String(targetAi.accountUser || '').trim().toUpperCase();
         let commission = 0;
-        if (refCode.length >= 3 && refCode.length <= 24) {
-          const price = Number(targetAi.price || 0);
-          commission = Math.round(price * 0.25);
-          const existing = (await dbHgetJson('flowai:ref_stats', refCode)) || {
-            refCode,
-            orders: 0,
-            revenue: 0,
-            commission: 0,
-            lastOrderAtUtc: 0,
-          };
-          await dbHsetJson('flowai:ref_stats', refCode, {
-            refCode,
-            orders: Number(existing.orders || 0) + 1,
-            revenue: Number(existing.revenue || 0) + price,
-            commission: Number(existing.commission || 0) + commission,
-            lastOrderAtUtc: nowUtc,
-          });
+        let blockedSelf = false;
+        if (validRef) {
+          const refUser = await dbHgetJson('flowai:users_map', refCode.toLowerCase());
+          if (
+            (buyerUser && buyerUser === refCode) ||
+            (refUser && targetAi.buyerIpHash && refUser.regIpHash && refUser.regIpHash === targetAi.buyerIpHash)
+          ) {
+            blockedSelf = true;
+          } else {
+            const price = Number(targetAi.price || 0);
+            commission = Math.round(price * 0.25);
+            const existing = (await dbHgetJson('flowai:ref_stats', refCode)) || {
+              refCode,
+              orders: 0,
+              uniqueOrders: 0,
+              uniqueBuyerHashes: [],
+              revenue: 0,
+              commission: 0,
+              lastOrderAtUtc: 0,
+            };
+            const hashes = Array.isArray(existing.uniqueBuyerHashes) ? [...existing.uniqueBuyerHashes] : [];
+            let uniqueOrders = Number(existing.uniqueOrders ?? existing.orders ?? 0);
+            if (targetAi.buyerIpHash) {
+              if (!hashes.includes(targetAi.buyerIpHash)) {
+                uniqueOrders += 1;
+                hashes.push(targetAi.buyerIpHash);
+                if (hashes.length > 500) hashes.shift();
+              }
+            } else {
+              uniqueOrders += 1;
+            }
+            const totalCommission = Number(existing.commission || 0) + commission;
+            await dbHsetJson('flowai:ref_stats', refCode, {
+              refCode,
+              orders: Number(existing.orders || 0) + 1,
+              uniqueOrders,
+              uniqueBuyerHashes: hashes,
+              revenue: Number(existing.revenue || 0) + price,
+              commission: totalCommission,
+              eligibleForCashout: totalCommission >= 100000 && uniqueOrders >= 3,
+              lastOrderAtUtc: nowUtc,
+            });
+          }
         }
+        const effectiveRef = validRef && !blockedSelf ? refCode : '';
         const doneAi = {
           ...targetAi,
           status: 'COMPLETED',
@@ -165,7 +194,7 @@ export default async function handler(req, res) {
           verifiedBy: 'SEPAY_WEBHOOK',
           completedAtUtc: nowUtc,
           expiresAtUtc,
-          refCode: refCode.length >= 3 && refCode.length <= 24 ? refCode : '',
+          refCode: effectiveRef,
           commission,
         };
         await dbHsetJson('flowai:orders_map', targetAi.orderCode, doneAi);
@@ -179,14 +208,29 @@ export default async function handler(req, res) {
           txId,
           deviceModel: targetAi.deviceModel || '',
           contact: targetAi.contact || '',
-          refCode: doneAi.refCode,
+          refCode: effectiveRef,
+          accountUser: targetAi.accountUser || '',
           createdAtUtc: nowUtc,
           expiresAtUtc,
         });
+        // Auto-bind newly issued key to buyer's logged-in account
+        if (targetAi.accountUser) {
+          try {
+            const user = await dbHgetJson('flowai:users_map', String(targetAi.accountUser).toLowerCase());
+            if (user) {
+              const keys = Array.isArray(user.keys) ? [...user.keys] : [];
+              if (!keys.includes(key)) {
+                keys.push(key);
+                user.keys = keys;
+                await dbHsetJson('flowai:users_map', user.username, user);
+              }
+            }
+          } catch {}
+        }
         try {
-          const refLine = doneAi.refCode
-            ? `\n🤝 <b>CTV giới thiệu:</b> <code>${doneAi.refCode}</code> (Hoa hồng 25%: <b>+${commission.toLocaleString('vi-VN')}đ</b>)`
-            : '';
+          const refLine = effectiveRef
+            ? `\n🤝 <b>Giới thiệu:</b> <code>${effectiveRef}</code> (Hoa hồng 25%: <b>+${commission.toLocaleString('vi-VN')}đ</b>)`
+            : (blockedSelf ? `\n🛡️ <b>Chống tự mua:</b> Đã chặn tự tính đơn cho mã <code>${refCode}</code>` : '');
           await sendTelegram(
             `🤖 <b>[FLOWAI WEBADB — WEBHOOK DUYỆT TỨC THÌ]</b>\n\n` +
             `📦 <b>Mã đơn:</b> <code>${targetAi.orderCode}</code>\n` +

@@ -222,7 +222,7 @@
         </a>
         <div class="nav-actions">
             <a href="../index.html" class="pill-btn">🏠 Trang Chủ Bio</a>
-            <button type="button" class="pill-btn" style="border-color:rgba(245,158,11,0.5);background:rgba(245,158,11,0.14);color:#fde047;" onclick="openAffModal()">🤝 CTV 25%</button>
+            <button type="button" class="pill-btn" id="btnAccountNav" style="border-color:rgba(16,185,129,0.45);background:rgba(16,185,129,0.12);color:#a7f3d0;" onclick="openAccountModal()">👤 Tài Khoản</button>
             <button type="button" class="pill-btn" id="btnVipBadge" onclick="openKeyModal()">🔑 Nhập Mã Key</button>
         </div>
     </nav>
@@ -558,24 +558,79 @@
     </div>
 </div>
 
-<!-- ==================== MODAL 4: CTV AFFILIATE 25% ==================== -->
-<div class="modal-backdrop" id="affModal">
-    <div class="modal-card" style="border-color:rgba(245,158,11,0.55);">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <h3 style="font-size:16px;font-weight:900;color:#fde047;">🤝 Chương Trình CTV — Hoa Hồng 25%</h3>
-            <button type="button" class="pill-btn" onclick="closeAffModal()">✕</button>
+<!-- ==================== MODAL 4: OPTIONAL ACCOUNT (KEY VAULT + INVITE-FOR-FREE-KEY) ==================== -->
+<div class="modal-backdrop" id="accountModal">
+    <div class="modal-card" style="max-width:460px;border-color:rgba(16,185,129,0.55);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="font-size:16px;font-weight:900;color:#6ee7b7;">👤 Tài Khoản &amp; Kho Key FlowEngine</h3>
+            <button type="button" class="pill-btn" onclick="closeAccountModal()">✕</button>
         </div>
-        <p style="font-size:11.5px;color:#cbd5e1;line-height:1.45;margin-bottom:10px;">
-            Nhập mã CTV của bạn (3–24 ký tự chữ/số, VD: <b>NAMVIP</b>) để tạo link chia sẻ riêng. Mỗi đơn <b>FlowAI / Combo 129K</b> qua link của bạn được SePay tự cộng <b>25% hoa hồng</b> (~22K–32K/đơn)!
-        </p>
-        <input type="text" id="inpAffCode" class="text-input" placeholder="VD: NAMVIP" oninput="updateAffPreviewLink()">
-        <div id="affLinkBox" style="display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,0.9);border:1px solid rgba(56,189,248,0.35);">
-            <div style="font-size:10.5px;color:#94a3b8;font-weight:700;margin-bottom:4px;">LINK GIỚI THIỆU CỦA BẠN:</div>
-            <div id="affShareUrl" style="font-family:Consolas,monospace;font-size:11.5px;color:#7dd3fc;word-break:break-all;margin-bottom:8px;"></div>
-            <button type="button" class="btn btn-cyan" style="padding:9px;font-size:12px;" onclick="copyTxt(document.getElementById('affShareUrl').textContent)">📋 Copy Link Chia Sẻ CTV</button>
+
+        <!-- Logged-Out View -->
+        <div id="accGuestView">
+            <p style="font-size:11.3px;color:#cbd5e1;line-height:1.45;margin-bottom:12px;">
+                Tài khoản tự chọn (5 giây) — <b>Không bắt buộc khi tải/mua</b>. Dùng để <b>lưu kho Key vĩnh viễn khi đổi máy</b> &amp; <b>mời bạn đổi Key VIP miễn phí</b>.
+            </p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(15,23,42,0.9);padding:4px;border-radius:12px;margin-bottom:12px;">
+                <button type="button" id="accTabLogin" class="mode-tab active" style="padding:9px;font-size:12px;" onclick="switchAccTab('login')">Đăng Nhập</button>
+                <button type="button" id="accTabRegister" class="mode-tab" style="padding:9px;font-size:12px;" onclick="switchAccTab('register')">Đăng Ký Nhanh</button>
+            </div>
+            <label class="field-lbl" style="margin-top:4px;">USERNAME HOẶC SĐT (KHÔNG DẤU, 4–24 KÝ TỰ)</label>
+            <input type="text" id="inpAccUser" class="text-input" placeholder="VD: 0987654321 hoặc longquoc" autocomplete="username">
+            <label class="field-lbl">MẬT KHẨU (TỪ 6 KÝ TỰ)</label>
+            <input type="password" id="inpAccPass" class="text-input" placeholder="Nhập mật khẩu bảo vệ kho Key" autocomplete="current-password">
+            <button type="button" class="btn btn-emerald" id="btnAccSubmit" style="margin-top:12px;" onclick="submitAccAuth()">⚡ Đăng Nhập Ngay</button>
+            <div id="accAuthMsg" style="margin-top:8px;font-size:11.5px;text-align:center;"></div>
         </div>
-        <button type="button" class="btn btn-emerald" style="margin-top:10px;padding:10px;font-size:12px;" onclick="checkAffStats()">📊 Kiểm Tra Hoa Hồng Của Tôi</button>
-        <div id="affStatsOut" style="margin-top:10px;font-size:12px;color:#e2e8f0;line-height:1.5;text-align:center;"></div>
+
+        <!-- Logged-In View -->
+        <div id="accMemberView" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);margin-bottom:12px;">
+                <div style="font-size:12.5px;font-weight:800;color:#6ee7b7;" id="accMemberTitle">👤 Xin chào!</div>
+                <button type="button" class="pill-btn" style="padding:5px 10px;font-size:10.5px;border-color:#f43f5e;color:#fecdd3;background:rgba(244,63,94,0.12);" onclick="logoutAccount()">Đăng xuất</button>
+            </div>
+
+            <!-- Section 1: Key Vault -->
+            <div style="padding:12px;border-radius:14px;background:rgba(6,13,26,0.85);border:1px solid rgba(56,189,248,0.28);margin-bottom:12px;">
+                <div style="font-size:12.2px;font-weight:800;color:#7dd3fc;margin-bottom:8px;">🔑 Kho Key Vĩnh Viễn Của Tôi</div>
+                <div id="accKeysList" style="display:flex;flex-direction:column;gap:7px;margin-bottom:9px;"></div>
+                <div style="display:flex;gap:6px;">
+                    <input type="text" id="inpBindKey" class="text-input" style="padding:8px 10px;font-size:11.5px;" placeholder="Gắn thêm Key / Mã CK (VD: FAI482101)">
+                    <button type="button" class="btn btn-cyan" style="width:auto;padding:8px 12px;font-size:11.2px;white-space:nowrap;" onclick="bindKeyToAccount()">➕ Gắn</button>
+                </div>
+                <div id="accBindMsg" style="margin-top:6px;font-size:11px;text-align:center;"></div>
+            </div>
+
+            <!-- Section 2: Invite Friends -> Free Key Rewards (0đ) -->
+            <div style="padding:12px;border-radius:14px;background:rgba(6,13,26,0.85);border:1px solid rgba(245,158,11,0.35);margin-bottom:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                    <span style="font-size:12.2px;font-weight:800;color:#fde047;">🎁 Mời Bạn → Nhận Key Miễn Phí (0đ)</span>
+                    <span id="accRefProgress" style="font-size:11px;font-weight:800;color:#34d399;">0 / 3 bạn</span>
+                </div>
+                <div style="font-size:10.5px;color:#94a3b8;line-height:1.4;margin-bottom:7px;">
+                    Chỉ tính đơn bạn bè chuyển khoản thành công (hệ thống tự chặn tự mua cùng thiết bị/IP).
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;margin-bottom:9px;">
+                    <div id="accInviteLink" style="flex:1;font-family:Consolas,monospace;font-size:10.8px;color:#7dd3fc;background:#02060d;border:1px solid rgba(56,189,248,0.28);border-radius:8px;padding:7px 9px;word-break:break-all;"></div>
+                    <button type="button" class="btn btn-cyan" style="width:auto;padding:8px 11px;font-size:11px;white-space:nowrap;" onclick="copyTxt(document.getElementById('accInviteLink').textContent)">📋 Copy</button>
+                </div>
+                <div id="accRewardsList" style="display:flex;flex-direction:column;gap:6px;"></div>
+                <div id="accRewardMsg" style="margin-top:6px;font-size:11px;text-align:center;"></div>
+            </div>
+
+            <!-- Section 3: Direct 6 APK Vault (only shown when user has an active VIP key) -->
+            <div id="accApkVault" style="display:none;padding:12px;border-radius:14px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.38);">
+                <div style="font-size:12px;font-weight:800;color:#6ee7b7;margin-bottom:8px;">📦 Kho Tải Thẳng 6 APK (0s • Không Vượt Link)</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                    <a href="../FlowFlo.apk?v=102" class="btn btn-pink" style="padding:8px;font-size:10.8px;">🌹 FlowFlo v1.0.2</a>
+                    <a href="../FlowNetVPN.apk?v=111" class="btn btn-ghost" style="padding:8px;font-size:10.8px;border-color:#34d399;color:#a7f3d0;">🛡️ FlowNet v1.1.1</a>
+                    <a href="../FlowOptimize.apk?v=361" class="btn btn-ghost" style="padding:8px;font-size:10.8px;border-color:#38bdf8;color:#7dd3fc;">❄️ FlowOp v3.6.1</a>
+                    <a href="../FlowZ.apk?v=420" class="btn btn-ghost" style="padding:8px;font-size:10.8px;border-color:#c084fc;color:#e9d5ff;">🎯 FlowZ v4.2.0</a>
+                    <a href="../FlowS.apk?v=321" class="btn btn-ghost" style="padding:8px;font-size:10.8px;border-color:#4ade80;color:#bbf7d0;">⚡ FlowS v3.2.1</a>
+                    <a href="../FlowMax.apk?v=361" class="btn btn-ghost" style="padding:8px;font-size:10.8px;border-color:#fbbf24;color:#fde68a;">🔥 FlowMax v3.6.1</a>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -1056,9 +1111,12 @@
         if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
 
         try {
+            const hdrs = { 'Content-Type': 'application/json' };
+            const authTok = localStorage.getItem('flowai_auth_token') || '';
+            if (authTok) hdrs['Authorization'] = `Bearer ${authTok}`;
             const r = await fetch(`${API_URL}?action=create_order`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: hdrs,
                 body: JSON.stringify({
                     action: 'create_order',
                     planCode,
@@ -1300,53 +1358,265 @@
         }
     }
 
-    // ==================== CTV 25% AFFILIATE MODAL ====================
-    window.openAffModal = function() {
-        document.getElementById('affModal').classList.add('open');
-        const saved = localStorage.getItem('flowai_my_ctv_code') || '';
-        const inp = document.getElementById('inpAffCode');
-        if (saved && !inp.value) inp.value = saved;
-        window.updateAffPreviewLink();
-    };
-    window.closeAffModal = function() { document.getElementById('affModal').classList.remove('open'); };
+    // ==================== OPTIONAL ACCOUNT (KEY VAULT + INVITE-FOR-FREE-KEY) ====================
+    const AUTH_API = 'https://bio-seven-nu.vercel.app/api/auth';
+    let accAuthMode = 'login';
+    let currentAccount = null;
 
-    window.updateAffPreviewLink = function() {
-        const code = (document.getElementById('inpAffCode').value || '').trim().toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 24);
-        const box = document.getElementById('affLinkBox');
-        const urlEl = document.getElementById('affShareUrl');
-        if (code.length >= 3) {
-            box.style.display = 'block';
-            urlEl.textContent = `https://zslowcuong.github.io/bio/ai/?ref=${code}`;
-            localStorage.setItem('flowai_my_ctv_code', code);
+    function escHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
+    }
+
+    window.openAccountModal = function() {
+        document.getElementById('accountModal').classList.add('open');
+        renderAccountModal();
+    };
+    window.closeAccountModal = function() {
+        document.getElementById('accountModal').classList.remove('open');
+    };
+
+    window.switchAccTab = function(mode) {
+        accAuthMode = mode;
+        document.getElementById('accTabLogin').classList.toggle('active', mode === 'login');
+        document.getElementById('accTabRegister').classList.toggle('active', mode === 'register');
+        document.getElementById('btnAccSubmit').textContent = mode === 'login' ? '⚡ Đăng Nhập Ngay' : '🚀 Tạo Tài Khoản (5 Giây)';
+        document.getElementById('accAuthMsg').textContent = '';
+    };
+
+    function updateNavAccountBadge() {
+        const nav = document.getElementById('btnAccountNav');
+        if (!nav) return;
+        if (currentAccount && currentAccount.username) {
+            nav.textContent = `👤 ${currentAccount.username}`;
+            nav.classList.add('pill-vip-active');
         } else {
-            box.style.display = 'none';
+            nav.textContent = '👤 Tài Khoản';
+            nav.classList.remove('pill-vip-active');
         }
-    };
+    }
 
-    window.checkAffStats = async function() {
-        const code = (document.getElementById('inpAffCode').value || '').trim().toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 24);
-        const out = document.getElementById('affStatsOut');
-        if (code.length < 3) {
-            out.innerHTML = '<span style="color:#fb7185;">⚠️ Nhập mã CTV từ 3–24 ký tự chữ/số.</span>';
+    function renderAccountModal() {
+        const guest = document.getElementById('accGuestView');
+        const member = document.getElementById('accMemberView');
+        if (!currentAccount) {
+            guest.style.display = 'block';
+            member.style.display = 'none';
             return;
         }
-        out.innerHTML = '<span style="color:#7dd3fc;">⏳ Đang tra cứu doanh thu CTV...</span>';
-        try {
-            const r = await fetch(`${API_URL}?action=ref_stats&ref=${encodeURIComponent(code)}`);
-            const d = await r.json();
-            if (!d.success || !d.stat) throw new Error(d.error || 'Lỗi tra cứu');
-            const s = d.stat;
-            out.innerHTML = `
-                <div style="padding:10px 12px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);text-align:left;">
-                    <div>🤝 Mã CTV: <b style="color:#fde047;">${s.refCode}</b> (Hoa hồng ${d.commissionRate || 25}%)</div>
-                    <div>📦 Số đơn thành công: <b>${s.orders}</b></div>
-                    <div>💰 Tổng doanh thu mang về: <b>${Number(s.revenue || 0).toLocaleString('vi-VN')}đ</b></div>
-                    <div>💎 Hoa hồng nhận được: <b style="color:#34d399;font-size:14px;">${Number(s.commission || 0).toLocaleString('vi-VN')}đ</b></div>
+        guest.style.display = 'none';
+        member.style.display = 'block';
+        document.getElementById('accMemberTitle').textContent = `👤 ${currentAccount.username}`;
+
+        // Keys list
+        const keys = Array.isArray(currentAccount.keys) ? currentAccount.keys : [];
+        const keysEl = document.getElementById('accKeysList');
+        const hasActiveVip = keys.some(k => !k.expired);
+        if (!keys.length) {
+            keysEl.innerHTML = '<div style="font-size:11.2px;color:#94a3b8;text-align:center;padding:8px 0;">Chưa có Key nào trong tài khoản. Mua mới hoặc nhập Key/mã CK bên dưới để sao lưu vĩnh viễn!</div>';
+        } else {
+            keysEl.innerHTML = keys.map(k => {
+                const statusBadge = k.expired
+                    ? '<span style="font-size:9.8px;color:#fb7185;font-weight:800;">Hết hạn</span>'
+                    : (k.isLifetime
+                        ? '<span style="font-size:9.8px;color:#fde047;font-weight:800;">Vĩnh viễn</span>'
+                        : '<span style="font-size:9.8px;color:#34d399;font-weight:800;">Còn hạn</span>');
+                return `
+                    <div style="padding:8px 10px;border-radius:10px;background:rgba(15,23,42,0.9);border:1px solid rgba(56,189,248,0.22);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                            <span style="font-family:Consolas,monospace;font-size:11.5px;color:#f8fafc;font-weight:800;">${escHtml(k.key)}</span>
+                            ${statusBadge}
+                        </div>
+                        <div style="font-size:10.4px;color:#94a3b8;margin-top:2px;">${escHtml(k.planName || 'FlowAI VIP')}</div>
+                        <div style="display:flex;gap:6px;margin-top:6px;">
+                            ${!k.expired ? `<button type="button" class="copy-tag" style="margin-left:0;background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:#10b981;" onclick="useVaultKey('${escHtml(k.key)}','${escHtml(k.planName || 'FlowAI VIP')}',${Number(k.expiresAtUtc || 0)})">⚡ Dùng Key</button>` : ''}
+                            <button type="button" class="copy-tag" style="margin-left:0;" onclick="copyTxt('${escHtml(k.key)}')">📋 Copy</button>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        // Direct APK vault
+        document.getElementById('accApkVault').style.display = hasActiveVip ? 'block' : 'none';
+
+        // Invite-for-free-key milestones
+        const q = Number(currentAccount.qualifiedOrders || 0);
+        const claimed = Array.isArray(currentAccount.claimedMilestones) ? currentAccount.claimedMilestones : [];
+        document.getElementById('accRefProgress').textContent = `${q} / 3 bạn đã mua`;
+        document.getElementById('accInviteLink').textContent = `https://zslowcuong.github.io/bio/ai/?ref=${encodeURIComponent(currentAccount.refCode || currentAccount.username.toUpperCase())}`;
+
+        const milestones = [
+            { m: 1, title: 'Mốc 1 bạn mua', reward: 'Thẻ FlowAI Pro 7 Ngày (35K)' },
+            { m: 2, title: 'Mốc 2 bạn mua', reward: 'FlowAI Master Vĩnh Viễn (89K)' },
+            { m: 3, title: 'Mốc 3 bạn mua', reward: 'Combo 6 App Trọn Đời (129K)' },
+        ];
+        document.getElementById('accRewardsList').innerHTML = milestones.map(it => {
+            const isClaimed = claimed.includes(it.m);
+            const canClaim = !isClaimed && q >= it.m;
+            const rightHtml = isClaimed
+                ? '<span style="font-size:10.5px;font-weight:800;color:#34d399;">✅ Đã nhận</span>'
+                : (canClaim
+                    ? `<button type="button" class="copy-tag" style="margin-left:0;background:rgba(16,185,129,0.25);color:#6ee7b7;border-color:#10b981;padding:4px 8px;" onclick="claimInviteReward(${it.m})">🎁 Nhận Key Ngay</button>`
+                    : `<span style="font-size:10.5px;color:#94a3b8;font-weight:700;">Cần ${it.m} bạn</span>`);
+            return `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;background:rgba(15,23,42,0.8);border:1px solid ${canClaim ? 'rgba(16,185,129,0.5)' : 'rgba(148,163,184,0.18)'};">
+                    <div>
+                        <div style="font-size:10.8px;font-weight:800;color:#fde047;">${it.title}</div>
+                        <div style="font-size:10.4px;color:#cbd5e1;">${it.reward}</div>
+                    </div>
+                    ${rightHtml}
                 </div>`;
+        }).join('');
+    }
+
+    window.useVaultKey = function(key, planName, exp) {
+        saveVipKey(key, planName, exp);
+        window.closeAccountModal();
+        logConsole(`👑 Đã kích hoạt Key từ Kho Tài Khoản: ${planName} (${key})`);
+    };
+
+    window.submitAccAuth = async function() {
+        const u = (document.getElementById('inpAccUser').value || '').trim().toLowerCase();
+        const p = String(document.getElementById('inpAccPass').value || '');
+        const msg = document.getElementById('accAuthMsg');
+        const btn = document.getElementById('btnAccSubmit');
+        if (!/^[a-z0-9_]{4,24}$/.test(u)) {
+            msg.textContent = '⚠️ Username / SĐT gồm 4–24 ký tự chữ không dấu, số hoặc dấu _.';
+            msg.style.color = '#fb7185';
+            return;
+        }
+        if (p.length < 6) {
+            msg.textContent = '⚠️ Mật khẩu phải từ 6 ký tự trở lên.';
+            msg.style.color = '#fb7185';
+            return;
+        }
+        btn.disabled = true;
+        msg.textContent = '⏳ Đang xử lý...';
+        msg.style.color = '#7dd3fc';
+        try {
+            const existingKey = localStorage.getItem('flowai_vip_key') || '';
+            const payload = accAuthMode === 'register'
+                ? { action: 'register', username: u, password: p, existingKey }
+                : { action: 'login', username: u, password: p };
+            const r = await fetch(`${AUTH_API}?action=${accAuthMode}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+            const d = await r.json();
+            if (!d.success || !d.token || !d.user) throw new Error(d.error || 'Không thể xác thực');
+            localStorage.setItem('flowai_auth_token', d.token);
+            localStorage.setItem('flowai_auth_user', d.user.username);
+            currentAccount = d.user;
+            updateNavAccountBadge();
+            renderAccountModal();
+            // Auto-activate best active key if user isn't unlocked yet
+            const activeKey = (d.user.keys || []).find(k => !k.expired);
+            if (activeKey && (!accessState.unlocked || accessState.tier !== 'VIP')) {
+                saveVipKey(activeKey.key, activeKey.planName, activeKey.expiresAtUtc || 0);
+            }
+            document.getElementById('inpAccPass').value = '';
+            msg.textContent = '';
         } catch (e) {
-            out.innerHTML = `<span style="color:#fb7185;">❌ ${e.message}</span>`;
+            msg.textContent = '❌ ' + e.message;
+            msg.style.color = '#fb7185';
+        } finally {
+            btn.disabled = false;
         }
     };
+
+    window.logoutAccount = function() {
+        localStorage.removeItem('flowai_auth_token');
+        localStorage.removeItem('flowai_auth_user');
+        currentAccount = null;
+        updateNavAccountBadge();
+        renderAccountModal();
+    };
+
+    window.bindKeyToAccount = async function() {
+        const tok = localStorage.getItem('flowai_auth_token') || '';
+        const inp = document.getElementById('inpBindKey');
+        const msg = document.getElementById('accBindMsg');
+        const val = (inp.value || '').trim();
+        if (!tok || !val) {
+            msg.textContent = '⚠️ Nhập mã Key (FAIVIP-...) hoặc mã CK (FAI482101).';
+            msg.style.color = '#fb7185';
+            return;
+        }
+        msg.textContent = '⏳ Đang kiểm tra & lưu vào kho...';
+        msg.style.color = '#7dd3fc';
+        try {
+            const r = await fetch(`${AUTH_API}?action=bind_key`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+                body: JSON.stringify({ action: 'bind_key', input: val }),
+            });
+            const d = await r.json();
+            if (!d.success || !d.user) throw new Error(d.error || 'Không thể gắn Key');
+            currentAccount = d.user;
+            inp.value = '';
+            renderAccountModal();
+            msg.textContent = `✅ Đã lưu Key ${d.boundKey} vào tài khoản!`;
+            msg.style.color = '#34d399';
+            const activeKey = (d.user.keys || []).find(k => k.key === d.boundKey && !k.expired);
+            if (activeKey) saveVipKey(activeKey.key, activeKey.planName, activeKey.expiresAtUtc || 0);
+        } catch (e) {
+            msg.textContent = '❌ ' + e.message;
+            msg.style.color = '#fb7185';
+        }
+    };
+
+    window.claimInviteReward = async function(milestone) {
+        const tok = localStorage.getItem('flowai_auth_token') || '';
+        const msg = document.getElementById('accRewardMsg');
+        if (!tok) return;
+        msg.textContent = '⏳ Đang tạo & cấp Key thưởng...';
+        msg.style.color = '#7dd3fc';
+        try {
+            const r = await fetch(`${AUTH_API}?action=claim_reward`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+                body: JSON.stringify({ action: 'claim_reward', milestone }),
+            });
+            const d = await r.json();
+            if (!d.success || !d.user) throw new Error(d.error || 'Chưa đủ điều kiện nhận thưởng');
+            currentAccount = d.user;
+            renderAccountModal();
+            saveVipKey(d.key, d.planName, 0);
+            msg.innerHTML = `🎉 Đã nhận Key: <b style="color:#fde047;">${escHtml(d.key)}</b> (${escHtml(d.planName)})`;
+            msg.style.color = '#34d399';
+        } catch (e) {
+            msg.textContent = '❌ ' + e.message;
+            msg.style.color = '#fb7185';
+        }
+    };
+
+    async function restoreAccountSession() {
+        const tok = localStorage.getItem('flowai_auth_token') || '';
+        if (!tok) return;
+        try {
+            const r = await fetch(`${AUTH_API}?action=me`, {
+                headers: { Authorization: `Bearer ${tok}` },
+            });
+            if (!r.ok) {
+                localStorage.removeItem('flowai_auth_token');
+                localStorage.removeItem('flowai_auth_user');
+                return;
+            }
+            const d = await r.json();
+            if (d.success && d.user) {
+                currentAccount = d.user;
+                localStorage.setItem('flowai_auth_user', d.user.username);
+                updateNavAccountBadge();
+                if (!accessState.unlocked) {
+                    const activeKey = (d.user.keys || []).find(k => !k.expired);
+                    if (activeKey) {
+                        saveVipKey(activeKey.key, activeKey.planName, activeKey.expiresAtUtc || 0);
+                        logConsole(`👤 Đã tự khôi phục Key từ tài khoản ${d.user.username}: ${activeKey.key}`);
+                    }
+                }
+            }
+        } catch (_) {}
+    }
 
     // ==================== LIVE SOCIAL PROOF TOAST ====================
     let proofTimer = null;
@@ -1379,7 +1649,7 @@
         } catch (_) {}
     }
 
-    // Auto-restore saved VIP Key or Free Pass from URL
+    // Auto-restore saved VIP Key, Account session, or Free Pass from URL
     (async function initAuth() {
         const params = new URLSearchParams(window.location.search);
         const aiPass = params.get('ai_pass');
@@ -1401,9 +1671,13 @@
                 }
             } catch (_) {}
         }
+        await restoreAccountSession();
         // Automatically check any pending VietQR order if user just returned from their banking app!
         await checkSavedPendingOrder();
         loadLiveSocialProof();
+        if (window.location.hash === '#account') {
+            window.openAccountModal();
+        }
     })();
 </script>
 </body>

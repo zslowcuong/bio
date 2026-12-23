@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import {
   BANK_CONFIG,
+  RESP_SIGN_SECRET,
   buildVietQrUrl,
   checkRateLimit,
   dbGetJson,
@@ -14,6 +15,43 @@ import {
   parseBody,
   sendTelegram,
 } from './_shared.js';
+
+const AUTH_SECRET = `${RESP_SIGN_SECRET}:AUTH`;
+
+function hashIp(ip) {
+  return crypto
+    .createHash('sha256')
+    .update(`${String(ip || 'unknown')}|${RESP_SIGN_SECRET}`)
+    .digest('hex')
+    .slice(0, 20);
+}
+
+function verifyAuthUsername(req, body) {
+  const authHeader = String(req.headers.authorization || '').trim();
+  const token = /^Bearer\s+/i.test(authHeader)
+    ? authHeader.replace(/^Bearer\s+/i, '').trim()
+    : String(body?.token || req.query?.token || '').trim();
+  const dot = token.indexOf('.');
+  if (dot <= 0) return null;
+  const payload = token.slice(0, dot);
+  const sig = token.slice(dot + 1);
+  if (!payload || !sig) return null;
+  const expected = crypto
+    .createHmac('sha256', AUTH_SECRET)
+    .update(payload)
+    .digest('base64url');
+  const a = Buffer.from(sig, 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  if (!a.length || a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+  try {
+    const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (!parsed || !parsed.u || Number(parsed.exp || 0) <= Date.now()) return null;
+    const u = String(parsed.u).trim().toLowerCase();
+    return /^[a-z0-9_]{4,24}$/.test(u) ? u : null;
+  } catch {
+    return null;
+  }
+}
 
 const FAI_PLANS = {
   SINGLE: {
@@ -63,25 +101,54 @@ function normalizeRefCode(raw) {
 }
 
 async function recordAffiliateCommission(refCode, order) {
-  if (!refCode) return 0;
+  if (!refCode) return { commission: 0, blockedSelf: false };
+  // Anti-self-referral check: block same account or same IP hash as registrant
+  const refUser = await dbHgetJson('flowai:users_map', refCode.toLowerCase());
+  const buyerUser = String(order.accountUser || '').trim().toUpperCase();
+  if (
+    (buyerUser && buyerUser === refCode) ||
+    (refUser && order.buyerIpHash && refUser.regIpHash && refUser.regIpHash === order.buyerIpHash)
+  ) {
+    return { commission: 0, blockedSelf: true };
+  }
+
   const price = Number(order.price || 0);
   const commission = Math.round(price * 0.25);
   const existing = (await dbHgetJson('flowai:ref_stats', refCode)) || {
     refCode,
     orders: 0,
+    uniqueOrders: 0,
+    uniqueBuyerHashes: [],
     revenue: 0,
     commission: 0,
     lastOrderAtUtc: 0,
   };
+
+  const hashes = Array.isArray(existing.uniqueBuyerHashes) ? [...existing.uniqueBuyerHashes] : [];
+  let uniqueOrders = Number(existing.uniqueOrders ?? existing.orders ?? 0);
+  if (order.buyerIpHash) {
+    if (!hashes.includes(order.buyerIpHash)) {
+      uniqueOrders += 1;
+      hashes.push(order.buyerIpHash);
+      if (hashes.length > 500) hashes.shift();
+    }
+  } else {
+    uniqueOrders += 1;
+  }
+
+  const totalCommission = Number(existing.commission || 0) + commission;
   const updated = {
     refCode,
     orders: Number(existing.orders || 0) + 1,
+    uniqueOrders,
+    uniqueBuyerHashes: hashes,
     revenue: Number(existing.revenue || 0) + price,
-    commission: Number(existing.commission || 0) + commission,
+    commission: totalCommission,
+    eligibleForCashout: totalCommission >= 100000 && uniqueOrders >= 3,
     lastOrderAtUtc: Date.now(),
   };
   await dbHsetJson('flowai:ref_stats', refCode, updated);
-  return commission;
+  return { commission, blockedSelf: false };
 }
 
 function generateAiKey() {
@@ -95,7 +162,7 @@ async function completeFlowAiOrder(order, txId, source) {
   const expiresAtUtc = nowUtc + plan.days * 86400 * 1000;
   const key = generateAiKey();
   const refCode = normalizeRefCode(order.refCode || '');
-  const commission = await recordAffiliateCommission(refCode, order);
+  const { commission, blockedSelf } = await recordAffiliateCommission(refCode, order);
 
   const completedOrder = {
     ...order,
@@ -105,7 +172,7 @@ async function completeFlowAiOrder(order, txId, source) {
     verifiedBy: source,
     completedAtUtc: nowUtc,
     expiresAtUtc,
-    refCode,
+    refCode: blockedSelf ? '' : refCode,
     commission,
   };
 
@@ -119,7 +186,8 @@ async function completeFlowAiOrder(order, txId, source) {
     txId,
     deviceModel: order.deviceModel || '',
     contact: order.contact || '',
-    refCode,
+    refCode: completedOrder.refCode,
+    accountUser: order.accountUser || '',
     createdAtUtc: nowUtc,
     expiresAtUtc,
   };
@@ -127,10 +195,25 @@ async function completeFlowAiOrder(order, txId, source) {
   await dbHsetJson('flowai:orders_map', order.orderCode, completedOrder);
   await dbHsetJson('flowai:keys_map', key, keyRecord);
 
+  // Auto-bind newly issued key to buyer's logged-in account
+  if (order.accountUser) {
+    try {
+      const user = await dbHgetJson('flowai:users_map', String(order.accountUser).toLowerCase());
+      if (user) {
+        const keys = Array.isArray(user.keys) ? [...user.keys] : [];
+        if (!keys.includes(key)) {
+          keys.push(key);
+          user.keys = keys;
+          await dbHsetJson('flowai:users_map', user.username, user);
+        }
+      }
+    } catch {}
+  }
+
   try {
-    const refLine = refCode
-      ? `\n🤝 <b>CTV giới thiệu:</b> <code>${refCode}</code> (Hoa hồng 25%: <b>+${commission.toLocaleString('vi-VN')}đ</b>)`
-      : '';
+    const refLine = completedOrder.refCode
+      ? `\n🤝 <b>Giới thiệu:</b> <code>${completedOrder.refCode}</code> (Hoa hồng 25%: <b>+${commission.toLocaleString('vi-VN')}đ</b>)`
+      : (blockedSelf ? `\n🛡️ <b>Chống tự mua:</b> Đã chặn tự tính đơn cho mã <code>${refCode}</code>` : '');
     await sendTelegram(
       `🤖 <b>[FLOWAI WEBADB — ĐƠN ĐÃ THANH TOÁN TỰ ĐỘNG]</b>\n\n` +
       `📦 <b>Mã đơn:</b> <code>${order.orderCode}</code>\n` +
@@ -180,7 +263,12 @@ export default async function handler(req, res) {
 
       const contact = String(body.contact || '').trim().slice(0, 48);
       const deviceModel = String(body.deviceModel || '').replace(/[<>]/g, '').trim().slice(0, 64);
-      const refCode = normalizeRefCode(body.refCode || body.ref || req.query?.ref || '');
+      const verifiedUser = verifyAuthUsername(req, body) || '';
+      let refCode = normalizeRefCode(body.refCode || body.ref || req.query?.ref || '');
+      // Block self-referral immediately at order creation
+      if (verifiedUser && refCode === verifiedUser.toUpperCase()) {
+        refCode = '';
+      }
 
       let num6 = '';
       let orderCode = '';
@@ -209,6 +297,8 @@ export default async function handler(req, res) {
         contact,
         deviceModel,
         refCode,
+        accountUser: verifiedUser,
+        buyerIpHash: hashIp(clientIp),
         qrUrl,
         bank: BANK_CONFIG,
         status: 'PENDING',
@@ -389,14 +479,29 @@ export default async function handler(req, res) {
       if (!refCode) {
         return res.status(400).json({ success: false, error: 'Mã CTV không hợp lệ (3–24 ký tự chữ/số).' });
       }
-      const stat = (await dbHgetJson('flowai:ref_stats', refCode)) || {
+      const raw = (await dbHgetJson('flowai:ref_stats', refCode)) || {
         refCode,
         orders: 0,
+        uniqueOrders: 0,
         revenue: 0,
         commission: 0,
         lastOrderAtUtc: 0,
       };
-      return res.status(200).json({ success: true, commissionRate: 25, stat });
+      const uniqueOrders = Number(raw.uniqueOrders !== undefined ? raw.uniqueOrders : (raw.orders || 0));
+      const commission = Number(raw.commission || 0);
+      return res.status(200).json({
+        success: true,
+        commissionRate: 25,
+        stat: {
+          refCode: raw.refCode || refCode,
+          orders: Number(raw.orders || 0),
+          uniqueOrders,
+          revenue: Number(raw.revenue || 0),
+          commission,
+          eligibleForCashout: Boolean(commission >= 100000 && uniqueOrders >= 3),
+          lastOrderAtUtc: Number(raw.lastOrderAtUtc || 0),
+        },
+      });
     }
 
     return res.status(400).json({ success: false, error: 'Unsupported action' });

@@ -4715,6 +4715,11 @@
                     <span>FLOWAI WEBADB (KHÁM &amp; TỐI ƯU TỪ XA)</span>
                     <span style="color: #38bdf8;">➔</span>
                 </a>
+                <a href="ai/#account" id="bioAccountPill" class="btn-telegram-pill" style="border-color: rgba(16, 185, 129, 0.65); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;">
+                    <span>👤</span>
+                    <span id="bioAccountPillText">TÀI KHOẢN / KHO KEY</span>
+                    <span style="color: #34d399;">➔</span>
+                </a>
                 <a href="shop.html" class="btn-telegram-pill" style="border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.14); color: #fde68a;">
                     <span>🛒</span>
                     <span>SHOP KEY PRO (VIETQR)</span>
@@ -11494,6 +11499,11 @@ settings put secure multi_press_timeout 200</code></pre>
           a.setAttribute('href', 'ai/?ref=' + encodeURIComponent(obj.code));
         });
       }
+    }
+    var savedUser = (localStorage.getItem('flowai_auth_user') || '').trim();
+    if (savedUser) {
+      var pillTxt = document.getElementById('bioAccountPillText');
+      if (pillTxt) pillTxt.textContent = 'TÀI KHOẢN: ' + savedUser;
     }
   } catch (e) {}
 })();
