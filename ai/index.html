@@ -193,6 +193,22 @@
             background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4);
             border-radius: 6px; padding: 2px 7px; font-size: 10.5px; font-weight: 800; cursor: pointer; margin-left: 6px;
         }
+        .price-old {
+            font-size: 12px; color: #94a3b8; text-decoration: line-through; font-weight: 700; margin-right: 6px;
+        }
+        #socialProofToast {
+            display: none; position: fixed; left: 14px; bottom: 14px; z-index: 900;
+            max-width: 340px; align-items: center; gap: 10px;
+            background: rgba(9, 17, 34, 0.94); backdrop-filter: blur(14px);
+            border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 14px;
+            padding: 10px 12px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+            font-size: 11.2px; color: #e2e8f0; line-height: 1.38;
+        }
+        #socialProofToast.show { display: flex; }
+        .sp-close {
+            background: transparent; border: none; color: #94a3b8; font-size: 13px;
+            cursor: pointer; padding: 2px 4px; flex-shrink: 0;
+        }
     </style>
 </head>
 <body>
@@ -206,6 +222,7 @@
         </a>
         <div class="nav-actions">
             <a href="../index.html" class="pill-btn">🏠 Trang Chủ Bio</a>
+            <button type="button" class="pill-btn" style="border-color:rgba(245,158,11,0.5);background:rgba(245,158,11,0.14);color:#fde047;" onclick="openAffModal()">🤝 CTV 25%</button>
             <button type="button" class="pill-btn" id="btnVipBadge" onclick="openKeyModal()">🔑 Nhập Mã Key</button>
         </div>
     </nav>
@@ -404,9 +421,9 @@
             <div class="plans-grid">
                 <div class="plan-card featured">
                     <div>
-                        <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:#10b981;color:#022c22;">PHỔ BIẾN NHẤT</span>
+                        <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:#10b981;color:#022c22;">TIẾT KIỆM 45%</span>
                         <h4 style="font-size:14px;font-weight:800;margin-top:8px;">Vé FlowAI Chuyên Sâu (24h)</h4>
-                        <div class="plan-price">19.000đ</div>
+                        <div class="plan-price"><span class="price-old">35.000đ</span>19.000đ</div>
                         <p style="font-size:11.2px;color:#cbd5e1;line-height:1.45;margin-bottom:12px;">Bơm tự động toàn bộ Phác Đồ Deep-Tune 0°C theo đúng hãng máy + Tặng tải thẳng <b>FlowFlo &amp; FlowNet VPN</b> không vượt link 24h!</p>
                     </div>
                     <button type="button" class="btn btn-emerald" onclick="startAiCheckout('SINGLE')">⚡ Mua Vé 19K (VietQR 5s)</button>
@@ -414,9 +431,9 @@
 
                 <div class="plan-card">
                     <div>
-                        <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:#38bdf8;color:#041322;">TIẾT KIỆM</span>
+                        <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:#38bdf8;color:#041322;">TIẾT KIỆM 49%</span>
                         <h4 style="font-size:14px;font-weight:800;margin-top:8px;">Thẻ FlowAI Pro (7 Ngày)</h4>
-                        <div class="plan-price" style="color:#38bdf8;">35.000đ</div>
+                        <div class="plan-price" style="color:#38bdf8;"><span class="price-old">69.000đ</span>35.000đ</div>
                         <p style="font-size:11.2px;color:#cbd5e1;line-height:1.45;margin-bottom:12px;">Không giới hạn số lần cắm máy khám &amp; tối ưu từ xa trong 7 ngày + Tải thẳng APK không vượt link.</p>
                     </div>
                     <button type="button" class="btn btn-cyan" onclick="startAiCheckout('PASS7D')">⚡ Mua Thẻ 7 Ngày (35K)</button>
@@ -424,9 +441,9 @@
 
                 <div class="plan-card">
                     <div>
-                        <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:#a855f7;color:#fff;">TRỌN ĐỜI</span>
+                        <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:#a855f7;color:#fff;">TIẾT KIỆM 40% • BÁN CHẠY</span>
                         <h4 style="font-size:14px;font-weight:800;margin-top:8px;">FlowAI Master Vĩnh Viễn</h4>
-                        <div class="plan-price" style="color:#c084fc;">89.000đ</div>
+                        <div class="plan-price" style="color:#c084fc;"><span class="price-old">149.000đ</span>89.000đ</div>
                         <p style="font-size:11.2px;color:#cbd5e1;line-height:1.45;margin-bottom:12px;">Mở khóa vĩnh viễn FlowAI WebADB cho mọi điện thoại Android của bạn + Hỗ trợ phác đồ mới trọn đời.</p>
                     </div>
                     <button type="button" class="btn btn-pink" onclick="startAiCheckout('LIFETIME')">👑 Mua Vĩnh Viễn (89K)</button>
@@ -434,9 +451,9 @@
 
                 <div class="plan-card featured" style="border-color:#f59e0b;background:linear-gradient(160deg,rgba(69,26,3,0.6),rgba(15,23,42,0.95));">
                     <div>
-                        <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;">💎 SIÊU HỜI • ALL-IN-ONE</span>
+                        <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;">TIẾT KIỆM 48% • ƯU ĐÃI TUẦN NÀY</span>
                         <h4 style="font-size:14px;font-weight:800;margin-top:8px;">Combo FlowEngine Trọn Đời</h4>
-                        <div class="plan-price" style="color:#fde047;">129.000đ</div>
+                        <div class="plan-price" style="color:#fde047;"><span class="price-old">249.000đ</span>129.000đ</div>
                         <p style="font-size:11.2px;color:#fef3c7;line-height:1.45;margin-bottom:12px;">Full <b>FlowAI WebADB Vĩnh Viễn</b> + Tải thẳng 0s trọn bộ <b>6 App (FlowOp, FlowZ, FlowS, FlowMax, FlowFlo, FlowNet)</b> không vượt link trọn đời!</p>
                     </div>
                     <button type="button" class="btn btn-pink" style="background:linear-gradient(135deg,#f59e0b,#db2777);" onclick="startAiCheckout('COMBO_ALL')">💎 Mua Combo All-in-One (129K)</button>
@@ -539,6 +556,33 @@
             🚀 TIẾP TỤC TỚI CỔNG KÍCH HOẠT MIỄN PHÍ →
         </button>
     </div>
+</div>
+
+<!-- ==================== MODAL 4: CTV AFFILIATE 25% ==================== -->
+<div class="modal-backdrop" id="affModal">
+    <div class="modal-card" style="border-color:rgba(245,158,11,0.55);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 style="font-size:16px;font-weight:900;color:#fde047;">🤝 Chương Trình CTV — Hoa Hồng 25%</h3>
+            <button type="button" class="pill-btn" onclick="closeAffModal()">✕</button>
+        </div>
+        <p style="font-size:11.5px;color:#cbd5e1;line-height:1.45;margin-bottom:10px;">
+            Nhập mã CTV của bạn (3–24 ký tự chữ/số, VD: <b>NAMVIP</b>) để tạo link chia sẻ riêng. Mỗi đơn <b>FlowAI / Combo 129K</b> qua link của bạn được SePay tự cộng <b>25% hoa hồng</b> (~22K–32K/đơn)!
+        </p>
+        <input type="text" id="inpAffCode" class="text-input" placeholder="VD: NAMVIP" oninput="updateAffPreviewLink()">
+        <div id="affLinkBox" style="display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,0.9);border:1px solid rgba(56,189,248,0.35);">
+            <div style="font-size:10.5px;color:#94a3b8;font-weight:700;margin-bottom:4px;">LINK GIỚI THIỆU CỦA BẠN:</div>
+            <div id="affShareUrl" style="font-family:Consolas,monospace;font-size:11.5px;color:#7dd3fc;word-break:break-all;margin-bottom:8px;"></div>
+            <button type="button" class="btn btn-cyan" style="padding:9px;font-size:12px;" onclick="copyTxt(document.getElementById('affShareUrl').textContent)">📋 Copy Link Chia Sẻ CTV</button>
+        </div>
+        <button type="button" class="btn btn-emerald" style="margin-top:10px;padding:10px;font-size:12px;" onclick="checkAffStats()">📊 Kiểm Tra Hoa Hồng Của Tôi</button>
+        <div id="affStatsOut" style="margin-top:10px;font-size:12px;color:#e2e8f0;line-height:1.5;text-align:center;"></div>
+    </div>
+</div>
+
+<!-- Live Social Proof Toast -->
+<div id="socialProofToast">
+    <div id="socialProofText"></div>
+    <button type="button" class="sp-close" onclick="dismissSocialProof()" title="Đóng">✕</button>
 </div>
 
 <script type="module">
@@ -980,6 +1024,30 @@
         });
     };
 
+    function getSavedRefCode() {
+        try {
+            const raw = localStorage.getItem('flowengine_ref_v1');
+            if (!raw) return '';
+            const obj = JSON.parse(raw);
+            if (!obj || !obj.code || (Date.now() - Number(obj.ts || 0) > 7 * 86400 * 1000)) {
+                localStorage.removeItem('flowengine_ref_v1');
+                return '';
+            }
+            return String(obj.code || '').trim().toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 24);
+        } catch (_) { return ''; }
+    }
+
+    function captureRefFromUrl() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const rawRef = (params.get('ref') || '').trim().toUpperCase().replace(/[^A-Z0-9_]/g, '');
+            if (rawRef.length >= 3 && rawRef.length <= 24) {
+                localStorage.setItem('flowengine_ref_v1', JSON.stringify({ code: rawRef, ts: Date.now() }));
+            }
+        } catch (_) {}
+    }
+    captureRefFromUrl();
+
     // ==================== VIETQR SEPAY AUTO CHECKOUT ====================
     window.startAiCheckout = async function(planCode) {
         document.getElementById('payModal').classList.add('open');
@@ -994,7 +1062,8 @@
                 body: JSON.stringify({
                     action: 'create_order',
                     planCode,
-                    deviceModel: scannedDevice.model || 'Web Client'
+                    deviceModel: scannedDevice.model || 'Web Client',
+                    refCode: getSavedRefCode()
                 })
             });
             const data = await r.json();
@@ -1231,6 +1300,85 @@
         }
     }
 
+    // ==================== CTV 25% AFFILIATE MODAL ====================
+    window.openAffModal = function() {
+        document.getElementById('affModal').classList.add('open');
+        const saved = localStorage.getItem('flowai_my_ctv_code') || '';
+        const inp = document.getElementById('inpAffCode');
+        if (saved && !inp.value) inp.value = saved;
+        window.updateAffPreviewLink();
+    };
+    window.closeAffModal = function() { document.getElementById('affModal').classList.remove('open'); };
+
+    window.updateAffPreviewLink = function() {
+        const code = (document.getElementById('inpAffCode').value || '').trim().toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 24);
+        const box = document.getElementById('affLinkBox');
+        const urlEl = document.getElementById('affShareUrl');
+        if (code.length >= 3) {
+            box.style.display = 'block';
+            urlEl.textContent = `https://zslowcuong.github.io/bio/ai/?ref=${code}`;
+            localStorage.setItem('flowai_my_ctv_code', code);
+        } else {
+            box.style.display = 'none';
+        }
+    };
+
+    window.checkAffStats = async function() {
+        const code = (document.getElementById('inpAffCode').value || '').trim().toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 24);
+        const out = document.getElementById('affStatsOut');
+        if (code.length < 3) {
+            out.innerHTML = '<span style="color:#fb7185;">⚠️ Nhập mã CTV từ 3–24 ký tự chữ/số.</span>';
+            return;
+        }
+        out.innerHTML = '<span style="color:#7dd3fc;">⏳ Đang tra cứu doanh thu CTV...</span>';
+        try {
+            const r = await fetch(`${API_URL}?action=ref_stats&ref=${encodeURIComponent(code)}`);
+            const d = await r.json();
+            if (!d.success || !d.stat) throw new Error(d.error || 'Lỗi tra cứu');
+            const s = d.stat;
+            out.innerHTML = `
+                <div style="padding:10px 12px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);text-align:left;">
+                    <div>🤝 Mã CTV: <b style="color:#fde047;">${s.refCode}</b> (Hoa hồng ${d.commissionRate || 25}%)</div>
+                    <div>📦 Số đơn thành công: <b>${s.orders}</b></div>
+                    <div>💰 Tổng doanh thu mang về: <b>${Number(s.revenue || 0).toLocaleString('vi-VN')}đ</b></div>
+                    <div>💎 Hoa hồng nhận được: <b style="color:#34d399;font-size:14px;">${Number(s.commission || 0).toLocaleString('vi-VN')}đ</b></div>
+                </div>`;
+        } catch (e) {
+            out.innerHTML = `<span style="color:#fb7185;">❌ ${e.message}</span>`;
+        }
+    };
+
+    // ==================== LIVE SOCIAL PROOF TOAST ====================
+    let proofTimer = null;
+    let proofDismissed = false;
+    window.dismissSocialProof = function() {
+        proofDismissed = true;
+        if (proofTimer) { clearInterval(proofTimer); proofTimer = null; }
+        document.getElementById('socialProofToast').classList.remove('show');
+    };
+
+    async function loadLiveSocialProof() {
+        if (proofDismissed) return;
+        try {
+            const r = await fetch(`${API_URL}?action=recent_proof`);
+            const d = await r.json();
+            const items = Array.isArray(d?.items) ? d.items : [];
+            if (!items.length || proofDismissed) return;
+            const toast = document.getElementById('socialProofToast');
+            const textEl = document.getElementById('socialProofText');
+            let idx = 0;
+            const renderProof = () => {
+                if (proofDismissed) return;
+                const it = items[idx % items.length];
+                idx++;
+                textEl.innerHTML = `✅ Đơn <b style="color:#fde047;">${it.maskedCode}</b> vừa kích hoạt <b>${it.planName}</b> (${Number(it.price || 0).toLocaleString('vi-VN')}đ) · <span style="color:#6ee7b7;">Duyệt tự động 3s</span>`;
+                toast.classList.add('show');
+            };
+            renderProof();
+            proofTimer = setInterval(renderProof, 14000);
+        } catch (_) {}
+    }
+
     // Auto-restore saved VIP Key or Free Pass from URL
     (async function initAuth() {
         const params = new URLSearchParams(window.location.search);
@@ -1255,6 +1403,7 @@
         }
         // Automatically check any pending VietQR order if user just returned from their banking app!
         await checkSavedPendingOrder();
+        loadLiveSocialProof();
     })();
 </script>
 </body>

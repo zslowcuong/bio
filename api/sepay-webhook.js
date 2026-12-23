@@ -5,6 +5,7 @@ import {
   dbGetJson,
   dbSetJson,
   dbHgetAllJson,
+  dbHgetJson,
   dbHsetJson,
   dbSetNx,
   handlePreflight,
@@ -136,7 +137,37 @@ export default async function handler(req, res) {
         const seg = () => crypto.randomBytes(2).toString('hex').toUpperCase();
         const key = `FAIVIP-${seg()}-${seg()}-${seg()}`;
         const expiresAtUtc = nowUtc + Number(targetAi.days || 1) * 86400 * 1000;
-        const doneAi = { ...targetAi, status: 'COMPLETED', key, txId, verifiedBy: 'SEPAY_WEBHOOK', completedAtUtc: nowUtc, expiresAtUtc };
+        const refCode = String(targetAi.refCode || '').trim().toUpperCase().replace(/[^A-Z0-9_]/g, '');
+        let commission = 0;
+        if (refCode.length >= 3 && refCode.length <= 24) {
+          const price = Number(targetAi.price || 0);
+          commission = Math.round(price * 0.25);
+          const existing = (await dbHgetJson('flowai:ref_stats', refCode)) || {
+            refCode,
+            orders: 0,
+            revenue: 0,
+            commission: 0,
+            lastOrderAtUtc: 0,
+          };
+          await dbHsetJson('flowai:ref_stats', refCode, {
+            refCode,
+            orders: Number(existing.orders || 0) + 1,
+            revenue: Number(existing.revenue || 0) + price,
+            commission: Number(existing.commission || 0) + commission,
+            lastOrderAtUtc: nowUtc,
+          });
+        }
+        const doneAi = {
+          ...targetAi,
+          status: 'COMPLETED',
+          key,
+          txId,
+          verifiedBy: 'SEPAY_WEBHOOK',
+          completedAtUtc: nowUtc,
+          expiresAtUtc,
+          refCode: refCode.length >= 3 && refCode.length <= 24 ? refCode : '',
+          commission,
+        };
         await dbHsetJson('flowai:orders_map', targetAi.orderCode, doneAi);
         await dbHsetJson('flowai:keys_map', key, {
           key,
@@ -148,16 +179,20 @@ export default async function handler(req, res) {
           txId,
           deviceModel: targetAi.deviceModel || '',
           contact: targetAi.contact || '',
+          refCode: doneAi.refCode,
           createdAtUtc: nowUtc,
           expiresAtUtc,
         });
         try {
+          const refLine = doneAi.refCode
+            ? `\n🤝 <b>CTV giới thiệu:</b> <code>${doneAi.refCode}</code> (Hoa hồng 25%: <b>+${commission.toLocaleString('vi-VN')}đ</b>)`
+            : '';
           await sendTelegram(
             `🤖 <b>[FLOWAI WEBADB — WEBHOOK DUYỆT TỨC THÌ]</b>\n\n` +
             `📦 <b>Mã đơn:</b> <code>${targetAi.orderCode}</code>\n` +
             `💎 <b>Gói:</b> ${targetAi.planName}\n` +
             `💰 <b>Số tiền:</b> <b>${Number(targetAi.price).toLocaleString('vi-VN')}đ</b>\n` +
-            `🔑 <b>Mã FlowAI:</b> <code>${key}</code>`
+            `🔑 <b>Mã FlowAI:</b> <code>${key}</code>${refLine}`
           );
         } catch {}
         return res.status(200).json({ success: true, matched: true, type: 'FLOWAI_ORDER', autoApproved: true, orderCode: targetAi.orderCode, key });

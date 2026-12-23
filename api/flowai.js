@@ -4,6 +4,7 @@ import {
   buildVietQrUrl,
   checkRateLimit,
   dbGetJson,
+  dbHgetAllJson,
   dbHgetJson,
   dbHsetJson,
   dbSetNx,
@@ -55,6 +56,34 @@ function memoMatches(contentRaw, memo) {
   return Boolean(target && compact.includes(target));
 }
 
+function normalizeRefCode(raw) {
+  const cleaned = String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9_]/g, '');
+  if (cleaned.length < 3 || cleaned.length > 24) return '';
+  return cleaned;
+}
+
+async function recordAffiliateCommission(refCode, order) {
+  if (!refCode) return 0;
+  const price = Number(order.price || 0);
+  const commission = Math.round(price * 0.25);
+  const existing = (await dbHgetJson('flowai:ref_stats', refCode)) || {
+    refCode,
+    orders: 0,
+    revenue: 0,
+    commission: 0,
+    lastOrderAtUtc: 0,
+  };
+  const updated = {
+    refCode,
+    orders: Number(existing.orders || 0) + 1,
+    revenue: Number(existing.revenue || 0) + price,
+    commission: Number(existing.commission || 0) + commission,
+    lastOrderAtUtc: Date.now(),
+  };
+  await dbHsetJson('flowai:ref_stats', refCode, updated);
+  return commission;
+}
+
 function generateAiKey() {
   const seg = () => crypto.randomBytes(2).toString('hex').toUpperCase();
   return `FAIVIP-${seg()}-${seg()}-${seg()}`;
@@ -65,6 +94,8 @@ async function completeFlowAiOrder(order, txId, source) {
   const plan = FAI_PLANS[order.planCode] || FAI_PLANS.SINGLE;
   const expiresAtUtc = nowUtc + plan.days * 86400 * 1000;
   const key = generateAiKey();
+  const refCode = normalizeRefCode(order.refCode || '');
+  const commission = await recordAffiliateCommission(refCode, order);
 
   const completedOrder = {
     ...order,
@@ -74,6 +105,8 @@ async function completeFlowAiOrder(order, txId, source) {
     verifiedBy: source,
     completedAtUtc: nowUtc,
     expiresAtUtc,
+    refCode,
+    commission,
   };
 
   const keyRecord = {
@@ -86,6 +119,7 @@ async function completeFlowAiOrder(order, txId, source) {
     txId,
     deviceModel: order.deviceModel || '',
     contact: order.contact || '',
+    refCode,
     createdAtUtc: nowUtc,
     expiresAtUtc,
   };
@@ -94,6 +128,9 @@ async function completeFlowAiOrder(order, txId, source) {
   await dbHsetJson('flowai:keys_map', key, keyRecord);
 
   try {
+    const refLine = refCode
+      ? `\n🤝 <b>CTV giới thiệu:</b> <code>${refCode}</code> (Hoa hồng 25%: <b>+${commission.toLocaleString('vi-VN')}đ</b>)`
+      : '';
     await sendTelegram(
       `🤖 <b>[FLOWAI WEBADB — ĐƠN ĐÃ THANH TOÁN TỰ ĐỘNG]</b>\n\n` +
       `📦 <b>Mã đơn:</b> <code>${order.orderCode}</code>\n` +
@@ -101,7 +138,7 @@ async function completeFlowAiOrder(order, txId, source) {
       `📱 <b>Thiết bị quét:</b> <code>${order.deviceModel || 'Web Browser'}</code>\n` +
       `💰 <b>Số tiền:</b> <b>${Number(order.price).toLocaleString('vi-VN')}đ</b>\n` +
       `🔑 <b>Mã FlowAI đã cấp:</b> <code>${key}</code>\n` +
-      `🧾 <b>Mã GD SePay:</b> <code>${txId}</code>`
+      `🧾 <b>Mã GD SePay:</b> <code>${txId}</code>${refLine}`
     );
   } catch {}
 
@@ -143,6 +180,7 @@ export default async function handler(req, res) {
 
       const contact = String(body.contact || '').trim().slice(0, 48);
       const deviceModel = String(body.deviceModel || '').replace(/[<>]/g, '').trim().slice(0, 64);
+      const refCode = normalizeRefCode(body.refCode || body.ref || req.query?.ref || '');
 
       let num6 = '';
       let orderCode = '';
@@ -170,6 +208,7 @@ export default async function handler(req, res) {
         price: plan.price,
         contact,
         deviceModel,
+        refCode,
         qrUrl,
         bank: BANK_CONFIG,
         status: 'PENDING',
@@ -327,6 +366,37 @@ export default async function handler(req, res) {
       }
 
       return res.status(200).json({ success: true, valid: false, error: 'Mã Key không hợp lệ hoặc không tồn tại.' });
+    }
+
+    if (action === 'recent_proof') {
+      const all = (await dbHgetAllJson('flowai:orders_map')) || {};
+      const items = Object.values(all)
+        .filter((o) => o && o.status === 'COMPLETED' && o.completedAtUtc)
+        .sort((a, b) => Number(b.completedAtUtc) - Number(a.completedAtUtc))
+        .slice(0, 8)
+        .map((o) => ({
+          maskedCode: String(o.memo || 'FAI000000').replace(/^([A-Z]{3})\d{3}(\d{3})$/, '$1***$2'),
+          planName: o.planName || 'FlowAI VIP',
+          price: Number(o.price || 0),
+          completedAtUtc: Number(o.completedAtUtc),
+          verifiedBy: o.verifiedBy || 'SEPAY',
+        }));
+      return res.status(200).json({ success: true, items });
+    }
+
+    if (action === 'ref_stats') {
+      const refCode = normalizeRefCode(req.query?.ref || body.ref || '');
+      if (!refCode) {
+        return res.status(400).json({ success: false, error: 'Mã CTV không hợp lệ (3–24 ký tự chữ/số).' });
+      }
+      const stat = (await dbHgetJson('flowai:ref_stats', refCode)) || {
+        refCode,
+        orders: 0,
+        revenue: 0,
+        commission: 0,
+        lastOrderAtUtc: 0,
+      };
+      return res.status(200).json({ success: true, commissionRate: 25, stat });
     }
 
     return res.status(400).json({ success: false, error: 'Unsupported action' });
