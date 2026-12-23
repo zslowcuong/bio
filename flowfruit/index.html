@@ -1374,6 +1374,17 @@
             <button class="gate-step-btn" id="btn-youtube" onclick="runSocialStep('youtube')">Thực hiện</button>
           </div>
 
+          <div class="gate-step youtube hidden" id="step-like">
+            <div class="gate-step-left">
+              <div class="gate-step-icon">👍</div>
+              <div class="gate-step-text">
+                <div class="gate-step-title" id="lbl-like">3. Like Video YouTube</div>
+                <div class="gate-step-sub">Bấm thích video vừa xem &amp; đợi xác nhận 8 giây</div>
+              </div>
+            </div>
+            <button class="gate-step-btn" id="btn-like" onclick="runSocialStep('like')">Thực hiện</button>
+          </div>
+
           <div class="gate-step telegram" id="step-telegram">
             <div class="gate-step-left">
               <div class="gate-step-icon">✈</div>
@@ -1742,6 +1753,30 @@
       copyText(s.code, s.title);
     }
 
+    function resolveActiveLikeVideoUrl() {
+      const fromQuery = (new URLSearchParams(location.search).get('vid') || '').trim();
+      const fromScript = state.activeScript
+        ? String(state.activeScript.youtubeVideoUrl || state.activeScript.videoUrl || '').trim()
+        : '';
+      const raw = fromQuery || fromScript;
+      if (!raw) return '';
+      if (/^[A-Za-z0-9_-]{11}$/.test(raw)) {
+        return `https://www.youtube.com/watch?v=${raw}`;
+      }
+      if (/^https?:\/\//i.test(raw)) {
+        return raw;
+      }
+      return '';
+    }
+
+    function getRequiredGateSteps() {
+      const hasLike = Boolean(resolveActiveLikeVideoUrl());
+      if (state.gateMode === 'executor') {
+        return hasLike ? ['tiktok', 'youtube', 'like'] : ['tiktok', 'youtube'];
+      }
+      return hasLike ? ['tiktok', 'youtube', 'like', 'telegram'] : ['tiktok', 'youtube', 'telegram'];
+    }
+
     function resetSocialGate() {
       Object.keys(state.socialTimers).forEach(k => {
         clearInterval(state.socialTimers[k]);
@@ -1775,9 +1810,12 @@
       document.getElementById('gateFeatures').innerHTML = (s.features || []).map(f => `<li>${escapeHtml(f)}</li>`).join('');
 
       const soc = (state.config && state.config.social) || {};
+      const hasLike = Boolean(resolveActiveLikeVideoUrl());
       document.getElementById('lbl-tiktok').textContent = '1. ' + (soc.tiktokLabel || 'Follow TikTok');
       document.getElementById('lbl-youtube').textContent = '2. ' + (soc.youtubeLabel || 'Đăng ký kênh YouTube');
-      document.getElementById('lbl-telegram').textContent = '3. ' + (soc.telegramLabel || 'Vào nhóm Telegram FlowFruit (Thông báo)');
+      document.getElementById('lbl-like').textContent = '3. Like Video YouTube vừa xem';
+      document.getElementById('step-like').classList.toggle('hidden', !hasLike);
+      document.getElementById('lbl-telegram').textContent = (hasLike ? '4. ' : '3. ') + (soc.telegramLabel || 'Vào nhóm Telegram FlowFruit (Thông báo)');
       document.getElementById('step-telegram').classList.remove('hidden');
 
       const vip = isVipActive();
@@ -1820,8 +1858,11 @@
       document.getElementById('gateFeatures').innerHTML = (e.highlights || []).map(f => `<li>${escapeHtml(f)}</li>`).join('');
 
       const soc = (state.config && state.config.social) || {};
+      const hasLike = Boolean(resolveActiveLikeVideoUrl());
       document.getElementById('lbl-tiktok').textContent = '1. ' + (soc.tiktokLabel || 'Follow TikTok');
       document.getElementById('lbl-youtube').textContent = '2. ' + (soc.youtubeLabel || 'Đăng ký kênh YouTube');
+      document.getElementById('lbl-like').textContent = '3. Like Video YouTube vừa xem';
+      document.getElementById('step-like').classList.toggle('hidden', !hasLike);
       document.getElementById('step-telegram').classList.add('hidden');
 
       document.getElementById('gateVipUnlocked').classList.add('hidden');
@@ -1846,7 +1887,7 @@
     }
 
     function refreshGateStepsUi() {
-      const keys = state.gateMode === 'executor' ? ['tiktok', 'youtube'] : ['tiktok', 'youtube', 'telegram'];
+      const keys = getRequiredGateSteps();
       const total = keys.length;
       let doneCount = 0;
       keys.forEach(k => {
@@ -1891,6 +1932,7 @@
       const urls = {
         tiktok: soc.tiktok || 'https://www.tiktok.com/@xxd5974',
         youtube: soc.youtube || 'https://www.youtube.com/@ZenoTV_Roblox',
+        like: resolveActiveLikeVideoUrl() || soc.youtube || 'https://www.youtube.com/@ZenoTV_Roblox',
         telegram: soc.telegram || tg.updateChannel || 'https://t.me/+ch906taJ5w9iNjY1'
       };
       window.open(urls[stepKey], '_blank', 'noopener');
@@ -1916,11 +1958,12 @@
     }
 
     function proceedGateDownload() {
+      const reqSteps = getRequiredGateSteps();
+      const doneAll = reqSteps.every(k => Boolean(state.socialDone[k]));
       if (state.gateMode === 'executor') {
         if (!state.activeExecutor) return;
-        const doneExec = ['tiktok', 'youtube'].every(k => Boolean(state.socialDone[k]));
-        if (!doneExec && !isVipActive()) {
-          showToast('Vui lòng hoàn thành đủ 2 bước xác nhận trước');
+        if (!doneAll && !isVipActive()) {
+          showToast(`Vui lòng hoàn thành đủ ${reqSteps.length} bước xác nhận trước`);
           return;
         }
         const e = state.activeExecutor;
@@ -1931,9 +1974,8 @@
         return;
       }
       if (!state.activeScript) return;
-      const doneAll = ['tiktok', 'youtube', 'telegram'].every(k => Boolean(state.socialDone[k]));
       if (!doneAll && !isVipActive()) {
-        showToast('Vui lòng hoàn thành đủ 3 bước xác nhận trước');
+        showToast(`Vui lòng hoàn thành đủ ${reqSteps.length} bước xác nhận trước`);
         return;
       }
       const s = state.activeScript;
