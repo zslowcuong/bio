@@ -1,18 +1,18 @@
 {
   "flowz": {
     "package": "com.nebula.hnx",
-    "versionCode": 132,
-    "versionName": "4.1.1",
+    "versionCode": 133,
+    "versionName": "4.2.0",
     "minSdk": 30,
-    "bytes": 16092888,
-    "size": "15.3 MiB",
-    "sha256": "760266c67e3396774e1420092bcb10956c4eb019ae51fb81c6532fbdd6cb62eb",
+    "bytes": 16109272,
+    "size": "15.4 MiB",
+    "sha256": "97b36299ec643920dc875070170d9461afdbfe067d71dfafb3af45cf58a98a5f",
     "certificate": "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
-    "version": "4.1.1",
-    "changelog": "Bản Kiểm Định 0°C Không Chạy Ngầm: Chặn triệt để wifi_power_save=0, ép xung GPU/CPU, SurfaceFlinger & touch_slop; nâng cấp nút Khôi Phục Gốc ALL kiểm tra Shizuku thật + mở lại cmd game mode standard & toàn bộ app Debloat.",
+    "version": "4.2.0",
+    "changelog": "Nâng cấp Macro Bán Đồ Liên Quân: Hiện trọn bộ 6 Trigger kéo thả trực tiếp trên màn hình (BÁN ĐỒ T2 + 1.Mở Shop → 2.Ô Bán [1-6] → 3.Bán → 4.Đóng → 5.Mua), tùy chỉnh Ô bán đồ (1–6), cỡ nút Trigger & Delay từng bước (ms), giữ nguyên Trigger Flo & chuẩn 0°C không chạy ngầm.",
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
-    "clientBuild": 132,
+    "clientBuild": 133,
     "released": "2026-12-23"
   },
   "flowoptimize": {
