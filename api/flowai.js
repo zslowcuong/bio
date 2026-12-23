@@ -39,6 +39,14 @@ const FAI_PLANS = {
     badge: 'VIP TRỌN ĐỜI',
     desc: 'Sử dụng FlowAI WebADB trọn đời cho mọi thiết bị Android của bạn + Hỗ trợ phác đồ mới sớm nhất',
   },
+  COMBO_ALL: {
+    code: 'COMBO_ALL',
+    name: 'FlowEngine Combo All-in-One Trọn Đời',
+    days: 36500,
+    price: 129000,
+    badge: 'SIÊU HỜI • ALL-IN-ONE',
+    desc: 'Mở khóa FlowAI WebADB Trọn Đời + Tải thẳng 0s trọn bộ 6 App (FlowOp, FlowZ, FlowS, FlowMax, FlowFlo, FlowNet) không vượt link vĩnh viễn!',
+  },
 };
 
 function memoMatches(contentRaw, memo) {
@@ -72,7 +80,8 @@ async function completeFlowAiOrder(order, txId, source) {
     key,
     planCode: plan.code,
     planName: plan.name,
-    isLifetime: plan.code === 'LIFETIME',
+    isLifetime: plan.code === 'LIFETIME' || plan.code === 'COMBO_ALL',
+    isComboAll: plan.code === 'COMBO_ALL',
     orderCode: order.orderCode,
     txId,
     deviceModel: order.deviceModel || '',
@@ -176,9 +185,14 @@ export default async function handler(req, res) {
     }
 
     if (action === 'check_order') {
-      const orderCode = String(req.query?.orderCode || body.orderCode || '').trim().toUpperCase();
-      if (!orderCode) {
-        return res.status(400).json({ success: false, error: 'Thiếu mã đơn hàng.' });
+      let rawCode = String(req.query?.orderCode || req.query?.memo || body.orderCode || body.memo || '').trim().toUpperCase();
+      if (!rawCode) {
+        return res.status(400).json({ success: false, error: 'Thiếu mã đơn hàng hoặc mã chuyển khoản (VD: FAI482101).' });
+      }
+      // Accept either FAI482101 (transfer memo) or FAIORD482101 (orderCode)
+      let orderCode = rawCode;
+      if (/^FAI\d{6}$/.test(rawCode)) {
+        orderCode = 'FAIORD' + rawCode.slice(3);
       }
 
       const order = await dbHgetJson('flowai:orders_map', orderCode);
@@ -283,6 +297,7 @@ export default async function handler(req, res) {
           planCode: rec.planCode,
           planName: rec.planName,
           isLifetime: Boolean(rec.isLifetime),
+          isComboAll: Boolean(rec.isComboAll || rec.planCode === 'COMBO_ALL'),
           expiresAtUtc: rec.expiresAtUtc,
         });
       }

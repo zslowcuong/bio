@@ -217,7 +217,22 @@
         <p>
             Quét trực tiếp thông số hệ thống Android của bạn qua <b>Gỡ lỗi ADB</b> ngay trên trình duyệt — Phát hiện chính xác cờ gây <b>kẹt/lệch Joystick</b>, nạp độ nhạy <b>Múa Florentino 1:1 (+5 • 400ms)</b>, kích hoạt <b>Shizuku</b> và tối ưu <b>Mát Máy 0°C (Giữ nguyên Hz gốc)</b> không cần cài app!
         </p>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <span style="font-size:10.8px;font-weight:700;padding:4px 11px;border-radius:99px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;">✅ 550+ máy Android đã tối ưu 0°C</span>
+            <span style="font-size:10.8px;font-weight:700;padding:4px 11px;border-radius:99px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;">⚡ VietQR SePay tự động duyệt 3–5 giây</span>
+        </div>
     </section>
+
+    <!-- Auto-Detected Issued Key Banner (Appears automatically when returning from Bank App!) -->
+    <div id="autoKeySuccessBanner" style="display:none;padding:15px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(6,78,59,0.9),rgba(15,23,42,0.95));border:1.5px solid #10b981;margin-bottom:16px;box-shadow:0 8px 28px rgba(16,185,129,0.28);">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+                <div style="font-size:13.5px;font-weight:900;color:#6ee7b7;">🎉 THANH TOÁN THÀNH CÔNG — ĐÃ TỰ ĐỘNG KÍCH HOẠT KEY!</div>
+                <div style="font-size:12px;color:#e2e8f0;margin-top:4px;">Mã Key của bạn: <b id="autoKeyCodeText" style="color:#fde047;font-family:Consolas,monospace;font-size:14px;">FAIVIP-...</b> (Hãy copy lưu lại để dùng vĩnh viễn)</div>
+            </div>
+            <button type="button" class="btn btn-emerald" style="width:auto;padding:9px 15px;font-size:12px;" onclick="copyTxt(document.getElementById('autoKeyCodeText').textContent)">📋 Copy Mã Key</button>
+        </div>
+    </div>
 
     <!-- Mode Switcher -->
     <div class="mode-tabs">
@@ -373,9 +388,13 @@
             <!-- Bonus Direct APK Downloads for Paid VIP Users -->
             <div id="vipDirectApkBonus" style="display:none;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(16,185,129,0.35);">
                 <div style="font-size:11.5px;font-weight:800;color:#fde68a;margin-bottom:8px;">🎁 ĐẶC QUYỀN TẶNG KÈM VÉ FLOWAI VIP (TẢI THẲNG 0s KHÔNG VƯỢT LINK):</div>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
-                    <a href="../FlowFlo.apk?v=101" class="btn btn-pink" style="padding:10px;font-size:11.5px;">🌹 Tải Thẳng FlowFlo v1.0.1 APK</a>
-                    <a href="../FlowNetVPN.apk?v=110" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#34d399;color:#a7f3d0;">🛡️ Tải Thẳng FlowNet VPN v1.1.0</a>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;">
+                    <a href="../FlowFlo.apk?v=102" class="btn btn-pink" style="padding:10px;font-size:11.5px;">🌹 FlowFlo v1.0.2 APK</a>
+                    <a href="../FlowNetVPN.apk?v=111" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#34d399;color:#a7f3d0;">🛡️ FlowNet VPN v1.1.1</a>
+                    <a href="../FlowOptimize.apk?v=361" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#38bdf8;color:#7dd3fc;">❄️ FlowOp v3.6.1 (0°C)</a>
+                    <a href="../FlowZ.apk?v=420" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#c084fc;color:#e9d5ff;">🎯 FlowZ v4.2.0 (Trigger)</a>
+                    <a href="../FlowS.apk?v=321" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#4ade80;color:#bbf7d0;">⚡ FlowS v3.2.1 (0°C)</a>
+                    <a href="../FlowMax.apk?v=361" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#fbbf24;color:#fde68a;">🔥 FlowMax v3.6.1 (0°C)</a>
                 </div>
             </div>
         </div>
@@ -411,6 +430,16 @@
                         <p style="font-size:11.2px;color:#cbd5e1;line-height:1.45;margin-bottom:12px;">Mở khóa vĩnh viễn FlowAI WebADB cho mọi điện thoại Android của bạn + Hỗ trợ phác đồ mới trọn đời.</p>
                     </div>
                     <button type="button" class="btn btn-pink" onclick="startAiCheckout('LIFETIME')">👑 Mua Vĩnh Viễn (89K)</button>
+                </div>
+
+                <div class="plan-card featured" style="border-color:#f59e0b;background:linear-gradient(160deg,rgba(69,26,3,0.6),rgba(15,23,42,0.95));">
+                    <div>
+                        <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;">💎 SIÊU HỜI • ALL-IN-ONE</span>
+                        <h4 style="font-size:14px;font-weight:800;margin-top:8px;">Combo FlowEngine Trọn Đời</h4>
+                        <div class="plan-price" style="color:#fde047;">129.000đ</div>
+                        <p style="font-size:11.2px;color:#fef3c7;line-height:1.45;margin-bottom:12px;">Full <b>FlowAI WebADB Vĩnh Viễn</b> + Tải thẳng 0s trọn bộ <b>6 App (FlowOp, FlowZ, FlowS, FlowMax, FlowFlo, FlowNet)</b> không vượt link trọn đời!</p>
+                    </div>
+                    <button type="button" class="btn btn-pink" style="background:linear-gradient(135deg,#f59e0b,#db2777);" onclick="startAiCheckout('COMBO_ALL')">💎 Mua Combo All-in-One (129K)</button>
                 </div>
             </div>
 
@@ -462,21 +491,32 @@
             <div id="payPollStatus" style="text-align:center;font-size:11.5px;color:#7dd3fc;font-weight:700;padding:8px;border-radius:10px;background:rgba(56,189,248,0.1);">
                 🔄 Đang tự động chờ tiền về TPBank...
             </div>
+            <button type="button" class="btn btn-emerald" style="margin-top:10px;padding:10px;font-size:12px;" onclick="checkCurrentAiOrder(true)">
+                ✅ Tôi Đã Chuyển Khoản — Kiểm Tra &amp; Nhận Key Ngay
+            </button>
         </div>
     </div>
 </div>
 
-<!-- ==================== MODAL 2: ENTER KEY ==================== -->
+<!-- ==================== MODAL 2: ENTER KEY & ORDER LOOKUP ==================== -->
 <div class="modal-backdrop" id="keyModal">
     <div class="modal-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <h3 style="font-size:16px;font-weight:900;">🔑 Kích Hoạt Mã Key FlowAI / PRO</h3>
+            <h3 style="font-size:16px;font-weight:900;">🔑 Kích Hoạt &amp; Tra Cứu Mã Key</h3>
             <button type="button" class="pill-btn" onclick="closeKeyModal()">✕</button>
         </div>
         <p style="font-size:11.5px;color:#94a3b8;margin-bottom:10px;line-height:1.45;">Nhập mã <b>FAIVIP-...</b> vừa mua hoặc mã <b>FLOWALL-PRO-...</b> (Combo 4 App) của bạn để mở khóa toàn bộ đặc quyền FlowAI:</p>
         <input type="text" id="inpVipKey" class="text-input" placeholder="VD: FAIVIP-XXXX-XXXX-XXXX hoặc FLOWALL-PRO-...">
-        <button type="button" class="btn btn-emerald" style="margin-top:12px;" onclick="verifyEnteredKey()">⚡ Xác Thực Mã Key Ngay</button>
+        <button type="button" class="btn btn-emerald" style="margin-top:10px;" onclick="verifyEnteredKey()">⚡ Xác Thực Mã Key Ngay</button>
         <div id="keyMsg" style="margin-top:8px;font-size:11.5px;text-align:center;"></div>
+
+        <div style="margin-top:16px;padding-top:14px;border-top:1px dashed rgba(148,163,184,0.3);">
+            <div style="font-size:12px;font-weight:800;color:#fde047;margin-bottom:6px;">🔍 Đã chuyển khoản nhưng chưa thấy Key?</div>
+            <p style="font-size:11px;color:#94a3b8;margin-bottom:8px;line-height:1.4;">Nhập <b>Mã nội dung chuyển khoản</b> trên biên lai ngân hàng (VD: <code>FAI482101</code>) để lấy lại &amp; tự kích hoạt Key ngay lập tức:</p>
+            <input type="text" id="inpOrderMemo" class="text-input" placeholder="VD: FAI482101">
+            <button type="button" class="btn btn-cyan" style="margin-top:8px;padding:10px;font-size:12px;" onclick="lookupKeyByMemo()">🔍 Tra Cứu &amp; Nhận Key Từ Biên Lai</button>
+            <div id="lookupMsg" style="margin-top:8px;font-size:11.5px;text-align:center;"></div>
+        </div>
     </div>
 </div>
 
@@ -851,12 +891,12 @@
             return cmds;
         }
 
-        // Deep-Tune VIP Protocol
+        // Deep-Tune VIP Protocol (100% 0°C Cool: keep wifi_power_save=1, no SurfaceFlinger, no fixed performance lock)
         cmds.push(`settings put system pointer_speed ${ptr}`);
         cmds.push(`settings put secure long_press_timeout ${lp}`);
         cmds.push(`settings put secure multi_press_timeout ${mp}`);
         cmds.push('settings put secure accessibility_large_pointer_icon 0');
-        cmds.push('settings put global wifi_power_save 0 >/dev/null 2>&1');
+        cmds.push('settings put global wifi_power_save 1 >/dev/null 2>&1');
         cmds.push('settings put global wifi_scan_always_enabled 0 >/dev/null 2>&1');
         cmds.push('settings put global ble_scan_always_enabled 0 >/dev/null 2>&1');
 
@@ -961,36 +1001,111 @@
             if (!data.success || !data.order) throw new Error(data.error || 'Không tạo được đơn VietQR');
 
             activeOrder = data.order;
+            try { localStorage.setItem('flowai_pending_order_v1', JSON.stringify(activeOrder)); } catch (_) {}
             document.getElementById('payQrImg').src = activeOrder.qrUrl;
             document.getElementById('payAmount').textContent = Number(activeOrder.price).toLocaleString('vi-VN') + 'đ';
             document.getElementById('payMemo').textContent = activeOrder.memo;
             document.getElementById('payLoading').style.display = 'none';
             document.getElementById('payBody').style.display = 'block';
 
-            pollTimer = setInterval(checkCurrentAiOrder, 3500);
+            pollTimer = setInterval(() => checkCurrentAiOrder(false), 3500);
         } catch (e) {
             alert('Lỗi tạo mã QR: ' + e.message);
             window.closePayModal();
         }
     };
 
-    async function checkCurrentAiOrder() {
+    function showAutoKeyBanner(key) {
+        const bn = document.getElementById('autoKeySuccessBanner');
+        const tx = document.getElementById('autoKeyCodeText');
+        if (bn && tx) {
+            tx.textContent = key;
+            bn.style.display = 'block';
+            bn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
+    window.checkCurrentAiOrder = async function(isManual = false) {
         if (!activeOrder) return;
+        const st = document.getElementById('payPollStatus');
+        if (isManual && st) st.textContent = '⏳ Đang kiểm tra giao dịch trực tiếp từ TPBank...';
         try {
             const r = await fetch(`${API_URL}?action=check_order&orderCode=${encodeURIComponent(activeOrder.orderCode)}`);
             const data = await r.json();
             if (data.success && data.paid && data.key) {
                 clearInterval(pollTimer);
                 pollTimer = null;
+                try { localStorage.removeItem('flowai_pending_order_v1'); } catch (_) {}
                 saveVipKey(data.key, data.order?.planName || 'FlowAI VIP', data.expiresAtUtc || 0);
                 window.closePayModal();
+                showAutoKeyBanner(data.key);
                 logConsole(`🎉 Thanh toán thành công! Mã FlowAI VIP của bạn: ${data.key}`);
-                alert(`🎉 ĐÃ NHẬN THANH TOÁN TỰ ĐỘNG!\nMã Key của bạn: ${data.key}\n\nBấm OK để thực thi tối ưu ngay!`);
-            } else if (data.message) {
-                document.getElementById('payPollStatus').textContent = '🔄 ' + data.message;
+                alert(`🎉 ĐÃ NHẬN THANH TOÁN TỰ ĐỘNG!\nMã Key của bạn: ${data.key}\n\nKey đã tự kích hoạt sẵn — hãy bấm Copy để lưu lại nhé!`);
+            } else if (data.message && st) {
+                st.textContent = '🔄 ' + data.message;
+            }
+        } catch (_) {}
+    };
+
+    window.lookupKeyByMemo = async function() {
+        const raw = (document.getElementById('inpOrderMemo').value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const out = document.getElementById('lookupMsg');
+        const m = raw.match(/FAI(?:ORD)?(\d{6})/);
+        if (!m) {
+            out.textContent = '⚠️ Vui lòng nhập đúng mã CK dạng FAI482101 (6 chữ số sau chữ FAI).';
+            out.style.color = '#fb7185';
+            return;
+        }
+        const orderCode = 'FAIORD' + m[1];
+        out.textContent = '⏳ Đang tra cứu giao dịch trên máy chủ SePay...';
+        out.style.color = '#7dd3fc';
+        try {
+            const r = await fetch(`${API_URL}?action=check_order&orderCode=${encodeURIComponent(orderCode)}`);
+            const data = await r.json();
+            if (data.success && data.paid && data.key) {
+                try { localStorage.removeItem('flowai_pending_order_v1'); } catch (_) {}
+                saveVipKey(data.key, data.order?.planName || 'FlowAI VIP', data.expiresAtUtc || 0);
+                document.getElementById('inpVipKey').value = data.key;
+                out.innerHTML = `✅ Đã tìm thấy & kích hoạt Key: <b style="color:#fde047;">${data.key}</b>`;
+                out.style.color = '#34d399';
+                showAutoKeyBanner(data.key);
+                setTimeout(() => window.closeKeyModal(), 1200);
+            } else {
+                out.textContent = 'ℹ️ ' + (data.message || data.error || 'Chưa thấy giao dịch thanh toán cho mã này.');
+                out.style.color = '#fbbf24';
+            }
+        } catch (e) {
+            out.textContent = '❌ Lỗi kết nối: ' + e.message;
+            out.style.color = '#fb7185';
+        }
+    };
+
+    async function checkSavedPendingOrder() {
+        try {
+            const raw = localStorage.getItem('flowai_pending_order_v1');
+            if (!raw) return;
+            const ord = JSON.parse(raw);
+            if (!ord || !ord.orderCode || (Date.now() - Number(ord.createdAtUtc || 0) > 2 * 3600 * 1000)) {
+                localStorage.removeItem('flowai_pending_order_v1');
+                return;
+            }
+            const r = await fetch(`${API_URL}?action=check_order&orderCode=${encodeURIComponent(ord.orderCode)}`);
+            const data = await r.json();
+            if (data.success && data.paid && data.key) {
+                localStorage.removeItem('flowai_pending_order_v1');
+                saveVipKey(data.key, data.order?.planName || 'FlowAI VIP', data.expiresAtUtc || 0);
+                showAutoKeyBanner(data.key);
+                logConsole(`🎉 Tự động phát hiện đơn ${ord.memo} đã thanh toán! Key: ${data.key}`);
             }
         } catch (_) {}
     }
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+            if (activeOrder) window.checkCurrentAiOrder(false);
+            else checkSavedPendingOrder();
+        }
+    });
 
     window.closePayModal = function() {
         document.getElementById('payModal').classList.remove('open');
@@ -1138,6 +1253,8 @@
                 }
             } catch (_) {}
         }
+        // Automatically check any pending VietQR order if user just returned from their banking app!
+        await checkSavedPendingOrder();
     })();
 </script>
 </body>
