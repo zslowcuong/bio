@@ -155,6 +155,7 @@ async function completeFlowAiOrder(order, txId, source) {
   const key = generateAiKey();
   const refCode = normalizeRefCode(order.refCode || '');
   const { commission, blockedSelf } = await recordAffiliateCommission(refCode, order);
+  const resolvedPlanName = order.upgradeFromKey && order.planName ? order.planName : plan.name;
 
   const completedOrder = {
     ...order,
@@ -171,9 +172,10 @@ async function completeFlowAiOrder(order, txId, source) {
   const keyRecord = {
     key,
     planCode: plan.code,
-    planName: plan.name,
+    planName: resolvedPlanName,
     isLifetime: plan.code === 'LIFETIME',
     isComboAll: false,
+    upgradeFromKey: order.upgradeFromKey || '',
     orderCode: order.orderCode,
     txId,
     deviceModel: order.deviceModel || '',
@@ -253,6 +255,36 @@ export default async function handler(req, res) {
         return res.status(400).json({ success: false, error: 'Gói FlowAI không hợp lệ.' });
       }
 
+      // Optional difference-only upgrade to LIFETIME from an active temporary FAIVIP key
+      const upgradeFromKeyRaw = String(body.upgradeFromKey || '').trim().toUpperCase();
+      let finalPrice = plan.price;
+      let finalPlanName = plan.name;
+      let upgradeFromKey = '';
+      let upgradeCredit = 0;
+      if (upgradeFromKeyRaw) {
+        if (plan.code !== 'LIFETIME') {
+          return res.status(400).json({ success: false, error: 'Nâng cấp bù chênh chỉ áp dụng lên gói Vĩnh Viễn (LIFETIME).' });
+        }
+        const prevRec = await dbHgetJson('flowai:keys_map', upgradeFromKeyRaw);
+        if (!prevRec) {
+          return res.status(400).json({ success: false, error: 'Không tìm thấy mã Key cũ để nâng cấp bù chênh.' });
+        }
+        if (prevRec.isLifetime || prevRec.planCode === 'LIFETIME') {
+          return res.status(400).json({ success: false, error: 'Mã Key này đã là gói Vĩnh Viễn.' });
+        }
+        if (prevRec.expiresAtUtc && Date.now() >= Number(prevRec.expiresAtUtc)) {
+          return res.status(400).json({ success: false, error: 'Mã Key cũ đã hết hạn, vui lòng mua gói mới.' });
+        }
+        const CREDIT_MAP = { SINGLE: 19000, PASS7D: 35000, PASS30D: 49000 };
+        upgradeCredit = CREDIT_MAP[String(prevRec.planCode || '').toUpperCase()] || 0;
+        if (!upgradeCredit) {
+          return res.status(400).json({ success: false, error: 'Gói Key hiện tại không hỗ trợ nâng cấp bù chênh.' });
+        }
+        finalPrice = Math.max(10000, plan.price - upgradeCredit);
+        finalPlanName = 'Nâng cấp FlowAI Master Vĩnh Viễn (Bù chênh)';
+        upgradeFromKey = prevRec.key;
+      }
+
       const contact = String(body.contact || '').trim().slice(0, 48);
       const deviceModel = String(body.deviceModel || '').replace(/[<>]/g, '').trim().slice(0, 64);
       const verifiedUser = verifyAuthUsername(req, body) || '';
@@ -278,14 +310,16 @@ export default async function handler(req, res) {
       }
 
       const memo = `FAI${num6}`;
-      const qrUrl = buildVietQrUrl(plan.price, memo);
+      const qrUrl = buildVietQrUrl(finalPrice, memo);
       const order = {
         orderCode,
         memo,
         planCode: plan.code,
-        planName: plan.name,
+        planName: finalPlanName,
         days: plan.days,
-        price: plan.price,
+        price: finalPrice,
+        upgradeFromKey,
+        upgradeCredit,
         contact,
         deviceModel,
         refCode,

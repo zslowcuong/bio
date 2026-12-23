@@ -1382,6 +1382,9 @@
                 <span>✓ Cập nhật miễn phí</span>
             </div>
 
+            <!-- Auto-filled HWID Banner when launched from inside Flow apps -->
+            <div id="hwidAutofillBanner" style="display:none;background:rgba(16,185,129,0.16);border:1.5px solid #10b981;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:12px;color:#a7f3d0;line-height:1.45;"></div>
+
             <!-- ================= PANEL A: COMBO FULL 4 APP (FLOWZ + FLOWOP + FLOWS + FLOWMAX) ================= -->
             <div id="panelCombo4App">
                 <div style="font-size:11.5px;color:#fde68a;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.4;">
@@ -1592,8 +1595,20 @@
             const params = new URLSearchParams(window.location.search);
             const hwidParam = (params.get('hwid') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
             if (hwidParam) {
-                document.getElementById('hwidInput').value = hwidParam;
+                const hEl = document.getElementById('hwidInput');
+                hEl.value = hwidParam;
+                hEl.style.borderColor = '#10b981';
+                hEl.style.boxShadow = '0 0 0 2px rgba(16,185,129,0.22)';
                 localStorage.setItem('flow_shop_hwid', hwidParam);
+                const bn = document.getElementById('hwidAutofillBanner');
+                if (bn) {
+                    bn.innerHTML = `✅ Đã tự điền Mã HWID <b style="color:#fde047;">${hwidParam}</b> từ App — Chỉ cần chọn gói bên dưới &amp; quét VietQR 5 giây!`;
+                    bn.style.display = 'block';
+                    setTimeout(() => {
+                        const target = document.getElementById('panelCombo4App');
+                        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 300);
+                }
             } else {
                 const savedHwid = localStorage.getItem('flow_shop_hwid');
                 if (savedHwid) document.getElementById('hwidInput').value = savedHwid;

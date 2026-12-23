@@ -402,16 +402,25 @@
                 </button>
             </div>
 
+            <!-- Difference-only Upgrade Strip (shown only for active temporary FAIVIP keys) -->
+            <div id="vipUpgradeStrip" style="display:none;margin-top:12px;padding:11px 13px;border-radius:13px;background:linear-gradient(135deg,rgba(168,85,247,0.22),rgba(236,72,153,0.18));border:1px solid rgba(192,132,252,0.55);align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <div style="flex:1;min-width:200px;">
+                    <div style="font-size:12px;font-weight:900;color:#f5d0fe;">👑 Nâng cấp lên FlowAI Vĩnh Viễn — Chỉ bù phần chênh!</div>
+                    <div id="vipUpgradeSub" style="font-size:11px;color:#e9d5ff;margin-top:2px;">Khấu trừ trực tiếp giá vé bạn đang dùng còn hạn.</div>
+                </div>
+                <button type="button" id="btnVipUpgradeLife" class="btn btn-pink" style="width:auto;padding:9px 14px;font-size:11.6px;white-space:nowrap;" onclick="startAiUpgradeToLifetime()">👑 Bù Chênh Lên Vĩnh Viễn</button>
+            </div>
+
             <!-- Bonus Direct APK Downloads for Paid VIP Users -->
             <div id="vipDirectApkBonus" style="display:none;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(16,185,129,0.35);">
                 <div style="font-size:11.5px;font-weight:800;color:#fde68a;margin-bottom:8px;">🎁 ĐẶC QUYỀN TẶNG KÈM VÉ FLOWAI VIP (TẢI THẲNG 0s KHÔNG VƯỢT LINK):</div>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;">
-                    <a href="../FlowFlo.apk?v=102" class="btn btn-pink" style="padding:10px;font-size:11.5px;">🌹 FlowFlo v1.0.2 APK</a>
-                    <a href="../FlowNetVPN.apk?v=111" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#34d399;color:#a7f3d0;">🛡️ FlowNet VPN v1.1.1</a>
-                    <a href="../FlowOptimize.apk?v=361" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#38bdf8;color:#7dd3fc;">❄️ FlowOp v3.6.1 (0°C)</a>
-                    <a href="../FlowZ.apk?v=420" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#c084fc;color:#e9d5ff;">🎯 FlowZ v4.2.0 (Trigger)</a>
-                    <a href="../FlowS.apk?v=321" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#4ade80;color:#bbf7d0;">⚡ FlowS v3.2.1 (0°C)</a>
-                    <a href="../FlowMax.apk?v=361" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#fbbf24;color:#fde68a;">🔥 FlowMax v3.6.1 (0°C)</a>
+                    <a href="../FlowFlo.apk?v=103" class="btn btn-pink" style="padding:10px;font-size:11.5px;">🌹 FlowFlo v1.0.3 APK</a>
+                    <a href="../FlowNetVPN.apk?v=112" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#34d399;color:#a7f3d0;">🛡️ FlowNet VPN v1.1.2</a>
+                    <a href="../FlowOptimize.apk?v=362" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#38bdf8;color:#7dd3fc;">❄️ FlowOp v3.6.2 (0°C)</a>
+                    <a href="../FlowZ.apk?v=421" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#c084fc;color:#e9d5ff;">🎯 FlowZ v4.2.1 (10s Safe)</a>
+                    <a href="../FlowS.apk?v=322" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#4ade80;color:#bbf7d0;">⚡ FlowS v3.2.2 (0°C)</a>
+                    <a href="../FlowMax.apk?v=362" class="btn btn-ghost" style="padding:10px;font-size:11.5px;border-color:#fbbf24;color:#fde68a;">🔥 FlowMax v3.6.2 (0°C)</a>
                 </div>
             </div>
         </div>
@@ -1102,7 +1111,12 @@
     captureRefFromUrl();
 
     // ==================== VIETQR SEPAY AUTO CHECKOUT ====================
-    window.startAiCheckout = async function(planCode) {
+    window.startAiUpgradeToLifetime = function() {
+        if (!accessState.unlocked || accessState.tier !== 'VIP' || !accessState.key) return;
+        window.startAiCheckout('LIFETIME', accessState.key);
+    };
+
+    window.startAiCheckout = async function(planCode, upgradeFromKey = '') {
         document.getElementById('payModal').classList.add('open');
         document.getElementById('payLoading').style.display = 'block';
         document.getElementById('payBody').style.display = 'none';
@@ -1112,15 +1126,17 @@
             const hdrs = { 'Content-Type': 'application/json' };
             const authTok = localStorage.getItem('flowai_auth_token') || '';
             if (authTok) hdrs['Authorization'] = `Bearer ${authTok}`;
+            const reqPayload = {
+                action: 'create_order',
+                planCode,
+                deviceModel: scannedDevice.model || 'Web Client',
+                refCode: getSavedRefCode()
+            };
+            if (upgradeFromKey) reqPayload.upgradeFromKey = String(upgradeFromKey).trim().toUpperCase();
             const r = await fetch(`${API_URL}?action=create_order`, {
                 method: 'POST',
                 headers: hdrs,
-                body: JSON.stringify({
-                    action: 'create_order',
-                    planCode,
-                    deviceModel: scannedDevice.model || 'Web Client',
-                    refCode: getSavedRefCode()
-                })
+                body: JSON.stringify(reqPayload)
             });
             const data = await r.json();
             if (!data.success || !data.order) throw new Error(data.error || 'Không tạo được đơn VietQR');
@@ -1278,9 +1294,19 @@
         }
     };
 
-    function saveVipKey(key, planName, expiresAt) {
+    function saveVipKey(key, planName, expiresAt, planCode, isLifetime) {
         localStorage.setItem('flowai_vip_key', key);
-        accessState = { unlocked: true, tier: 'VIP', key, planName, expiresAt };
+        const pn = String(planName || '');
+        const inferredLife = isLifetime !== undefined ? Boolean(isLifetime) : /vĩnh viễn|trọn đời|lifetime|master/i.test(pn);
+        let inferredCode = String(planCode || '').toUpperCase();
+        if (!inferredCode) {
+            if (/flowall/i.test(key) || /flowall/i.test(pn)) inferredCode = 'FLOWALL_PRO';
+            else if (inferredLife) inferredCode = 'LIFETIME';
+            else if (/30\s*ngày|tháng/i.test(pn)) inferredCode = 'PASS30D';
+            else if (/7\s*ngày|tuần/i.test(pn)) inferredCode = 'PASS7D';
+            else inferredCode = 'SINGLE';
+        }
+        accessState = { unlocked: true, tier: 'VIP', key, planName, expiresAt, planCode: inferredCode, isLifetime: inferredLife };
         refreshAccessUi();
     }
 
@@ -1338,6 +1364,20 @@
                 payGateBox.style.display = 'none';
                 vipBonus.style.display = 'block';
                 document.getElementById('activePassLabel').textContent = `👑 ${accessState.planName} (${accessState.key})`;
+                const upgStrip = document.getElementById('vipUpgradeStrip');
+                if (upgStrip) {
+                    const diffMap = { SINGLE: 70000, PASS7D: 54000, PASS30D: 40000 };
+                    const canUpgrade = !accessState.isLifetime && accessState.planCode !== 'FLOWALL_PRO' && String(accessState.key || '').startsWith('FAIVIP-') && diffMap[accessState.planCode];
+                    if (canUpgrade) {
+                        const diff = diffMap[accessState.planCode];
+                        const credit = 89000 - diff;
+                        document.getElementById('vipUpgradeSub').textContent = `Khấu trừ ${credit.toLocaleString('vi-VN')}đ từ vé hiện tại — chỉ cần quét QR ${diff.toLocaleString('vi-VN')}đ!`;
+                        document.getElementById('btnVipUpgradeLife').textContent = `👑 Bù ${Math.round(diff / 1000)}K Lên Vĩnh Viễn`;
+                        upgStrip.style.display = 'flex';
+                    } else {
+                        upgStrip.style.display = 'none';
+                    }
+                }
                 navBadge.textContent = `👑 ${accessState.key.slice(0, 11)}...`;
                 navBadge.classList.add('pill-vip-active');
             } else {
@@ -1672,7 +1712,7 @@
                 const r = await fetch(`${API_URL}?action=verify_key&key=${encodeURIComponent(savedKey)}`);
                 const d = await r.json();
                 if (d.valid) {
-                    saveVipKey(d.key, d.planName, d.expiresAtUtc || 0, d.isAllInOne || d.planCode === 'ALL_IN_ONE');
+                    saveVipKey(d.key, d.planName, d.expiresAtUtc || 0, d.planCode, d.isLifetime);
                     logConsole(`👑 Đã khôi phục phiên VIP: ${d.planName} (${d.key})`);
                 }
             } catch (_) {}
