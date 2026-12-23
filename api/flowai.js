@@ -325,9 +325,9 @@ export default async function handler(req, res) {
     if (action === 'check_order') {
       let rawCode = String(req.query?.orderCode || req.query?.memo || body.orderCode || body.memo || '').trim().toUpperCase();
       if (!rawCode) {
-        return res.status(400).json({ success: false, error: 'Thiếu mã đơn hàng hoặc mã chuyển khoản (VD: FAI482101).' });
+        return res.status(400).json({ success: false, error: 'Thiếu mã đơn hàng hoặc mã chuyển khoản (VD: FAI000000).' });
       }
-      // Accept either FAI482101 (transfer memo) or FAIORD482101 (orderCode)
+      // Accept either FAI000000 (transfer memo) or FAIORD000000 (orderCode)
       let orderCode = rawCode;
       if (/^FAI\d{6}$/.test(rawCode)) {
         orderCode = 'FAIORD' + rawCode.slice(3);

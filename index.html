@@ -11702,7 +11702,10 @@ settings put secure multi_press_timeout 200</code></pre>
     var savedUser = (localStorage.getItem('flowai_auth_user') || '').trim();
     if (savedUser) {
       var pillTxt = document.getElementById('bioAccountPillText');
-      if (pillTxt) pillTxt.textContent = 'TÀI KHOẢN: ' + savedUser;
+      var masked = /^\d{8,}$/.test(savedUser)
+        ? (savedUser.slice(0, 3) + '****' + savedUser.slice(-3))
+        : (savedUser.length <= 4 ? (savedUser.slice(0, 1) + '***') : (savedUser.slice(0, 2) + '***' + savedUser.slice(-2)));
+      if (pillTxt) pillTxt.textContent = 'TÀI KHOẢN: ' + masked;
     }
 
     // ==================== TRA ĐỘ NHẠY THEO DÒNG MÁY ====================

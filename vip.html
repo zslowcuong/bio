@@ -840,8 +840,10 @@
                 end.style.color = days<=3 ? '#ffca78' : '#8eeacc';
                 document.getElementById('rowPhone').style.display = 'none';
                 if (data.phone) {
+                    const ph = String(data.phone).trim();
+                    const maskedPh = ph.length >= 7 ? (ph.slice(0, 3) + '****' + ph.slice(-3)) : (ph.slice(0, 2) + '****');
                     document.getElementById('rowPhone').style.display = 'flex';
-                    document.getElementById('vPhone').innerText = data.phone;
+                    document.getElementById('vPhone').innerText = maskedPh;
                 }
 
                 // Lưu vào bộ nhớ tạm

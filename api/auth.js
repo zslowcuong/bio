@@ -213,7 +213,7 @@ export default async function handler(req, res) {
       if (!username) {
         return res.status(400).json({
           success: false,
-          error: 'Username / SĐT phải gồm 4–24 ký tự chữ không dấu, số hoặc dấu _.',
+          error: 'Tên tài khoản phải gồm 4–24 ký tự chữ không dấu, số hoặc dấu _.',
         });
       }
       if (password.length < 6 || password.length > 64) {
@@ -227,7 +227,7 @@ export default async function handler(req, res) {
       if (existing) {
         return res.status(409).json({
           success: false,
-          error: 'Tên tài khoản / SĐT này đã tồn tại. Hãy chuyển sang tab Đăng nhập!',
+          error: 'Tên tài khoản này đã tồn tại. Hãy chuyển sang tab Đăng nhập!',
         });
       }
 
@@ -319,7 +319,7 @@ export default async function handler(req, res) {
 
       const rawInput = String(body.input || body.key || body.memo || '').trim().toUpperCase();
       if (!rawInput) {
-        return res.status(400).json({ success: false, error: 'Vui lòng nhập mã Key hoặc mã CK (VD: FAI482101).' });
+        return res.status(400).json({ success: false, error: 'Vui lòng nhập mã Key hoặc mã CK (VD: FAI000000).' });
       }
 
       let resolvedKey = rawInput;

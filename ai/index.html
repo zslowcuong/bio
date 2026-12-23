@@ -531,8 +531,8 @@
 
         <div style="margin-top:16px;padding-top:14px;border-top:1px dashed rgba(148,163,184,0.3);">
             <div style="font-size:12px;font-weight:800;color:#fde047;margin-bottom:6px;">🔍 Đã chuyển khoản nhưng chưa thấy Key?</div>
-            <p style="font-size:11px;color:#94a3b8;margin-bottom:8px;line-height:1.4;">Nhập <b>Mã nội dung chuyển khoản</b> trên biên lai ngân hàng (VD: <code>FAI482101</code>) để lấy lại &amp; tự kích hoạt Key ngay lập tức:</p>
-            <input type="text" id="inpOrderMemo" class="text-input" placeholder="VD: FAI482101">
+            <p style="font-size:11px;color:#94a3b8;margin-bottom:8px;line-height:1.4;">Nhập <b>Mã nội dung chuyển khoản</b> trên biên lai ngân hàng (VD: <code>FAI000000</code>) để lấy lại &amp; tự kích hoạt Key ngay lập tức:</p>
+            <input type="text" id="inpOrderMemo" class="text-input" placeholder="VD: FAI000000">
             <button type="button" class="btn btn-cyan" style="margin-top:8px;padding:10px;font-size:12px;" onclick="lookupKeyByMemo()">🔍 Tra Cứu &amp; Nhận Key Từ Biên Lai</button>
             <div id="lookupMsg" style="margin-top:8px;font-size:11.5px;text-align:center;"></div>
         </div>
@@ -577,8 +577,8 @@
                 <button type="button" id="accTabLogin" class="mode-tab active" style="padding:9px;font-size:12px;" onclick="switchAccTab('login')">Đăng Nhập</button>
                 <button type="button" id="accTabRegister" class="mode-tab" style="padding:9px;font-size:12px;" onclick="switchAccTab('register')">Đăng Ký Nhanh</button>
             </div>
-            <label class="field-lbl" style="margin-top:4px;">USERNAME HOẶC SĐT (KHÔNG DẤU, 4–24 KÝ TỰ)</label>
-            <input type="text" id="inpAccUser" class="text-input" placeholder="VD: 0987654321 hoặc longquoc" autocomplete="username">
+            <label class="field-lbl" style="margin-top:4px;">TÊN TÀI KHOẢN (KHÔNG DẤU, 4–24 KÝ TỰ)</label>
+            <input type="text" id="inpAccUser" class="text-input" placeholder="VD: flow_user01 hoặc player99" autocomplete="username">
             <label class="field-lbl">MẬT KHẨU (TỪ 6 KÝ TỰ)</label>
             <input type="password" id="inpAccPass" class="text-input" placeholder="Nhập mật khẩu bảo vệ kho Key" autocomplete="current-password">
             <button type="button" class="btn btn-emerald" id="btnAccSubmit" style="margin-top:12px;" onclick="submitAccAuth()">⚡ Đăng Nhập Ngay</button>
@@ -597,7 +597,7 @@
                 <div style="font-size:12.2px;font-weight:800;color:#7dd3fc;margin-bottom:8px;">🔑 Kho Key Vĩnh Viễn Của Tôi</div>
                 <div id="accKeysList" style="display:flex;flex-direction:column;gap:7px;margin-bottom:9px;"></div>
                 <div style="display:flex;gap:6px;">
-                    <input type="text" id="inpBindKey" class="text-input" style="padding:8px 10px;font-size:11.5px;" placeholder="Gắn thêm Key / Mã CK (VD: FAI482101)">
+                    <input type="text" id="inpBindKey" class="text-input" style="padding:8px 10px;font-size:11.5px;" placeholder="Gắn thêm Key / Mã CK (VD: FAI000000)">
                     <button type="button" class="btn btn-cyan" style="width:auto;padding:8px 12px;font-size:11.2px;white-space:nowrap;" onclick="bindKeyToAccount()">➕ Gắn</button>
                 </div>
                 <div id="accBindMsg" style="margin-top:6px;font-size:11px;text-align:center;"></div>
@@ -1181,7 +1181,7 @@
         const out = document.getElementById('lookupMsg');
         const m = raw.match(/FAI(?:ORD)?(\d{6})/);
         if (!m) {
-            out.textContent = '⚠️ Vui lòng nhập đúng mã CK dạng FAI482101 (6 chữ số sau chữ FAI).';
+            out.textContent = '⚠️ Vui lòng nhập đúng mã CK dạng FAI000000 (6 chữ số sau chữ FAI).';
             out.style.color = '#fb7185';
             return;
         }
@@ -1389,11 +1389,19 @@
         document.getElementById('accAuthMsg').textContent = '';
     };
 
+    function maskAccountLabel(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '';
+        if (/^\d{8,}$/.test(s)) return s.slice(0, 3) + '****' + s.slice(-3);
+        if (s.length <= 4) return s.slice(0, 1) + '***';
+        return s.slice(0, 2) + '***' + s.slice(-2);
+    }
+
     function updateNavAccountBadge() {
         const nav = document.getElementById('btnAccountNav');
         if (!nav) return;
         if (currentAccount && currentAccount.username) {
-            nav.textContent = `👤 ${currentAccount.username}`;
+            nav.textContent = `👤 ${maskAccountLabel(currentAccount.username)}`;
             nav.classList.add('pill-vip-active');
         } else {
             nav.textContent = '👤 Tài Khoản';
@@ -1411,7 +1419,7 @@
         }
         guest.style.display = 'none';
         member.style.display = 'block';
-        document.getElementById('accMemberTitle').textContent = `👤 ${currentAccount.username}`;
+        document.getElementById('accMemberTitle').textContent = `👤 ${maskAccountLabel(currentAccount.username)}`;
 
         // Keys list
         const keys = Array.isArray(currentAccount.keys) ? currentAccount.keys : [];
@@ -1486,7 +1494,7 @@
         const msg = document.getElementById('accAuthMsg');
         const btn = document.getElementById('btnAccSubmit');
         if (!/^[a-z0-9_]{4,24}$/.test(u)) {
-            msg.textContent = '⚠️ Username / SĐT gồm 4–24 ký tự chữ không dấu, số hoặc dấu _.';
+            msg.textContent = '⚠️ Tên tài khoản gồm 4–24 ký tự chữ không dấu, số hoặc dấu _.';
             msg.style.color = '#fb7185';
             return;
         }
@@ -1544,7 +1552,7 @@
         const msg = document.getElementById('accBindMsg');
         const val = (inp.value || '').trim();
         if (!tok || !val) {
-            msg.textContent = '⚠️ Nhập mã Key (FAIVIP-...) hoặc mã CK (FAI482101).';
+            msg.textContent = '⚠️ Nhập mã Key (FAIVIP-...) hoặc mã CK (FAI000000).';
             msg.style.color = '#fb7185';
             return;
         }
