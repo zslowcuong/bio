@@ -375,22 +375,43 @@ export default async function handler(req, res) {
         });
       }
 
-      // Cross-unlock: FlowAI All-in-One (199K) keys also unlock FlowFruit VIP Keyless forever
+      // Cross-unlock #2: FlowAI Combo Web VIP (149K) keys also unlock FlowFruit VIP Keyless forever
       const aiRec = await dbHgetJson('flowai:keys_map', rawKey);
       if (aiRec && (aiRec.isAllInOne || aiRec.planCode === 'ALL_IN_ONE')) {
         const nowUtc = Date.now();
         if (aiRec.expiresAtUtc && nowUtc > Number(aiRec.expiresAtUtc)) {
-          return res.status(200).json({ success: true, valid: false, expired: true, error: 'Mã All-in-One đã hết hạn.' });
+          return res.status(200).json({ success: true, valid: false, expired: true, error: 'Mã Combo Web VIP đã hết hạn.' });
         }
         return res.status(200).json({
           success: true,
           valid: true,
           key: aiRec.key,
           planCode: 'ALL_IN_ONE',
-          planName: 'All-in-One Vĩnh Viễn (FlowAI + FlowFruit VIP)',
+          planName: 'Combo Web VIP Vĩnh Viễn (FlowAI + FlowFruit VIP)',
           isLifetime: true,
           expiresAtUtc: aiRec.expiresAtUtc,
         });
+      }
+
+      // Cross-unlock #3: FlowEngine PRO Lifetime 500K (FLOWALL-PRO-...) All-in-One perk
+      if (rawKey.startsWith('FLOWALL-PRO-')) {
+        const revoked = (await dbGetJson('flowly:revoked_keys', [])) || [];
+        if (Array.isArray(revoked) && revoked.includes(rawKey)) {
+          return res.status(200).json({ success: true, valid: false, error: 'Key PRO này đã bị thu hồi.' });
+        }
+        const proMap = await dbHgetJson('flowly:issued_keys_map', rawKey);
+        if (proMap && proMap.isLifetime) {
+          const nowUtc = Date.now();
+          return res.status(200).json({
+            success: true,
+            valid: true,
+            key: rawKey,
+            planCode: 'FLOWALL_LIFE',
+            planName: 'Đặc quyền Lifetime 500K All-in-One',
+            isLifetime: true,
+            expiresAtUtc: proMap.expiresAtUtc || (nowUtc + 36500 * 86400 * 1000),
+          });
+        }
       }
 
       return res.status(200).json({ success: true, valid: false, error: 'Mã VIP Key không tồn tại.' });

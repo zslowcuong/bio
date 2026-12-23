@@ -32,11 +32,12 @@ const REWARD_MILESTONES = {
   },
   3: {
     milestone: 3,
-    planCode: 'COMBO_ALL',
-    planName: 'Combo FlowEngine 6 App Trọn Đời (Quà Mời Bạn)',
+    planCode: 'ALL_IN_ONE',
+    planName: 'Combo Web VIP Vĩnh Viễn (FlowAI + FlowFruit VIP — Quà Mời Bạn)',
     days: 36500,
     isLifetime: true,
     isComboAll: true,
+    isAllInOne: true,
   },
 };
 
@@ -401,6 +402,7 @@ export default async function handler(req, res) {
         planName: reward.planName,
         isLifetime: reward.isLifetime,
         isComboAll: reward.isComboAll,
+        isAllInOne: Boolean(reward.isAllInOne),
         orderCode: `REWARD_M${milestone}_${refCode}`,
         txId: 'REFERRAL_REWARD',
         deviceModel: 'Account Reward',
@@ -409,6 +411,20 @@ export default async function handler(req, res) {
         expiresAtUtc,
       };
       await dbHsetJson('flowai:keys_map', key, keyRecord);
+      if (reward.isAllInOne) {
+        await dbHsetJson('flowfruit:keys_map', key, {
+          key,
+          planCode: 'ALL_IN_ONE',
+          planName: reward.planName,
+          isLifetime: true,
+          isAllInOne: true,
+          orderCode: `REWARD_M${milestone}_${refCode}`,
+          txId: 'REFERRAL_REWARD',
+          contact: user.username,
+          createdAtUtc: nowUtc,
+          expiresAtUtc,
+        });
+      }
 
       const keys = Array.isArray(user.keys) ? [...user.keys] : [];
       keys.push(key);

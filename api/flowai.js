@@ -59,40 +59,24 @@ const FAI_PLANS = {
     name: 'Vé Khám & Tối Ưu FlowAI Chuyên Sâu (24 Giờ)',
     days: 1,
     price: 19000,
-    badge: 'PHỔ BIẾN NHẤT',
-    desc: 'Mở khóa bơm tự động Phác Đồ ADB 0°C theo đúng hãng máy + Tải thẳng FlowFlo & FlowNet không vượt link trong 24h',
-  },
-  PASS7D: {
-    code: 'PASS7D',
-    name: 'Thẻ FlowAI Pro Không Giới Hạn (7 Ngày)',
-    days: 7,
-    price: 35000,
-    badge: 'TIẾT KIỆM',
-    desc: 'Không giới hạn số lần cắm máy chẩn đoán & tối ưu A.I từ xa + Tải thẳng APK không vượt link 7 ngày',
+    badge: 'TRẢI NGHIỆM NHANH',
+    desc: 'Bơm tự động Phác Đồ ADB 0°C theo đúng hãng máy + Tải thẳng FlowFlo & FlowNet không vượt cổng trong 24h',
   },
   LIFETIME: {
     code: 'LIFETIME',
     name: 'FlowAI Master Trọn Đời (Vĩnh Viễn)',
     days: 36500,
     price: 89000,
-    badge: 'VIP TRỌN ĐỜI',
+    badge: 'BÁN CHẠY NHẤT',
     desc: 'Sử dụng FlowAI WebADB trọn đời cho mọi thiết bị Android của bạn + Hỗ trợ phác đồ mới sớm nhất',
-  },
-  COMBO_ALL: {
-    code: 'COMBO_ALL',
-    name: 'FlowEngine Combo All-in-One Trọn Đời',
-    days: 36500,
-    price: 129000,
-    badge: 'SIÊU HỜI • COMBO 6 APP',
-    desc: 'Mở khóa FlowAI WebADB Trọn Đời + Tải thẳng 0s trọn bộ 6 App (FlowOp, FlowZ, FlowS, FlowMax, FlowFlo, FlowNet) không vượt link vĩnh viễn!',
   },
   ALL_IN_ONE: {
     code: 'ALL_IN_ONE',
-    name: 'FlowEcosystem All-in-One Vĩnh Viễn (FlowAI + 6 App + FlowFruit VIP)',
+    name: 'Combo Web VIP Vĩnh Viễn (FlowAI WebADB + FlowFruit VIP)',
     days: 36500,
-    price: 199000,
-    badge: 'VIP TỐI THƯỢNG • ALL-IN-ONE',
-    desc: 'Mở khóa trọn đời FlowAI WebADB + Tải thẳng 0s trọn bộ 6 App FlowEngine + Tặng kèm FlowFruit VIP Keyless Vĩnh Viễn (Copy 100% Script & Executor không vượt cổng)!',
+    price: 149000,
+    badge: 'COMBO WEB VIP • TIẾT KIỆM 40%',
+    desc: 'Dùng chung 1 mã Key mở khóa trọn đời FlowAI WebADB + FlowFruit VIP Keyless (Copy 100% Script & tải Executor không vượt cổng).',
   },
 };
 
@@ -204,12 +188,12 @@ async function completeFlowAiOrder(order, txId, source) {
   await dbHsetJson('flowai:orders_map', order.orderCode, completedOrder);
   await dbHsetJson('flowai:keys_map', key, keyRecord);
 
-  // All-in-One 199K unlocks FlowFruit VIP Keyless Lifetime with the exact same key
+  // Combo Web VIP 149K unlocks FlowFruit VIP Keyless Lifetime with the exact same key
   if (plan.code === 'ALL_IN_ONE') {
     await dbHsetJson('flowfruit:keys_map', key, {
       key,
       planCode: 'ALL_IN_ONE',
-      planName: 'All-in-One Vĩnh Viễn (FlowAI + 6 App + FlowFruit VIP)',
+      planName: 'Combo Web VIP Vĩnh Viễn (FlowAI + FlowFruit VIP)',
       isLifetime: true,
       isAllInOne: true,
       orderCode: order.orderCode,

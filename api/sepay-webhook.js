@@ -214,12 +214,12 @@ export default async function handler(req, res) {
           createdAtUtc: nowUtc,
           expiresAtUtc,
         });
-        // All-in-One 199K also unlocks FlowFruit VIP Keyless Lifetime with the exact same key
+        // Combo Web VIP 149K also unlocks FlowFruit VIP Keyless Lifetime with the exact same key
         if (targetAi.planCode === 'ALL_IN_ONE') {
           await dbHsetJson('flowfruit:keys_map', key, {
             key,
             planCode: 'ALL_IN_ONE',
-            planName: 'All-in-One Vĩnh Viễn (FlowAI + 6 App + FlowFruit VIP)',
+            planName: 'Combo Web VIP Vĩnh Viễn (FlowAI + FlowFruit VIP)',
             isLifetime: true,
             isAllInOne: true,
             orderCode: targetAi.orderCode,
