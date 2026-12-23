@@ -4638,6 +4638,8 @@
 
             <li><a href="#themes">Theme Anime</a></li>
 
+            <li><a href="#sensi-tool" style="color: #f472b6; font-weight: 800;">🎯 Tra Độ Nhạy</a></li>
+
             <li><a href="#dpi">Bảng DPI</a></li>
 
             <li><a href="#guide">Kích Hoạt Shizuku</a></li>
@@ -4660,6 +4662,7 @@
     <!-- Mobile Sticky Navigation Bar -->
     <div class="mobile-sticky-bar">
         <a href="#download" class="m-quick-pill cyan">🔥 4 App Chính</a>
+        <a href="#sensi-tool" class="m-quick-pill" style="border-color:rgba(244,114,182,0.55);color:#f9a8d4;">🎯 Tra Độ Nhạy</a>
         <a href="#preview" class="m-quick-pill">📱 Preview Trực Tiếp</a>
         <a href="shop.html" class="m-quick-pill gold">👑 Bảng Giá PRO</a>
         <a href="getkey.html" class="m-quick-pill green">🔑 Key 30h</a>
@@ -5119,6 +5122,202 @@
                         <iframe id="previewIframe" src="preview_flowz.html" class="phone-iframe" title="Interactive 4-App Live Preview"></iframe>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- ==================== TOOL TRA ĐỘ NHẠY THEO DÒNG MÁY (FREE & SHAREABLE) ==================== -->
+        <section class="section-wrap reveal-pop" id="sensi-tool">
+            <div class="section-title-wrap">
+                <span class="section-badge" style="background:linear-gradient(135deg,rgba(236,72,153,0.22),rgba(56,189,248,0.22));border-color:rgba(244,114,182,0.5);color:#f9a8d4;">MIỄN PHÍ 100% • KHÔNG VƯỢT CỔNG</span>
+                <h2 class="section-title">🎯 Tra Độ Nhạy Chuẩn Theo Dòng Máy</h2>
+                <p class="section-desc">Chọn đúng hãng máy, Hz gốc &amp; tựa game — nhận ngay thông số Múa Florentino / Liên Quân / Free Fire chuẩn 0°C không lệch Joystick, chia sẻ thẳng cho bạn bè!</p>
+            </div>
+
+            <div class="sensi-tool-card">
+                <style>
+                    .sensi-tool-card {
+                        background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(9, 14, 28, 0.96));
+                        border: 1.5px solid rgba(244, 114, 182, 0.35);
+                        border-radius: 22px;
+                        padding: 20px;
+                        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38);
+                    }
+                    .sensi-controls {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+                        gap: 12px;
+                        margin-bottom: 16px;
+                    }
+                    .sensi-field label {
+                        display: block;
+                        font-size: 11px;
+                        font-weight: 800;
+                        color: #93c5fd;
+                        letter-spacing: 0.4px;
+                        text-transform: uppercase;
+                        margin-bottom: 6px;
+                    }
+                    .sensi-select {
+                        width: 100%;
+                        padding: 11px 12px;
+                        border-radius: 12px;
+                        border: 1px solid rgba(148, 163, 184, 0.3);
+                        background: #060b16;
+                        color: #f8fafc;
+                        font-family: inherit;
+                        font-size: 13px;
+                        font-weight: 700;
+                        outline: none;
+                        cursor: pointer;
+                    }
+                    .sensi-select:focus { border-color: #f472b6; box-shadow: 0 0 0 2px rgba(244,114,182,0.2); }
+                    .sensi-hz-pills {
+                        display: grid;
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: 6px;
+                    }
+                    .sensi-hz-btn {
+                        padding: 10px 6px;
+                        border-radius: 11px;
+                        border: 1px solid rgba(148, 163, 184, 0.28);
+                        background: rgba(15, 23, 42, 0.85);
+                        color: #cbd5e1;
+                        font-family: inherit;
+                        font-size: 12.5px;
+                        font-weight: 800;
+                        cursor: pointer;
+                        transition: all 0.16s ease;
+                    }
+                    .sensi-hz-btn.active {
+                        background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+                        border-color: #7dd3fc;
+                        color: #fff;
+                        box-shadow: 0 6px 16px rgba(14, 165, 233, 0.3);
+                    }
+                    .sensi-result-head {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        gap: 10px;
+                        flex-wrap: wrap;
+                        padding: 10px 14px;
+                        border-radius: 12px;
+                        background: rgba(16, 185, 129, 0.1);
+                        border: 1px solid rgba(16, 185, 129, 0.35);
+                        margin-bottom: 12px;
+                        font-size: 12.5px;
+                        color: #a7f3d0;
+                        font-weight: 700;
+                    }
+                    .sensi-grid {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                        gap: 11px;
+                        margin-bottom: 14px;
+                    }
+                    .sensi-stat {
+                        padding: 13px 14px;
+                        border-radius: 14px;
+                        background: rgba(6, 11, 22, 0.78);
+                        border: 1px solid rgba(148, 163, 184, 0.18);
+                    }
+                    .sensi-stat-lbl {
+                        font-size: 10.8px;
+                        font-weight: 800;
+                        color: #94a3b8;
+                        text-transform: uppercase;
+                        letter-spacing: 0.35px;
+                    }
+                    .sensi-stat-val {
+                        font-size: 17px;
+                        font-weight: 900;
+                        color: #f8fafc;
+                        margin: 4px 0 3px;
+                    }
+                    .sensi-stat-tip {
+                        font-size: 11.4px;
+                        color: #cbd5e1;
+                        line-height: 1.45;
+                    }
+                    .sensi-actions {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 9px;
+                    }
+                    .sensi-cta-btn {
+                        flex: 1;
+                        min-width: 195px;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 7px;
+                        padding: 12px 15px;
+                        border-radius: 13px;
+                        border: 1px solid rgba(148, 163, 184, 0.25);
+                        font-family: inherit;
+                        font-size: 12.5px;
+                        font-weight: 800;
+                        cursor: pointer;
+                        text-decoration: none;
+                        color: #fff;
+                        background: rgba(30, 41, 59, 0.9);
+                        transition: transform 0.16s ease, filter 0.16s ease;
+                    }
+                    .sensi-cta-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+                    .sensi-cta-copy { background: linear-gradient(135deg, #0284c7, #06b6d4); border-color: #7dd3fc; }
+                    .sensi-cta-ai { background: linear-gradient(135deg, #059669, #10b981); border-color: #6ee7b7; }
+                    .sensi-cta-flo { background: linear-gradient(135deg, #db2777, #a855f7); border-color: #f9a8d4; }
+                    .sensi-note {
+                        margin-top: 10px;
+                        font-size: 11.5px;
+                        color: #94a3b8;
+                        text-align: center;
+                    }
+                </style>
+
+                <div class="sensi-controls">
+                    <div class="sensi-field">
+                        <label for="sensiBrand">📱 Hãng điện thoại</label>
+                        <select id="sensiBrand" class="sensi-select">
+                            <option value="oppo">OPPO / Realme / OnePlus</option>
+                            <option value="xiaomi">Xiaomi / Redmi / POCO</option>
+                            <option value="samsung">Samsung Galaxy</option>
+                            <option value="vivo">Vivo / iQOO</option>
+                            <option value="ios">iPhone / iPad (iOS)</option>
+                            <option value="other">Android Khác</option>
+                        </select>
+                    </div>
+                    <div class="sensi-field">
+                        <label>⚡ Màn hình (Hz gốc — không ép Hz)</label>
+                        <div class="sensi-hz-pills" id="sensiHzPills">
+                            <button type="button" class="sensi-hz-btn" data-hz="60">60Hz</button>
+                            <button type="button" class="sensi-hz-btn active" data-hz="90">90Hz</button>
+                            <button type="button" class="sensi-hz-btn" data-hz="120">120Hz+</button>
+                        </div>
+                    </div>
+                    <div class="sensi-field">
+                        <label for="sensiMode">🎮 Game &amp; Phong cách</label>
+                        <select id="sensiMode" class="sensi-select">
+                            <option value="flo">🌹 Múa Florentino (Chuẩn 1:1)</option>
+                            <option value="lq">⚔️ Liên Quân Leo Rank Mượt</option>
+                            <option value="ff">🔥 Free Fire Kéo Tâm Đầm</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="sensi-result-head">
+                    <span id="sensiSummaryTitle">🌹 Phác đồ Múa Florentino chuẩn — OPPO / Realme · 90Hz gốc</span>
+                    <span style="font-size:11px;color:#fde047;">❄️ An toàn 0°C · Không lệch Joystick</span>
+                </div>
+
+                <div class="sensi-grid" id="sensiOutputGrid"></div>
+
+                <div class="sensi-actions">
+                    <button type="button" class="sensi-cta-btn sensi-cta-copy" id="sensiCopyBtn">📋 Copy Bộ Thông Số Chia Sẻ</button>
+                    <a class="sensi-cta-btn sensi-cta-ai" id="sensiFlowAiLink" data-flowai-link href="ai/?brand=oppo&hz=90&mode=flo">🤖 Nạp Tự Động 1 Chạm Bằng FlowAI 0°C →</a>
+                    <a class="sensi-cta-btn sensi-cta-flo" href="#download">🌹 Mở App FlowFlo Múa Flo Riêng →</a>
+                </div>
+                <div class="sensi-note" id="sensiCopyStatus">Mẹo: Chụp màn hình bảng thông số này gửi bạn bè hoặc bấm Copy để dán ghi chú nhanh!</div>
             </div>
         </section>
 
@@ -11504,6 +11703,167 @@ settings put secure multi_press_timeout 200</code></pre>
     if (savedUser) {
       var pillTxt = document.getElementById('bioAccountPillText');
       if (pillTxt) pillTxt.textContent = 'TÀI KHOẢN: ' + savedUser;
+    }
+
+    // ==================== TRA ĐỘ NHẠY THEO DÒNG MÁY ====================
+    var brandEl = document.getElementById('sensiBrand');
+    var modeEl = document.getElementById('sensiMode');
+    var hzBtns = document.querySelectorAll('#sensiHzPills .sensi-hz-btn');
+    var outGrid = document.getElementById('sensiOutputGrid');
+    var sumTitle = document.getElementById('sensiSummaryTitle');
+    var copyBtn = document.getElementById('sensiCopyBtn');
+    var copyStatus = document.getElementById('sensiCopyStatus');
+    var aiLink = document.getElementById('sensiFlowAiLink');
+
+    if (brandEl && modeEl && outGrid) {
+      var currentHz = '90';
+      var lastShareText = '';
+      var BRAND_META = {
+        oppo: { name: 'OPPO / Realme / OnePlus', space: 'Game Toolkit (Không gian trò chơi)', dpiBase: 411, aiBrand: 'oppo' },
+        xiaomi: { name: 'Xiaomi / Redmi / POCO', space: 'Game Turbo (Tăng tốc trò chơi)', dpiBase: 440, aiBrand: 'xiaomi' },
+        samsung: { name: 'Samsung Galaxy', space: 'Game Booster / Good Lock', dpiBase: 411, aiBrand: 'samsung' },
+        vivo: { name: 'Vivo / iQOO', space: 'Ultra Game Mode (Hộp trò chơi)', dpiBase: 420, aiBrand: 'vivo' },
+        ios: { name: 'iPhone / iPad (iOS)', space: 'Trợ năng & Cảm ứng (Touch)', dpiBase: 0, aiBrand: 'other' },
+        other: { name: 'Android Khác', space: 'Game Space / Thiết lập gốc', dpiBase: 411, aiBrand: 'other' }
+      };
+
+      function getSensiProfile(brand, hz, mode) {
+        var bm = BRAND_META[brand] || BRAND_META.other;
+        var hzNum = parseInt(hz, 10) || 90;
+        if (brand === 'ios') {
+          if (mode === 'flo') {
+            return {
+              title: '🌹 Phác đồ Múa Florentino — ' + bm.name + ' · ' + hzNum + 'Hz gốc',
+              cards: [
+                ['Con trỏ & Độ nhạy', 'Con trỏ trượt: 78–85', 'Vào Cài đặt → Trợ năng → Điều khiển công tắc → Tốc độ con trỏ trượt: Chính xác / 82 để quăng hoa dính người.'],
+                ['Thời gian chạm & giữ', 'Ngắn (0.20s)', 'Tắt Chạm 3D không cần thiết, để Thời gian giữ chạm mức Nhanh tránh nuốt thao tác chiêu 1.'],
+                [bm.space, 'Tốc độ lướt: Trung bình', 'Độ nhạy camera trong Liên Quân mức 65–72%, không kéo max tránh văng tâm góc hẹp.'],
+                ['Chế độ Mát Máy 0°C', 'Giữ ' + hzNum + 'Hz gốc', 'Giảm độ sáng tự động khi sạc, ưu tiên Low Power OFF khi combat để giữ khung hình ổn định.']
+              ]
+            };
+          }
+          if (mode === 'ff') {
+            return {
+              title: '🔥 Phác đồ Free Fire Kéo Tâm — ' + bm.name + ' · ' + hzNum + 'Hz gốc',
+              cards: [
+                ['Con trỏ trượt (Gliding)', 'Chính xác · 115–120', 'Điều khiển công tắc → Con trỏ trượt: Chính xác giúp kéo tâm lên đầu mượt không rung.'],
+                ['Haptic Touch / Giữ chạm', 'Nhanh (0.20s)', 'Giảm độ trễ nút bắn, kết hợp nút bắn kích thước 44–50% ở góc phải dưới.'],
+                ['Độ nhạy Free Fire', 'Tổng 185 · Red Dot 168', '2x Scope: 155 · 4x Scope: 142 · Sniper: 75 · Nhìn xung quanh: 110.'],
+                ['Chế độ Mát Máy 0°C', 'Giữ ' + hzNum + 'Hz gốc', 'Đồ họa Mượt/Cao FPS 60+, tắt quay nền nếu máy dưới 4GB RAM.']
+              ]
+            };
+          }
+          return {
+            title: '⚔️ Phác đồ Liên Quân Leo Rank — ' + bm.name + ' · ' + hzNum + 'Hz gốc',
+            cards: [
+              ['Con trỏ & Cảm ứng', 'Trượt: 65–75', 'Cân bằng giữa lia map mượt và tung định hướng chuẩn xác cho xạ thủ/pháp sư.'],
+              ['Thời gian chạm & giữ', 'Mặc định (0.25s)', 'Hạn chế bấm nhầm phép bổ trợ khi giao tranh tổng đông người.'],
+              [bm.space, 'Độ nhạy Camera: 62%', 'Cố định tay cầm, bật Hiển thị vùng tung chiêu mượt & ưu tiên máu thấp.'],
+              ['Chế độ Mát Máy 0°C', 'Giữ ' + hzNum + 'Hz gốc', 'Giữ FPS ổn định, tránh vừa sạc vừa leo rank gây drop khung hình.']
+            ]
+          };
+        }
+
+        if (mode === 'flo') {
+          var ptr = hzNum >= 120 ? '+5' : (hzNum >= 90 ? '+5' : '+6');
+          var lp = hzNum >= 120 ? '400ms (Ngắn)' : (hzNum >= 90 ? '400ms (Ngắn)' : '380ms (Ngắn)');
+          var gsTouch = hzNum >= 120 ? 'Cân bằng 55–65%' : (hzNum >= 90 ? 'Khá nhạy 60–70%' : 'Nhạy 70–75%');
+          return {
+            title: '🌹 Phác đồ Múa Florentino 1:1 — ' + bm.name + ' · ' + hzNum + 'Hz gốc',
+            cards: [
+              ['Con trỏ chuột & Lớn', 'Tốc độ ' + ptr + ' · Con trỏ lớn BẬT', 'Bộ thông số thực chiến: quăng hoa C1 sắc, xoay nhanh mà không tăng X/Y làm lệch hướng.'],
+              ['Thời gian chạm & giữ', lp, 'Khóa an toàn ≥330ms chống kẹt/nhảy Joystick (đã kiểm chứng trên OPPO Reno & máy tầm trung).'],
+              [bm.space, gsTouch, 'Tắt chống chạm nhầm mép màn hình trong Game Space để không nuốt chiêu khi lướt sát viền.'],
+              ['Mát Máy 0°C & DPI', 'Giữ ' + hzNum + 'Hz · DPI gốc ' + bm.dpiBase, 'Không ép tăng Hz, không can thiệp SurfaceFlinger — dọn cờ touch_slop cũ bằng FlowAI/FlowFlo.']
+            ]
+          };
+        }
+
+        if (mode === 'ff') {
+          var ffDpi = hzNum >= 120 ? bm.dpiBase + 100 : (hzNum >= 90 ? bm.dpiBase + 120 : bm.dpiBase + 150);
+          var ffGen = hzNum >= 120 ? 182 : (hzNum >= 90 ? 190 : 196);
+          return {
+            title: '🔥 Phác đồ Free Fire Kéo Tâm — ' + bm.name + ' · ' + hzNum + 'Hz gốc',
+            cards: [
+              ['Con trỏ chuột', 'Tốc độ +6 · Con trỏ lớn TẮT', 'Ưu tiên kéo tâm dọc mượt, không bị rung ngang khi vuốt nhanh SMG/Shotgun.'],
+              ['Thời gian chạm & giữ', '350ms (Ngắn)', 'Phản hồi nút bắn tức thì nhưng vẫn giữ trên ngưỡng 330ms chống loạn cảm ứng.'],
+              ['Độ nhạy Free Fire', 'Tổng ' + ffGen + ' · Red Dot ' + (ffGen - 18), '2x: ' + (ffGen - 32) + ' · 4x: ' + (ffGen - 48) + ' · Sniper: 68 · Tắt chống chạm mép.'],
+              ['Mát Máy 0°C & DPI', 'Giữ ' + hzNum + 'Hz · DPI ' + ffDpi, 'Lưu ý giữ DPI dưới 600 để tránh lỗi chữ siêu nhỏ. Hạ nhẹ độ phân giải qua FlowZ nếu máy nóng.']
+            ]
+          };
+        }
+
+        return {
+          title: '⚔️ Phác đồ Liên Quân Leo Rank — ' + bm.name + ' · ' + hzNum + 'Hz gốc',
+          cards: [
+            ['Con trỏ chuột & Cảm ứng', 'Tốc độ +4 · Con trỏ lớn TẮT', 'Cân bằng hoàn hảo giữa lia map, kéo chiêu định hướng và giữ Joystick bám ngón tay.'],
+            ['Thời gian chạm & giữ', '400ms (Mặc định chuẩn)', 'Ổn định nhất khi combo tướng sát thủ/pháp sư, 0% tình trạng đơ nút di chuyển.'],
+            [bm.space, 'Phản hồi cảm ứng: 55%', 'Ưu tiên Chế độ Cân Bằng nhiệt độ, tắt thông báo nổi khi giao tranh tổng.'],
+            ['Mát Máy 0°C & DPI', 'Giữ ' + hzNum + 'Hz · DPI gốc ' + bm.dpiBase, 'Tối ưu RAM trước trận bằng FlowOp v3.6.1 hoặc FlowAI WebADB 0°C (giữ nguyên Hz gốc).']
+          ]
+        };
+      }
+
+      function renderSensi() {
+        var brand = brandEl.value;
+        var mode = modeEl.value;
+        var bm = BRAND_META[brand] || BRAND_META.other;
+        var prof = getSensiProfile(brand, currentHz, mode);
+        if (sumTitle) sumTitle.textContent = prof.title;
+        outGrid.innerHTML = prof.cards.map(function(c) {
+          return '<div class="sensi-stat">' +
+            '<div class="sensi-stat-lbl">' + c[0] + '</div>' +
+            '<div class="sensi-stat-val">' + c[1] + '</div>' +
+            '<div class="sensi-stat-tip">' + c[2] + '</div>' +
+          '</div>';
+        }).join('');
+        var refSuffix = '';
+        try {
+          var rawRef = localStorage.getItem('flowengine_ref_v1');
+          if (rawRef) {
+            var ro = JSON.parse(rawRef);
+            if (ro && ro.code && (Date.now() - Number(ro.ts || 0) <= 7 * 86400 * 1000)) {
+              refSuffix = '&ref=' + encodeURIComponent(ro.code);
+            }
+          }
+        } catch (e) {}
+        if (aiLink) {
+          aiLink.setAttribute('href', 'ai/?brand=' + encodeURIComponent(bm.aiBrand) + '&hz=' + encodeURIComponent(currentHz) + '&mode=' + encodeURIComponent(mode) + refSuffix);
+        }
+        lastShareText = prof.title + '\n' +
+          prof.cards.map(function(c) { return '• ' + c[0] + ': ' + c[1] + ' (' + c[2] + ')'; }).join('\n') +
+          '\n👉 Tra & nạp tự động 0°C tại: https://zslowcuong.github.io/bio/#sensi-tool';
+      }
+
+      hzBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          currentHz = btn.getAttribute('data-hz') || '90';
+          hzBtns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+          renderSensi();
+        });
+      });
+      brandEl.addEventListener('change', renderSensi);
+      modeEl.addEventListener('change', renderSensi);
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function() {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastShareText).then(function() {
+              if (copyStatus) copyStatus.textContent = '✅ Đã copy bộ thông số! Dán gửi bạn bè hoặc TikTok ngay nhé.';
+            }).catch(function() {
+              if (copyStatus) copyStatus.textContent = '⚠️ Trình duyệt chặn clipboard — hãy chụp màn hình bảng trên nhé.';
+            });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = lastShareText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (copyStatus) copyStatus.textContent = '✅ Đã copy bộ thông số! Dán gửi bạn bè hoặc TikTok ngay nhé.';
+          }
+        });
+      }
+      renderSensi();
     }
   } catch (e) {}
 })();

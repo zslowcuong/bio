@@ -893,6 +893,160 @@
       border-color: rgba(0, 255, 102, 0.52);
       background: rgba(5, 46, 22, 0.42);
     }
+    .gate-step.next-active {
+      border-color: #36e2c6;
+      background: rgba(14, 165, 233, 0.14);
+      box-shadow: 0 0 0 2px rgba(54, 226, 198, 0.22), 0 8px 20px rgba(54, 226, 198, 0.14);
+    }
+    @keyframes gatePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(54, 226, 198, 0.55); transform: scale(1); }
+      50% { box-shadow: 0 0 0 7px rgba(54, 226, 198, 0); transform: scale(1.012); }
+    }
+    #gateFinalBtn.ready-pulse {
+      background: linear-gradient(135deg, #10b981, #36e2c6);
+      color: #031520;
+      animation: gatePulse 1.7s ease-in-out infinite;
+    }
+    .gate-guide-toggle {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      background: rgba(14, 165, 233, 0.08);
+      color: #7dd3fc;
+      font-family: var(--font-main);
+      font-size: 11.8px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.18s ease;
+    }
+    .gate-guide-toggle:hover { background: rgba(14, 165, 233, 0.16); }
+    .gate-guide-box {
+      margin-top: 8px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(6, 11, 22, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 11.6px;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+    .gate-guide-box ol {
+      margin: 4px 0 0 18px;
+      padding: 0;
+    }
+    .gate-guide-box li { margin-bottom: 4px; }
+    .gate-guide-box b { color: #fde047; }
+
+    /* Live Executor Status Board */
+    .live-status-card {
+      margin-bottom: 18px;
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.94), rgba(7, 17, 34, 0.96));
+      border: 1px solid rgba(54, 226, 198, 0.3);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+    }
+    .live-status-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .live-status-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .live-status-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #f8fafc;
+    }
+    .live-pill-count {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .live-status-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .live-status-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(6, 11, 22, 0.65);
+    }
+    .live-status-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 12px;
+    }
+    .live-status-table th {
+      text-align: left;
+      padding: 9px 11px;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #94a3b8;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(15, 23, 42, 0.7);
+    }
+    .live-status-table td {
+      padding: 8px 11px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      color: #e2e8f0;
+      vertical-align: middle;
+    }
+    .live-status-table tr:last-child td { border-bottom: none; }
+    .live-status-table tr:hover td { background: rgba(56, 189, 248, 0.06); }
+    .live-exec-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .live-exec-mini img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .live-dl-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(54, 226, 198, 0.42);
+      background: rgba(54, 226, 198, 0.14);
+      color: #67e8f9;
+      font-family: var(--font-main);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .live-dl-btn:hover { background: rgba(54, 226, 198, 0.28); color: #fff; }
 
     .gate-step-left {
       display: flex;
@@ -950,17 +1104,22 @@
 
     .gate-vip-strip {
       margin-top: 12px;
-      padding: 11px 13px;
+      padding: 12px 13px;
       border-radius: 13px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(168, 85, 247, 0.18));
-      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(168, 85, 247, 0.2));
+      border: 1px solid rgba(245, 158, 11, 0.48);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
       font-size: 12px;
       color: #fef08a;
       font-weight: 700;
+    }
+    .gate-vip-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     .card-actions {
@@ -1239,13 +1398,42 @@
     <div id="vipQuickStrip" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:18px;border-radius:16px;background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(139,92,246,0.18));border:1px solid rgba(245,158,11,0.42);">
       <div style="flex:1;min-width:220px;">
         <div style="font-size:13px;font-weight:800;color:#fef08a;">👑 Lười vượt link? Mở VIP Keyless VietQR tự động 5 giây!</div>
-        <div style="font-size:11.8px;color:#cbd5e1;margin-top:2px;">Chỉ từ <b>15.000đ</b> — Copy thẳng 100% Script &amp; tải Executor tốc độ gốc không chờ đợi, không quảng cáo.</div>
+        <div style="font-size:11.8px;color:#cbd5e1;margin-top:2px;">Chỉ từ <b>19.000đ/tuần · 49.000đ/tháng</b> — Copy thẳng 100% Script &amp; tải Executor tốc độ gốc không chờ đợi, không quảng cáo.</div>
       </div>
       <button class="btn btn-vip" style="flex:none;padding:9px 16px;font-size:12px;white-space:nowrap;" onclick="switchTab('vip')">⚡ Mở VIP 5 Giây →</button>
     </div>
 
     <!-- TAB 1: EXECUTORS -->
     <section id="panel-executors">
+      <!-- Live Executor Status Board (Bookmark Retention Magnet) -->
+      <div class="live-status-card" id="execLiveStatusCard">
+        <div class="live-status-head">
+          <div class="live-status-title-wrap">
+            <span class="live-status-title">🟢 Bảng Trạng Thái Executor Live</span>
+            <span class="live-pill-count" id="liveWorkingCount">Đang kiểm tra...</span>
+            <span style="font-size:11px;color:#94a3b8;" id="liveUpdatedAt"></span>
+          </div>
+          <div class="live-status-actions">
+            <span>🔖 Lưu trang (Ctrl+D / Ghim) xem bản update mỗi tuần</span>
+            <button type="button" class="live-dl-btn" onclick="copyText('https://zslowcuong.github.io/bio/flowfruit/#executors', 'link bảng trạng thái Executor')">🔗 Copy Link</button>
+          </div>
+        </div>
+        <div class="live-status-table-wrap">
+          <table class="live-status-table">
+            <thead>
+              <tr>
+                <th>Executor</th>
+                <th>Nền tảng</th>
+                <th>Phiên bản / UNC</th>
+                <th>Trạng thái</th>
+                <th style="text-align:right;">Tải nhanh</th>
+              </tr>
+            </thead>
+            <tbody id="execLiveStatusBody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="filter-bar">
         <div class="filter-chips" id="platformFilters">
           <button class="chip active" data-platform="all">Tất cả</button>
@@ -1399,9 +1587,25 @@
 
         <button class="btn btn-primary" id="gateFinalBtn" style="width:100%; padding:13px;" disabled onclick="proceedGateDownload()">🔒 Hoàn thành 3 bước trên để mở khóa Script (0/3)</button>
 
+        <button type="button" class="gate-guide-toggle" onclick="toggleGateGuide()">
+          <span>📺 Xem hướng dẫn lấy nhanh 15 giây (Tránh bấm nhầm quảng cáo)</span>
+          <span id="gateGuideArrow">▼</span>
+        </button>
+        <div class="gate-guide-box hidden" id="gateGuideBox">
+          <b style="color:#36e2c6;">Mẹo vượt cổng cực dễ — chỉ 1 cổng duy nhất, 15 giây là xong:</b>
+          <ol>
+            <li>Hoàn thành các nút xác nhận ở trên (chờ đếm đủ <b>8 giây</b>) rồi bấm nút xanh <b>Mở Khóa</b>.</li>
+            <li>Ở trang tiếp theo: <b>không bấm vào quảng cáo pop-up</b> (nếu nhảy tab lạ thì đóng tab đó quay lại trang cũ).</li>
+            <li>Chờ đếm giây xong và bấm đúng nút <b>Tiếp Tục / Get Link</b> ở giữa màn hình để nhận <b>Script / File tải gốc</b> ngay!</li>
+          </ol>
+        </div>
+
         <div class="gate-vip-strip">
-          <span>👑 Muốn tải thẳng không cần làm bước?</span>
-          <button class="btn btn-vip" style="flex:none; padding:7px 12px; font-size:11.5px;" onclick="closeScriptGate(); switchTab('vip');">Mở VIP 15K</button>
+          <span>👑 Lười chờ 32s &amp; vượt cổng? Mở VIP VietQR tự động 5s:</span>
+          <div class="gate-vip-btns">
+            <button type="button" class="btn btn-vip" style="padding:8px 10px; font-size:11.8px;" onclick="closeScriptGate(); startVietQrCheckout('WEEK', 'FlowFruit VIP Tuần (7 Ngày)');">⚡ VIP Tuần 19K</button>
+            <button type="button" class="btn btn-primary" style="padding:8px 10px; font-size:11.8px; background:linear-gradient(135deg,#f59e0b,#ec4899); color:#fff;" onclick="closeScriptGate(); startVietQrCheckout('MONTH', 'FlowFruit VIP Tháng (30 Ngày)');">🔥 VIP Tháng 49K</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1411,7 +1615,7 @@
   <div class="modal-backdrop" id="vipModal">
     <div class="modal">
       <h3>👑 Kích Hoạt FlowFruit VIP</h3>
-      <p id="vipModalDesc">Nhập mã VIP Key (`FFVIP-...`) đã mua để mở khóa tải trực tiếp cả Executor lẫn Script không cần vượt link.</p>
+      <p id="vipModalDesc">Nhập mã VIP Key (<code>FFVIP-...</code> hoặc mã <code>FAIVIP-...</code> gói All-in-One 199K) để mở khóa tải trực tiếp cả Executor lẫn Script không cần vượt cổng.</p>
       <input type="text" id="vipKeyInput" placeholder="VD: FFVIP-XXXX-XXXX-XXXX" />
       <div class="modal-actions">
         <button class="btn btn-primary" id="btnVerifyVip" onclick="activateVipKey()">Kích hoạt</button>
@@ -1553,6 +1757,7 @@
     }
 
     function renderExecutors() {
+      renderLiveStatusBoard();
       const container = document.getElementById('executorsGrid');
       const q = state.query.toLowerCase();
       const list = state.executors.filter(e => {
@@ -1886,17 +2091,66 @@
       if (state.activeScript) copyText(state.activeScript.code, state.activeScript.title);
     }
 
+    function renderLiveStatusBoard() {
+      const tbody = document.getElementById('execLiveStatusBody');
+      const countEl = document.getElementById('liveWorkingCount');
+      const updEl = document.getElementById('liveUpdatedAt');
+      if (!tbody) return;
+      const all = Array.isArray(state.executors) ? state.executors : [];
+      const workingCount = all.filter(e => e.status === 'working').length;
+      if (countEl) countEl.textContent = `${workingCount}/${all.length} Đang hoạt động`;
+      const latestDate = all.map(e => e.updatedAt).filter(Boolean)[0] || (state.config && state.config.updatedAt) || '';
+      if (updEl && latestDate) updEl.textContent = `Cập nhật: ${latestDate}`;
+      const vip = isVipActive();
+      tbody.innerHTML = all.map(e => {
+        const stClass = e.status === 'working' ? 'status-working' : e.status === 'updating' ? 'status-updating' : 'status-patched';
+        const stLabel = e.status === 'working' ? 'Đang hoạt động' : e.status === 'updating' ? 'Đang cập nhật' : 'Bảo trì';
+        const platIcon = e.platform === 'iOS' ? '🍎' : e.platform === 'PC' ? '💻' : '🤖';
+        const actionHtml = vip
+          ? `<a class="live-dl-btn" href="${escapeHtml(e.directVipUrl || e.downloadUrlVn || e.downloadUrlGlobal)}" target="_blank" rel="noopener">⚡ Tải VIP</a>`
+          : `<button type="button" class="live-dl-btn" onclick="openExecutorGate('${escapeHtml(e.id)}')">⬇ Tải</button>`;
+        return `
+          <tr>
+            <td>
+              <div class="live-exec-mini">
+                ${e.imageUrl ? `<img src="${escapeHtml(e.imageUrl)}" alt="${escapeHtml(e.name)}" loading="lazy" />` : ''}
+                <span>${escapeHtml(e.name)}</span>
+              </div>
+            </td>
+            <td>${platIcon} ${escapeHtml(e.subGroup || e.platform || 'Android')}</td>
+            <td style="color:#cbd5e1;">${escapeHtml(e.version || '')}${e.unc ? ' · <b style="color:#7dd3fc;">' + escapeHtml(e.unc) + '</b>' : ''}</td>
+            <td><span class="status-badge ${stClass}"><span class="status-dot"></span>${stLabel}</span></td>
+            <td style="text-align:right;">${actionHtml}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function toggleGateGuide() {
+      const box = document.getElementById('gateGuideBox');
+      const arrow = document.getElementById('gateGuideArrow');
+      if (!box) return;
+      const hidden = box.classList.toggle('hidden');
+      if (arrow) arrow.textContent = hidden ? '▼' : '▲';
+    }
+
     function refreshGateStepsUi() {
       const keys = getRequiredGateSteps();
       const total = keys.length;
       let doneCount = 0;
+      let nextStepKey = null;
       keys.forEach(k => {
         const done = Boolean(state.socialDone[k]);
-        if (done) doneCount++;
+        if (done) {
+          doneCount++;
+        } else if (!nextStepKey) {
+          nextStepKey = k;
+        }
         const row = document.getElementById('step-' + k);
         const btn = document.getElementById('btn-' + k);
         if (!row || !btn) return;
         row.classList.toggle('done', done);
+        row.classList.toggle('next-active', !done && k === nextStepKey);
         if (done) {
           btn.className = 'gate-step-btn done';
           btn.textContent = '✓ Đã xác nhận';
@@ -1912,7 +2166,9 @@
       document.getElementById('gateProgressFill').style.width = `${Math.round((doneCount / total) * 100)}%`;
 
       const finalBtn = document.getElementById('gateFinalBtn');
-      if (doneCount >= total) {
+      const ready = doneCount >= total;
+      finalBtn.classList.toggle('ready-pulse', ready);
+      if (ready) {
         finalBtn.disabled = false;
         finalBtn.textContent = state.gateMode === 'executor'
           ? '🚀 Mở Khóa & Tải Executor Ngay'
@@ -1923,6 +2179,7 @@
           ? `🔒 Hoàn thành ${total} bước trên để mở khóa link tải (${doneCount}/${total})`
           : `🔒 Hoàn thành ${total} bước trên để mở khóa Script (${doneCount}/${total})`;
       }
+      return { doneCount, total, nextStepKey };
     }
 
     function runSocialStep(stepKey) {
@@ -1949,8 +2206,14 @@
           clearInterval(state.socialTimers[stepKey]);
           delete state.socialTimers[stepKey];
           state.socialDone[stepKey] = true;
-          refreshGateStepsUi();
+          const status = refreshGateStepsUi();
           showToast('✓ Đã xác nhận xong bước ' + stepKey.toUpperCase());
+          const targetEl = status && status.nextStepKey
+            ? document.getElementById('step-' + status.nextStepKey)
+            : document.getElementById('gateFinalBtn');
+          if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
         } else {
           btn.textContent = `⏳ Chờ ${left}s...`;
         }
@@ -2173,9 +2436,9 @@
     async function init() {
       try {
         const [cfg, ex, sc] = await Promise.all([
-          fetch('config.json?v=7').then(r => r.json()),
-          fetch('executors.json?v=7').then(r => r.json()),
-          fetch('scripts.json?v=7').then(r => r.json())
+          fetch('config.json?v=8').then(r => r.json()),
+          fetch('executors.json?v=8').then(r => r.json()),
+          fetch('scripts.json?v=8').then(r => r.json())
         ]);
         state.config = cfg;
         const liveCatalog = await fetch(`${cfg.apiBase || 'https://bio-seven-nu.vercel.app/api/flowfruit'}?action=catalog`).then(r => r.json()).catch(() => ({}));

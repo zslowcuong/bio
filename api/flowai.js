@@ -83,8 +83,16 @@ const FAI_PLANS = {
     name: 'FlowEngine Combo All-in-One Trọn Đời',
     days: 36500,
     price: 129000,
-    badge: 'SIÊU HỜI • ALL-IN-ONE',
+    badge: 'SIÊU HỜI • COMBO 6 APP',
     desc: 'Mở khóa FlowAI WebADB Trọn Đời + Tải thẳng 0s trọn bộ 6 App (FlowOp, FlowZ, FlowS, FlowMax, FlowFlo, FlowNet) không vượt link vĩnh viễn!',
+  },
+  ALL_IN_ONE: {
+    code: 'ALL_IN_ONE',
+    name: 'FlowEcosystem All-in-One Vĩnh Viễn (FlowAI + 6 App + FlowFruit VIP)',
+    days: 36500,
+    price: 199000,
+    badge: 'VIP TỐI THƯỢNG • ALL-IN-ONE',
+    desc: 'Mở khóa trọn đời FlowAI WebADB + Tải thẳng 0s trọn bộ 6 App FlowEngine + Tặng kèm FlowFruit VIP Keyless Vĩnh Viễn (Copy 100% Script & Executor không vượt cổng)!',
   },
 };
 
@@ -180,8 +188,9 @@ async function completeFlowAiOrder(order, txId, source) {
     key,
     planCode: plan.code,
     planName: plan.name,
-    isLifetime: plan.code === 'LIFETIME' || plan.code === 'COMBO_ALL',
-    isComboAll: plan.code === 'COMBO_ALL',
+    isLifetime: ['LIFETIME', 'COMBO_ALL', 'ALL_IN_ONE'].includes(plan.code),
+    isComboAll: ['COMBO_ALL', 'ALL_IN_ONE'].includes(plan.code),
+    isAllInOne: plan.code === 'ALL_IN_ONE',
     orderCode: order.orderCode,
     txId,
     deviceModel: order.deviceModel || '',
@@ -194,6 +203,22 @@ async function completeFlowAiOrder(order, txId, source) {
 
   await dbHsetJson('flowai:orders_map', order.orderCode, completedOrder);
   await dbHsetJson('flowai:keys_map', key, keyRecord);
+
+  // All-in-One 199K unlocks FlowFruit VIP Keyless Lifetime with the exact same key
+  if (plan.code === 'ALL_IN_ONE') {
+    await dbHsetJson('flowfruit:keys_map', key, {
+      key,
+      planCode: 'ALL_IN_ONE',
+      planName: 'All-in-One Vĩnh Viễn (FlowAI + 6 App + FlowFruit VIP)',
+      isLifetime: true,
+      isAllInOne: true,
+      orderCode: order.orderCode,
+      txId,
+      contact: order.contact || '',
+      createdAtUtc: nowUtc,
+      expiresAtUtc,
+    });
+  }
 
   // Auto-bind newly issued key to buyer's logged-in account
   if (order.accountUser) {
@@ -426,7 +451,8 @@ export default async function handler(req, res) {
           planCode: rec.planCode,
           planName: rec.planName,
           isLifetime: Boolean(rec.isLifetime),
-          isComboAll: Boolean(rec.isComboAll || rec.planCode === 'COMBO_ALL'),
+          isComboAll: Boolean(rec.isComboAll || rec.planCode === 'COMBO_ALL' || rec.planCode === 'ALL_IN_ONE'),
+          isAllInOne: Boolean(rec.isAllInOne || rec.planCode === 'ALL_IN_ONE'),
           expiresAtUtc: rec.expiresAtUtc,
         });
       }

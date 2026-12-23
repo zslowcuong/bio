@@ -27,8 +27,8 @@ function isFlowFruitAdmin(req, body = {}) {
 }
 
 const FF_PLANS = {
-  WEEK: { code: 'WEEK', name: 'FlowFruit VIP Tuần (7 Ngày)', days: 7, price: 15000 },
-  MONTH: { code: 'MONTH', name: 'FlowFruit VIP Tháng (30 Ngày)', days: 30, price: 39000 },
+  WEEK: { code: 'WEEK', name: 'FlowFruit VIP Tuần (7 Ngày)', days: 7, price: 19000 },
+  MONTH: { code: 'MONTH', name: 'FlowFruit VIP Tháng (30 Ngày)', days: 30, price: 49000 },
   LIFETIME: { code: 'LIFETIME', name: 'FlowFruit VIP Vĩnh Viễn (Trọn Đời)', days: 36500, price: 99000 },
 };
 
@@ -358,24 +358,42 @@ export default async function handler(req, res) {
       }
 
       const rec = await dbHgetJson('flowfruit:keys_map', rawKey);
-      if (!rec) {
-        return res.status(200).json({ success: true, valid: false, error: 'Mã VIP Key không tồn tại.' });
+      if (rec) {
+        const nowUtc = Date.now();
+        if (rec.expiresAtUtc && nowUtc > Number(rec.expiresAtUtc)) {
+          return res.status(200).json({ success: true, valid: false, expired: true, error: 'Mã VIP Key đã hết hạn.' });
+        }
+
+        return res.status(200).json({
+          success: true,
+          valid: true,
+          key: rec.key,
+          planCode: rec.planCode,
+          planName: rec.planName,
+          isLifetime: Boolean(rec.isLifetime),
+          expiresAtUtc: rec.expiresAtUtc,
+        });
       }
 
-      const nowUtc = Date.now();
-      if (rec.expiresAtUtc && nowUtc > Number(rec.expiresAtUtc)) {
-        return res.status(200).json({ success: true, valid: false, expired: true, error: 'Mã VIP Key đã hết hạn.' });
+      // Cross-unlock: FlowAI All-in-One (199K) keys also unlock FlowFruit VIP Keyless forever
+      const aiRec = await dbHgetJson('flowai:keys_map', rawKey);
+      if (aiRec && (aiRec.isAllInOne || aiRec.planCode === 'ALL_IN_ONE')) {
+        const nowUtc = Date.now();
+        if (aiRec.expiresAtUtc && nowUtc > Number(aiRec.expiresAtUtc)) {
+          return res.status(200).json({ success: true, valid: false, expired: true, error: 'Mã All-in-One đã hết hạn.' });
+        }
+        return res.status(200).json({
+          success: true,
+          valid: true,
+          key: aiRec.key,
+          planCode: 'ALL_IN_ONE',
+          planName: 'All-in-One Vĩnh Viễn (FlowAI + FlowFruit VIP)',
+          isLifetime: true,
+          expiresAtUtc: aiRec.expiresAtUtc,
+        });
       }
 
-      return res.status(200).json({
-        success: true,
-        valid: true,
-        key: rec.key,
-        planCode: rec.planCode,
-        planName: rec.planName,
-        isLifetime: Boolean(rec.isLifetime),
-        expiresAtUtc: rec.expiresAtUtc,
-      });
+      return res.status(200).json({ success: true, valid: false, error: 'Mã VIP Key không tồn tại.' });
     }
 
     return res.status(400).json({ success: false, error: 'Unsupported action' });

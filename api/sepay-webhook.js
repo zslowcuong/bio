@@ -202,8 +202,9 @@ export default async function handler(req, res) {
           key,
           planCode: targetAi.planCode,
           planName: targetAi.planName,
-          isLifetime: targetAi.planCode === 'LIFETIME' || targetAi.planCode === 'COMBO_ALL',
-          isComboAll: targetAi.planCode === 'COMBO_ALL',
+          isLifetime: ['LIFETIME', 'COMBO_ALL', 'ALL_IN_ONE'].includes(targetAi.planCode),
+          isComboAll: ['COMBO_ALL', 'ALL_IN_ONE'].includes(targetAi.planCode),
+          isAllInOne: targetAi.planCode === 'ALL_IN_ONE',
           orderCode: targetAi.orderCode,
           txId,
           deviceModel: targetAi.deviceModel || '',
@@ -213,6 +214,21 @@ export default async function handler(req, res) {
           createdAtUtc: nowUtc,
           expiresAtUtc,
         });
+        // All-in-One 199K also unlocks FlowFruit VIP Keyless Lifetime with the exact same key
+        if (targetAi.planCode === 'ALL_IN_ONE') {
+          await dbHsetJson('flowfruit:keys_map', key, {
+            key,
+            planCode: 'ALL_IN_ONE',
+            planName: 'All-in-One Vĩnh Viễn (FlowAI + 6 App + FlowFruit VIP)',
+            isLifetime: true,
+            isAllInOne: true,
+            orderCode: targetAi.orderCode,
+            txId,
+            contact: targetAi.contact || '',
+            createdAtUtc: nowUtc,
+            expiresAtUtc,
+          });
+        }
         // Auto-bind newly issued key to buyer's logged-in account
         if (targetAi.accountUser) {
           try {
@@ -240,6 +256,56 @@ export default async function handler(req, res) {
           );
         } catch {}
         return res.status(200).json({ success: true, matched: true, type: 'FLOWAI_ORDER', autoApproved: true, orderCode: targetAi.orderCode, key });
+      }
+    }
+
+    // 4. Check FlowFruit VIP Orders (flowfruit:orders_map - memo FFRxxxxxx)
+    const ffOrdersMap = (await dbHgetAllJson('flowfruit:orders_map')) || {};
+    const targetFf = Object.values(ffOrdersMap).find((o) => {
+      if (!o || o.status === 'COMPLETED') return false;
+      const memoUpper = String(o.memo || '').toUpperCase();
+      return memoUpper && compactContent.includes(memoUpper) && amountIn >= Number(o.price || 15000);
+    });
+    if (targetFf) {
+      const acquiredFf = await dbSetNx(`flowfruit:claim_tx:${txId}`, JSON.stringify({ orderCode: targetFf.orderCode, claimedAtUtc: Date.now() }), 86400 * 30);
+      if (acquiredFf) {
+        const nowUtc = Date.now();
+        const seg = () => crypto.randomBytes(2).toString('hex').toUpperCase();
+        const ffKey = `FFVIP-${seg()}-${seg()}-${seg()}`;
+        const days = targetFf.planCode === 'LIFETIME' ? 36500 : (targetFf.planCode === 'MONTH' ? 30 : 7);
+        const expiresAtUtc = nowUtc + days * 86400 * 1000;
+        const doneFf = {
+          ...targetFf,
+          status: 'COMPLETED',
+          key: ffKey,
+          txId,
+          verifiedBy: 'SEPAY_WEBHOOK',
+          completedAtUtc: nowUtc,
+          expiresAtUtc,
+        };
+        await dbHsetJson('flowfruit:orders_map', targetFf.orderCode, doneFf);
+        await dbHsetJson('flowfruit:keys_map', ffKey, {
+          key: ffKey,
+          planCode: targetFf.planCode,
+          planName: targetFf.planName,
+          isLifetime: targetFf.planCode === 'LIFETIME',
+          orderCode: targetFf.orderCode,
+          txId,
+          contact: targetFf.contact || '',
+          createdAtUtc: nowUtc,
+          expiresAtUtc,
+        });
+        try {
+          await sendTelegram(
+            `✅ <b>[FLOWFRUIT VIP — WEBHOOK DUYỆT TỨC THÌ]</b>\n\n` +
+            `📦 <b>Mã đơn:</b> <code>${targetFf.orderCode}</code>\n` +
+            `💎 <b>Gói:</b> ${targetFf.planName}\n` +
+            `💰 <b>Số tiền:</b> <b>${Number(targetFf.price).toLocaleString('vi-VN')}đ</b>\n` +
+            `🔑 <b>VIP Key:</b> <code>${ffKey}</code>\n` +
+            `🧾 <b>Mã GD SePay:</b> <code>${txId}</code>`
+          );
+        } catch {}
+        return res.status(200).json({ success: true, matched: true, type: 'FLOWFRUIT_ORDER', autoApproved: true, orderCode: targetFf.orderCode, key: ffKey });
       }
     }
 
