@@ -67,6 +67,42 @@
       meta.title='Android '+(row.minSdk===30?'11':'7.0')+'+ · '+row.size+' · Xem nhật ký '+row.version+' · '+apps[key][3];meta.onclick=()=>show(key);
       card.querySelector('.bento-actions')?.append(meta);
     }
+    const shaBox=$('feTrustShaGrid');
+    if(shaBox){
+      shaBox.replaceChildren();
+      for(const [key,[name]] of Object.entries(apps)){
+        const row=data[key];
+        if(!row||!row.sha256)continue;
+        const item=document.createElement('div');
+        item.style.cssText='padding:10px 12px;border-radius:12px;background:rgba(15,23,42,0.75);border:1px solid rgba(56,189,248,0.22);display:flex;flex-direction:column;gap:4px;';
+        const top=document.createElement('div');
+        top.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:#f1f5f9;';
+        const nSpan=document.createElement('span');
+        nSpan.textContent=name+' · '+row.version;
+        const sSpan=document.createElement('span');
+        sSpan.style.cssText='font-size:10.5px;color:#6ee7b7;font-weight:700;';
+        sSpan.textContent=row.size+' · Build '+row.versionCode;
+        top.append(nSpan,sSpan);
+        const hashRow=document.createElement('div');
+        hashRow.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:6px;';
+        const codeEl=document.createElement('code');
+        codeEl.style.cssText='font-size:10px;color:#94a3b8;word-break:break-all;font-family:monospace;';
+        codeEl.textContent='SHA-256: '+row.sha256.slice(0,16)+'…'+row.sha256.slice(-12);
+        const cpBtn=document.createElement('button');
+        cpBtn.type='button';
+        cpBtn.textContent='Copy';
+        cpBtn.style.cssText='flex-shrink:0;padding:3px 8px;border-radius:7px;border:1px solid rgba(56,189,248,0.4);background:rgba(14,165,233,0.12);color:#bae6fd;font-size:10px;font-weight:700;cursor:pointer;';
+        cpBtn.onclick=()=>{
+          navigator.clipboard?.writeText(row.sha256).then(()=>{
+            cpBtn.textContent='Đã copy';
+            setTimeout(()=>{cpBtn.textContent='Copy';},1500);
+          }).catch(()=>{});
+        };
+        hashRow.append(codeEl,cpBtn);
+        item.append(top,hashRow);
+        shaBox.append(item);
+      }
+    }
     filter();
   }).catch(()=>{$('feResults').textContent='Chưa tải được phiên bản.'});
   const resume=$('feResume');

@@ -1,19 +1,19 @@
 {
   "flowz": {
     "package": "com.nebula.hnx",
-    "versionCode": 137,
-    "versionName": "4.3.2",
+    "versionCode": 138,
+    "versionName": "4.3.3",
     "minSdk": 30,
-    "bytes": 16142040,
-    "size": "15.4 MiB",
-    "sha256": "6c53ab12a484d7781f81cb18a9ad2bce3f0d8c1046fec2fec8ce7b2382e92cf3",
+    "bytes": 14225112,
+    "size": "13.6 MiB",
+    "sha256": "e161c22247ff9b120249aadc03fceda8bfcc94173f222d7eb32a6f5e1feb2255",
     "certificate": "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
-    "version": "4.3.2",
-    "changelog": "FlowZ v4.3.2 (Siêu Ổn Định): Chế độ Máy Yếu RAM 3-4GB (tắt intro video tiết kiệm ~35MB RAM + overlay nhẹ), Tự kết nối lại Shizuku 1.5s + Nút Dọn Sạch 1 Chạm Sau Trận, FlowMusic tự lưu Cache 3 bài (0ms offline, giới hạn 30MB) + Chọn nhạc từ máy, và Copy/Dán Mã HUD Trigger (kèm preset 2/3/4 ngón).",
+    "version": "4.3.3",
+    "changelog": "FlowZ v4.3.3 (Nhẹ hơn 1.8 MiB • Uy Tín 1:1): Thêm Ghost Lock (khóa vị trí & làm mờ 82% Trigger), tọa độ tỷ lệ % chống lệch xoay ngang/dọc, Test Nhịp Chạm 3s xuyên chạm, FlowMusic Auto-Duck 25% khi bật Mic thoại + hẹn giờ 30/60p, sao lưu Snapshot thông số gốc 1:1 & Nhật Ký Minh Bạch (Trước → Sau), Cross-App Guard và Chẩn đoán xung đột cảm ứng 1 chạm không cần cáp.",
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
-    "clientBuild": 137,
-    "released": "2026-12-24"
+    "clientBuild": 138,
+    "released": "2026-12-25"
   },
   "flowoptimize": {
     "package": "com.example.gameoptimizer",
