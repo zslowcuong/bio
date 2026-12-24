@@ -1,18 +1,18 @@
 {
   "flowz": {
     "package": "com.nebula.hnx",
-    "versionCode": 135,
-    "versionName": "4.3.0",
+    "versionCode": 136,
+    "versionName": "4.3.1",
     "minSdk": 30,
-    "bytes": 16125656,
+    "bytes": 16142040,
     "size": "15.4 MiB",
-    "sha256": "3a8055d4a658107d397ffbaaa7bb38e9bdb7913b1670e23a5ffe87e47c713191",
+    "sha256": "af13ce829a730b4990e2c0ed22ba5cee5373364c1ef04865ccce64e7efffb83b",
     "certificate": "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
-    "version": "4.3.0",
-    "changelog": "Bản lớn v4.3.0: Thêm trọn Bộ 6 Macro Free Fire kéo thả chấm HUD (Keo Ngồi Highlight + Rút Tay Chạy, Spam Emote 1–8, Hủy Khựng One-Tap M1887, Movement Nhảy Đổi, Quick-Scope Súng Trường, Keo Che + Ngồi Bơm Máu) kèm jitter ±8–15ms + nút 1 Chạm Vào Trận Mượt 0°C.",
+    "version": "4.3.1",
+    "changelog": "Độc quyền FlowZ v4.3.1: Tích hợp FlowMusic Gaming chạy nền siêu nhẹ (<6MB RAM, AAC 96kbps 0ms ping) gồm trọn bộ nhạc Remix Múa Flo / Beat Chậm / Drill / Boost 24/7 — chọn từng bài, chọn playlist, bỏ tích bài không muốn phát, phát tất cả, âm lượng riêng & điều khiển trên thanh thông báo + Bộ 6 Macro Free Fire kéo thả HUD.",
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
-    "clientBuild": 135,
+    "clientBuild": 136,
     "released": "2026-12-24"
   },
   "flowoptimize": {

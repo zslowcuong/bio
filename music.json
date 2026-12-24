@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-24",
+  "playlists": [
+    {
+      "id": "beat_nhanh_flo",
+      "name": "🌹 Beat Nhanh (Múa Flo)",
+      "tracks": [
+        {
+          "id": "flo_01_hai_nguoi_hai_huong",
+          "title": "Hai Người Hai Hướng Ver2 (Thanhf x J.CAT Remix)",
+          "url": "https://zslowcuong.github.io/bio/music/flo_01_hai_nguoi_hai_huong.m4a",
+          "isLive": false,
+          "sizeKb": 3147
+        },
+        {
+          "id": "flo_02_nhu_mot_nguoi_dung_vol1",
+          "title": "2026 Như Một Người Dưng [Vol.1] Highlight Flo (NOLA)",
+          "url": "https://zslowcuong.github.io/bio/music/flo_02_nhu_mot_nguoi_dung_vol1.m4a",
+          "isLive": false,
+          "sizeKb": 18377
+        },
+        {
+          "id": "flo_03_son_thuy_trung_may_vol3",
+          "title": "Sơn Thủy Trùng Mây x Thủy Chung [Vol.3] Highlight Flo (NOLA)",
+          "url": "https://zslowcuong.github.io/bio/music/flo_03_son_thuy_trung_may_vol3.m4a",
+          "isLive": false,
+          "sizeKb": 14037
+        }
+      ]
+    },
+    {
+      "id": "beat_cham",
+      "name": "🎵 Beat Chậm Đầm",
+      "tracks": [
+        {
+          "id": "cham_01_tra_cho_anh_vo_kich",
+          "title": "Mashup Trả Cho Anh x Vở Kịch Của Em (Tuấn Smile x SS Remix)",
+          "url": "https://zslowcuong.github.io/bio/music/cham_01_tra_cho_anh_vo_kich.m4a",
+          "isLive": false,
+          "sizeKb": 4811
+        },
+        {
+          "id": "cham_02_mo_loi_cho_em_2",
+          "title": "Mở Lối Cho Em 2 (VH x Đông x Thazh Remix)",
+          "url": "https://zslowcuong.github.io/bio/music/cham_02_mo_loi_cho_em_2.m4a",
+          "isLive": false,
+          "sizeKb": 3548
+        },
+        {
+          "id": "cham_03_so_phai_ket_thuc",
+          "title": "Sợ Phải Kết Thúc (Thazh x Đông Remix) - Nhật Phong",
+          "url": "https://zslowcuong.github.io/bio/music/cham_03_so_phai_ket_thuc.m4a",
+          "isLive": false,
+          "sizeKb": 3388
+        },
+        {
+          "id": "cham_04_thanh_do_remix",
+          "title": "Thành Đô Remix - Tyon x GUrbane",
+          "url": "https://zslowcuong.github.io/bio/music/cham_04_thanh_do_remix.m4a",
+          "isLive": false,
+          "sizeKb": 2323
+        },
+        {
+          "id": "cham_05_trang_giay_cuoi_cung",
+          "title": "Trang Giấy Cuối Cùng x Buông Bỏ Sự Phụ Thuộc (Draynz Remix)",
+          "url": "https://zslowcuong.github.io/bio/music/cham_05_trang_giay_cuoi_cung.m4a",
+          "isLive": false,
+          "sizeKb": 4294
+        }
+      ]
+    },
+    {
+      "id": "drill",
+      "name": "🔥 Drill Chiến Game",
+      "tracks": [
+        {
+          "id": "drill_01_gai_tay_goc_viet",
+          "title": "Gái Tây Gốc Việt (Drill)",
+          "url": "https://zslowcuong.github.io/bio/music/drill_01_gai_tay_goc_viet.m4a",
+          "isLive": false,
+          "sizeKb": 1958
+        },
+        {
+          "id": "live_phonk",
+          "title": "Phonk Drift Highlight 24/7 (Live)",
+          "url": "https://stream.laut.fm/phonk",
+          "isLive": true
+        },
+        {
+          "id": "live_trap",
+          "title": "Trap Gaming Bass 24/7 (Live)",
+          "url": "https://stream.laut.fm/trap",
+          "isLive": true
+        }
+      ]
+    },
+    {
+      "id": "boost_power",
+      "name": "⚡ Boost Sức Mạnh (24/7)",
+      "tracks": [
+        {
+          "id": "live_darksynth",
+          "title": "DarkSynth Boost Combat 24/7 (Live)",
+          "url": "https://stream.nightride.fm/darksynth.mp3",
+          "isLive": true
+        },
+        {
+          "id": "live_hardstyle",
+          "title": "Hardstyle Bass Căng Đét 24/7 (Live)",
+          "url": "https://stream.laut.fm/hardstyle",
+          "isLive": true
+        },
+        {
+          "id": "live_gaming_edm",
+          "title": "EDM Gaming Highlight 24/7 (Live)",
+          "url": "https://stream.laut.fm/gaming",
+          "isLive": true
+        },
+        {
+          "id": "live_club",
+          "title": "Club Remix Tăng Nhịp 24/7 (Live)",
+          "url": "https://stream.laut.fm/club",
+          "isLive": true
+        },
+        {
+          "id": "live_anime",
+          "title": "Anime / J-Pop Nightcore 24/7 (Live)",
+          "url": "https://listen.moe/fallback",
+          "isLive": true
+        },
+        {
+          "id": "live_lofi",
+          "title": "Lofi Chill Cày Đêm 24/7 (Live)",
+          "url": "https://stream.laut.fm/lofi",
+          "isLive": true
+        }
+      ]
+    }
+  ]
+}
