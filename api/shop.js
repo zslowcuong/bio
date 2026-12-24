@@ -36,6 +36,58 @@ function memoMatchesTransaction(contentRaw, orderMemo) {
   return compact.includes(memoUpper);
 }
 
+const PRO_UPGRADE_CREDIT = {
+  '3D': 12000,
+  '7D': 24000,
+  '30D': 100000,
+  '90D': 235000,
+};
+
+async function findActiveProUpgradeCredit(hwid) {
+  const cleanHwid = normalizeHwid(hwid);
+  if (!cleanHwid || cleanHwid.length < 4) return null;
+  const nowUtc = Date.now();
+  const revoked = (await dbGetJson('flowly:revoked_keys', [])) || [];
+  const revokedSet = new Set(Array.isArray(revoked) ? revoked : []);
+  let best = null;
+
+  const consider = (planCodeRaw, planNameRaw, expiresAtUtcRaw, isLifeRaw, keyRaw) => {
+    if (keyRaw && revokedSet.has(keyRaw)) return;
+    const pc = String(planCodeRaw || '').trim().toUpperCase();
+    if (isLifeRaw || pc === 'LIFE') return;
+    const credit = PRO_UPGRADE_CREDIT[pc] || 0;
+    if (!credit) return;
+    const exp = Number(expiresAtUtcRaw || 0);
+    if (!exp || exp <= nowUtc) return;
+    if (!best || credit > best.credit) {
+      best = {
+        currentPlanCode: pc,
+        currentPlanName: planNameRaw || (PLANS[pc]?.name || pc),
+        credit,
+        expiresAtUtc: exp,
+      };
+    }
+  };
+
+  const issuedMap = (await dbHgetAllJson('flowly:issued_keys_map')) || {};
+  for (const rec of Object.values(issuedMap)) {
+    if (!rec) continue;
+    if (normalizeHwid(rec.hwid) === cleanHwid) {
+      consider(rec.planCode, rec.planName, rec.expiresAtUtc, rec.isLifetime, rec.key);
+    }
+  }
+
+  const ordersMap = (await dbHgetAllJson('flowly:orders_map')) || {};
+  for (const ord of Object.values(ordersMap)) {
+    if (!ord || ord.status !== 'COMPLETED') continue;
+    if (normalizeHwid(ord.hwid) === cleanHwid) {
+      consider(ord.planCode, ord.planName, ord.expiresAtUtc, ord.planCode === 'LIFE', ord.key);
+    }
+  }
+
+  return best;
+}
+
 export default async function handler(req, res) {
   if (handlePreflight(req, res)) return;
 
@@ -69,6 +121,30 @@ export default async function handler(req, res) {
       });
     }
 
+    if (action === 'upgrade_quote') {
+      const hwid = normalizeHwid(req.query?.hwid || body.hwid || '');
+      if (!hwid || hwid.length < 4) {
+        return res.status(200).json({ success: true, eligible: false, credit: 0, discountedPrices: {} });
+      }
+      const active = await findActiveProUpgradeCredit(hwid);
+      if (!active) {
+        return res.status(200).json({ success: true, eligible: false, credit: 0, discountedPrices: {} });
+      }
+      const discountedPrices = {};
+      for (const pc of activePlans) {
+        const p = PLANS[pc];
+        if (p && p.price > active.credit) {
+          discountedPrices[pc] = Math.max(10000, p.price - active.credit);
+        }
+      }
+      return res.status(200).json({
+        success: true,
+        eligible: Object.keys(discountedPrices).length > 0,
+        ...active,
+        discountedPrices,
+      });
+    }
+
     if (action === 'create_order') {
       const clientIp = getClientIp(req);
       const rlOrd = await checkRateLimit(`shop_ord:${clientIp}`, 12, 600);
@@ -80,7 +156,8 @@ export default async function handler(req, res) {
       if (appId !== 'all') return res.status(400).json({success:false,error:'Shop hiện bán combo 4 app. Vui lòng tải lại trang để xem quyền lợi.'});
       const hwid = normalizeHwid(body.hwid);
       const planCode = String(body.planCode || body.plan || '7D').trim().toUpperCase();
-      const phone = String(body.phone || '').trim().slice(0, 32);
+      const rawPhone = String(body.phone || '').trim().slice(0, 32);
+      const phone = rawPhone || 'Không cung cấp';
       const isComboAll = appId === 'all';
       const selectedPlan = isComboAll ? PLANS[planCode] : (SINGLE_PLANS[planCode] || PLANS[planCode]);
 
@@ -90,11 +167,18 @@ export default async function handler(req, res) {
       if (!hwid || hwid.length < 4) {
         return res.status(400).json({ success: false, error: 'Vui lòng nhập Mã Thiết Bị (HWID) hợp lệ' });
       }
-      if (!phone || phone.length < 8) {
-        return res.status(400).json({ success: false, error: 'Vui lòng nhập SĐT hoặc Zalo để bảo hành & tra cứu đơn' });
-      }
 
-      const finalPrice = selectedPlan.price;
+      let finalPrice = selectedPlan.price;
+      let upgradeCredit = 0;
+      let upgradeFromPlan = '';
+      if (body.applyUpgradeCredit !== false) {
+        const activeUp = await findActiveProUpgradeCredit(hwid);
+        if (activeUp && activeUp.credit > 0 && activeUp.credit < selectedPlan.price) {
+          upgradeCredit = activeUp.credit;
+          upgradeFromPlan = activeUp.currentPlanCode;
+          finalPrice = Math.max(10000, selectedPlan.price - upgradeCredit);
+        }
+      }
 
       let num6, orderCode;
       for (let attempt=0; attempt<6; attempt++) {
@@ -128,8 +212,10 @@ export default async function handler(req, res) {
         appName: appDisplayName,
         hwid,
         planCode,
-        planName: planTitle,
+        planName: upgradeCredit > 0 ? `${planTitle} (Bù chênh -${Math.round(upgradeCredit / 1000)}K)` : planTitle,
         price: finalPrice,
+        upgradeCredit,
+        upgradeFromPlan,
         phone,
         allApps: isComboAll,
         method: 'VIETQR_TPB',
@@ -160,7 +246,7 @@ export default async function handler(req, res) {
 ` +
         `💬 <b>Nội dung CK:</b> <code>${memo}</code>
 ` +
-        `💰 <b>Số tiền:</b> <b>${finalPrice.toLocaleString('vi-VN')}đ</b>
+        `💰 <b>Số tiền:</b> <b>${finalPrice.toLocaleString('vi-VN')}đ</b>${upgradeCredit > 0 ? ` <i>(Đã trừ ${upgradeCredit.toLocaleString('vi-VN')}đ từ gói ${upgradeFromPlan})</i>` : ''}
 ` +
         `💎 <b>Gói:</b> ${tgPlanName}
 ` +

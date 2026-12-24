@@ -1349,8 +1349,8 @@
                     <input id="hwidInput" placeholder="VD: HWID máy (Lấy trực tiếp trong App)..." />
                 </div>
                 <div class="field">
-                    <label>📞 SĐT / Zalo Bảo Hành &amp; Tra Cứu</label>
-                    <input id="phoneInput" placeholder="VD: 09xxxxxxxx" />
+                    <label>📞 SĐT / Zalo (Tùy chọn — không bắt buộc)</label>
+                    <input id="phoneInput" placeholder="Không bắt buộc (để trống vẫn mua bình thường)" />
                 </div>
             </div>
             <div class="bank-pill">
@@ -1384,6 +1384,9 @@
 
             <!-- Auto-filled HWID Banner when launched from inside Flow apps -->
             <div id="hwidAutofillBanner" style="display:none;background:rgba(16,185,129,0.16);border:1.5px solid #10b981;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:12px;color:#a7f3d0;line-height:1.45;"></div>
+
+            <!-- Active Key PRO Upgrade Credit Banner (12K/24K -> 100K/235K/500K) -->
+            <div id="proUpgradeBanner" style="display:none;background:linear-gradient(135deg,rgba(168,85,247,0.2),rgba(245,158,11,0.18));border:1.5px solid rgba(251,191,36,0.65);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:12px;color:#fef08a;line-height:1.45;"></div>
 
             <!-- ================= PANEL A: COMBO FULL 4 APP (FLOWZ + FLOWOP + FLOWS + FLOWMAX) ================= -->
             <div id="panelCombo4App">
@@ -1623,6 +1626,42 @@
                 if (savedPhone) document.getElementById('phoneInput').value = savedPhone;
             }
 
+            const BASE_PRO_PRICES = { '3D': 12000, '7D': 24000, '30D': 100000, '90D': 235000, 'LIFE': 500000 };
+            async function refreshProUpgradeQuote(rawHwid) {
+                const h = String(rawHwid || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+                const banner = document.getElementById('proUpgradeBanner');
+                const setPriceText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = Number(val).toLocaleString('vi-VN') + 'đ'; };
+                if (!h || h.length < 4) {
+                    if (banner) banner.style.display = 'none';
+                    Object.keys(BASE_PRO_PRICES).forEach(k => setPriceText('price' + k, BASE_PRO_PRICES[k]));
+                    return;
+                }
+                try {
+                    const r = await fetch(`${API_BASE}/api/shop?action=upgrade_quote&hwid=${encodeURIComponent(h)}`);
+                    const d = await r.json();
+                    if (d && d.success && d.eligible && d.credit > 0) {
+                        if (banner) {
+                            banner.innerHTML = `🎁 <b>Ưu đãi Nâng Cấp Bù Chênh cho HWID ${h}:</b> Đang có gói <b>${d.currentPlanName}</b> còn hạn — tự động trừ thẳng <b style="color:#4ade80;">-${Number(d.credit).toLocaleString('vi-VN')}đ</b> khi nâng lên gói cao hơn!`;
+                            banner.style.display = 'block';
+                        }
+                        Object.keys(BASE_PRO_PRICES).forEach(k => {
+                            const disc = d.discountedPrices && d.discountedPrices[k];
+                            setPriceText('price' + k, disc ? disc : BASE_PRO_PRICES[k]);
+                        });
+                    } else {
+                        if (banner) banner.style.display = 'none';
+                        Object.keys(BASE_PRO_PRICES).forEach(k => setPriceText('price' + k, BASE_PRO_PRICES[k]));
+                    }
+                } catch (_) {}
+            }
+
+            const hwidInputEl = document.getElementById('hwidInput');
+            if (hwidInputEl) {
+                hwidInputEl.addEventListener('change', () => refreshProUpgradeQuote(hwidInputEl.value));
+                hwidInputEl.addEventListener('blur', () => refreshProUpgradeQuote(hwidInputEl.value));
+                if (hwidInputEl.value) refreshProUpgradeQuote(hwidInputEl.value);
+            }
+
             let currentOrder = null;
             let pollTimer = null, clockTimer = null, modalGeneration=0;
             function paintClock() {
@@ -1724,12 +1763,7 @@
                     return;
                 }
                 localStorage.setItem('flow_shop_hwid', hwid);
-                localStorage.setItem('flow_shop_phone', phone);
-                if (!phone || phone.length < 8) {
-                    alert('⚠️ Vui lòng nhập SĐT hoặc Zalo hợp lệ để bảo hành & tra cứu đơn hàng!');
-                    document.getElementById('phoneInput').focus();
-                    return;
-                }
+                if (phone) localStorage.setItem('flow_shop_phone', phone);
 
                 // Only resume the specific pending invoice for this product and device.
                 isCreatingOrder = true;

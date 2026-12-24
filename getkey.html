@@ -341,9 +341,60 @@
 
         <div id="gwStatusMsg" style="display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.3);font-size:12px;line-height:1.5;color:#cbd5e1;"></div>
 
-        <a id="shopCtaLink" href="shop.html" class="btn-shop">
-            <span>💎 Mua Key PRO Full 4 App (3N 12K / 1T 24K / 1Th 100K / 3Th 235K / Lifetime 500K) ➔</span>
+        <!-- 15-Second Gateway Guide (Zero mention of gateway brand) -->
+        <button type="button" onclick="toggleGetkeyGuide()" style="width:100%;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(56,189,248,0.45);background:rgba(14,165,233,0.08);color:#7dd3fc;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span>📺 Xem hướng dẫn vượt cổng 15 giây (Tránh bấm nhầm quảng cáo)</span>
+            <span id="gkGuideArrow">▼</span>
+        </button>
+        <div id="gkGuideBox" style="display:none;margin-top:8px;padding:11px 13px;border-radius:12px;background:rgba(6,11,22,0.88);border:1px solid rgba(56,189,248,0.28);font-size:11.8px;line-height:1.55;color:#e2e8f0;text-align:left;">
+            <b style="color:#34d399;">Mẹo lấy Key 30h cực nhanh — chỉ 1 cổng duy nhất, 15 giây là xong:</b>
+            <ol style="margin:5px 0 0 18px;padding:0;">
+                <li>Bấm nút xác minh TikTok ở trên, chờ đủ <b>8 giây</b> rồi bấm tiếp sang cổng nhận Key.</li>
+                <li>Nếu có tab quảng cáo pop-up tự nhảy ra → <b>đóng tab lạ đó quay lại đúng trang cũ</b>, không cài app lạ.</li>
+                <li>Đợi đồng hồ đếm giây xong rồi bấm đúng nút <b>Tiếp Tục / Get Link</b> để nhận thẳng mã Key VIP 30h!</li>
+            </ol>
+        </div>
+
+        <!-- Instant VietQR 12K / 24K Quick-Buy Box right inside getkey.html -->
+        <div style="margin-top:14px;padding:13px 14px;border-radius:15px;background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(168,85,247,0.18));border:1.5px solid rgba(245,158,11,0.48);text-align:left;">
+            <div style="font-size:12.8px;font-weight:900;color:#fef08a;">👑 Lười vượt cổng mỗi 30h? Mở Full 4 App PRO ngay tại đây!</div>
+            <div style="font-size:11.3px;color:#e2e8f0;margin-top:3px;line-height:1.45;">Dùng luôn Mã HWID ở trên • <b>Không cần nhập SĐT</b> • Quét VietQR tự cấp mã <code>FLOWALL-PRO</code> sau 5 giây:</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+                <button type="button" onclick="quickBuyProOnGetkey('3D')" style="padding:11px 8px;border-radius:12px;border:none;background:linear-gradient(135deg,#059669,#10b981);color:#fff;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(16,185,129,0.28);">⚡ 3 Ngày Full 4 App • 12K</button>
+                <button type="button" onclick="quickBuyProOnGetkey('7D')" style="padding:11px 8px;border-radius:12px;border:none;background:linear-gradient(135deg,#0284c7,#8b5cf6);color:#fff;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(139,92,246,0.28);">🔥 7 Ngày Full 4 App • 24K</button>
+            </div>
+        </div>
+
+        <a id="shopCtaLink" href="shop.html" class="btn-shop" onclick="syncShopCtaHref()">
+            <span>💎 Xem thêm Gói 1 Tháng (100K) • 3 Tháng (235K) • Lifetime (500K) ➔</span>
         </a>
+
+        <!-- Embedded Quick VietQR Modal on getkey.html -->
+        <div id="gkPayModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.86);backdrop-filter:blur(8px);padding:16px;align-items:center;justify-content:center;overflow-y:auto;">
+            <div style="width:100%;max-width:420px;background:#0b1324;border:1.5px solid rgba(56,189,248,0.45);border-radius:20px;padding:18px;color:#f8fafc;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                    <div id="gkPayTitle" style="font-size:15px;font-weight:900;color:#fef08a;">⚡ VietQR Tự Động 5 Giây</div>
+                    <button type="button" onclick="closeGkPayModal()" style="background:rgba(148,163,184,0.16);border:none;color:#e2e8f0;width:30px;height:30px;border-radius:99px;font-weight:900;cursor:pointer;">✕</button>
+                </div>
+                <div id="gkPayLoading" style="text-align:center;padding:24px 0;color:#7dd3fc;font-weight:800;font-size:13px;">⏳ Đang tạo mã VietQR TPBank...</div>
+                <div id="gkPayBody" style="display:none;">
+                    <div style="background:#fff;padding:10px;border-radius:14px;text-align:center;margin-bottom:10px;">
+                        <img id="gkPayQr" src="" alt="VietQR" style="width:210px;max-width:100%;height:auto;border-radius:8px;" />
+                    </div>
+                    <div style="background:rgba(15,23,42,0.9);border:1px solid rgba(148,163,184,0.2);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.7;">
+                        <div>Ngân hàng: <b>TPBank</b> • STK: <b id="gkPayAcc">10006503497</b></div>
+                        <div>Số tiền: <b id="gkPayAmount" style="color:#fde047;">0đ</b> • Nội dung: <b id="gkPayMemo" style="color:#4ade80;">FLOW000000</b></div>
+                    </div>
+                    <div id="gkPayStatus" style="margin-top:9px;padding:8px 10px;border-radius:10px;background:rgba(14,165,233,0.14);color:#bae6FD;font-size:11.6px;font-weight:700;text-align:center;">🔄 Đang chờ tiền về TPBank (tự duyệt trong 5 giây)...</div>
+                </div>
+                <div id="gkPaySuccess" style="display:none;margin-top:10px;padding:12px;border-radius:14px;background:rgba(16,185,129,0.16);border:1px solid #10b981;text-align:center;">
+                    <div style="font-size:13px;font-weight:900;color:#6ee7b7;margin-bottom:6px;">🎉 Đã thanh toán thành công! Key PRO Full 4 App:</div>
+                    <div id="gkIssuedKey" style="font-family:monospace;font-size:13px;font-weight:900;color:#fde047;background:#020617;padding:9px;border-radius:10px;word-break:break-all;margin-bottom:8px;"></div>
+                    <button type="button" onclick="copyGkIssuedKey()" style="width:100%;padding:10px;border-radius:10px;border:none;background:linear-gradient(135deg,#059669,#10b981);color:#fff;font-weight:900;cursor:pointer;margin-bottom:6px;">📋 Copy Key PRO Dán Vào App</button>
+                    <a id="gkOpenVipBtn" href="vip.html" style="display:block;width:100%;padding:9px;border-radius:10px;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.45);color:#7dd3fc;font-weight:800;font-size:12px;text-decoration:none;">👑 Mở Cổng VIP Tải 4 App 0s →</a>
+                </div>
+            </div>
+        </div>
 
         <div class="footer">
             <b>© Bản quyền thuộc về Flowly Engine</b> •
@@ -665,7 +716,101 @@
             }
         });
 
+        function toggleGetkeyGuide() {
+            const box = document.getElementById('gkGuideBox');
+            const arr = document.getElementById('gkGuideArrow');
+            if (!box) return;
+            const show = box.style.display === 'none';
+            box.style.display = show ? 'block' : 'none';
+            if (arr) arr.textContent = show ? '▲' : '▼';
+        }
+
+        function syncShopCtaHref() {
+            const h = getCleanHwid();
+            const link = document.getElementById('shopCtaLink');
+            if (link) {
+                link.href = h ? ('shop.html?app=' + encodeURIComponent(currentAppId) + '&hwid=' + encodeURIComponent(h)) : 'shop.html';
+            }
+        }
+
+        let gkPollTimer = null;
+        let gkActiveOrder = null;
+
+        function closeGkPayModal() {
+            if (gkPollTimer) { clearInterval(gkPollTimer); gkPollTimer = null; }
+            const m = document.getElementById('gkPayModal');
+            if (m) m.style.display = 'none';
+        }
+
+        function copyGkIssuedKey() {
+            const k = (document.getElementById('gkIssuedKey')?.textContent || '').trim();
+            if (!k) return;
+            if (navigator.clipboard) navigator.clipboard.writeText(k).catch(() => {});
+            alert('✅ Đã copy mã Key PRO: ' + k + '\nHãy quay lại App và dán vào ô kích hoạt nhé!');
+        }
+
+        async function quickBuyProOnGetkey(planCode) {
+            const hwid = getCleanHwid();
+            if (!hwid || hwid.length < 4) {
+                alert('⚠️ Vui lòng dán Mã Thiết Bị (HWID) từ trong App vào ô phía trên trước nhé!');
+                document.getElementById('hwidInput').focus();
+                return;
+            }
+            const modal = document.getElementById('gkPayModal');
+            const loadEl = document.getElementById('gkPayLoading');
+            const bodyEl = document.getElementById('gkPayBody');
+            const okEl = document.getElementById('gkPaySuccess');
+            if (gkPollTimer) { clearInterval(gkPollTimer); gkPollTimer = null; }
+            modal.style.display = 'flex';
+            loadEl.style.display = 'block';
+            loadEl.textContent = '⏳ Đang tạo mã VietQR TPBank...';
+            bodyEl.style.display = 'none';
+            okEl.style.display = 'none';
+            document.getElementById('gkPayTitle').textContent = planCode === '7D'
+                ? '🔥 Mở Full 4 App 7 Ngày (24K)'
+                : '⚡ Mở Full 4 App 3 Ngày (12K)';
+
+            try {
+                const res = await fetch('https://bio-seven-nu.vercel.app/api/shop?action=create_order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ appId: 'all', app: 'all', hwid, phone: '', planCode })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success || !data.order) {
+                    throw new Error(data.error || 'Không tạo được đơn VietQR');
+                }
+                gkActiveOrder = data.order;
+                document.getElementById('gkPayQr').src = gkActiveOrder.qrUrl;
+                document.getElementById('gkPayAmount').textContent = Number(gkActiveOrder.price).toLocaleString('vi-VN') + 'đ';
+                document.getElementById('gkPayMemo').textContent = gkActiveOrder.memo;
+                loadEl.style.display = 'none';
+                bodyEl.style.display = 'block';
+
+                const pollOnce = async () => {
+                    if (!gkActiveOrder) return;
+                    try {
+                        const r2 = await fetch('https://bio-seven-nu.vercel.app/api/shop?action=check_order&orderCode=' + encodeURIComponent(gkActiveOrder.orderCode));
+                        const d2 = await r2.json();
+                        const doneKey = d2?.order?.key || d2?.key;
+                        if (d2.success && (d2.paid || d2.order?.status === 'COMPLETED') && doneKey) {
+                            clearInterval(gkPollTimer);
+                            gkPollTimer = null;
+                            document.getElementById('gkPayStatus').textContent = '✅ Thanh toán thành công!';
+                            document.getElementById('gkIssuedKey').textContent = doneKey;
+                            document.getElementById('gkOpenVipBtn').href = 'vip.html?q=' + encodeURIComponent(doneKey);
+                            okEl.style.display = 'block';
+                        }
+                    } catch (_) {}
+                };
+                gkPollTimer = setInterval(pollOnce, 4000);
+            } catch (e) {
+                loadEl.textContent = '❌ ' + (e.message || 'Lỗi kết nối cổng thanh toán');
+            }
+        }
+
         selectApp(currentAppId);
+        syncShopCtaHref();
     </script>
 </body>
 
