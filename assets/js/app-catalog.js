@@ -1,7 +1,9 @@
 (() => {
   const $ = id => document.getElementById(id);
   const apps = {
-    flowz:['FlowZ','b-flowz','Giao diện và HUD','Shizuku tùy tính năng'],
+    flowflo:['FlowFlo Pro','b-flowflo','Múa Florentino & Macro Bán Đồ','Shizuku cho độ nhạy & Macro'],
+    flownet:['FlowNet VPN','b-flownet','Giảm Ping 25-40ms UDP','Không cần Shizuku (Android VPN)'],
+    flowz:['FlowZ','b-flowz','Giao diện, HUD, 6 Macro FF & FlowMusic','Shizuku tùy tính năng'],
     flowoptimize:['FlowOp','b-flowopt','Nhiệt độ và ứng dụng nền','Shizuku cho thao tác hệ thống'],
     flows:['FlowS','b-flows','Hồ sơ chơi game','Shizuku cho cấu hình nâng cao'],
     flowmax:['FlowMax','b-flowmax','Quản lý hệ thống','Shizuku cho cấu hình nâng cao']

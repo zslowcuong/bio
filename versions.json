@@ -1,18 +1,18 @@
 {
   "flowz": {
     "package": "com.nebula.hnx",
-    "versionCode": 136,
-    "versionName": "4.3.1",
+    "versionCode": 137,
+    "versionName": "4.3.2",
     "minSdk": 30,
     "bytes": 16142040,
     "size": "15.4 MiB",
-    "sha256": "af13ce829a730b4990e2c0ed22ba5cee5373364c1ef04865ccce64e7efffb83b",
+    "sha256": "6c53ab12a484d7781f81cb18a9ad2bce3f0d8c1046fec2fec8ce7b2382e92cf3",
     "certificate": "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
-    "version": "4.3.1",
-    "changelog": "Độc quyền FlowZ v4.3.1: Tích hợp FlowMusic Gaming chạy nền siêu nhẹ (<6MB RAM, AAC 96kbps 0ms ping) gồm trọn bộ nhạc Remix Múa Flo / Beat Chậm / Drill / Boost 24/7 — chọn từng bài, chọn playlist, bỏ tích bài không muốn phát, phát tất cả, âm lượng riêng & điều khiển trên thanh thông báo + Bộ 6 Macro Free Fire kéo thả HUD.",
+    "version": "4.3.2",
+    "changelog": "FlowZ v4.3.2 (Siêu Ổn Định): Chế độ Máy Yếu RAM 3-4GB (tắt intro video tiết kiệm ~35MB RAM + overlay nhẹ), Tự kết nối lại Shizuku 1.5s + Nút Dọn Sạch 1 Chạm Sau Trận, FlowMusic tự lưu Cache 3 bài (0ms offline, giới hạn 30MB) + Chọn nhạc từ máy, và Copy/Dán Mã HUD Trigger (kèm preset 2/3/4 ngón).",
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
-    "clientBuild": 136,
+    "clientBuild": 137,
     "released": "2026-12-24"
   },
   "flowoptimize": {
