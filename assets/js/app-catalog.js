@@ -1,12 +1,13 @@
 (() => {
   const $ = id => document.getElementById(id);
   const apps = {
-    flowflo:['FlowFlo Pro','b-flowflo','Múa Florentino & Macro Bán Đồ','Shizuku cho độ nhạy & Macro'],
-    flownet:['FlowNet VPN','b-flownet','Giảm Ping 25-40ms UDP','Không cần Shizuku (Android VPN)'],
-    flowz:['FlowZ','b-flowz','Giao diện, HUD, 6 Macro FF & FlowMusic','Shizuku tùy tính năng'],
+    flowspace:['FlowSpace+ (PRO only)','b-flowspace','Kho tải trực tiếp 4 app PRO · 0s chờ','Chỉ dành riêng cho Key PRO (Mua / Event / Admin)'],
     flowoptimize:['FlowOp','b-flowopt','Nhiệt độ và ứng dụng nền','Shizuku cho thao tác hệ thống'],
+    flowz:['FlowZ','b-flowz','Giao diện, HUD, 6 Macro FF & FlowMusic','Shizuku tùy tính năng'],
+    flowmax:['FlowMax','b-flowmax','Quản lý hệ thống','Shizuku cho cấu hình nâng cao'],
     flows:['FlowS','b-flows','Hồ sơ chơi game','Shizuku cho cấu hình nâng cao'],
-    flowmax:['FlowMax','b-flowmax','Quản lý hệ thống','Shizuku cho cấu hình nâng cao']
+    flowflo:['FlowFlo Pro','b-flowflo','Múa Florentino & Macro Bán Đồ','Shizuku cho độ nhạy & Macro'],
+    flownet:['FlowNet VPN','b-flownet','Giảm Ping 25-40ms UDP','Không cần Shizuku (Android VPN)']
   };
   const cards = [...document.querySelectorAll('#download .bento-app-card')];
   const simple = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase();

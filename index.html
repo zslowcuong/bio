@@ -610,6 +610,7 @@
         }
 
         /* Signature color themes per card */
+        .bento-app-card.b-flowspace { --card-accent: #10b981; --card-glow: rgba(16, 185, 129, 0.34); border-color: rgba(16, 185, 129, 0.58); background: linear-gradient(155deg, rgba(10, 34, 34, 0.96) 0%, rgba(9, 15, 29, 0.98) 100%); }
         .bento-app-card.b-flowflo { --card-accent: #f472b6; --card-glow: rgba(244, 114, 182, 0.28); border-color: rgba(244, 114, 182, 0.50); }
         .bento-app-card.b-flownet { --card-accent: #34d399; --card-glow: rgba(16, 185, 129, 0.28); border-color: rgba(52, 211, 153, 0.50); }
         .bento-app-card.b-flowz   { --card-accent: #c084fc; --card-glow: rgba(168, 85, 247, 0.28); border-color: rgba(192, 132, 252, 0.48); }
@@ -4780,7 +4781,7 @@
             <div class="need-filter-bar-wrap">
                 <div class="need-filter-bar" role="tablist" aria-label="Chọn nhanh ứng dụng theo nhu cầu">
                     <span class="need-morph-pill" id="needMorphIndicator" aria-hidden="true"></span>
-                    <button type="button" class="need-chip active" onclick="filterCoreApps('all', this)">✨ Tất Cả 4 App</button>
+                    <button type="button" class="need-chip active" onclick="filterCoreApps('all', this)">✨ Tất Cả App</button>
                     <button type="button" class="need-chip" onclick="filterCoreApps('combat', this)">🎯 Chiến FF • HUD &amp; Kéo Tâm</button>
                     <button type="button" class="need-chip" onclick="filterCoreApps('cool', this)">❄️ Máy Nóng • Hạ Nhiệt 24/7</button>
                     <button type="button" class="need-chip" onclick="filterCoreApps('fps', this)">⚡ Tụt FPS • Cứu Máy Yếu</button>
@@ -4788,7 +4789,7 @@
             </div>
 
             <div class="core-section-header">
-                <div class="section-pill-heading">🔥 HỆ SINH THÁI FLOWENGINE (7 APP CHÍNH CHỦ)</div>
+                <div class="section-pill-heading">🔥 HỆ SINH THÁI FLOWENGINE (8 APP CHÍNH CHỦ)</div>
                 <div class="section-pill-subhead">Bấm Tải ngay hoặc chọn 📱 Xem trước giao diện • 100% No Root • Ultra-Safe 0°C</div>
             </div>
 
@@ -4809,58 +4810,22 @@
 
             <div class="bento-4apps-grid">
 
-                <!-- NEW 1. FlowFlo Pro (Múa Florentino + Macro Bán Đồ + DPI) -->
-                <div class="bento-app-card b-flowflo" data-need="combat">
+                <!-- 1. FlowSpace+ (PRO only) -->
+                <div class="bento-app-card b-flowspace" data-need="pro">
                     <div class="pill-app-main">
-                        <img src="icon_flowflo.png?v=2" alt="FlowFlo" class="bento-icon" style="border-color:#f472b6;" loading="lazy">
+                        <img src="flowspace_logo.png" alt="FlowSpace+" class="bento-icon" style="border-color:#10b981;" loading="lazy">
                         <div class="pill-app-copy">
                             <div class="pill-title-row">
-                                <span class="bento-name">FlowFlo Pro</span>
-                                <span class="bento-ver" style="background:rgba(244,114,182,0.24);color:#fbcfe8;border:1px solid rgba(244,114,182,0.52);">v1.0.5 • MỚI</span>
+                                <span class="bento-name" style="color:#6ee7b7;">FlowSpace+</span>
+                                <span style="display:inline-flex;align-items:center;font-size:10px;font-weight:900;padding:3px 9px;border-radius:999px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0b1120;letter-spacing:0.3px;">👑 PRO ONLY</span>
+                                <span class="bento-ver" style="background:rgba(16,185,129,0.22);color:#a7f3d0;border:1px solid rgba(52,211,153,0.5);">v1.0.2</span>
                             </div>
-                            <div class="pill-app-sub">🌹 Độ nhạy Múa Florentino (+5 • 400ms) • Macro Bán Đồ 0.2s • Hạ Màn &amp; Custom DPI</div>
+                            <div class="pill-app-sub">👑 Kho tải trực tiếp 4 app (0s chờ) dành riêng cho Key PRO • Tự điền HWID • Tự tắt ngầm 3 app còn lại</div>
                         </div>
                     </div>
                     <div class="bento-actions">
-                        <button type="button" onclick="openUnlockModal('flowflo')" class="btn-bento-dl-sub sub-pink">⬇️ Tải</button>
-                        <button type="button" class="btn-bento-mini" onclick="openAppModal('flowflo')" title="Chi tiết &amp; Hướng dẫn">📖 Chi tiết</button>
-                    </div>
-                </div>
-
-                <!-- NEW 2. FlowNet VPN (Gaming Ping 25-40ms Standalone) -->
-                <div class="bento-app-card b-flownet" data-need="cool">
-                    <div class="pill-app-main">
-                        <img src="icon_flownet.png?v=2" alt="FlowNet VPN" class="bento-icon" style="border-color:#34d399;" loading="lazy">
-                        <div class="pill-app-copy">
-                            <div class="pill-title-row">
-                                <span class="bento-name">FlowNet VPN</span>
-                                <span class="bento-ver" style="background:rgba(16,185,129,0.22);color:#a7f3d0;border:1px solid rgba(52,211,153,0.5);">v1.1.4 • NO SHIZUKU</span>
-                            </div>
-                            <div class="pill-app-sub">🛡️ Kéo thả lọc chuẩn Ping 25–40ms (VN/SG UDP) • Split-Tunnel Chỉ Game • 0°C</div>
-                        </div>
-                    </div>
-                    <div class="bento-actions">
-                        <button type="button" onclick="openUnlockModal('flownet')" class="btn-bento-dl-sub sub-green">⬇️ Tải</button>
-                        <button type="button" class="btn-bento-mini" onclick="openAppModal('flownet')" title="Chi tiết &amp; Hướng dẫn">📖 Chi tiết</button>
-                    </div>
-                </div>
-
-                <!-- 1. FlowZ VIP -->
-                <div class="bento-app-card b-flowz" data-need="combat">
-                    <div class="pill-app-main">
-                        <img src="flowz_logo.png" alt="FlowZ" class="bento-icon" style="border-color:#c084fc;" loading="lazy">
-                        <div class="pill-app-copy">
-                            <div class="pill-title-row">
-                                <span class="bento-name">FlowZ VIP</span>
-                                <span class="bento-ver" style="background:rgba(168,85,247,0.24);color:#e9d5ff;border:1px solid rgba(192,132,252,0.48);">v4.3.5</span>
-                            </div>
-                            <div class="pill-app-sub">🎯 6 Macro FF Ghost Lock • 🎧 FlowMusic Ngay Trong HUD • Chuẩn iQOO 1:1</div>
-                        </div>
-                    </div>
-                    <div class="bento-actions">
-                        <button type="button" onclick="openUnlockModal('flowz')" class="btn-bento-dl-sub sub-purple">⬇️ Tải</button>
-                        <button type="button" class="btn-bento-mini" onclick="jumpToAppPreview('flowz')" title="Preview giao diện">📱 Preview</button>
-                        <button type="button" class="btn-bento-mini" onclick="openAppModal('flowz')" title="Chi tiết">📖</button>
+                        <a href="FlowSpacePlus.apk?v=3" download class="btn-bento-dl-sub sub-emerald">⬇️ Tải APK</a>
+                        <button type="button" class="btn-bento-mini" onclick="openAppModal('flowspace')" title="Chi tiết &amp; Hướng dẫn">📖 Chi tiết</button>
                     </div>
                 </div>
 
@@ -4871,7 +4836,7 @@
                         <div class="pill-app-copy">
                             <div class="pill-title-row">
                                 <span class="bento-name">FlowOp</span>
-                                <span class="bento-ver" style="background:rgba(236,72,153,0.22);color:#fbcfe8;border:1px solid rgba(236,72,153,0.45);">v4.0.0</span>
+                                <span class="bento-ver" style="background:rgba(236,72,153,0.22);color:#fbcfe8;border:1px solid rgba(236,72,153,0.45);">v4.1.1</span>
                             </div>
                             <div class="pill-app-sub">☢️ Crazy Mode Auto-Debloat (Nội Địa Trung) • 🛡️ Medium 0°C • ART AOT</div>
                         </div>
@@ -4883,22 +4848,22 @@
                     </div>
                 </div>
 
-                <!-- 3. FlowS -->
-                <div class="bento-app-card b-flows" data-need="fps">
+                <!-- 3. FlowZ VIP -->
+                <div class="bento-app-card b-flowz" data-need="combat">
                     <div class="pill-app-main">
-                        <img src="flows_logo.png" alt="FlowS" class="bento-icon" style="border-color:#00ff66;" loading="lazy">
+                        <img src="flowz_logo.png" alt="FlowZ" class="bento-icon" style="border-color:#c084fc;" loading="lazy">
                         <div class="pill-app-copy">
                             <div class="pill-title-row">
-                                <span class="bento-name">FlowS</span>
-                                <span class="bento-ver" style="background:rgba(0,255,102,0.16);color:#86efac;border:1px solid rgba(0,255,102,0.4);">v3.2.4</span>
+                                <span class="bento-name">FlowZ VIP</span>
+                                <span class="bento-ver" style="background:rgba(168,85,247,0.24);color:#e9d5ff;border:1px solid rgba(192,132,252,0.48);">4.3.7</span>
                             </div>
-                            <div class="pill-app-sub">⚡ Hạ Scale 60%–100% &amp; Mở Khóa 90/120Hz Từng Game</div>
+                            <div class="pill-app-sub">🎯 6 Macro FF Ghost Lock • 🎧 FlowMusic Ngay Trong HUD • Chuẩn iQOO 1:1</div>
                         </div>
                     </div>
                     <div class="bento-actions">
-                        <button type="button" onclick="openUnlockModal('flows')" class="btn-bento-dl-sub sub-green">⬇️ Tải</button>
-                        <button type="button" class="btn-bento-mini" onclick="jumpToAppPreview('flows')" title="Preview giao diện">📱 Preview</button>
-                        <button type="button" class="btn-bento-mini" onclick="openAppModal('flows')" title="Chi tiết">📖</button>
+                        <button type="button" onclick="openUnlockModal('flowz')" class="btn-bento-dl-sub sub-purple">⬇️ Tải</button>
+                        <button type="button" class="btn-bento-mini" onclick="jumpToAppPreview('flowz')" title="Preview giao diện">📱 Preview</button>
+                        <button type="button" class="btn-bento-mini" onclick="openAppModal('flowz')" title="Chi tiết">📖</button>
                     </div>
                 </div>
 
@@ -4909,7 +4874,7 @@
                         <div class="pill-app-copy">
                             <div class="pill-title-row">
                                 <span class="bento-name">FlowMax</span>
-                                <span class="bento-ver" style="background:rgba(56,189,248,0.18);color:#bae6fd;border:1px solid rgba(56,189,248,0.4);">v3.6.4</span>
+                                <span class="bento-ver" style="background:rgba(56,189,248,0.18);color:#bae6fd;border:1px solid rgba(56,189,248,0.4);">v3.6.6</span>
                             </div>
                             <div class="pill-app-sub">🔥 Cứu Máy Yếu Eco/Turbo/Titan • 8 Module Shizuku</div>
                         </div>
@@ -4936,6 +4901,61 @@
                     <div class="bento-actions">
                         <button type="button" onclick="openUnlockModal('flowmod')" class="btn-bento-dl-sub sub-purple">⬇️ Tải</button>
                         <button type="button" class="btn-bento-mini" onclick="openAppModal('flowmod')" title="Chi tiết &amp; Hướng dẫn">📖 Chi tiết</button>
+                    </div>
+                </div>
+
+                <!-- 6. FlowS -->
+                <div class="bento-app-card b-flows" data-need="fps">
+                    <div class="pill-app-main">
+                        <img src="flows_logo.png" alt="FlowS" class="bento-icon" style="border-color:#00ff66;" loading="lazy">
+                        <div class="pill-app-copy">
+                            <div class="pill-title-row">
+                                <span class="bento-name">FlowS</span>
+                                <span class="bento-ver" style="background:rgba(0,255,102,0.16);color:#86efac;border:1px solid rgba(0,255,102,0.4);">v3.2.6</span>
+                            </div>
+                            <div class="pill-app-sub">⚡ Hạ Scale 60%–100% &amp; Mở Khóa 90/120Hz Từng Game</div>
+                        </div>
+                    </div>
+                    <div class="bento-actions">
+                        <button type="button" onclick="openUnlockModal('flows')" class="btn-bento-dl-sub sub-green">⬇️ Tải</button>
+                        <button type="button" class="btn-bento-mini" onclick="jumpToAppPreview('flows')" title="Preview giao diện">📱 Preview</button>
+                        <button type="button" class="btn-bento-mini" onclick="openAppModal('flows')" title="Chi tiết">📖</button>
+                    </div>
+                </div>
+
+                <!-- 7. FlowFlo Pro (Múa Florentino + Macro Bán Đồ + DPI) -->
+                <div class="bento-app-card b-flowflo" data-need="combat">
+                    <div class="pill-app-main">
+                        <img src="icon_flowflo.png?v=2" alt="FlowFlo" class="bento-icon" style="border-color:#f472b6;" loading="lazy">
+                        <div class="pill-app-copy">
+                            <div class="pill-title-row">
+                                <span class="bento-name">FlowFlo Pro</span>
+                                <span class="bento-ver" style="background:rgba(244,114,182,0.24);color:#fbcfe8;border:1px solid rgba(244,114,182,0.52);">v1.0.5</span>
+                            </div>
+                            <div class="pill-app-sub">🌹 Độ nhạy Múa Florentino (+5 • 400ms) • Macro Bán Đồ 0.2s • Hạ Màn &amp; Custom DPI</div>
+                        </div>
+                    </div>
+                    <div class="bento-actions">
+                        <button type="button" onclick="openUnlockModal('flowflo')" class="btn-bento-dl-sub sub-pink">⬇️ Tải</button>
+                        <button type="button" class="btn-bento-mini" onclick="openAppModal('flowflo')" title="Chi tiết &amp; Hướng dẫn">📖 Chi tiết</button>
+                    </div>
+                </div>
+
+                <!-- 8. FlowNet VPN (Gaming Ping 25-40ms Standalone) -->
+                <div class="bento-app-card b-flownet" data-need="cool">
+                    <div class="pill-app-main">
+                        <img src="icon_flownet.png?v=2" alt="FlowNet VPN" class="bento-icon" style="border-color:#34d399;" loading="lazy">
+                        <div class="pill-app-copy">
+                            <div class="pill-title-row">
+                                <span class="bento-name">FlowNet VPN</span>
+                                <span class="bento-ver" style="background:rgba(16,185,129,0.22);color:#a7f3d0;border:1px solid rgba(52,211,153,0.5);">v1.1.4</span>
+                            </div>
+                            <div class="pill-app-sub">🛡️ Kéo thả lọc chuẩn Ping 25–40ms (VN/SG UDP) • Split-Tunnel Chỉ Game • 0°C</div>
+                        </div>
+                    </div>
+                    <div class="bento-actions">
+                        <button type="button" onclick="openUnlockModal('flownet')" class="btn-bento-dl-sub sub-green">⬇️ Tải</button>
+                        <button type="button" class="btn-bento-mini" onclick="openAppModal('flownet')" title="Chi tiết &amp; Hướng dẫn">📖 Chi tiết</button>
                     </div>
                 </div>
 
@@ -9230,6 +9250,19 @@ settings put secure multi_press_timeout 200</code></pre>
 
         function getAnyAppDownloadMeta(appKey) {
             const key = String(appKey || 'flowoptimize').toLowerCase().trim();
+            if (key === 'flowspace' || key === 'flowspaceplus') {
+                return {
+                    key: 'flowspace',
+                    icon: 'flowspace_logo.png',
+                    title: 'FlowSpace+ v1.0.2 (PRO Only) — Kho Tải Trực Tiếp 4 App',
+                    sub: 'Chỉ dành cho Key PRO (Mua / Event / Admin) • Tải trực tiếp 0s • Tự điền HWID • Không xung đột 4 app',
+                    dest: 'https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=3',
+                    prebuiltGateway: '',
+                    btnLabel: '👑 TẢI VỀ FLOWSPACE+ v1.0.2 APK →',
+                    bg: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                    color: '#fff'
+                };
+            }
             if (key === 'flowflo' || key === 'flo') {
                 return {
                     key: 'flowflo',
@@ -10156,6 +10189,12 @@ settings put secure multi_press_timeout 200</code></pre>
         "name": "Magic Tuner Premium",
         "dest": "https://gofile.io/d/2gc6ZgYP"
     },
+    "flowspace": {
+        "name": "FlowSpace+ v1.0.2 (PRO Only • Kho Tải Trực Tiếp 4 App)",
+        "dest": "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=3",
+        "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/FlowSpacePlus.apk?v=3",
+        "direct_apk": "FlowSpacePlus.apk"
+    },
     "flowflo": {
         "name": "FlowFlo Pro v1.0.5 (Múa Flo + Macro Bán Đồ)",
         "dest": "https://zslowcuong.github.io/bio/FlowFlo.apk?v=105",
@@ -10207,6 +10246,26 @@ settings put secure multi_press_timeout 200</code></pre>
 };
 
         const APP_DETAILS_DATA = {
+    "flowspace": {
+        "name": "FlowSpace+ v1.0.2 (PRO Only — Kho Tải Trực Tiếp 4 App)",
+        "icon": "flowspace_logo.png",
+        "tag": "👑 PRO ONLY • TẢI TRỰC TIẾP 0S • KHÔNG XUNG ĐỘT 4 APP",
+        "tagClass": "pill-tag-crown",
+        "required": "👑 Yêu cầu: Key PRO (Đã mua gói / Săn Event / Key Admin) — Không nhận Key 30h miễn phí",
+        "source": "FlowEngine Official Ecosystem",
+        "features": [
+            "<b>Tải &amp; Cài Thẳng 4 App 0s Chờ:</b> Cập nhật trực tiếp FlowOp, FlowZ, FlowMax, FlowS ngay trong ứng dụng, tự kiểm tra toàn vẹn SHA-256 trước khi cài.",
+            "<b>Tự Nhận Diện &amp; Tự Điền HWID Chuẩn Widevine:</b> Bấm Mua Gói PRO hoặc Săn Key Event tự động điền sẵn mã thiết bị chính xác 100%, không lo gõ nhầm.",
+            "<b>Chế Độ 1 App Độc Quyền (Zero-Conflict):</b> Khi mở 1 app (VD: FlowZ) để chơi game, hệ thống tự động tắt chạy nền 3 app còn lại giúp máy mát 0°C, 0 xung đột cảm ứng.",
+            "<b>0 Tiến Trình Chạy Ngầm:</b> Đóng FlowSpace+ là dừng sạch hoàn toàn, tương thích 16KB cho Android 15–16 (iQOO Neo 11 / OriginOS / HyperOS / ColorOS)."
+        ],
+        "guide": [
+            "<b>Bước 1:</b> Tải và cài đặt trực tiếp <code>FlowSpacePlus.apk</code> (5.1 MiB).",
+            "<b>Bước 2:</b> Nhập <b>Key PRO</b> (hoặc bấm nút tự nhận theo HWID máy nếu bạn vừa mua gói).",
+            "<b>Bước 3:</b> Chọn tải, cập nhật và bấm <b>Mở &amp; Nạp PRO</b> cho từng app trong kho!"
+        ],
+        "command": ""
+    },
     "flowflo": {
         "name": "FlowFlo Pro v1.0.5 (Độ Nhạy Múa Florentino & Macro Bán Đồ)",
         "icon": "icon_flowflo.png?v=2",
