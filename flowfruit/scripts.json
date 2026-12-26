@@ -61,7 +61,9 @@
         "Auto Christmas Gift Hunt (Candy & Ornaments), Auto Summon & Farm Krampus Boss, Auto Random Winter Fruit (250 Candy)",
         "Updated Auto Level 3000 (Secret Levels), Dojo & Prehistoric Island + Low CPU FPS Boost mode"
       ],
-      "code": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua\"))()",
+      "code": "loadstring(game:HttpGet(\"https://zslowcuong.github.io/bio/flowfruit/run/realkid.lua\"))()",
+      "rawCode": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua\"))()",
+      "claimUrl": "https://zslowcuong.github.io/bio/flowfruit/claim.html?id=bf-realkid-hub",
       "downloadUrlVn": "https://link4m.org/VWJqda",
       "downloadUrlGlobal": "https://link4m.org/VWJqda"
     },
@@ -92,7 +94,9 @@
         "Auto Farm Level, Mastery (CDK, Dragon Talon), Auto Stats, Items & Fast Island Raid",
         "Built-in Sea Event tab (Auto Leviathan & Heart Pull) + Prehistoric Island & FPS Fix Lag"
       ],
-      "code": "loadstring(game:HttpGet(\"https://cdn.luaprotect.dev/u/650e68/nbRQ5w751LxOVVqr\"))()",
+      "code": "loadstring(game:HttpGet(\"https://zslowcuong.github.io/bio/flowfruit/run/yinhub.lua\"))()",
+      "rawCode": "loadstring(game:HttpGet(\"https://cdn.luaprotect.dev/u/650e68/nbRQ5w751LxOVVqr\"))()",
+      "claimUrl": "https://zslowcuong.github.io/bio/flowfruit/claim.html?id=bf-yin-hub",
       "downloadUrlVn": "https://link4m.org/s7Yud",
       "downloadUrlGlobal": "https://link4m.org/s7Yud"
     },
@@ -123,7 +127,9 @@
         "Fast automated egg collecting & lightweight farming loop",
         "Runs smoothly on Delta X, Codex, Cryptic & Solara PC"
       ],
-      "code": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua\"))()",
+      "code": "loadstring(game:HttpGet(\"https://zslowcuong.github.io/bio/flowfruit/run/realkid.lua\"))()",
+      "rawCode": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua\"))()",
+      "claimUrl": "https://zslowcuong.github.io/bio/flowfruit/claim.html?id=sae-realkid-main",
       "downloadUrlVn": "https://link4m.net/O5rFo",
       "downloadUrlGlobal": "https://link4m.net/O5rFo"
     },
@@ -184,7 +190,9 @@
         "Smart boat navigation, obstacle avoidance & sea beast combat",
         "Customizable weapon & skill rotation"
       ],
-      "code": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/kaitunlevi.lua\"))()",
+      "code": "loadstring(game:HttpGet(\"https://zslowcuong.github.io/bio/flowfruit/run/realkid_levi.lua\"))()",
+      "rawCode": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/kaitunlevi.lua\"))()",
+      "claimUrl": "https://zslowcuong.github.io/bio/flowfruit/claim.html?id=bf-realkid-leviathan",
       "downloadUrlVn": "https://link4m.net/Evjnu5",
       "downloadUrlGlobal": "https://link4m.net/Evjnu5"
     },
@@ -246,7 +254,9 @@
         "Auto Hop for Rare Fruits, Berries, Haki Colors, Cake Prince & Elite Hunter",
         "Ultra-lightweight with built-in Fast Mode"
       ],
-      "code": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/RealKidHop.lua\"))()",
+      "code": "loadstring(game:HttpGet(\"https://zslowcuong.github.io/bio/flowfruit/run/realkid_hop.lua\"))()",
+      "rawCode": "getgenv().Key = \"\"\nloadstring(game:HttpGet(\"https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/RealKidHop.lua\"))()",
+      "claimUrl": "https://zslowcuong.github.io/bio/flowfruit/claim.html?id=bf-realkid-hop",
       "downloadUrlVn": "https://link4m.net/3vEJTNl2",
       "downloadUrlGlobal": "https://link4m.net/3vEJTNl2"
     },
@@ -277,7 +287,9 @@
         "Smooth Auto Raid, Auto Awaken & Race V4 helpers",
         "100% No Key, optimized for Delta X & Codex"
       ],
-      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/realredz/BloxFruits/refs/heads/main/Source.lua\"))()",
+      "code": "loadstring(game:HttpGet(\"https://zslowcuong.github.io/bio/flowfruit/run/redz.lua\"))()",
+      "rawCode": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/realredz/BloxFruits/refs/heads/main/Source.lua\"))()",
+      "claimUrl": "https://zslowcuong.github.io/bio/flowfruit/claim.html?id=bf-redz-hub",
       "downloadUrlVn": "https://link4m.net/CCOp7N6t",
       "downloadUrlGlobal": "https://link4m.net/CCOp7N6t"
     },
@@ -308,7 +320,9 @@
         "Supports Sea Beast, Leviathan & Kitsune Shrine",
         "Built-in FPS optimizer for mid-range Android phones"
       ],
-      "code": "getgenv().Team = \"Pirates\"\ngetgenv().FixCrash = true\nloadstring(game:HttpGet(\"https://api.luarmor.net/files/v3/loaders/3b2169cf53bc6104dabe8e19562e5cc2.lua\"))()",
+      "code": "loadstring(game:HttpGet(\"https://zslowcuong.github.io/bio/flowfruit/run/wazure.lua\"))()",
+      "rawCode": "getgenv().Team = \"Pirates\"\ngetgenv().FixCrash = true\nloadstring(game:HttpGet(\"https://api.luarmor.net/files/v3/loaders/3b2169cf53bc6104dabe8e19562e5cc2.lua\"))()",
+      "claimUrl": "https://zslowcuong.github.io/bio/flowfruit/claim.html?id=bf-w-azure",
       "downloadUrlVn": "https://link4m.net/xPttUFj",
       "downloadUrlGlobal": "https://link4m.net/xPttUFj"
     },
@@ -369,7 +383,9 @@
         "Auto Sell, Island & Totem Teleports, Megalodon Event sniper",
         "Built-in Anti-AFK for overnight Mobile & PC farming"
       ],
-      "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua\", true))()",
+      "code": "loadstring(game:HttpGet(\"https://zslowcuong.github.io/bio/flowfruit/run/speedhub.lua\"))()",
+      "rawCode": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua\", true))()",
+      "claimUrl": "https://zslowcuong.github.io/bio/flowfruit/claim.html?id=fisch-speed-hub",
       "downloadUrlVn": "https://link4m.org/w4QAbr",
       "downloadUrlGlobal": "https://link4m.org/w4QAbr"
     },

@@ -2,8 +2,9 @@
   "brand": "FlowFruit",
   "tagline": "Kho Script Roblox & Executor Android/PC Cập Nhật Nhanh Nhất",
   "version": "1.1.0",
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-26",
   "apiBase": "https://bio-seven-nu.vercel.app/api/flowfruit",
+  "zenoBroadcast": "🎄 RealKid Giáng Sinh & ZenoHub v3.0 (8 Theme Anime) đã cập nhật mới trên FlowFruit!",
   "social": {
     "tiktok": "https://www.tiktok.com/@xxd5974",
     "tiktokLabel": "Follow TikTok (@xxd5974)",
@@ -20,10 +21,10 @@
   },
   "crossPromo": {
     "enabled": true,
-    "title": "Treo Farm 24/7 Không Nóng Máy, Không Văng Game?",
-    "subtitle": "Dùng bộ tối ưu Android FlowOptimize & FlowZ từ hệ sinh thái FlowEngine (No Root · Shizuku ADB).",
-    "url": "https://zslowcuong.github.io/bio/",
-    "cta": "Mở FlowEngine"
+    "title": "Chống Văng Delta X & Treo Roblox 24/7 Không Nóng Máy (0°C)",
+    "subtitle": "Combo FlowOptimize v4.0 (Dọn RAM nền thông minh) + FlowS v3.2.4 (Hạ màn riêng cho Roblox 65–75%) — Chính chủ FlowEngine · No Root · Giữ nguyên Hz gốc.",
+    "url": "https://zslowcuong.github.io/bio/#apps",
+    "cta": "Tải FlowOp & FlowS 0°C"
   },
   "vip": {
     "contactUrl": "https://t.me/FlowCSKH_bot",
@@ -72,5 +73,5 @@
       }
     ]
   },
-  "announcement": "Cập nhật 24/12: Đã bật Bảng Trạng Thái Executor Live + Hướng dẫn lấy nhanh 15s + Hỗ trợ mua VIP Keyless (19K/49K) tự động qua VietQR 5 giây!"
+  "announcement": "Cập nhật 26/12: Đã ra mắt RealKid Hub Event Giáng Sinh (No Key) + ZenoHub v3.0 (8 Theme Anime FlowOp) + Combo Chống Văng Delta X 0°C cho điện thoại!"
 }

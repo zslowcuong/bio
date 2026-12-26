@@ -1,0 +1,7 @@
+-- ZenoTV Official Wrapper: Redz Hub Blox Fruits (100% NO KEY + Auto-Update + ZenoTV Mini Utility)
+task.spawn(function()
+    pcall(function()
+        loadstring(game:HttpGet("https://zslowcuong.github.io/bio/flowfruit/run/zeno_pill.lua"))()
+    end)
+end)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/realredz/BloxFruits/refs/heads/main/Source.lua"))()
