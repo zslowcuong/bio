@@ -1,18 +1,18 @@
 {
     "flowz":  {
                   "package":  "com.nebula.hnx",
-                  "versionCode":  145,
-                  "versionName":  "4.4.0",
+                  "versionCode":  146,
+                  "versionName":  "4.4.1",
                   "minSdk":  30,
                   "bytes":  21384920,
                   "size":  "20.4 MiB",
-                  "sha256":  "c4d4be35dcf61e811237919587769296762ecc59bf08a9698c50c8d5e2f8cc52",
+                  "sha256":  "09229a4c9ab51623e9873bf0812e3db11feae3ba9fc818c62127d2f044d7fc0b",
                   "certificate":  "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
-                  "version":  "4.4.0",
-                  "changelog":  "FlowZ v4.4.0 (Macro Combo Edras 2 Dạng Liên Quân + Bán Đồ 1 Chạm + Bảo Mật): Thêm Macro Edras (Trigger 9) tùy chỉnh 4 ô Đánh/S1/S2/Ult, 3 chế độ (Full 2 Dạng 1 Chạm · Liên Hoàn Giữ · Cấu Rỉa) \u0026 3 tốc độ (0.8x/1.0x/1.25x); giữ trọn Bán Đồ LQ 1 Chạm (T2), 14 nâng cấp Free Fire, Tab ♫ Nhạc HUD, Logo viền xanh lá, Ẩn HUD Stream \u0026 Intro 2K 60fps.",
+                  "version":  "4.4.1",
+                  "changelog":  "FlowZ v4.4.1 (5 Bản Vá Thực Chiến + Edras Dạng Thần 40% CDR): 1) Kéo Tâm AI phá khóa ngực mạnh cho cả gần \u0026 xa, ghim đầu + chống rơi 620ms; 2) Fix Vùng Macro AWM (T7) ra đạn 100% không đổi súng rỗng \u0026 hỗ trợ đủ 5 kiểu AWM; 3) Sửa triệt để lỗi mất chữ/chữ nhỏ toàn bộ Trigger \u0026 Target (CircleFrameLayout stadium pill 9.5sp bold); 4) Fix 100% lỗi vuốt menu bị đóng khi bật Macro Flo / Kéo Tâm AI; 5) Macro Edras Cancel Dạng Thần (Màu Vàng • 40% CDR) đặt trực tiếp lên Đánh Thường (không chạm Biến Hóa).",
                   "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowz",
                   "vip_update_url":  "https://zslowcuong.github.io/bio/?dl=flowz\u0026tier=vip30h#download",
-                  "clientBuild":  145,
+                  "clientBuild":  146,
                   "released":  "2026-12-27"
               },
     "flowoptimize":  {

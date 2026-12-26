@@ -3,17 +3,17 @@
     "hotfix_version":  7,
     "hotfix_name":  "Web Bio / Cổng VIP PRO (Đã tắt cập nhật tự động trong app)",
     "updated_at":  "2026-12-27",
-    "latest_version_code":  145,
-    "latest_version_name":  "4.4.0",
-    "sha256":  "c4d4be35dcf61e811237919587769296762ecc59bf08a9698c50c8d5e2f8cc52",
+    "latest_version_code":  146,
+    "latest_version_name":  "4.4.1",
+    "sha256":  "09229a4c9ab51623e9873bf0812e3db11feae3ba9fc818c62127d2f044d7fc0b",
     "min_apk_version_code":  0,
     "force_apk_update":  false,
     "direct_apk_url":  "",
     "fallback_apk_url":  "",
     "announcement":  {
-                         "id":  "ota-440-edras-combo-security",
-                         "title":  "Cập Nhật Mới FlowZ v4.4.0",
-                         "message":  "Macro Combo Edras 2 Dạng Liên Quân (T9 · Full 2 Dạng 1 Chạm / Liên Hoàn / Cấu Rỉa) + Bán Đồ 1 Chạm (T2) + 14 Nâng Cấp Free Fire \u0026 Intro 2K 60fps.",
+                         "id":  "ota-441-aim-awm-ui-menu-edras-light",
+                         "title":  "Cập Nhật Mới FlowZ v4.4.1",
+                         "message":  "Fix 5 lỗi thực chiến: Kéo Tâm AI phá khóa ngực gần/xa, Vùng Macro AWM ra đạn 100%, sửa mất chữ toàn bộ Trigger/Target, fix vuốt menu khi bật Flo/AI Aim \u0026 Edras Dạng Thần 40% CDR ấn Đánh Thường.",
                          "show_popup":  false
                      },
     "aim_presets":  [

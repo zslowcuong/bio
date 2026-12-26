@@ -181,8 +181,8 @@
     "flowz":  {
                   "release_date":  "2026-12-27",
                   "name":  "FlowZ",
-                  "version":  "v4.4.0",
-                  "version_code":  145,
+                  "version":  "v4.4.1",
+                  "version_code":  146,
                   "min_version_code":  118,
                   "force_update":  false,
                   "update_url":  "https://zslowcuong.github.io/bio/?dl=flowz\u0026tier=vip30h#download",
@@ -190,9 +190,9 @@
                   "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowz",
                   "download_url":  "https://zslowcuong.github.io/bio/?dl=flowz#download",
                   "package":  "com.nebula.hnx",
-                  "changelog":  "FlowZ v4.4.0 (Macro Combo Edras 2 Dạng Liên Quân + Bán Đồ 1 Chạm + 14 Hạng Mục FF): Thêm Macro Edras (Trigger 9) 4 ô Đánh/S1/S2/Ult, 3 chế độ (Full 2 Dạng 1 Chạm · Liên Hoàn Giữ · Cấu Rỉa) \u0026 3 tốc độ; giữ trọn Bán Đồ 1 Chạm (T2), 14 nâng cấp FF, Tab ♫ Nhạc HUD, Logo viền xanh lá, Ẩn HUD Stream \u0026 Intro 2K 60fps.",
-                  "destination_apk":  "https://zslowcuong.github.io/bio/FlowZ.apk?v=145",
-                  "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D145",
+                  "changelog":  "FlowZ v4.4.1 (5 Bản Vá Thực Chiến + Edras Dạng Thần 40% CDR): Kéo Tâm AI phá khóa ngực gần/xa + giữ đầu 620ms; Vùng Macro AWM ra đạn 100% đủ 5 kiểu; Sửa triệt để mất chữ Trigger/Target (9.5sp bold); Fix 100% lỗi vuốt menu bị đóng khi bật Flo/AI Aim; Edras Cancel Dạng Thần 40% CDR đặt lên Đánh Thường (không đổi Dạng Ma).",
+                  "destination_apk":  "https://zslowcuong.github.io/bio/FlowZ.apk?v=146",
+                  "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D146",
                   "direct_apk":  "FlowZ.apk"
               },
     "flowspace":  {
