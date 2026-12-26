@@ -1579,6 +1579,18 @@ export default async function handler(req, res) {
         }
       }
 
+      // Chặn tuyệt đối Key VIP 30h miễn phí vượt link (-VIP-) khỏi FlowSpace+ & Cổng PRO
+      const hasOnlyFree30h = searchTokens.length > 0 && searchTokens.every((tk) => /-VIP-/i.test(sanitizeKeyInput(tk)));
+      if (hasOnlyFree30h) {
+        return res.status(200).json({
+          success: false,
+          isVip: false,
+          error: 'FREE_30H_NOT_ALLOWED',
+          reason: '🔒 Key VIP 30H miễn phí không dùng được trong FlowSpace+! Chỉ chấp nhận Key PRO săn từ Event hoặc mua gói FlowEngine PRO.',
+          serverNowUtc,
+        });
+      }
+
       // 3. Fallback chữ ký mật mã offline nếu có cả Key và HWID
       let isCryptValid = false;
       let cryptInfo = null;
@@ -1587,6 +1599,7 @@ export default async function handler(req, res) {
           for (const tokenB of searchTokens) {
             if (tokenA === tokenB) continue;
             const tKey = sanitizeKeyInput(tokenA);
+            if (/-VIP-/i.test(tKey)) continue;
             const tHwid = normalizeHwid(tokenB);
             if (tKey && tHwid && tHwid.length >= 4) {
               for (const testApp of ['all', 'flowz', 'flowoptimize', 'flows', 'flowmax', 'flowultra', 'flowextra', 'flowcore']) {
@@ -1602,6 +1615,43 @@ export default async function handler(req, res) {
           }
           if (isCryptValid) break;
         }
+      }
+
+      // 4. Hỗ trợ cả Key PRO Sự Kiện Admin phát trong eventKeysMap (nếu đang còn hạn)
+      if (!foundRecord && !isCryptValid) {
+        try {
+          const evMap = await getEventKeysMap();
+          const evEntries = Object.entries(evMap || {});
+          for (const token of searchTokens) {
+            const cleanTk = sanitizeKeyInput(token);
+            if (!cleanTk || cleanTk.length < 5 || /-VIP-/i.test(cleanTk)) continue;
+            const tkHash = sha256Hex(cleanTk).toUpperCase();
+            for (const [evScope, evObj] of evEntries) {
+              if (!evObj || !evObj.active) continue;
+              const exp = Number(evObj.expires_at_utc || 0);
+              if (exp && serverNowUtc >= exp) continue;
+              const plain = sanitizeKeyInput(evObj.key || '');
+              const hashExpected = String(evObj.key_sha256 || (plain ? sha256Hex(plain) : '')).toUpperCase();
+              if ((plain && cleanTk === plain) || (hashExpected && tkHash === hashExpected)) {
+                foundRecord = {
+                  key: cleanTk,
+                  appId: evScope === 'all' ? 'all' : evScope,
+                  allApps: true,
+                  planCode: 'EVENT_PRO',
+                  planName: `🎁 ${evObj.title || 'Key PRO Sự Kiện FlowEngine'}`,
+                  hwid: inHwid ? normalizeHwid(inHwid) : 'EVENT_UNLOCKED',
+                  phone: '',
+                  source: 'EVENT_ADMIN_KEY',
+                  noHwidChange: true,
+                  expiryUtcMs: exp || (serverNowUtc + Number(evObj.duration_hours || 72) * 3600 * 1000),
+                  revoked: false,
+                };
+                break;
+              }
+            }
+            if (foundRecord) break;
+          }
+        } catch (_) {}
       }
 
       let dynCfg = {};
