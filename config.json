@@ -179,10 +179,10 @@
     "direct_apk": "FlowS.apk"
   },
   "flowz": {
-    "release_date": "2026-12-26",
+    "release_date": "2026-12-27",
     "name": "FlowZ",
-    "version": "v4.3.8",
-    "version_code": 143,
+    "version": "v4.3.9",
+    "version_code": 144,
     "min_version_code": 118,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
@@ -190,9 +190,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
     "package": "com.nebula.hnx",
-    "changelog": "FlowZ v4.3.8 (ĐẠI TU 14 HẠNG MỤC & INTRO 2K 60FPS): Intro 2K sắc nét; Kéo Tâm AI & Shotgun M1887 giữ đầu chống rung; Fix Vùng AWM T7, AWM Ngồi Trái, Vùng Bắn Phải & AR Auto Scope-Fire (0.5–1s); Tách riêng Keo 360° (T8); Tab ♫ Nhạc riêng trên HUD; Logo FlowZ tròn viền xanh lá; HUD trong suốt & Chế độ Ẩn HUD Stream.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=438",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D438",
+    "changelog": "FlowZ v4.3.9 (Bán & Mua Đồ Liên Quân 1 Chạm + 14 Hạng Mục FF & Intro 2K): Chạm 1 phát vào Trigger BÁN ĐỒ (T2) (không cần giữ) tự động chạy trọn 5 bước Mở Shop → Ô Bán → Bán → Đóng → Mua đồ mới; giữ trọn 14 nâng cấp Free Fire, Tab ♫ Nhạc HUD, Logo tròn viền xanh lá, Ẩn HUD Stream & Intro 2K 60fps.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=439",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D439",
     "direct_apk": "FlowZ.apk"
   },
   "flowspace": {

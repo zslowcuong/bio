@@ -1,19 +1,19 @@
 {
   "flowz": {
     "package": "com.nebula.hnx",
-    "versionCode": 143,
-    "versionName": "4.3.8",
+    "versionCode": 144,
+    "versionName": "4.3.9",
     "minSdk": 30,
     "bytes": 21384920,
     "size": "20.4 MiB",
-    "sha256": "12b98501ff465c7bd74801a98db3c48b73b0e087fdf8b8ae1dd91a4eb35dae33",
+    "sha256": "38db9a5f04554b3de81d65440cb7876af58e1517b83b98912d50883a486052d2",
     "certificate": "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
-    "version": "4.3.8",
-    "changelog": "FlowZ v4.3.8 (ĐẠI TU 14 HẠNG MỤC & INTRO 2K 60FPS): Nâng cấp Intro 2K sắc nét cho màn 2K/4K; Đại tu Kéo Tâm AI & Shotgun M1887 giữ đầu chống rung, mượt xoay tâm khi Nhìn xung quanh = 0; Fix triệt để Vùng AWM T7, AWM Ngồi Trái, Vùng Bắn Phải & AR Auto Scope-Fire (bắn 0.5–1s); Tách riêng Keo Tròn 360° (T8); Tab ♫ Nhạc riêng ngay trên thanh HUD; Logo FlowZ tròn viền xanh lá khi bật; HUD Sơ đồ trong suốt; Chế độ Ẩn Menu HUD Stream & Nút đổi AWM 1 chạm.",
+    "version": "4.3.9",
+    "changelog": "FlowZ v4.3.9 (Bán & Mua Đồ Liên Quân 1 Chạm + Đại Tu 14 Hạng Mục FF & Intro 2K): Chuyển Trigger BÁN ĐỒ (T2) sang cơ chế ấn 1 phát duy nhất (không cần giữ) → tự động chạy trọn 5 bước Mở Shop → Ô Bán [1–6] → Bán → Đóng → Mua đồ mới theo đúng tọa độ & delay người dùng chỉnh, chống kích đúp; giữ trọn toàn bộ 14 nâng cấp Free Fire, Tab ♫ Nhạc HUD, Logo tròn viền xanh lá, Ẩn HUD Stream & Intro 2K 60fps.",
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
     "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
-    "clientBuild": 143,
-    "released": "2026-12-26"
+    "clientBuild": 144,
+    "released": "2026-12-27"
   },
   "flowoptimize": {
     "package": "com.example.gameoptimizer",
