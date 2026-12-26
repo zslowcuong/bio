@@ -198,17 +198,17 @@
     "flowspace":  {
                       "release_date":  "2026-12-27",
                       "name":  "FlowSpace+ PRO Hub",
-                      "version":  "v1.0.3",
-                      "version_code":  4,
+                      "version":  "v1.0.4",
+                      "version_code":  5,
                       "min_version_code":  1,
                       "force_update":  false,
                       "update_url":  "https://zslowcuong.github.io/bio/vip.html",
                       "vip_update_url":  "https://zslowcuong.github.io/bio/vip.html",
                       "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html",
-                      "download_url":  "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=4",
+                      "download_url":  "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=5",
                       "package":  "vn.flowengine.flowspace",
-                      "changelog":  "FlowSpace+ v1.0.3 (Chống Crack R8 · HMAC VIP_V1 · Siêu Nhẹ 1.7 MiB): Bật R8 rút gọn APK còn 1.7MB, khóa chữ ký SHA-256 + chống MITM bằng HMAC VIP_V1, tự báo cập nhật FlowSpace+ ngay trong app, tự điền HWID Widevine \u0026 đồng bộ 4 app PRO.",
-                      "destination_apk":  "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=4",
+                      "changelog":  "FlowSpace+ v1.0.4 (Logo Nền Trắng Đồng Bộ FlowEngine · R8 · HMAC VIP_V1 · 1.7 MiB): Đổi toàn bộ icon FlowSpace+ sang nền trắng đồng bộ FlowOp/FlowZ/FlowMax/FlowS, giữ trọn R8 + SHA-256 + chống MITM HMAC VIP_V1, tự báo cập nhật \u0026 tự điền HWID Widevine.",
+                      "destination_apk":  "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=5",
                       "direct_apk":  "FlowSpacePlus.apk"
                   },
     "flowcore":  {
