@@ -192,7 +192,7 @@ export default async function handler(req, res) {
       await dbSetJson('flowly:orders', orders.slice(0, 500));
 
       const issuedKeys = (await dbGetJson('flowly:issued_keys', [])) || [];
-      issuedKeys.unshift({
+      const manualRec = {
         key,
         appId,
         allApps: isComboAll,
@@ -206,10 +206,91 @@ export default async function handler(req, res) {
         createdAtUtc: nowUtc,
         expiryUtcMs,
         revoked: false,
-      });
+      };
+      issuedKeys.unshift(manualRec);
       await dbSetJson('flowly:issued_keys', issuedKeys.slice(0, 800));
+      await dbHsetJson('flowly:keys_map', key, manualRec);
 
       return res.status(200).json({ success: true, key, order });
+    }
+
+    if (action === 'create_admin_key') {
+      const appId = normalizeAppId(body.appId || 'all') || 'all';
+      const planCode = String(body.planCode || '30D').trim().toUpperCase();
+      const bindMode = String(body.bindMode || 'first_device').trim().toLowerCase() === 'unbound_multi'
+        ? 'unbound_multi'
+        : 'first_device';
+      const quantity = Math.max(1, Math.min(20, Number(body.quantity || 1)));
+      const note = String(body.note || '').trim().slice(0, 80) || 'Admin Cấp Nhanh';
+
+      if (!APPS[appId] || !PLANS[planCode]) {
+        return res.status(400).json({ success: false, error: 'Sai App ID hoặc Gói thời hạn hợp lệ' });
+      }
+
+      const plan = PLANS[planCode];
+      const isComboAll = appId === 'all';
+      const selectedPlan = isComboAll ? plan : (SINGLE_PLANS[planCode] || plan);
+      const isMulti = bindMode === 'unbound_multi';
+      const isLife = planCode === 'LIFE';
+      const startsOnFirstUse = !isLife && !isMulti;
+      const durationHours = isLife ? 876000 : Number(plan.hours || 168);
+      const nowUtc = Date.now();
+      const expiryUtcMs = isLife
+        ? 4102444800000
+        : (startsOnFirstUse ? 0 : nowUtc + durationHours * 3600 * 1000);
+
+      const issuedKeys = (await dbGetJson('flowly:issued_keys', [])) || [];
+      const createdKeys = [];
+      const appMeta = APPS[appId];
+
+      for (let i = 0; i < quantity; i++) {
+        const rand6 = crypto.randomBytes(3).toString('hex').toUpperCase();
+        const sig4 = sha256Hex(`${appMeta.prefix}:ADM:${planCode}:${rand6}:${appMeta.salt}`).slice(0, 4);
+        const key = `${appMeta.prefix}-ADM-${planCode}-${rand6}-${sig4}`;
+        const orderCode = `ADMKEY_${rand6}`;
+        const planTitle = isComboAll
+          ? (isLife ? 'Lifetime Full 4 App' : (plan.name || planCode))
+          : `${selectedPlan?.name || plan.name} • ${appMeta.name}`;
+
+        const rec = {
+          key,
+          appId,
+          allApps: isComboAll,
+          hwid: '',
+          hwids: [],
+          phone: '',
+          note,
+          planCode,
+          planName: `${isMulti ? '👑 Admin Đa Máy' : '👑 Key Admin'} • ${planTitle}`,
+          price: 0,
+          orderCode,
+          source: isMulti ? 'ADMIN_KEY_MULTI' : 'ADMIN_KEY_FIRST_BIND',
+          isAdminKey: true,
+          bindMode,
+          allowAnyHwid: isMulti,
+          startsOnFirstUse,
+          durationHours,
+          noHwidChange: true,
+          createdAtUtc: nowUtc,
+          expiryUtcMs,
+          revoked: false,
+        };
+
+        issuedKeys.unshift(rec);
+        await dbHsetJson('flowly:keys_map', key, rec);
+        createdKeys.push(rec);
+      }
+
+      await dbSetJson('flowly:issued_keys', issuedKeys.slice(0, 800));
+
+      return res.status(200).json({
+        success: true,
+        key: createdKeys[0]?.key || '',
+        keys: createdKeys.map((r) => r.key),
+        records: createdKeys,
+        bindMode,
+        message: `Đã tạo ${createdKeys.length} Key Admin (${isMulti ? 'Đa thiết bị không khóa HWID' : 'Tự khóa máy đầu tiên nhập'}) không cần SĐT & HWID!`,
+      });
     }
 
     if (action === 'revoke_key' || action === 'unrevoke_key') {
@@ -228,10 +309,18 @@ export default async function handler(req, res) {
       await dbSetJson('flowly:revoked_keys', revokedList);
 
       const issuedKeys = (await dbGetJson('flowly:issued_keys', [])) || [];
-      const updatedIssued = issuedKeys.map((item) =>
-        String(item.key || '').toUpperCase() === targetKey ? { ...item, revoked: shouldRevoke } : item
-      );
+      let updatedTargetRec = null;
+      const updatedIssued = issuedKeys.map((item) => {
+        if (String(item.key || '').toUpperCase() === targetKey) {
+          updatedTargetRec = { ...item, revoked: shouldRevoke };
+          return updatedTargetRec;
+        }
+        return item;
+      });
       await dbSetJson('flowly:issued_keys', updatedIssued);
+      if (updatedTargetRec) {
+        await dbHsetJson('flowly:keys_map', targetKey, updatedTargetRec);
+      }
 
       return res.status(200).json({ success: true, revokedKeys: revokedList, key: targetKey, revoked: shouldRevoke });
     }

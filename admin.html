@@ -106,7 +106,7 @@
 
         <div class="tabs">
             <button class="tab-btn active" onclick="switchTab('orders', this)">📦 Đơn Hàng &amp; Quản Lý Key</button>
-            <button class="tab-btn" onclick="switchTab('manual', this)">🔑 Cấp Key PRO Thủ Công</button>
+            <button class="tab-btn" onclick="switchTab('manual', this)">👑 Cấp Key Admin / PRO</button>
             <button class="tab-btn" onclick="switchTab('events', this)">🎉 Key Event PRO &amp; Reset Day</button>
             <button class="tab-btn" onclick="switchTab('config', this)">🚀 Export Config.json &amp; Force Update</button>
 <button class="tab-btn" onclick="switchTab('maintenance', this)">🛑 Tạm Dừng &amp; Bảo Trì App</button>
@@ -148,46 +148,116 @@
             </div>
         </div>
 
-        <!-- TAB 2: MANUAL KEY -->
+        <!-- TAB 2: ADMIN KEY (NO PHONE/HWID) + MANUAL HWID KEY -->
         <div id="tab-manual" class="panel">
-            <h3 style="font-size:15px;margin-bottom:12px;">🔑 Cấp Nhanh Key PRO Khóa Theo App &amp; HWID</h3>
-            <div class="grid-2">
-                <div class="field">
-                    <label>Ứng dụng</label>
-                    <select id="mApp">
-                        <option value="all">👑 Combo Full 4 App (FLOWALL-PRO-...)</option>
-                        <option value="flowoptimize">FlowOptimize (FLOWOP-PRO-...)</option>
-                        <option value="flows">FlowS (FLOWS-PRO-...)</option>
-                        <option value="flowmax">FlowMax (FLOWMAX-PRO-...)</option>
-                        <option value="flowz">FlowZ (FLOWZ-PRO-...)</option>
-                        <option value="flowcore">FlowCore (dữ liệu cũ) (FLOWCORE-PRO-...)</option>
-                        <option value="flowkey">FlowKey PC (FLOWKEY-PRO-...)</option>
-                    </select>
+            <!-- SECTION 1: FAST ADMIN KEY WITHOUT PHONE & HWID -->
+            <div class="event-card" style="border: 2px solid rgba(251, 191, 36, 0.55); background: linear-gradient(145deg, rgba(120, 53, 15, 0.22), rgba(15, 23, 42, 0.92)); margin-bottom: 20px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                    <div>
+                        <h3 style="font-size:16px;font-weight:900;color:#fbbf24;">👑 Cấp Key Admin Nhanh (Không Cần SĐT &amp; Không Cần HWID)</h3>
+                        <p style="font-size:12px;color:#cbd5e1;margin-top:4px;line-height:1.5;">
+                            Tạo ngay Key PRO hợp lệ dùng thẳng trên <b>FlowSpace+</b>, <b>Cổng VIP</b> và cả <b>4 App (FlowZ, FlowOp, FlowS, FlowMax)</b> mà <b>không cần nhập SĐT hay HWID</b>. Có thể chọn tự khóa theo máy đầu tiên nhập hoặc mở đa thiết bị cho Admin.
+                        </p>
+                    </div>
+                    <span class="pill ok">⚡ 0 CẦN SĐT • 0 CẦN HWID</span>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Phạm vi Ứng dụng</label>
+                        <select id="admApp">
+                            <option value="all" selected>👑 Full 4 App + FlowSpace+ (FLOWALL-ADM-...)</option>
+                            <option value="flowz">🎯 Chỉ FlowZ (FLOWZ-ADM-...)</option>
+                            <option value="flowoptimize">🚀 Chỉ FlowOptimize (FLOWOP-ADM-...)</option>
+                            <option value="flows">⚡ Chỉ FlowS (FLOWS-ADM-...)</option>
+                            <option value="flowmax">🛡️ Chỉ FlowMax (FLOWMAX-ADM-...)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Gói Thời Hạn</label>
+                        <select id="admPlan">
+                            <option value="3D">3 Ngày (72 Giờ)</option>
+                            <option value="7D">1 Tuần (7 Ngày)</option>
+                            <option value="30D" selected>1 Tháng (30 Ngày)</option>
+                            <option value="90D">3 Tháng (90 Ngày)</option>
+                            <option value="365D">1 Năm (365 Ngày)</option>
+                            <option value="LIFE">👑 Vĩnh Viễn Trọn Đời (Lifetime)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Chế Độ Khóa Thiết Bị (HWID)</label>
+                        <select id="admBindMode">
+                            <option value="first_device" selected>🔒 Tự khóa vào máy đầu tiên nhập Key (Chống share • Đếm giờ từ lúc nhập)</option>
+                            <option value="unbound_multi">♾️ Không khóa HWID — Key Admin Đa Thiết Bị (Test mọi máy / KOC)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Số lượng tạo cùng lúc</label>
+                        <select id="admQty">
+                            <option value="1" selected>1 Key</option>
+                            <option value="2">2 Key</option>
+                            <option value="3">3 Key</option>
+                            <option value="5">5 Key</option>
+                            <option value="10">10 Key</option>
+                            <option value="20">20 Key</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="field">
-                    <label>Gói thời hạn</label>
-                    <select id="mPlan">
-                        <option value="3D">Key 3 Ngày Full 4 App (72 Giờ — 12.000đ)</option>
-                        <option value="7D">Key 1 Tuần Full 4 App (7 Ngày — 24.000đ)</option>
-                        <option value="30D">Key 1 Tháng Full 4 App (30 Ngày — 100.000đ)</option>
-                        <option value="90D">Key 3 Tháng Full 4 App (90 Ngày — 235.000đ)</option>
-                        <option value="LIFE">Lifetime Bảo Hành Trọn Đời Full 4 App + Early Access (500.000đ)</option>
-                    </select>
+                    <label>Ghi chú Admin (Tùy chọn — bỏ trống vẫn tạo bình thường)</label>
+                    <input id="admNote" placeholder="VD: Tặng KOC TikTok / Test iQOO Neo 11 / Phát Event..." />
                 </div>
-                <div class="field">
-                    <label>Mã Thiết Bị (HWID khách gửi)</label>
-                    <input id="mHwid" placeholder="VD: OPPO_A1B2C3D4" />
-                </div>
-                <div class="field">
-                    <label>SĐT / Ghi chú khách hàng</label>
-                    <input id="mPhone" placeholder="VD: Zalo 0912..." />
+                <button type="button" class="btn gold" style="font-size:13.5px;padding:12px 18px;" onclick="createAdminNoHwidKey()">👑 Tạo Key Admin Ngay (Không Cần SĐT/HWID)</button>
+
+                <div id="admKeyResult" style="margin-top:14px;display:none;padding:14px;border-radius:12px;background:rgba(16,185,129,0.14);border:1.5px solid #10b981;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                        <div style="font-size:12.5px;color:#6ee7b7;font-weight:900;" id="admKeySummary">✅ Đã tạo Key Admin thành công:</div>
+                        <button type="button" class="btn green" style="padding:6px 12px;font-size:11.5px;" onclick="copyAllAdminKeys()">📋 Sao Chép Tất Cả</button>
+                    </div>
+                    <div id="admKeyList" style="display:grid;gap:6px;"></div>
                 </div>
             </div>
-            <button class="btn green" onclick="createManualKey()">⚡ Tạo &amp; Lưu Key PRO Ngay</button>
-            <div id="mResult" style="margin-top:14px;display:none;padding:14px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid #10b981;">
-                <div style="font-size:12px;color:#a7f3d0;font-weight:800;">✅ Key Đã Cấp:</div>
-                <div id="mKeyVal" class="mono" style="font-size:15px;margin:6px 0;word-break:break-all;"></div>
-                <button class="btn" onclick="copyText(document.getElementById('mKeyVal').textContent)">📋 Sao Chép Key</button>
+
+            <!-- SECTION 2: CLASSIC MANUAL KEY LOCKED BY HWID -->
+            <div class="event-card">
+                <h3 style="font-size:15px;margin-bottom:12px;color:#38bdf8;">🔑 Cấp Key PRO Khóa Sẵn Theo App &amp; HWID Cụ Thể</h3>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Ứng dụng</label>
+                        <select id="mApp">
+                            <option value="all">👑 Combo Full 4 App (FLOWALL-PRO-...)</option>
+                            <option value="flowoptimize">FlowOptimize (FLOWOP-PRO-...)</option>
+                            <option value="flows">FlowS (FLOWS-PRO-...)</option>
+                            <option value="flowmax">FlowMax (FLOWMAX-PRO-...)</option>
+                            <option value="flowz">FlowZ (FLOWZ-PRO-...)</option>
+                            <option value="flowcore">FlowCore (dữ liệu cũ) (FLOWCORE-PRO-...)</option>
+                            <option value="flowkey">FlowKey PC (FLOWKEY-PRO-...)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Gói thời hạn</label>
+                        <select id="mPlan">
+                            <option value="3D">Key 3 Ngày Full 4 App (72 Giờ — 12.000đ)</option>
+                            <option value="7D">Key 1 Tuần Full 4 App (7 Ngày — 24.000đ)</option>
+                            <option value="30D">Key 1 Tháng Full 4 App (30 Ngày — 100.000đ)</option>
+                            <option value="90D">Key 3 Tháng Full 4 App (90 Ngày — 235.000đ)</option>
+                            <option value="LIFE">Lifetime Bảo Hành Trọn Đời Full 4 App + Early Access (500.000đ)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Mã Thiết Bị (HWID khách gửi)</label>
+                        <input id="mHwid" placeholder="VD: OPPO_A1B2C3D4" />
+                    </div>
+                    <div class="field">
+                        <label>SĐT / Ghi chú khách hàng</label>
+                        <input id="mPhone" placeholder="VD: Zalo 0912..." />
+                    </div>
+                </div>
+                <button class="btn green" onclick="createManualKey()">⚡ Tạo &amp; Lưu Key PRO Khóa HWID</button>
+                <div id="mResult" style="margin-top:14px;display:none;padding:14px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid #10b981;">
+                    <div style="font-size:12px;color:#a7f3d0;font-weight:800;">✅ Key Đã Cấp:</div>
+                    <div id="mKeyVal" class="mono" style="font-size:15px;margin:6px 0;word-break:break-all;"></div>
+                    <button class="btn" onclick="copyText(document.getElementById('mKeyVal').textContent)">📋 Sao Chép Key</button>
+                </div>
             </div>
         </div>
 
@@ -571,22 +641,27 @@
 
             document.getElementById('keysBody').innerHTML = keys.length ? keys.map(k => {
                 const isRev = Boolean(k.revoked || revokedSet.has(String(k.key || '').toUpperCase()));
+                const hwidCell = k.allowAnyHwid
+                    ? '<span class="pill wait">♾️ Đa Thiết Bị (Admin)</span>'
+                    : (k.hwid
+                        ? `<span class="mono">${escapeHtml(k.hwid)}</span>`
+                        : '<span class="pill ok">🔓 Chờ Máy Đầu Tiên</span>');
+                const noteSub = k.note ? `<div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">📝 ${escapeHtml(k.note)}</div>` : '';
                 return `
                     <tr>
-                        <td><b>${k.appId}</b></td>
-                        <td class="mono">${k.hwid}</td>
-                        <td>${k.planName || k.planCode}</td>
-                        <td class="mono" style="font-size:11.5px;">${k.key}</td>
+                        <td><b>${escapeHtml(k.appId)}</b></td>
+                        <td>${hwidCell}</td>
+                        <td>${escapeHtml(k.planName || k.planCode)}${noteSub}</td>
+                        <td class="mono" style="font-size:11.5px;">${escapeHtml(k.key)}</td>
                         <td><span class="pill ${isRev?'revoked':'ok'}">${isRev?'ĐÃ THU HỒI':'ĐANG HOẠT ĐỘNG'}</span></td>
                         <td>
-                            <div style="display:flex;gap:4px;">
-                                <button class="btn ${isRev?'green':'red'}" style="padding:6px 8px;font-size:11px;" onclick="toggleRevoke('${k.key}', ${!isRev})">
+                            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                                <button class="btn ghost" style="padding:6px 8px;font-size:11px;" onclick="copyText('${escapeHtml(k.key)}')" title="Copy Key">📋</button>
+                                <button class="btn ${isRev?'green':'red'}" style="padding:6px 8px;font-size:11px;" onclick="toggleRevoke('${escapeHtml(k.key)}', ${!isRev})">
                                     ${isRev ? '🔓 Mở Lại' : '🚫 Thu Hồi'}
                                 </button>
-                                <button class="btn" style="background:#0284c7;color:#fff;padding:6px 8px;font-size:11px;" onclick="promptChangeHwid('${k.key}', '${k.hwid}')">
-                                    🔄 Đổi HWID
-                                </button>
-                                ${isRev ? `<button class="btn ghost" style="padding:6px 8px;font-size:11px;color:#f87171;" onclick="deleteIssuedKey('${k.key}')" title="Xóa vĩnh viễn lịch sử Key đã thu hồi">🗑️ Xóa</button>` : ''}
+                                ${!k.allowAnyHwid ? `<button class="btn" style="background:#0284c7;color:#fff;padding:6px 8px;font-size:11px;" onclick="promptChangeHwid('${escapeHtml(k.key)}', '${escapeHtml(k.hwid || '')}')">🔄 Đổi HWID</button>` : ''}
+                                ${isRev ? `<button class="btn ghost" style="padding:6px 8px;font-size:11px;color:#f87171;" onclick="deleteIssuedKey('${escapeHtml(k.key)}')" title="Xóa vĩnh viễn lịch sử Key đã thu hồi">🗑️ Xóa</button>` : ''}
                             </div>
                         </td>
                     </tr>
@@ -668,7 +743,7 @@
             try {
                 const res = await fetch(`${API_BASE}/api/admin?action=change_hwid`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'x-admin-pin': getAdminPin() },
+                    headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': adminPin },
                     body: JSON.stringify({ key, newHwid: cleanNew, reason })
                 });
                 const data = await res.json();
@@ -681,6 +756,48 @@
             } catch(e) {
                 alert(`❌ Lỗi mạng: ${e.message}`);
             }
+        }
+
+        let lastGeneratedAdminKeys = [];
+
+        async function createAdminNoHwidKey() {
+            const appId = document.getElementById('admApp').value;
+            const planCode = document.getElementById('admPlan').value;
+            const bindMode = document.getElementById('admBindMode').value;
+            const quantity = Number(document.getElementById('admQty').value || 1);
+            const note = (document.getElementById('admNote').value || '').trim();
+            try {
+                const res = await fetch(`${API_BASE}/api/admin?action=create_admin_key`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': adminPin },
+                    body: JSON.stringify({ appId, planCode, bindMode, quantity, note })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    alert('❌ Lỗi tạo Key Admin: ' + (data.error || 'Không rõ'));
+                    return;
+                }
+                lastGeneratedAdminKeys = Array.isArray(data.keys) ? data.keys : (data.key ? [data.key] : []);
+                const box = document.getElementById('admKeyResult');
+                const sum = document.getElementById('admKeySummary');
+                const list = document.getElementById('admKeyList');
+                sum.textContent = `✅ ${data.message || ('Đã tạo ' + lastGeneratedAdminKeys.length + ' Key Admin:')}`;
+                list.innerHTML = lastGeneratedAdminKeys.map((k, idx) => `
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:#020617;border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:8px 10px;">
+                        <span class="mono" style="font-size:13.5px;color:#fbbf24;word-break:break-all;">${idx + 1}. ${escapeHtml(k)}</span>
+                        <button type="button" class="btn ghost" style="padding:5px 10px;font-size:11px;flex-shrink:0;" onclick="copyText('${escapeHtml(k)}')">📋 Copy</button>
+                    </div>
+                `).join('');
+                box.style.display = 'block';
+                await refreshDashboard();
+            } catch (e) {
+                alert('❌ Lỗi kết nối API Admin: ' + e.message);
+            }
+        }
+
+        function copyAllAdminKeys() {
+            if (!lastGeneratedAdminKeys.length) return;
+            copyText(lastGeneratedAdminKeys.join('\n'));
         }
 
         async function createManualKey() {
@@ -1235,7 +1352,7 @@ async function saveMaintApp(appKey) {
   try {
     const res = await fetch(`${API_BASE}/api/admin?action=save_maintenance`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${adminPin}` },
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': adminPin, 'Authorization': `Bearer ${adminPin}` },
       body: JSON.stringify({
         appKey,
         active: act,
@@ -1289,7 +1406,7 @@ async function saveAllMaintenance() {
   try {
     const res = await fetch(`${API_BASE}/api/admin?action=save_maintenance`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${adminPin}` },
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': adminPin, 'Authorization': `Bearer ${adminPin}` },
       body: JSON.stringify({ maintenance: dashData.maintenance })
     });
     const d = await res.json();

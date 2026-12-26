@@ -198,17 +198,17 @@
   "flowspace": {
     "release_date": "2026-12-26",
     "name": "FlowSpace+ PRO Hub",
-    "version": "v1.0.1",
-    "version_code": 2,
+    "version": "v1.0.2",
+    "version_code": 3,
     "min_version_code": 1,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/vip.html",
     "vip_update_url": "https://zslowcuong.github.io/bio/vip.html",
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html",
-    "download_url": "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=2",
+    "download_url": "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=3",
     "package": "vn.flowengine.flowspace",
-    "changelog": "FlowSpace+ v1.0.1: Đồng bộ font thương hiệu Playfair + Montserrat, câu chữ dễ hiểu cho thành viên Key PRO tải & cập nhật thẳng 4 app (0s chờ).",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=2",
+    "changelog": "FlowSpace+ v1.0.2: Tự nhận diện & hiển thị Mã Thiết Bị (HWID chuẩn Widevine đồng bộ 4 app), tự động điền HWID khi bấm Mua Gói PRO / Săn Key Event, thêm nút tự nhận Key PRO theo HWID máy này & hỗ trợ Key Admin.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=3",
     "direct_apk": "FlowSpacePlus.apk"
   },
   "flowcore": {

@@ -14,6 +14,7 @@ import {
   dbGetJsonEx,
   dbSetJson,
   dbSetJsonEx,
+  dbHgetJson,
   dbHsetJson,
   dbSetNx,
   formatEvent2kDuration,
@@ -836,14 +837,15 @@ export default async function handler(req, res) {
       let matchingPro = issuedKeys.find(
         (k) =>
           k &&
+          !k.allowAnyHwid &&
           ((k.appId === appId) ||
             (appId === 'flowmax' && (k.appId === 'flowextra' || k.appId === 'flowultra')) ||
             k.appId === 'all' ||
             k.allApps === true) &&
           (
-            normalizeHwid(k.hwid) === hwid ||
-            (legacyHwid && normalizeHwid(k.hwid) === legacyHwid) ||
-            (Array.isArray(k.hwids) && k.hwids.some((h) => normalizeHwid(h) === hwid || (legacyHwid && normalizeHwid(h) === legacyHwid))) ||
+            (k.hwid && normalizeHwid(k.hwid) === hwid) ||
+            (k.hwid && legacyHwid && normalizeHwid(k.hwid) === legacyHwid) ||
+            (Array.isArray(k.hwids) && k.hwids.some((h) => h && (normalizeHwid(h) === hwid || (legacyHwid && normalizeHwid(h) === legacyHwid)))) ||
             (widevineHash && widevineHash.length >= 8 && (
               k.widevineHash === widevineHash ||
               (Array.isArray(k.widevineHashes) && k.widevineHashes.includes(widevineHash))
@@ -854,9 +856,9 @@ export default async function handler(req, res) {
           (!k.expiryUtcMs || Number(k.expiryUtcMs) > serverNowUtc)
       );
 
-      // Fallback 1: If client already holds a valid non-revoked activeKey (e.g. after updating from v12 -> v2.7.0), auto-migrate it to the new HWID + widevineHash
+      // Fallback 1: If client already holds a valid non-revoked activeKey (e.g. after updating from v12 -> v2.7.0, or an Admin Multi-Device key), keep it synced
       if (!matchingPro && activeKey && !activeKeyRevoked) {
-        const byActiveKey = issuedKeys.find((k) => {
+        let byActiveKey = issuedKeys.find((k) => {
           if (!k || k.revoked) return false;
           const kKey = String(k.key || '').toUpperCase();
           const kOld = String(k.oldKey || '').toUpperCase();
@@ -864,14 +866,27 @@ export default async function handler(req, res) {
           return (kKey === activeKey || kOld === activeKey || kOlds.includes(activeKey)) &&
             (!k.expiryUtcMs || Number(k.expiryUtcMs) > serverNowUtc);
         });
+        if (!byActiveKey && /-ADM-/i.test(activeKey)) {
+          const mapRec = await dbHgetJson('flowly:keys_map', activeKey, null);
+          if (mapRec && !mapRec.revoked && (!mapRec.expiryUtcMs || Number(mapRec.expiryUtcMs) > serverNowUtc)) {
+            byActiveKey = mapRec;
+          }
+        }
         if (byActiveKey) {
-          const sameOrigin = (
-            normalizeHwid(byActiveKey.hwid) === hwid ||
-            (legacyHwid && normalizeHwid(byActiveKey.hwid) === legacyHwid) ||
-            (Array.isArray(byActiveKey.hwids) && byActiveKey.hwids.some((h) => normalizeHwid(h) === hwid || (legacyHwid && normalizeHwid(h) === legacyHwid))) ||
+          const scopeMatches = Boolean(
+            byActiveKey.allApps === true ||
+            byActiveKey.appId === 'all' ||
+            byActiveKey.appId === appId ||
+            (appId === 'flowmax' && (byActiveKey.appId === 'flowextra' || byActiveKey.appId === 'flowultra'))
+          );
+          const sameOrigin = Boolean(
+            (byActiveKey.isAdminKey && byActiveKey.allowAnyHwid && scopeMatches) ||
+            (byActiveKey.hwid && normalizeHwid(byActiveKey.hwid) === hwid) ||
+            (byActiveKey.hwid && legacyHwid && normalizeHwid(byActiveKey.hwid) === legacyHwid) ||
+            (Array.isArray(byActiveKey.hwids) && byActiveKey.hwids.some((h) => h && (normalizeHwid(h) === hwid || (legacyHwid && normalizeHwid(h) === legacyHwid)))) ||
             (widevineHash && widevineHash.length >= 8 && (byActiveKey.widevineHash === widevineHash || (Array.isArray(byActiveKey.widevineHashes) && byActiveKey.widevineHashes.includes(widevineHash))))
           );
-          if (sameOrigin) {
+          if (sameOrigin && scopeMatches) {
             matchingPro = byActiveKey;
           }
         } else {
@@ -940,7 +955,7 @@ export default async function handler(req, res) {
       }
 
       // Auto-link same physical device (widevineHash <-> hwid / legacyHwid across different app versions)
-      if (matchingPro) {
+      if (matchingPro && !matchingPro.allowAnyHwid) {
         let proDirty = false;
         if (widevineHash && widevineHash.length >= 8) {
           if (!matchingPro.widevineHash) {
@@ -1301,6 +1316,152 @@ export default async function handler(req, res) {
         });
       }
 
+      // 1C) Check Admin Key minted without pre-set Phone/HWID (<PREFIX>-ADM-<PLAN>-<RAND6>-<SIG4>)
+      const preIssuedForAdmin = await loadAndNormalizeIssuedKeys();
+      let adminIdx = preIssuedForAdmin.findIndex((k) => k && String(k.key || '').toUpperCase() === key && (k.isAdminKey || /-ADM-/i.test(String(k.key || ''))));
+      let adminRec = adminIdx >= 0 ? preIssuedForAdmin[adminIdx] : null;
+      if (!adminRec && /-ADM-/i.test(key)) {
+        const mappedAdm = await dbHgetJson('flowly:keys_map', key, null);
+        if (mappedAdm && (mappedAdm.isAdminKey || /-ADM-/i.test(String(mappedAdm.key || '')))) {
+          adminRec = mappedAdm;
+        }
+      }
+      if (adminRec) {
+        if (adminRec.revoked || revokedKeys.includes(key)) {
+          return res.status(403).json({ success: false, reason: 'Mã Key Admin này đã bị thu hồi!', revoked: true, serverNowUtc });
+        }
+        const isComboAllAdm = Boolean(adminRec.allApps === true || adminRec.appId === 'all' || key.startsWith('FLOWALL-'));
+        const appAllowedAdm = isComboAllAdm ||
+          adminRec.appId === appId ||
+          (appId === 'flowmax' && (adminRec.appId === 'flowextra' || adminRec.appId === 'flowultra'));
+        if (!appAllowedAdm) {
+          const targetName = APPS[adminRec.appId]?.name || adminRec.appId;
+          return res.status(400).json({
+            success: false,
+            reason: `Key Admin này chỉ dành riêng cho ứng dụng ${targetName}, không dùng được cho ${APPS[appId].name}!`,
+            serverNowUtc,
+          });
+        }
+
+        const admPlan = String(adminRec.planCode || '30D').toUpperCase();
+        const isLifeAdm = admPlan === 'LIFE';
+        let finalExpAdm = Number(adminRec.expiryUtcMs || 0);
+        if (finalExpAdm > 0 && finalExpAdm <= serverNowUtc) {
+          return res.status(400).json({ success: false, reason: 'Mã Key Admin này đã hết hạn sử dụng!', serverNowUtc });
+        }
+
+        if (adminRec.allowAnyHwid) {
+          // Multi-device unbound Admin Key: allow any device without HWID lock
+          if (!finalExpAdm) {
+            finalExpAdm = isLifeAdm ? 4102444800000 : serverNowUtc + Math.max(1, Number(adminRec.durationHours || 168)) * 3600 * 1000;
+            adminRec.expiryUtcMs = finalExpAdm;
+          }
+          if (!Array.isArray(adminRec.activatedHwids)) adminRec.activatedHwids = [];
+          if (hwid && !adminRec.activatedHwids.includes(hwid)) {
+            adminRec.activatedHwids = [...adminRec.activatedHwids, hwid].slice(-50);
+          }
+          adminRec.lastActivatedAtUtc = serverNowUtc;
+        } else {
+          // First-device auto-bind Admin Key: lock cleanly to the first phone that activates it
+          const existingBound = normalizeHwid(adminRec.hwid || '');
+          if (!existingBound) {
+            const bindLockOk = await dbSetNx(`flowly:admkey:bind:${key}`, hwid, 86400 * 365);
+            if (!bindLockOk) {
+              const latestRec = await dbHgetJson('flowly:keys_map', key, adminRec);
+              const boundByOther = normalizeHwid(latestRec?.hwid || '');
+              if (boundByOther && boundByOther !== hwid) {
+                return res.status(403).json({
+                  success: false,
+                  reason: `❌ Key Admin này vừa được kích hoạt trên thiết bị khác (${boundByOther})!`,
+                  serverNowUtc,
+                });
+              }
+            }
+            adminRec.hwid = hwid;
+            adminRec.hwids = Array.from(new Set([hwid, legacyHwid].filter(Boolean)));
+            if (widevineHash && widevineHash.length >= 8) {
+              adminRec.widevineHash = widevineHash;
+              adminRec.widevineHashes = [widevineHash];
+            }
+            if (!finalExpAdm) {
+              finalExpAdm = isLifeAdm
+                ? 4102444800000
+                : serverNowUtc + Math.max(1, Number(adminRec.durationHours || 168)) * 3600 * 1000;
+              adminRec.expiryUtcMs = finalExpAdm;
+            }
+            adminRec.firstActivatedAtUtc = serverNowUtc;
+            adminRec.lastActivatedAtUtc = serverNowUtc;
+          } else {
+            const sameDevAdm = Boolean(
+              existingBound === hwid ||
+              (legacyHwid && existingBound === legacyHwid) ||
+              (Array.isArray(adminRec.hwids) && adminRec.hwids.some((h) => h && (normalizeHwid(h) === hwid || (legacyHwid && normalizeHwid(h) === legacyHwid)))) ||
+              (widevineHash && widevineHash.length >= 8 && (
+                adminRec.widevineHash === widevineHash ||
+                (Array.isArray(adminRec.widevineHashes) && adminRec.widevineHashes.includes(widevineHash))
+              ))
+            );
+            if (!sameDevAdm) {
+              return res.status(403).json({
+                success: false,
+                reason: `❌ Key Admin này đã được kích hoạt và khóa cho thiết bị khác (${existingBound})!`,
+                serverNowUtc,
+              });
+            }
+            if (!Array.isArray(adminRec.hwids)) adminRec.hwids = [existingBound];
+            if (hwid && !adminRec.hwids.some((h) => normalizeHwid(h) === hwid)) adminRec.hwids.push(hwid);
+            if (legacyHwid && !adminRec.hwids.some((h) => normalizeHwid(h) === legacyHwid)) adminRec.hwids.push(legacyHwid);
+            if (widevineHash && widevineHash.length >= 8) {
+              if (!adminRec.widevineHash) adminRec.widevineHash = widevineHash;
+              if (!Array.isArray(adminRec.widevineHashes)) adminRec.widevineHashes = [];
+              if (!adminRec.widevineHashes.includes(widevineHash)) adminRec.widevineHashes.push(widevineHash);
+            }
+            if (!finalExpAdm) {
+              finalExpAdm = isLifeAdm
+                ? 4102444800000
+                : serverNowUtc + Math.max(1, Number(adminRec.durationHours || 168)) * 3600 * 1000;
+              adminRec.expiryUtcMs = finalExpAdm;
+            }
+            adminRec.lastActivatedAtUtc = serverNowUtc;
+          }
+        }
+
+        if (adminIdx >= 0) {
+          preIssuedForAdmin[adminIdx] = adminRec;
+        } else {
+          preIssuedForAdmin.unshift(adminRec);
+        }
+        await dbSetJson('flowly:issued_keys', preIssuedForAdmin.slice(0, 800));
+        await dbHsetJson('flowly:keys_map', key, adminRec);
+
+        const respAppIdAdm = isComboAllAdm ? 'all' : appId;
+        const admSig = signActivateResponse({
+          appId: respAppIdAdm,
+          hwid,
+          serverNowUtc,
+          clientNonce,
+          tier: 'PRO_SHOP',
+          key,
+          plan: admPlan,
+          expiryUtcMs: finalExpAdm,
+          isAllApps: isComboAllAdm,
+        });
+        return res.status(200).json({
+          success: true,
+          tier: 'PRO_SHOP',
+          appId: respAppIdAdm,
+          isAllApps: isComboAllAdm,
+          hwid,
+          key,
+          plan: admPlan,
+          expiryUtcMs: finalExpAdm,
+          serverNowUtc,
+          clientNonce,
+          respSig: admSig,
+          message: `👑 Kích hoạt Key Admin PRO (${adminRec.planName || admPlan}) thành công${adminRec.allowAnyHwid ? ' (Đa thiết bị)' : ` trên thiết bị ${hwid}`}!`,
+        });
+      }
+
       // 2) Check cryptographically signed VIP / PRO key (allow migrated HWID verification via issued_keys)
       const verified = verifySignedKeyFormat(key, appId, hwid, { ignoreHwidMismatch: true });
       if (!verified.valid) {
@@ -1524,12 +1685,25 @@ export default async function handler(req, res) {
           const kPhone = String(k.phone || '').replace(/[^0-9]/g, '');
 
           if (tokenKey && (kKey === tokenKey || String(k.oldKey || '').toUpperCase() === tokenKey || (Array.isArray(k.oldKeys) && k.oldKeys.some(ok => String(ok).toUpperCase() === tokenKey)))) return true;
-          if (tokenHwid && tokenHwid.length >= 4 && (kHwid === tokenHwid || String(k.oldHwid || '').toUpperCase() === tokenHwid || (Array.isArray(k.hwids) && k.hwids.includes(tokenHwid)))) return true;
-          if (tokenPhone && tokenPhone.length >= 8 && (kPhone === tokenPhone || kPhone.includes(tokenPhone))) return true;
+          if (tokenHwid && tokenHwid.length >= 4 && ((kHwid && kHwid === tokenHwid) || (k.oldHwid && String(k.oldHwid).toUpperCase() === tokenHwid) || (Array.isArray(k.hwids) && k.hwids.includes(tokenHwid)))) return true;
+          if (tokenPhone && tokenPhone.length >= 8 && kPhone.length >= 8 && (kPhone === tokenPhone || kPhone.includes(tokenPhone))) return true;
           return false;
         });
 
         if (foundRecord) break;
+      }
+
+      // 1B. Fallback tra trực tiếp trong flowly:keys_map (hỗ trợ Admin Key kể cả khi issued_keys vượt 800 bản ghi)
+      if (!foundRecord) {
+        for (const token of searchTokens) {
+          const tokenKey = sanitizeKeyInput(token);
+          if (!tokenKey || tokenKey.length < 8 || /-VIP-/i.test(tokenKey)) continue;
+          const mapRec = await dbHgetJson('flowly:keys_map', tokenKey, null);
+          if (mapRec && !mapRec.revoked && !revokedKeys.includes(String(mapRec.key || '').toUpperCase()) && (!mapRec.expiryUtcMs || Number(mapRec.expiryUtcMs) > serverNowUtc)) {
+            foundRecord = mapRec;
+            break;
+          }
+        }
       }
 
       // 2. Nếu chưa thấy trong issued_keys, tìm trong flowly:orders (đơn hàng đã hoàn thành COMPLETED)
@@ -1709,22 +1883,25 @@ export default async function handler(req, res) {
       if (foundRecord && !foundRecord.revoked && (!foundRecord.expiryUtcMs || Number(foundRecord.expiryUtcMs) > serverNowUtc)) {
         const isComboAll = foundRecord.allApps === true || foundRecord.appId === 'all' || String(foundRecord.key || '').startsWith('FLOWALL-');
         const isLife = foundRecord.planCode === 'LIFE';
+        const isAdminUnstarted = Boolean(foundRecord.isAdminKey && foundRecord.startsOnFirstUse && !foundRecord.expiryUtcMs);
+        const resolvedVipHwid = foundRecord.hwid || (foundRecord.allowAnyHwid ? 'ADMIN_MULTI_DEVICE' : (foundRecord.isAdminKey ? 'AUTO_BIND_FIRST_DEVICE' : ''));
         return res.status(200).json({
           success: true,
           isVip: true,
+          isAdminKey: Boolean(foundRecord.isAdminKey),
           allApps: isComboAll,
           key: foundRecord.key,
           appId: foundRecord.appId || 'all',
           plan: foundRecord.planCode || (isLife ? 'LIFE' : 'PRO'),
           planName: foundRecord.planName || (isComboAll ? 'Gói Combo Full 4 App FlowEngine' : 'Gói PRO Đơn App'),
-          hwid: foundRecord.hwid,
+          hwid: resolvedVipHwid,
           phone: foundRecord.phone || '',
           hwidChanges: Math.max(foundRecord.hwidChanges || 0,foundRecord.changeHwidCount || 0),
           ...transfers(foundRecord,serverNowUtc),
           isEvent2k: foundRecord.source === 'EVENT_2000_FOLLOWER',
-          noHwidChange: Boolean(foundRecord.noHwidChange || foundRecord.source === 'EVENT_2000_FOLLOWER'),
+          noHwidChange: Boolean(foundRecord.noHwidChange || foundRecord.source === 'EVENT_2000_FOLLOWER' || foundRecord.isAdminKey),
           isLifetime: isLife,
-          expiresAtUtc: Number(foundRecord.expiryUtcMs || 4102444800000),
+          expiresAtUtc: isLife ? 4102444800000 : (isAdminUnstarted ? 0 : Number(foundRecord.expiryUtcMs || 4102444800000)),
           serverNowUtc,
           directDownloads: buildVipDownloads(),
           message: '👑 Xác thực thành viên PRO thành công! Đã mở khóa link tải trực tiếp trọn bộ 4 app không cần vượt link (tặng kèm FlowZ VIP).',
