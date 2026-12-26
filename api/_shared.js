@@ -151,6 +151,69 @@ export function getClientIp(req) {
   return fwd || String(req?.socket?.remoteAddress || 'unknown').slice(0, 64);
 }
 
+export function getClientCountry(req) {
+  const c = String(req?.headers?.['x-vercel-ip-country'] || req?.headers?.['cf-ipcountry'] || '').trim().toUpperCase();
+  return /^[A-Z]{2}$/.test(c) ? c : '';
+}
+
+export function getClientIpPrefix(ip) {
+  const s = String(ip || '').trim();
+  if (!s || s === 'unknown') return '';
+  if (s.includes('.')) {
+    const p = s.split('.');
+    return p.length >= 2 ? `${p[0]}.${p[1]}` : s;
+  }
+  if (s.includes(':')) {
+    return s.split(':').slice(0, 3).join(':');
+  }
+  return s.slice(0, 16);
+}
+
+export async function shortenViaLink4m(destUrl) {
+  const token = String(process.env.LINK4M_API_TOKEN || '6ae77b1c1473a714b32b2a3a').trim();
+  if (!token || !destUrl) return '';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 7000);
+  try {
+    const apiUrl = `https://link4m.co/api-shorten/v2?api=${encodeURIComponent(token)}&url=${encodeURIComponent(destUrl)}`;
+    const r = await fetch(apiUrl, { signal: controller.signal });
+    const data = await r.json().catch(() => null);
+    if (data && data.status === 'success' && data.shortenedUrl && /^https?:\/\//i.test(data.shortenedUrl)) {
+      return String(data.shortenedUrl).trim();
+    }
+  } catch {
+    // ignore
+  } finally {
+    clearTimeout(timer);
+  }
+  return '';
+}
+
+export function loadReleaseManifest() {
+  try {
+    const p = path.join(process.cwd(), 'release.json');
+    if (fs.existsSync(p)) {
+      return JSON.parse(fs.readFileSync(p, 'utf8'));
+    }
+  } catch {
+    // ignore
+  }
+  return {};
+}
+
+export function signVerifyVipResponse({
+  key = '',
+  hwid = '',
+  plan = '',
+  expiresAtUtc = 0,
+  isLifetime = false,
+  serverNowUtc = 0,
+  clientNonce = '',
+}) {
+  const msg = `VIP_V1|${String(key).toUpperCase()}|${String(hwid).toUpperCase()}|${String(plan).toUpperCase()}|${Number(expiresAtUtc || 0)}|${isLifetime ? 1 : 0}|${Number(serverNowUtc || 0)}|${String(clientNonce || '')}`;
+  return hmacSha256Hex(RESP_SIGN_SECRET, msg).slice(0, 32);
+}
+
 export async function checkRateLimit(bucketKey, maxHits, windowSec) {
   const nowSec = Math.floor(Date.now() / 1000);
   const slotKey = `flowly:rl:${bucketKey}`;

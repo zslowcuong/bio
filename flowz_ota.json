@@ -1,113 +1,113 @@
 {
-  "schema_version": 1,
-  "hotfix_version": 7,
-  "hotfix_name": "Web Bio / Cổng VIP PRO (Đã tắt cập nhật tự động trong app)",
-  "updated_at": "2026-12-26",
-  "latest_version_code": 140,
-  "latest_version_name": "4.3.5",
-  "sha256": "24187af4a97ea628770f9765a01ef05e3dca167aabfea58ceee621c1cd9c2d1c",
-  "min_apk_version_code": 0,
-  "force_apk_update": false,
-  "direct_apk_url": "",
-  "fallback_apk_url": "",
-  "announcement": {
-    "id": "ota-398-mua-flo-lowend-global",
-    "title": "Cập Nhật Mới FlowZ v3.9.8",
-    "message": "Múa Flo 360° Siêu Mượt (0 khựng đảo chiều) + Fix Low-End Mode Global (hạ phân giải thật + tự bù độ nhạy cho mọi game FF, Liên Quân, PUBG, Roblox).",
-    "show_popup": false
-  },
-  "aim_presets": [
-    {
-      "id": "m1887_onetap",
-      "name": "M1887 / Shotgun One-Tap Pro",
-      "tag": "ONE-TAP",
-      "desc": "Kéo tâm dọc bốc đầu M1887/SPAS12, hãm rung lắc khi vuốt nhanh.",
-      "code": "FZ-CFG-MXwxfDJ8NnwxfDE2OHwyMzJ8ODJ8ODV8Nzh8MXwxfDF8MA",
-      "anti_shake": 78,
-      "drag_dur_ms": 72,
-      "drag_sens_pct": 96,
-      "gloo360_speed_pct": 112,
-      "rapid_scope_ms": 90
-    },
-    {
-      "id": "mp40_redlock",
-      "name": "MP40 / UMP Ghim Đỏ Chống Rung",
-      "tag": "SMG PRO",
-      "desc": "Ghim tâm đầu mượt cho MP40, UMP, Thompson ở tầm gần–trung.",
-      "code": "FZ-CFG-MXwxfDJ8NHwxfDE3NXwyMTR8NzZ8ODh8ODJ8MnwxfDF8MA",
-      "anti_shake": 84,
-      "drag_dur_ms": 82,
-      "drag_sens_pct": 92,
-      "gloo360_speed_pct": 108,
-      "rapid_scope_ms": 92
-    },
-    {
-      "id": "ar_scar_stable",
-      "name": "SCAR / AK / XM8 Ổn Định Tâm",
-      "tag": "RIFLE AR",
-      "desc": "Ổn định tâm súng trường tầm xa, khóa lệch trục X khi sấy.",
-      "code": "FZ-CFG-MXwyfDF8MnwxfDE3MnwyMDV8NzJ8OTB8ODV8M3wxfDB8MA",
-      "anti_shake": 86,
-      "drag_dur_ms": 88,
-      "drag_sens_pct": 88,
-      "gloo360_speed_pct": 105,
-      "rapid_scope_ms": 95
-    },
-    {
-      "id": "deagle_head",
-      "name": "Desert Eagle / Woodpecker 1 Viên",
-      "tag": "LỤC BẠC",
-      "desc": "Tối ưu phanh đầu cho Lục Bạc, Woodpecker, AC80 bắn 1 viên chuẩn.",
-      "code": "FZ-CFG-MXwxfDJ8OHwxfDE2NHwyMjh8ODV8ODR8ODB8M3wxfDF8MA",
-      "anti_shake": 80,
-      "drag_dur_ms": 70,
-      "drag_sens_pct": 95,
-      "gloo360_speed_pct": 110,
-      "rapid_scope_ms": 88
-    },
-    {
-      "id": "balanced_all",
-      "name": "Cân Bằng Mọi Súng · Mượt Màn 60–120Hz",
-      "tag": "ALL-IN-ONE",
-      "desc": "Cấu hình cân bằng an toàn cho mọi dòng máy 60Hz–120Hz.",
-      "code": "FZ-CFG-MXwyfDF8MHwxfDE3OHwyMDh8NzB8Nzh8NzB8MHwxfDB8MA",
-      "anti_shake": 72,
-      "drag_dur_ms": 85,
-      "drag_sens_pct": 90,
-      "gloo360_speed_pct": 105,
-      "rapid_scope_ms": 95
-    }
-  ],
-  "shell_packs": [
-    {
-      "id": "ff_fps_stable",
-      "name": "🔥 Ép Hiệu Năng Game Mode FF & Liên Quân",
-      "desc": "Ưu tiên chế độ hiệu năng cao cho Free Fire thường/Max và Liên Quân (không chạm cảm ứng hệ thống).",
-      "commands": [
-        "cmd game mode performance com.dts.freefireth",
-        "cmd game mode performance com.dts.freefiremax",
-        "cmd game mode performance com.garena.game.kgvn",
-        "cmd activity idle-maintenance"
-      ]
-    },
-    {
-      "id": "thermal_safe_opt",
-      "name": "❄️ Giải Phóng Nhiệt & Dọn Nền An Toàn",
-      "desc": "Đặt lại ngưỡng tản nhiệt chuẩn và dọn tiến trình nền an toàn.",
-      "commands": [
-        "cmd thermalservice override-status 0",
-        "cmd activity idle-maintenance"
-      ]
-    },
-    {
-      "id": "cool_safe_reset",
-      "name": "🛡️ Trả Game Mode Về Mặc Định",
-      "desc": "Khôi phục Game Mode cho Free Fire & Liên Quân về chuẩn mặc định.",
-      "commands": [
-        "cmd game mode standard com.dts.freefireth",
-        "cmd game mode standard com.dts.freefiremax",
-        "cmd game mode standard com.garena.game.kgvn"
-      ]
-    }
-  ]
+    "schema_version":  1,
+    "hotfix_version":  7,
+    "hotfix_name":  "Web Bio / Cổng VIP PRO (Đã tắt cập nhật tự động trong app)",
+    "updated_at":  "2026-12-27",
+    "latest_version_code":  145,
+    "latest_version_name":  "4.4.0",
+    "sha256":  "c4d4be35dcf61e811237919587769296762ecc59bf08a9698c50c8d5e2f8cc52",
+    "min_apk_version_code":  0,
+    "force_apk_update":  false,
+    "direct_apk_url":  "",
+    "fallback_apk_url":  "",
+    "announcement":  {
+                         "id":  "ota-440-edras-combo-security",
+                         "title":  "Cập Nhật Mới FlowZ v4.4.0",
+                         "message":  "Macro Combo Edras 2 Dạng Liên Quân (T9 · Full 2 Dạng 1 Chạm / Liên Hoàn / Cấu Rỉa) + Bán Đồ 1 Chạm (T2) + 14 Nâng Cấp Free Fire \u0026 Intro 2K 60fps.",
+                         "show_popup":  false
+                     },
+    "aim_presets":  [
+                        {
+                            "id":  "m1887_onetap",
+                            "name":  "M1887 / Shotgun One-Tap Pro",
+                            "tag":  "ONE-TAP",
+                            "desc":  "Kéo tâm dọc bốc đầu M1887/SPAS12, hãm rung lắc khi vuốt nhanh.",
+                            "code":  "FZ-CFG-MXwxfDJ8NnwxfDE2OHwyMzJ8ODJ8ODV8Nzh8MXwxfDF8MA",
+                            "anti_shake":  78,
+                            "drag_dur_ms":  72,
+                            "drag_sens_pct":  96,
+                            "gloo360_speed_pct":  112,
+                            "rapid_scope_ms":  90
+                        },
+                        {
+                            "id":  "mp40_redlock",
+                            "name":  "MP40 / UMP Ghim Đỏ Chống Rung",
+                            "tag":  "SMG PRO",
+                            "desc":  "Ghim tâm đầu mượt cho MP40, UMP, Thompson ở tầm gần–trung.",
+                            "code":  "FZ-CFG-MXwxfDJ8NHwxfDE3NXwyMTR8NzZ8ODh8ODJ8MnwxfDF8MA",
+                            "anti_shake":  84,
+                            "drag_dur_ms":  82,
+                            "drag_sens_pct":  92,
+                            "gloo360_speed_pct":  108,
+                            "rapid_scope_ms":  92
+                        },
+                        {
+                            "id":  "ar_scar_stable",
+                            "name":  "SCAR / AK / XM8 Ổn Định Tâm",
+                            "tag":  "RIFLE AR",
+                            "desc":  "Ổn định tâm súng trường tầm xa, khóa lệch trục X khi sấy.",
+                            "code":  "FZ-CFG-MXwyfDF8MnwxfDE3MnwyMDV8NzJ8OTB8ODV8M3wxfDB8MA",
+                            "anti_shake":  86,
+                            "drag_dur_ms":  88,
+                            "drag_sens_pct":  88,
+                            "gloo360_speed_pct":  105,
+                            "rapid_scope_ms":  95
+                        },
+                        {
+                            "id":  "deagle_head",
+                            "name":  "Desert Eagle / Woodpecker 1 Viên",
+                            "tag":  "LỤC BẠC",
+                            "desc":  "Tối ưu phanh đầu cho Lục Bạc, Woodpecker, AC80 bắn 1 viên chuẩn.",
+                            "code":  "FZ-CFG-MXwxfDJ8OHwxfDE2NHwyMjh8ODV8ODR8ODB8M3wxfDF8MA",
+                            "anti_shake":  80,
+                            "drag_dur_ms":  70,
+                            "drag_sens_pct":  95,
+                            "gloo360_speed_pct":  110,
+                            "rapid_scope_ms":  88
+                        },
+                        {
+                            "id":  "balanced_all",
+                            "name":  "Cân Bằng Mọi Súng · Mượt Màn 60–120Hz",
+                            "tag":  "ALL-IN-ONE",
+                            "desc":  "Cấu hình cân bằng an toàn cho mọi dòng máy 60Hz–120Hz.",
+                            "code":  "FZ-CFG-MXwyfDF8MHwxfDE3OHwyMDh8NzB8Nzh8NzB8MHwxfDB8MA",
+                            "anti_shake":  72,
+                            "drag_dur_ms":  85,
+                            "drag_sens_pct":  90,
+                            "gloo360_speed_pct":  105,
+                            "rapid_scope_ms":  95
+                        }
+                    ],
+    "shell_packs":  [
+                        {
+                            "id":  "ff_fps_stable",
+                            "name":  "🔥 Ép Hiệu Năng Game Mode FF \u0026 Liên Quân",
+                            "desc":  "Ưu tiên chế độ hiệu năng cao cho Free Fire thường/Max và Liên Quân (không chạm cảm ứng hệ thống).",
+                            "commands":  [
+                                             "cmd game mode performance com.dts.freefireth",
+                                             "cmd game mode performance com.dts.freefiremax",
+                                             "cmd game mode performance com.garena.game.kgvn",
+                                             "cmd activity idle-maintenance"
+                                         ]
+                        },
+                        {
+                            "id":  "thermal_safe_opt",
+                            "name":  "❄️ Giải Phóng Nhiệt \u0026 Dọn Nền An Toàn",
+                            "desc":  "Đặt lại ngưỡng tản nhiệt chuẩn và dọn tiến trình nền an toàn.",
+                            "commands":  [
+                                             "cmd thermalservice override-status 0",
+                                             "cmd activity idle-maintenance"
+                                         ]
+                        },
+                        {
+                            "id":  "cool_safe_reset",
+                            "name":  "🛡️ Trả Game Mode Về Mặc Định",
+                            "desc":  "Khôi phục Game Mode cho Free Fire \u0026 Liên Quân về chuẩn mặc định.",
+                            "commands":  [
+                                             "cmd game mode standard com.dts.freefireth",
+                                             "cmd game mode standard com.dts.freefiremax",
+                                             "cmd game mode standard com.garena.game.kgvn"
+                                         ]
+                        }
+                    ]
 }

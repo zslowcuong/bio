@@ -19,13 +19,16 @@ import {
   dbSetNx,
   formatEvent2kDuration,
   getBackendStatus,
+  getClientCountry,
   getClientIp,
+  getClientIpPrefix,
   getEventKeysMap,
   getGlobalResetsMap,
   getOrInitEvent2kPool,
   isEvent2kActive,
   getRevokedKeysList,
   handlePreflight,
+  loadReleaseManifest,
   loadStaticConfig,
   normalizeAppId,
   normalizeHwid,
@@ -34,9 +37,11 @@ import {
   sanitizeKeyInput,
   sendTelegram,
   sha256Hex,
+  shortenViaLink4m,
   signActivateResponse,
   signCheckinResponse,
   signProKey,
+  signVerifyVipResponse,
   verifyGatewayTicket,
   verifySignedKeyFormat,
 } from './_shared.js';
@@ -89,6 +94,8 @@ export default async function handler(req, res) {
     const serverNowUtc = Date.now();
     const status = getBackendStatus();
     const clientIp = getClientIp(req);
+    const clientCountry = getClientCountry(req);
+    const clientIpPrefix = getClientIpPrefix(clientIp);
     const clientNonce = String(req.query?.clientNonce || body.clientNonce || '').trim().slice(0, 64);
 
     if (action === 'init_gateway') {
@@ -112,7 +119,7 @@ export default async function handler(req, res) {
           serverNowUtc,
         });
       }
-      const rl = await checkRateLimit(`gw_init:${clientIp}`, 60, 3600);
+      const rl = await checkRateLimit(`gw_init:${clientIp}`, 35, 3600);
       if (!rl.allowed) {
         return res.status(429).json({
           success: false,
@@ -122,12 +129,34 @@ export default async function handler(req, res) {
         });
       }
       const ticket = createGatewayTicket(targetAppId, targetHwid, serverNowUtc);
+      const tkNonce = ticket.split('_')[1] || '';
+      if (tkNonce) {
+        await dbSetJsonEx(`flowly:gw_issued:${tkNonce}`, {
+          appId: targetAppId,
+          hwid: targetHwid,
+          ipPrefix: clientIpPrefix,
+          country: clientCountry,
+          issuedAtUtc: serverNowUtc,
+        }, 1800);
+      }
+      const packedVal = `${targetAppId}.${targetHwid}.${ticket}`;
+      const destUrl = `https://zslowcuong.github.io/bio/showkey.html?p=${encodeURIComponent(packedVal)}`;
+      const shortUrl = await shortenViaLink4m(destUrl);
+      if (!shortUrl) {
+        return res.status(503).json({
+          success: false,
+          error: 'GATEWAY_SHORTENER_BUSY',
+          reason: 'Cổng rút gọn bảo mật đang bận, vui lòng bấm lại sau 3 giây!',
+          serverNowUtc,
+        });
+      }
+      // Security: NEVER expose raw ticket or showkey destination URL to getkey.html client!
       return res.status(200).json({
         success: true,
         appId: targetAppId,
         hwid: targetHwid,
-        ticket,
-        minWaitSec: 7,
+        gatewayUrl: shortUrl,
+        minWaitSec: 14,
         serverNowUtc,
       });
     }
@@ -186,13 +215,34 @@ export default async function handler(req, res) {
         });
       }
 
-      const tkCheck = verifyGatewayTicket(rawTicket, targetAppId, targetHwid, serverNowUtc, 7, 1800);
+      const tkCheck = verifyGatewayTicket(rawTicket, targetAppId, targetHwid, serverNowUtc, 14, 1800);
       if (!tkCheck.valid) {
         return res.status(403).json({
           success: false,
           error: 'INVALID_GATEWAY_TICKET',
           waitRemainingSec: tkCheck.waitRemainingSec || 0,
           message: tkCheck.reason,
+          serverNowUtc,
+        });
+      }
+
+      // Server-side Redis proof: reject offline-forged tickets even if GATEWAY_SECRET were ever known
+      const issuedMeta = await dbGetJsonEx(`flowly:gw_issued:${tkCheck.nonce}`, null);
+      if (!issuedMeta || issuedMeta.appId !== targetAppId || issuedMeta.hwid !== targetHwid) {
+        return res.status(403).json({
+          success: false,
+          error: 'UNREGISTERED_GATEWAY_TICKET',
+          message: '🔒 Vé vượt cổng không tồn tại trên máy chủ hoặc đã hết hạn! Vui lòng lấy vé mới từ getkey.html.',
+          serverNowUtc,
+        });
+      }
+
+      // Anti external Link4m bypass bot (blocks foreign server/bot IPs resolving Link4m for another user)
+      if (issuedMeta.country && clientCountry && issuedMeta.country !== clientCountry) {
+        return res.status(403).json({
+          success: false,
+          error: 'BYPASS_BOT_BLOCKED',
+          message: '🛡️ Phát hiện vượt link qua công cụ/bot trung gian! Vui lòng tự vượt link trực tiếp trên trình duyệt điện thoại của bạn.',
           serverNowUtc,
         });
       }
@@ -208,8 +258,8 @@ export default async function handler(req, res) {
       }
 
       const [rlIp, rlHw] = await Promise.all([
-        checkRateLimit(`mint_ip:${clientIp}`, 60, 86400),
-        checkRateLimit(`mint_hw:${targetAppId}:${targetHwid}`, 6, 86400),
+        checkRateLimit(`mint_ip:${clientIp}`, 30, 86400),
+        checkRateLimit(`mint_hw:${targetAppId}:${targetHwid}`, 4, 86400),
       ]);
       if (!rlIp.allowed) {
         return res.status(429).json({
@@ -236,6 +286,16 @@ export default async function handler(req, res) {
       const hashHex = sha256Hex(sigInput).toUpperCase();
       const sig8 = hashHex.slice(0, 8);
       const vipKey = `${targetApp.prefix}-VIP-${targetHwid}-${expiryHex}-${sig8}`;
+
+      // Record server-minted VIP key in Redis so offline-forged -VIP- keys are rejected in activate_key!
+      const vipMintKey = `flowly:vip_minted:${sha256Hex(vipKey).slice(0, 24)}`;
+      await dbSetJsonEx(vipMintKey, {
+        key: vipKey,
+        appId: targetAppId,
+        hwid: targetHwid,
+        expiryUtcMs: expiryMs,
+        mintedAtUtc: serverNowUtc,
+      }, 36 * 3600);
 
       const mintPayload = {
         success: true,
@@ -1546,45 +1606,60 @@ export default async function handler(req, res) {
           foundIssued.lastActivatedAtUtc = serverNowUtc;
           await dbSetJson('flowly:issued_keys', issuedKeys.slice(0, 800));
         }
-      } else if (verified.tier === 'PRO_SHOP') {
-        // Persist first activation of offline-minted PRO key so duration can't be extended by re-entering
-        const durText = verified.plan === 'LIFE'
-          ? 'Vĩnh Viễn Trọn Đời'
-          : (verified.plan === '1Y' || verified.plan === '365D'
-            ? '12 Tháng (365 Ngày)'
-            : (verified.plan === '90D'
-              ? '3 Tháng (90 Ngày)'
-              : (verified.plan === '30D'
-                ? '30 Ngày (1 Tháng)'
-                : (verified.plan === '1D' ? '1 Ngày (24 Giờ)' : '7 Ngày'))));
-        const initHwids = Array.from(new Set([hwid, legacyHwid, verified.keyOriginHwid].filter(Boolean)));
-        issuedKeys.unshift({
-          key,
-          appId: isLifeComboSave ? 'all' : appId,
-          allApps: isLifeComboSave,
-          hwid,
-          hwids: initHwids,
-          widevineHash: widevineHash || undefined,
-          widevineHashes: widevineHash ? [widevineHash] : undefined,
-          planCode: verified.plan,
-          planName: isLifeComboSave
-            ? `Gói ${durText} Combo Full 4 App`
-            : `Gói ${durText} Đơn App (${APPS[appId].name})`,
-          source: 'KEY_ACTIVATED',
-          createdAtUtc: serverNowUtc,
-          expiryUtcMs: finalExpiryMs,
-          revoked: false,
-        });
-        await dbSetJson('flowly:issued_keys', issuedKeys.slice(0, 800));
       }
 
+      // Anti-KeyGen Check: PRO_SHOP keys MUST exist in server database (issued_keys, keys_map, or completed orders)
+      if (verified.tier === 'PRO_SHOP' && !foundIssued) {
+        const mapRecCheck = await dbHgetJson('flowly:keys_map', key, null);
+        let orderRecCheck = null;
+        if (!mapRecCheck) {
+          const allOrders = (await dbGetJson('flowly:orders', [])) || [];
+          orderRecCheck = allOrders.find((o) => o && o.status === 'COMPLETED' && String(o.key || '').toUpperCase() === key);
+        }
+        if (!mapRecCheck && !orderRecCheck) {
+          return res.status(403).json({
+            success: false,
+            error: 'UNREGISTERED_PRO_KEY',
+            reason: '🔒 Mã Key PRO không tồn tại trên máy chủ bản quyền FlowEngine (chống Key giả / KeyGen lậu)! Vui lòng mua gói chính chủ tại Shop hoặc liên hệ Admin.',
+            serverNowUtc,
+          });
+        }
+        if (mapRecCheck && mapRecCheck.revoked) {
+          return res.status(403).json({ success: false, reason: 'Mã Key này đã bị Admin thu hồi!', revoked: true, serverNowUtc });
+        }
+      }
+
+      // Anti-KeyGen Check for VIP_FREE (30H): reject far-future expiry or newly forged keys not issued by mint_vip
       if (verified.tier === 'VIP_FREE') {
-        const vipTrackKey = `flowly:vip_seen:${sha256Hex(resolvedKey).slice(0, 24)}`;
-        const prevVip = await dbGetJsonEx(vipTrackKey, null);
+        if (finalExpiryMs > serverNowUtc + 31 * 3600 * 1000) {
+          return res.status(403).json({
+            success: false,
+            error: 'FORGED_VIP_EXPIRY',
+            reason: '🔒 Mã Key VIP 30h không hợp lệ (sai thời hạn chuẩn 30 giờ)! Vui lòng lấy Key tại getkey.html.',
+            serverNowUtc,
+          });
+        }
+        const vipHash24 = sha256Hex(resolvedKey).slice(0, 24);
+        const vipMintRec = await dbGetJsonEx(`flowly:vip_minted:${vipHash24}`, null);
+        const prevVip = await dbGetJsonEx(`flowly:vip_seen:${vipHash24}`, null);
+        let strictSince = await dbGetJson('flowly:vip_strict_since_v1', 0);
+        if (!strictSince) {
+          strictSince = serverNowUtc;
+          await dbSetJson('flowly:vip_strict_since_v1', strictSince);
+        }
+        const approxMintMs = finalExpiryMs - 30 * 3600 * 1000;
+        if (!vipMintRec && !prevVip && approxMintMs >= Number(strictSince) - 60000) {
+          return res.status(403).json({
+            success: false,
+            error: 'UNREGISTERED_VIP_KEY',
+            reason: '🔒 Mã Key VIP 30h chưa được cấp qua cổng vượt link chính chủ! Vui lòng lấy Key tại getkey.html.',
+            serverNowUtc,
+          });
+        }
         if (prevVip && Number(prevVip.expiryUtcMs || 0) > 0) {
           finalExpiryMs = Math.min(finalExpiryMs, Number(prevVip.expiryUtcMs));
         } else {
-          await dbSetJsonEx(vipTrackKey, { expiryUtcMs: finalExpiryMs, hwid, appId }, 36 * 3600);
+          await dbSetJsonEx(`flowly:vip_seen:${vipHash24}`, { expiryUtcMs: finalExpiryMs, hwid, appId }, 36 * 3600);
         }
       }
 
@@ -1765,31 +1840,9 @@ export default async function handler(req, res) {
         });
       }
 
-      // 3. Fallback chữ ký mật mã offline nếu có cả Key và HWID
-      let isCryptValid = false;
-      let cryptInfo = null;
-      if (!foundRecord) {
-        for (const tokenA of searchTokens) {
-          for (const tokenB of searchTokens) {
-            if (tokenA === tokenB) continue;
-            const tKey = sanitizeKeyInput(tokenA);
-            if (/-VIP-/i.test(tKey)) continue;
-            const tHwid = normalizeHwid(tokenB);
-            if (tKey && tHwid && tHwid.length >= 4) {
-              for (const testApp of ['all', 'flowz', 'flowoptimize', 'flows', 'flowmax', 'flowultra', 'flowextra', 'flowcore']) {
-                const v = verifySignedKeyFormat(tKey, testApp, tHwid);
-                if (v.valid && (v.tier === 'PRO_SHOP' || v.plan === 'LIFE' || v.isLifetime)) {
-                  isCryptValid = true;
-                  cryptInfo = { ...v, key: tKey, hwid: tHwid };
-                  break;
-                }
-              }
-              if (isCryptValid) break;
-            }
-          }
-          if (isCryptValid) break;
-        }
-      }
+      // 3. Anti-KeyGen: offline-only signature fallback DISABLED so forged keys can NEVER unlock vip.html or FlowSpace+!
+      const isCryptValid = false;
+      const cryptInfo = null;
 
       // 4. Hỗ trợ cả Key PRO Sự Kiện Admin phát trong eventKeysMap (nếu đang còn hạn)
       if (!foundRecord && !isCryptValid) {
@@ -1829,50 +1882,91 @@ export default async function handler(req, res) {
       }
 
       let dynCfg = {};
+      let relMan = {};
       try { dynCfg = loadStaticConfig() || {}; } catch (_) { dynCfg = {}; }
+      try { relMan = loadReleaseManifest() || {}; } catch (_) { relMan = {}; }
       const buildVipDownloads = () => {
-        const fz = dynCfg?.flowz || {};
-        const fo = dynCfg?.flowoptimize || {};
-        const fs = dynCfg?.flows || {};
-        const fm = dynCfg?.flowmax || {};
-        const fc = dynCfg?.flowcore || {};
         const toRaw = (u, fb) => (u ? u.replace('https://zslowcuong.github.io/bio/', 'https://raw.githubusercontent.com/zslowcuong/bio/main/') : fb);
+        const mkUrl = (relObj, cfgObj, file) => {
+          if (relObj && relObj.versionCode) return `https://zslowcuong.github.io/bio/${file}?v=${relObj.versionCode}`;
+          if (cfgObj && cfgObj.destination_apk) return cfgObj.destination_apk;
+          return `https://zslowcuong.github.io/bio/${file}`;
+        };
+        const fzUrl = mkUrl(relMan.flowz, dynCfg.flowz, 'FlowZ.apk');
+        const foUrl = mkUrl(relMan.flowoptimize, dynCfg.flowoptimize, 'FlowOptimize.apk');
+        const fsUrl = mkUrl(relMan.flows, dynCfg.flows, 'FlowS.apk');
+        const fmUrl = mkUrl(relMan.flowmax, dynCfg.flowmax, 'FlowMax.apk');
+        const ffUrl = mkUrl(relMan.flowflo, dynCfg.flowflo, 'FlowFlo.apk');
+        const fnUrl = mkUrl(relMan.flownet, dynCfg.flownet, 'FlowNetVPN.apk');
+        const fspUrl = mkUrl(relMan.flowspace, dynCfg.flowspace, 'FlowSpacePlus.apk');
+        const fcUrl = mkUrl(relMan.flowcore, dynCfg.flowcore, 'FlowCore.apk');
         return {
           flowz: {
-            name: `FlowZ VIP Macro Pro (${fz.version || 'v3.9.9'} • Chống Crack Đa Tầng)`,
-            directApk: fz.destination_apk || 'https://zslowcuong.github.io/bio/FlowZ.apk?v=399b',
-            gofile: toRaw(fz.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk?v=399b'),
+            name: `FlowZ VIP (${relMan.flowz?.version || dynCfg.flowz?.version || '4.4.0'})`,
+            version: relMan.flowz?.version || dynCfg.flowz?.version || '',
+            versionCode: relMan.flowz?.versionCode || dynCfg.flowz?.version_code || 0,
+            sha256: relMan.flowz?.sha256 || '',
+            directApk: fzUrl,
+            gofile: toRaw(fzUrl, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowZ.apk'),
             giftNotice: '🎁 Tặng kèm miễn phí dành riêng cho khách hàng mua KEY PRO!',
           },
           flowoptimize: {
-            name: `FlowOptimize Anime Edition (${fo.version || 'v3.4.2'} PRO Suite)`,
-            directApk: fo.destination_apk || 'https://zslowcuong.github.io/bio/FlowOptimize.apk?v=342',
-            gofile: toRaw(fo.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk?v=342'),
+            name: `FlowOp (${relMan.flowoptimize?.version || dynCfg.flowoptimize?.version || 'v4.1.2'})`,
+            version: relMan.flowoptimize?.version || dynCfg.flowoptimize?.version || '',
+            versionCode: relMan.flowoptimize?.versionCode || dynCfg.flowoptimize?.version_code || 0,
+            sha256: relMan.flowoptimize?.sha256 || '',
+            directApk: foUrl,
+            gofile: toRaw(foUrl, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowOptimize.apk'),
           },
           flows: {
-            name: `FlowS Gamer Tuner (${fs.version || 'v3.0.0'} PRO)`,
-            directApk: fs.destination_apk || 'https://zslowcuong.github.io/bio/FlowS.apk?v=300',
-            gofile: toRaw(fs.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk?v=300'),
+            name: `FlowS (${relMan.flows?.version || dynCfg.flows?.version || 'v3.2.7'})`,
+            version: relMan.flows?.version || dynCfg.flows?.version || '',
+            versionCode: relMan.flows?.versionCode || dynCfg.flows?.version_code || 0,
+            sha256: relMan.flows?.sha256 || '',
+            directApk: fsUrl,
+            gofile: toRaw(fsUrl, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowS.apk'),
           },
           flowmax: {
-            name: `FlowMax Unified Hardware Suite (${fm.version || 'v3.4.9'} PRO Edition)`,
-            directApk: fm.destination_apk || 'https://zslowcuong.github.io/bio/FlowMax.apk?v=349',
-            gofile: toRaw(fm.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=349'),
+            name: `FlowMax (${relMan.flowmax?.version || dynCfg.flowmax?.version || 'v3.6.8'})`,
+            version: relMan.flowmax?.version || dynCfg.flowmax?.version || '',
+            versionCode: relMan.flowmax?.versionCode || dynCfg.flowmax?.version_code || 0,
+            sha256: relMan.flowmax?.sha256 || '',
+            directApk: fmUrl,
+            gofile: toRaw(fmUrl, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk'),
           },
           flowextra: {
-            name: `FlowMax Unified Hardware Suite (${fm.version || 'v3.4.9'} PRO Edition)`,
-            directApk: fm.destination_apk || 'https://zslowcuong.github.io/bio/FlowMax.apk?v=349',
-            gofile: toRaw(fm.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk?v=349'),
+            name: `FlowMax (${relMan.flowmax?.version || dynCfg.flowmax?.version || 'v3.6.8'})`,
+            directApk: fmUrl,
+            gofile: toRaw(fmUrl, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowMax.apk'),
+          },
+          flowflo: {
+            name: `FlowFlo Pro (${relMan.flowflo?.version || 'v1.0.5'})`,
+            version: relMan.flowflo?.version || 'v1.0.5',
+            directApk: ffUrl,
+            gofile: toRaw(ffUrl, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowFlo.apk'),
+          },
+          flownet: {
+            name: `FlowNet VPN (${relMan.flownet?.version || 'v1.1.4'})`,
+            version: relMan.flownet?.version || 'v1.1.4',
+            directApk: fnUrl,
+            gofile: toRaw(fnUrl, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowNetVPN.apk'),
+          },
+          flowspace: {
+            name: `FlowSpace+ (${relMan.flowspace?.version || 'v1.0.3'})`,
+            version: relMan.flowspace?.version || 'v1.0.3',
+            versionCode: relMan.flowspace?.versionCode || 0,
+            directApk: fspUrl,
+            gofile: toRaw(fspUrl, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowSpacePlus.apk'),
           },
           flowcore: {
-            name: `FlowCore Brain AI (${fc.version || 'v3.7.0'} PRO)`,
-            directApk: fc.destination_apk || 'https://zslowcuong.github.io/bio/FlowCore.apk?v=370',
-            gofile: toRaw(fc.destination_apk, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowCore.apk?v=370'),
+            name: `FlowCore Brain AI (${dynCfg.flowcore?.version || 'v3.7.0'})`,
+            directApk: fcUrl,
+            gofile: toRaw(fcUrl, 'https://raw.githubusercontent.com/zslowcuong/bio/main/FlowCore.apk'),
           },
           tools: {
             shizuku: 'https://zslowcuong.github.io/bio/Shizuku.apk',
             shizukunext: 'https://zslowcuong.github.io/bio/Shizuku-Next.apk',
-            brotx: 'https://zslowcuong.github.io/bio/BrotX-v8.apk',
+            brotx: 'https://zslowcuong.github.io/bio/BrotX-v10.apk',
             voidadb: 'https://zslowcuong.github.io/bio/VOID_ADB_VIE.apk',
             setedit: 'https://zslowcuong.github.io/bio/SetEdit++.apk',
             toolpc: 'https://raw.githubusercontent.com/zslowcuong/bio/main/TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat',
@@ -1885,6 +1979,17 @@ export default async function handler(req, res) {
         const isLife = foundRecord.planCode === 'LIFE';
         const isAdminUnstarted = Boolean(foundRecord.isAdminKey && foundRecord.startsOnFirstUse && !foundRecord.expiryUtcMs);
         const resolvedVipHwid = foundRecord.hwid || (foundRecord.allowAnyHwid ? 'ADMIN_MULTI_DEVICE' : (foundRecord.isAdminKey ? 'AUTO_BIND_FIRST_DEVICE' : ''));
+        const resolvedPlan = foundRecord.planCode || (isLife ? 'LIFE' : 'PRO');
+        const resolvedExpiry = isLife ? 4102444800000 : (isAdminUnstarted ? 0 : Number(foundRecord.expiryUtcMs || 4102444800000));
+        const vipRespSig = signVerifyVipResponse({
+          key: foundRecord.key,
+          hwid: resolvedVipHwid,
+          plan: resolvedPlan,
+          expiresAtUtc: resolvedExpiry,
+          isLifetime: isLife,
+          serverNowUtc,
+          clientNonce,
+        });
         return res.status(200).json({
           success: true,
           isVip: true,
@@ -1892,7 +1997,7 @@ export default async function handler(req, res) {
           allApps: isComboAll,
           key: foundRecord.key,
           appId: foundRecord.appId || 'all',
-          plan: foundRecord.planCode || (isLife ? 'LIFE' : 'PRO'),
+          plan: resolvedPlan,
           planName: foundRecord.planName || (isComboAll ? 'Gói Combo Full 4 App FlowEngine' : 'Gói PRO Đơn App'),
           hwid: resolvedVipHwid,
           phone: foundRecord.phone || '',
@@ -1901,8 +2006,10 @@ export default async function handler(req, res) {
           isEvent2k: foundRecord.source === 'EVENT_2000_FOLLOWER',
           noHwidChange: Boolean(foundRecord.noHwidChange || foundRecord.source === 'EVENT_2000_FOLLOWER' || foundRecord.isAdminKey),
           isLifetime: isLife,
-          expiresAtUtc: isLife ? 4102444800000 : (isAdminUnstarted ? 0 : Number(foundRecord.expiryUtcMs || 4102444800000)),
+          expiresAtUtc: resolvedExpiry,
           serverNowUtc,
+          clientNonce,
+          respSig: vipRespSig,
           directDownloads: buildVipDownloads(),
           message: '👑 Xác thực thành viên PRO thành công! Đã mở khóa link tải trực tiếp trọn bộ 4 app không cần vượt link (tặng kèm FlowZ VIP).',
         });

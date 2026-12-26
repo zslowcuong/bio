@@ -3,17 +3,24 @@ import {
   BANK_CONFIG,
   buildVietQrUrl,
   checkRateLimit,
+  createGatewayTicket,
   dbGetJson,
+  dbGetJsonEx,
   dbSetJson,
+  dbSetJsonEx,
   dbHgetJson,
   dbHsetJson,
   dbSetNx,
+  getClientCountry,
   getClientIp,
+  getClientIpPrefix,
   handlePreflight,
   isAdminAuthorized,
   normalizeTextForMatch,
   parseBody,
   sendTelegram,
+  shortenViaLink4m,
+  verifyGatewayTicket,
 } from './_shared.js';
 
 function isFlowFruitAdmin(req, body = {}) {
@@ -533,43 +540,94 @@ export default async function handler(req, res) {
 
     // ==================== ZENOHUB / FLOWHUB 24H KEY & VIP KEYLESS ENDPOINTS ====================
     if (action === 'hub_gate_url') {
-      // Auto-creates & caches 1 single Link4m pointing to hubkey.html if LINK4M_API_TOKEN is set
-      let cached = await dbGetJson('flowfruit:zenohub_gate_v1', null);
-      const destUrl = 'https://zslowcuong.github.io/bio/flowfruit/hubkey.html';
-      if (!cached || !cached.vnUrl) {
-        let vnUrl = '';
-        const token = String(process.env.LINK4M_API_TOKEN || '').trim();
-        if (token) {
-          try {
-            const apiUrl = `https://link4m.co/api-shorten/v2?api=${encodeURIComponent(token)}&url=${encodeURIComponent(destUrl)}`;
-            const r = await fetch(apiUrl);
-            const data = await r.json();
-            if (data?.status === 'success' && data?.shortenedUrl) {
-              vnUrl = data.shortenedUrl;
-              cached = { vnUrl, globalUrl: vnUrl, updatedAtUtc: Date.now() };
-              await dbSetJson('flowfruit:zenohub_gate_v1', cached);
-            }
-          } catch {}
-        }
+      const clientIp = getClientIp(req);
+      const clientCountry = getClientCountry(req);
+      const clientIpPrefix = getClientIpPrefix(clientIp);
+      const rl = await checkRateLimit(`ff_hub_init:${clientIp}`, 30, 3600);
+      if (!rl.allowed) {
+        return res.status(429).json({
+          success: false,
+          error: `Thao tác quá nhanh, vui lòng thử lại sau ${Math.ceil(rl.retryAfterSec / 60)} phút.`,
+        });
+      }
+      const nowUtc = Date.now();
+      const ticket = createGatewayTicket('flowfruit_hub', clientIpPrefix || 'ANY', nowUtc);
+      const nonce = ticket.split('_')[1] || '';
+      if (nonce) {
+        await dbSetJsonEx(`flowfruit:hub_gw:${nonce}`, {
+          issuedAtUtc: nowUtc,
+          ipPrefix: clientIpPrefix,
+          country: clientCountry,
+        }, 1800);
+      }
+      const destUrl = `https://zslowcuong.github.io/bio/flowfruit/hubkey.html?tk=${encodeURIComponent(ticket)}`;
+      const shortUrl = await shortenViaLink4m(destUrl);
+      if (!shortUrl) {
+        return res.status(503).json({
+          success: false,
+          error: 'Cổng rút gọn Link4m đang bận, vui lòng bấm lại sau 3 giây!',
+        });
       }
       return res.status(200).json({
         success: true,
-        vnUrl: cached?.vnUrl || 'https://link4m.org/VWJqda',
-        globalUrl: cached?.globalUrl || cached?.vnUrl || 'https://link4m.org/VWJqda',
-        destUrl,
+        vnUrl: shortUrl,
+        globalUrl: shortUrl,
       });
     }
 
     if (action === 'issue_hub_key') {
       const clientIp = getClientIp(req);
-      const rl = await checkRateLimit(`ff_hub24:${clientIp}`, 10, 3600);
-      if (!rl.allowed) {
-        return res.status(429).json({
+      const clientCountry = getClientCountry(req);
+      const rawTk = String(req.query?.tk || body.tk || '').trim();
+      if (!rawTk) {
+        return res.status(403).json({
           success: false,
-          error: `Bạn đã lấy Key quá nhiều lần, vui lòng thử lại sau ${Math.ceil(rl.retryAfterSec / 60)} phút.`,
+          error: 'MISSING_GATE_TICKET',
+          message: '🔒 Thiếu vé vượt cổng Link4m! Vui lòng lấy Key từ trang FlowFruit (không hỗ trợ vào thẳng link).',
         });
       }
       const nowUtc = Date.now();
+      const tkParts = rawTk.toUpperCase().split('_');
+      const nonce = tkParts.length === 3 ? tkParts[1] : '';
+      const issuedRec = nonce ? await dbGetJsonEx(`flowfruit:hub_gw:${nonce}`, null) : null;
+      if (!issuedRec) {
+        return res.status(403).json({
+          success: false,
+          error: 'INVALID_OR_EXPIRED_TICKET',
+          message: '🔒 Vé vượt cổng không tồn tại hoặc đã hết hạn (>30 phút). Hãy quay lại FlowFruit lấy link mới!',
+        });
+      }
+      const tkCheck = verifyGatewayTicket(rawTk, 'flowfruit_hub', issuedRec.ipPrefix || 'ANY', nowUtc, 12, 1800);
+      if (!tkCheck.valid) {
+        return res.status(403).json({
+          success: false,
+          error: 'GATEWAY_WAIT_OR_INVALID',
+          waitRemainingSec: tkCheck.waitRemainingSec || 0,
+          message: tkCheck.reason || 'Vui lòng hoàn thành đủ thời gian vượt cổng Link4m!',
+        });
+      }
+      if (issuedRec.country && clientCountry && issuedRec.country !== clientCountry) {
+        return res.status(403).json({
+          success: false,
+          error: 'BYPASS_BOT_BLOCKED',
+          message: '🛡️ Phát hiện vượt link qua máy chủ/bot nước ngoài! Vui lòng tự vượt link trực tiếp trên trình duyệt máy bạn.',
+        });
+      }
+      const singleUseOk = await dbSetNx(`flowfruit:hub_gw_used:${nonce}`, '1', 3600);
+      if (!singleUseOk) {
+        return res.status(403).json({
+          success: false,
+          error: 'TICKET_ALREADY_USED',
+          message: '🔒 Vé vượt cổng này đã được sử dụng! Quay lại FlowFruit lấy link mới nếu cần thêm Key.',
+        });
+      }
+      const rl = await checkRateLimit(`ff_hub24:${clientIp}`, 6, 86400);
+      if (!rl.allowed) {
+        return res.status(429).json({
+          success: false,
+          error: `Bạn đã lấy đủ lượt Key 24h hôm nay, vui lòng thử lại sau ${Math.ceil(rl.retryAfterSec / 60)} phút.`,
+        });
+      }
       const expiresAtUtc = nowUtc + 24 * 3600 * 1000;
       const key = generateSigned24hHubKey(expiresAtUtc);
       const rec = {

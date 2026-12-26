@@ -280,23 +280,44 @@
 
     async function issueKey() {
       applyLang();
+      const tk = (new URLSearchParams(location.search).get('tk') || '').trim();
       const cached = sessionStorage.getItem('zenohub_24h_issued');
+      const cachedTk = sessionStorage.getItem('zenohub_24h_tk') || '';
       const cachedExp = Number(sessionStorage.getItem('zenohub_24h_exp') || 0);
-      if (cached && cachedExp > Date.now()) {
+      if (cached && cachedExp > Date.now() && (!tk || tk === cachedTk)) {
         issuedKey = cached;
         document.getElementById('keyDisplay').textContent = issuedKey;
         return;
       }
+      if (!tk) {
+        document.getElementById('keyDisplay').innerHTML =
+          (lang === 'en'
+            ? '🔒 Gateway ticket missing! Please pass the official Link4m gate from FlowFruit.<br><a href="index.html?script=zenohub-loader&lang=en" style="color:#38bdf8;font-size:13px;">← Go to FlowFruit Gate</a>'
+            : '🔒 Thiếu vé vượt cổng Link4m! Vui lòng vượt cổng chính chủ từ FlowFruit để nhận Key 24h.<br><a href="index.html?script=zenohub-loader" style="color:#38bdf8;font-size:13px;">← Quay lại FlowFruit lấy Key</a>');
+        return;
+      }
       try {
-        const r = await fetch(API_URL + '?action=issue_hub_key', { method: 'POST' });
+        const r = await fetch(API_URL + '?action=issue_hub_key&tk=' + encodeURIComponent(tk), { method: 'POST' });
         const d = await r.json();
         if (d.success && d.key) {
           issuedKey = d.key;
           sessionStorage.setItem('zenohub_24h_issued', d.key);
+          sessionStorage.setItem('zenohub_24h_tk', tk);
           sessionStorage.setItem('zenohub_24h_exp', String(d.expiresAtUtc || (Date.now() + 86400000)));
           document.getElementById('keyDisplay').textContent = issuedKey;
+        } else if (r.status === 403 && Number(d.waitRemainingSec || 0) > 0) {
+          let left = Math.min(18, Math.ceil(Number(d.waitRemainingSec)));
+          const disp = document.getElementById('keyDisplay');
+          disp.textContent = `⏳ Đang hoàn tất xác thực bảo mật (${left}s)...`;
+          const iv = setInterval(() => {
+            left -= 1;
+            if (left > 0) disp.textContent = `⏳ Đang hoàn tất xác thực bảo mật (${left}s)...`;
+            else { clearInterval(iv); issueKey(); }
+          }, 1000);
         } else {
-          document.getElementById('keyDisplay').textContent = '⚠️ ' + (d.error || 'Error issuing key');
+          document.getElementById('keyDisplay').innerHTML =
+            '⚠️ ' + (d.message || d.error || 'Error issuing key') +
+            '<br><a href="index.html?script=zenohub-loader" style="color:#38bdf8;font-size:13px;">← Quay lại lấy link mới</a>';
         }
       } catch (e) {
         document.getElementById('keyDisplay').textContent = '⚠️ Network error — please refresh page';

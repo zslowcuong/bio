@@ -417,14 +417,13 @@
             flowkey: { id: 'flowkey', name: 'FlowKey PC', prefix: 'FLOWKEY-VIP', logo: 'icon_keymapper.png' }
         };
 
-        let gatewayTicket = '';
+        let gatewayUrlCache = '';
         let gatewayTicketApp = '';
         let gatewayTicketHwid = '';
         let gatewayTicketIssuedAt = 0;
         let ticketInflightPromise = null;
         let ticketInflightKey = '';
         let lastTicketError = '';
-        let prefetchTimer = null;
         let navWatchdogTimer = null;
         let activeCountdownSync = null;
 
@@ -459,22 +458,13 @@
             }
         }
 
-        function hasFreshTicket(appId, hwid) {
+        function hasFreshGatewayUrl(appId, hwid) {
             return Boolean(
-                gatewayTicket &&
+                gatewayUrlCache &&
                 gatewayTicketApp === appId &&
                 gatewayTicketHwid === hwid &&
-                Date.now() - gatewayTicketIssuedAt < 20 * 60 * 1000
+                Date.now() - gatewayTicketIssuedAt < 10 * 60 * 1000
             );
-        }
-
-        function scheduleTicketPrefetch() {
-            if (prefetchTimer) { clearTimeout(prefetchTimer); prefetchTimer = null; }
-            const hwid = getCleanHwid();
-            if (!hwid || hwid.length < 5 || hasFreshTicket(currentAppId, hwid)) return;
-            prefetchTimer = setTimeout(() => {
-                requestGatewayTicket(currentAppId, hwid, 2).catch(() => {});
-            }, 400);
         }
 
         function parseRobustParams() {
@@ -539,29 +529,23 @@
             return (document.getElementById('hwidInput').value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
         }
 
-        function buildGatewayUrl(hwid, tk) {
-            const token = '6ae77b1c1473a714b32b2a3a';
+        function saveLastGetkeyMeta(hwid) {
             try {
-                localStorage.setItem('flow_last_getkey', JSON.stringify({ app: currentAppId, hwid, tk: tk || '', ts: Date.now() }));
+                // Only save app + hwid (NEVER store any gateway ticket in localStorage!)
+                localStorage.setItem('flow_last_getkey', JSON.stringify({ app: currentAppId, hwid, ts: Date.now() }));
             } catch (_) { }
-            // Single query parameter (no '&') so redirect gateways & TikTok in-app browser never truncate or scramble app/hwid/ticket
-            const packedVal = tk ? `${currentAppId}.${hwid}.${tk}` : `${currentAppId}.${hwid}`;
-            const dest = `https://zslowcuong.github.io/bio/showkey.html?p=${encodeURIComponent(packedVal)}`;
-            const host = ['li', 'nk', '4m', '.co'].join('');
-            return `https://${host}/st?api=${token}&url=${encodeURIComponent(dest)}`;
         }
 
         function updateGatewayLink() {
             const hwid = getCleanHwid();
             if (hwid !== gatewayTicketHwid || currentAppId !== gatewayTicketApp) {
-                gatewayTicket = '';
+                gatewayUrlCache = '';
                 gatewayTicketIssuedAt = 0;
             }
             document.getElementById('shopCtaLink').href = `shop.html?app=${encodeURIComponent(currentAppId)}${hwid ? '&hwid=' + encodeURIComponent(hwid) : ''}`;
-            scheduleTicketPrefetch();
         }
 
-        async function fetchJsonWithTimeout(url, timeoutMs = 8000) {
+        async function fetchJsonWithTimeout(url, timeoutMs = 10000) {
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), timeoutMs);
             try {
@@ -573,9 +557,9 @@
             }
         }
 
-        async function requestGatewayTicket(appId, hwid, retries = 2, onProgress = null) {
-            if (hasFreshTicket(appId, hwid)) {
-                return gatewayTicket;
+        async function requestGatewayUrl(appId, hwid, retries = 2, onProgress = null) {
+            if (hasFreshGatewayUrl(appId, hwid)) {
+                return gatewayUrlCache;
             }
             const reqKey = `${appId}|${hwid}`;
             if (ticketInflightPromise && ticketInflightKey === reqKey) {
@@ -590,14 +574,14 @@
                     }
                     try {
                         const url = `https://bio-seven-nu.vercel.app/api/license?action=init_gateway&app=${encodeURIComponent(appId)}&hwid=${encodeURIComponent(hwid)}&_t=${Date.now()}`;
-                        const { res, data } = await fetchJsonWithTimeout(url, 8000);
-                        if (res.ok && data && data.success && data.ticket) {
-                            gatewayTicket = data.ticket;
+                        const { res, data } = await fetchJsonWithTimeout(url, 10000);
+                        if (res.ok && data && data.success && data.gatewayUrl) {
+                            gatewayUrlCache = String(data.gatewayUrl);
                             gatewayTicketApp = appId;
                             gatewayTicketHwid = hwid;
                             gatewayTicketIssuedAt = Date.now();
                             lastTicketError = '';
-                            return data.ticket;
+                            return gatewayUrlCache;
                         }
                         if (data && (data.reason || data.message || data.error)) {
                             lastTicketError = String(data.reason || data.message || data.error);
@@ -609,8 +593,8 @@
                         }
                     } catch (err) {
                         lastTicketError = (err && err.name === 'AbortError')
-                            ? 'Kết nối máy chủ bị quá thời gian (timeout 8s).'
-                            : 'Không kết nối được máy chủ cấp vé bảo mật.';
+                            ? 'Kết nối máy chủ bị quá thời gian (timeout 10s).'
+                            : 'Không kết nối được máy chủ cấp cổng bảo mật.';
                     }
                     if (attempt < retries) {
                         await new Promise(r => setTimeout(r, 1000));
@@ -642,24 +626,21 @@
                 btn.style.opacity = '0.85';
                 btn.style.pointerEvents = 'none';
                 btn.innerHTML = '<span>⏳ ĐANG KHỞI TẠO CỔNG BẢO MẬT...</span>';
-                setGwStatus('⏳ Đang xác nhận vé bảo mật với máy chủ...', 'info');
+                setGwStatus('⏳ Đang tạo liên kết cổng bảo mật một lần trên máy chủ...', 'info');
+                saveLastGetkeyMeta(hwid);
 
-                let tk = hasFreshTicket(currentAppId, hwid) ? gatewayTicket : '';
-                if (!tk) {
-                    tk = await requestGatewayTicket(currentAppId, hwid, 2, (attempt, total) => {
-                        setGwStatus(`⏳ Đang kết nối máy chủ bảo mật (lần ${attempt}/${total})...`, 'info');
-                    });
-                }
-                if (!tk) {
+                const gwUrl = await requestGatewayUrl(currentAppId, hwid, 2, (attempt, total) => {
+                    setGwStatus(`⏳ Đang kết nối máy chủ bảo mật (lần ${attempt}/${total})...`, 'info');
+                });
+                if (!gwUrl) {
                     setBtnReadyState(true);
-                    const errText = lastTicketError || 'Không kết nối được máy chủ cấp vé bảo mật. Vui lòng kiểm tra mạng và thử lại!';
+                    const errText = lastTicketError || 'Không kết nối được máy chủ cấp cổng bảo mật. Vui lòng kiểm tra mạng và thử lại!';
                     setGwStatus(`⚠️ ${errText} Hãy bấm nút xanh phía trên để thử lại.`, 'error');
                     return;
                 }
 
-                const gwUrl = buildGatewayUrl(hwid, tk);
                 btn.innerHTML = '<span>⏳ ĐANG CHUYỂN ĐẾN CỔNG NHẬN KEY VIP...</span>';
-                setGwStatus('⏳ Đang chuyển hướng sang cổng xác thực... Nếu mạng chậm vui lòng đợi vài giây.', 'info');
+                setGwStatus('⏳ Đang chuyển hướng sang cổng xác thực... Vui lòng hoàn thành bước vượt cổng để nhận Key VIP 30h.', 'info');
 
                 navWatchdogTimer = setTimeout(() => {
                     setBtnReadyState(true);
@@ -674,9 +655,8 @@
                 return;
             }
 
-            // Issue/ensure signed server ticket BEFORE opening TikTok so it keeps aging cleanly
+            // Do NOT issue gateway ticket until TikTok 8s step completes (prevents pre-aging/skipping Link4m!)
             setGwStatus('', 'info');
-            requestGatewayTicket(currentAppId, hwid, 2).catch(() => {});
             window.open('https://www.tiktok.com/@xxd5974', '_blank', 'noopener,noreferrer');
             btn.disabled = true;
             btn.style.opacity = '0.82';

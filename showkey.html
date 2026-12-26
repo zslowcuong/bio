@@ -449,16 +449,13 @@
             let resolvedApp = normalizeClientAppId(rawApp);
             let resolvedHwid = rawHwid.toUpperCase().replace(/[^A-Z0-9_-]/g, '');
 
-            // NEVER override explicit URL app; only recover missing HWID or ticket from recent same-app session
+            // NEVER override explicit URL app and NEVER read ticket from localStorage (ticket must come strictly from Link4m redirect URL!)
             try {
                 const saved = JSON.parse(localStorage.getItem('flow_last_getkey') || 'null');
                 if (saved && Date.now() - Number(saved.ts || 0) < 30 * 60 * 1000) {
                     if (!resolvedApp && !rawApp && saved.app) resolvedApp = normalizeClientAppId(saved.app);
                     if ((!resolvedHwid || resolvedHwid.length < 4) && saved.hwid) {
                         resolvedHwid = String(saved.hwid).toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-                    }
-                    if (!rawTk && saved.tk && (!resolvedApp || normalizeClientAppId(saved.app) === resolvedApp)) {
-                        rawTk = String(saved.tk);
                     }
                 }
             } catch (_) { }
@@ -628,7 +625,8 @@
 
             let scheduledAutoRetry = false;
             try {
-                const query = `action=mint_vip&app=${encodeURIComponent(app.id)}&hwid=${encodeURIComponent(hwid)}&tk=${encodeURIComponent(ticket)}&_t=${Date.now()}`;
+                const refStr = (document.referrer || '').slice(0, 180);
+                const query = `action=mint_vip&app=${encodeURIComponent(app.id)}&hwid=${encodeURIComponent(hwid)}&tk=${encodeURIComponent(ticket)}&ref=${encodeURIComponent(refStr)}&_t=${Date.now()}`;
                 const isVercelOrLocal = /(vercel\.app|localhost|127\.0\.0\.1)/i.test(window.location.hostname || '');
                 let res = null;
                 if (isVercelOrLocal) {
