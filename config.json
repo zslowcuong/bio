@@ -147,8 +147,8 @@
   "flowoptimize": {
     "release_date": "2026-12-26",
     "name": "FlowOptimize HyperCore",
-    "version": "v4.0.1",
-    "version_code": 47,
+    "version": "v4.1.0",
+    "version_code": 48,
     "min_version_code": 13,
     "force_update": false,
     "update_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize&tier=vip30h#download",
@@ -156,9 +156,9 @@
     "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowoptimize",
     "download_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
     "package": "com.example.gameoptimizer",
-    "changelog": "Đại nâng cấp FlowOp v4.0.1 (Dual-Tier + Zero-Conflict): 🛡️ MEDIUM MODE 0°C hằng ngày & ☢️ CRAZY MODE quét tiến trình thực + Smart Auto-Debloat 75+ bloatware đa hãng (gồm nội địa Trung vivo/iQOO OriginOS, HyperOS, ColorOS) + Tự tắt chạy nền 3 app FlowEngine còn lại khi mở + Chuẩn 16KB iQOO Neo 11 Ultra & Xả Gốc 1:1.",
-    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=401",
-    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D401",
+    "changelog": "FlowOp v4.1.0 Universal ROM (Mọi Android Nội Địa & Chính Hãng): Tự nhận diện 10 hệ ROM + 145+ Bloatware đa hãng (gồm Infinix/TECNO/RedMagic/OriginOS/HyperOS/ColorOS/OneUI) + Lá Chắn Thông Báo Zalo/Bank Nội Địa + Game Overlay riêng từng game + Biên dịch ART AOT <40°C + Khóa Ping Wi-Fi + Tự thích ứng 3 hạng RAM & Xả gốc 1:1.",
+    "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=410",
+    "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D410",
     "direct_apk": "FlowOptimize.apk"
   },
   "flows": {
