@@ -3,31 +3,31 @@
   "scripts": [
     {
       "id": "zenohub-loader",
-      "title": "ZenoHub × FlowFruit v2.0 — Menu Tổng Hợp Đa Game Chính Chủ (Tự Cập Nhật)",
-      "titleEn": "ZenoHub × FlowFruit v2.0 — Official Multi-Game Script Hub (Auto-Update)",
+      "title": "ZenoHub × FlowHub v3.0 — Giao Diện 8 Theme Anime FlowOp & Đa Game Roblox",
+      "titleEn": "ZenoHub × FlowHub v3.0 — FlowOp 8-Anime Glass UI & Multi-Game Roblox Hub",
       "game": "Blox Fruits",
       "gameSlug": "multi-game",
-      "badge": "OFFICIAL HUB",
+      "badge": "FLOWOP UI v3.0",
       "keyRequired": true,
       "useDynamicHubGate": true,
-      "imageUrl": "assets/cover_blox_fruits.jpg",
+      "imageUrl": "../theme_yourname.jpg",
       "tags": [
+        "8 Theme FlowOp",
+        "60FPS Glass UI",
         "Key 24h / VIP 0s",
-        "VI / EN Auto",
-        "Đa Game Roblox",
         "Mobile & PC"
       ],
       "updatedAt": "26/12/2026",
       "copies": 28450,
       "features": [
-        "1 Script duy nhất chạy trọn bộ Blox Fruits (Event Giáng Sinh), Fisch, Dead Rails, Blue Lock Rivals, TSB & Steal An Egg",
-        "Tự động lưu Key 24h (không cần nhập lại khi Hop Server) hoặc dán mã VIP Keyless (FFVIP-...) mở thẳng 0 giây",
-        "Giao diện Dark Neon siêu nhẹ hỗ trợ Song Ngữ Tiếng Việt / English cho Delta X, Codex, Cryptic, Arceus X & Solara PC"
+        "Nạp trực tiếp 8 Hình Nền Anime & Logo chính chủ của app FlowOp (Your Name, Gojo, Goku UI, Luffy Gear 5, Naruto, Akaza...) vào thẳng Roblox",
+        "Hiệu ứng kính mờ 60FPS mượt mà, tự nhận diện game đang chơi (Blox Fruits Noel, Fisch, Dead Rails, Blue Lock, TSB) + Tab Fix Lag Low-CPU 0°C",
+        "Tự lưu Key 24h qua các lần đổi server hoặc dán mã VIP Keyless (FFVIP-...) mở khóa 0 giây trọn đời"
       ],
       "featuresEn": [
-        "1 unified script loader covering Blox Fruits (Christmas Event), Fisch, Dead Rails, Blue Lock Rivals, TSB & Steal An Egg",
-        "Auto-saves your Free 24h Key across server hops, or paste a VIP Keyless code (FFVIP-...) for instant 0s permanent access",
-        "Ultra-light Dark Neon UI with auto English/Vietnamese support on Delta X, Codex, Cryptic, Arceus X & Solara PC"
+        "Loads 8 authentic FlowOp Anime Wallpapers & Logo (Your Name, Gojo, Goku UI, Luffy Gear 5, Naruto, Akaza...) directly inside Roblox",
+        "60FPS smooth glass UI with auto PlaceId game detection (Blox Fruits Xmas, Fisch, Dead Rails, Blue Lock, TSB) + FlowOp Low-CPU FPS Booster",
+        "Auto-saves your Free 24h Key across server hops, or paste VIP Keyless (FFVIP-...) for instant 0s permanent access"
       ],
       "code": "loadstring(game:HttpGet(\"https://zslowcuong.github.io/bio/flowfruit/zenohub.lua\"))()",
       "downloadUrlVn": "https://link4m.org/VWJqda",

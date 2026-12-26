@@ -4,110 +4,180 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>ZenoHub / FlowHub — Key 24h &amp; VIP Keyless</title>
-  <link rel="icon" type="image/png" href="assets/flowfruit_logo_dark.png" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <title>ZenoHub × FlowHub v3.0 — Key 24h &amp; VIP Keyless (FlowOp Anime Edition)</title>
+  <link rel="icon" type="image/png" href="../app_logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #060a12;
-      --card: rgba(13, 22, 38, 0.95);
-      --border: rgba(56, 189, 248, 0.42);
-      --grad: linear-gradient(135deg, #36e2c6 0%, #38bdf8 45%, #8b5cf6 100%);
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.42);
+      --btn-grad: linear-gradient(135deg, #0284c7 0%, #db2777 100%);
+      --bg-grad: linear-gradient(160deg, #0b1536 0%, #1e3c72 48%, #831843 100%);
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Montserrat', sans-serif;
-      background: var(--bg);
+      background: #050914;
       color: #f8fafc;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 18px;
-      background-image:
-        radial-gradient(circle at 15% 12%, rgba(54, 226, 198, 0.12) 0%, transparent 42%),
-        radial-gradient(circle at 85% 18%, rgba(139, 92, 246, 0.14) 0%, transparent 45%);
+      position: relative;
+      overflow-x: hidden;
+    }
+    .wall-bg {
+      position: fixed;
+      inset: -20px;
+      background: url('../theme_yourname.jpg') center / cover no-repeat;
+      filter: blur(14px) saturate(1.25) brightness(0.42);
+      z-index: 0;
+      transition: background-image 0.4s ease;
     }
     .box {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      max-width: 580px;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      max-width: 610px;
+      background: rgba(10, 17, 32, 0.86);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid var(--accent);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.78), 0 0 36px var(--accent-glow);
+      transition: border-color 0.3s, box-shadow 0.3s;
     }
-    .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 16px; text-decoration: none; color: #fff; }
-    .brand img { width: 32px; height: 32px; border-radius: 9px; }
-    .brand span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 16px; text-decoration: none; color: #fff; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; border: 1.5px solid var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+    .brand-title { font-family: 'Playfair Display', serif; font-size: 19px; letter-spacing: 0.2px; }
     .lang-btn {
-      padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.35);
-      background: rgba(56, 189, 248, 0.12); color: #bae6fd; font-size: 11.5px; font-weight: 800; cursor: pointer;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.75); color: #bae6fd; font-size: 11.5px; font-weight: 800; cursor: pointer;
     }
+    /* FlowOp Anime Hero Card */
+    .hero-anime {
+      position: relative;
+      height: 124px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.22);
+      margin-bottom: 12px;
+      background: url('../theme_yourname.jpg') center 35% / cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 14px 16px;
+      transition: background-image 0.35s ease;
+    }
+    .hero-anime::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6,10,22,0.18) 0%, rgba(6,10,22,0.84) 100%);
+    }
+    .hero-anime > * { position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-block; align-self: flex-start;
+      font-size: 9.5px; font-weight: 900; padding: 3px 9px; border-radius: 99px;
+      background: rgba(8, 15, 30, 0.82); color: var(--accent); border: 1px solid var(--accent);
+      margin-bottom: 5px;
+    }
+    .hero-h2 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 800; color: #fff; text-shadow: 0 2px 8px #000; }
+    .hero-p { font-size: 11.2px; color: #e2e8f0; margin-top: 2px; }
+
+    /* FlowOp Theme Switcher Chips */
+    .theme-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+    .theme-bar::-webkit-scrollbar { display: none; }
+    .t-chip {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.28);
+      background: rgba(15,23,42,0.75); color: #cbd5e1; font-size: 11px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; transition: all 0.2s;
+    }
+    .t-chip.active { background: var(--accent); color: #04101d; border-color: transparent; box-shadow: 0 0 14px var(--accent-glow); }
+
     .badge {
-      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      display: inline-block; padding: 4px 11px; border-radius: 999px;
       background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45);
-      color: #4ade80; font-size: 11.5px; font-weight: 800; margin-bottom: 10px;
+      color: #4ade80; font-size: 11px; font-weight: 800; margin-bottom: 8px;
     }
-    h1 { font-size: 20px; font-weight: 900; line-height: 1.3; margin-bottom: 6px; }
-    .sub { font-size: 12.5px; color: #94a3b8; line-height: 1.5; margin-bottom: 16px; }
+    h1 { font-size: 18.5px; font-weight: 900; line-height: 1.3; margin-bottom: 5px; }
+    .sub { font-size: 12px; color: #cbd5e1; line-height: 1.48; margin-bottom: 13px; }
     .key-box {
-      background: #040811; border: 1.5px dashed rgba(54, 226, 198, 0.55); border-radius: 14px;
-      padding: 16px; text-align: center; font-family: 'JetBrains Mono', monospace;
-      font-size: 17px; font-weight: 700; color: #36e2c6; letter-spacing: 0.5px;
-      margin-bottom: 14px; word-break: break-all;
+      background: rgba(4, 8, 17, 0.9); border: 1.5px dashed var(--accent); border-radius: 14px;
+      padding: 15px; text-align: center; font-family: 'JetBrains Mono', monospace;
+      font-size: 17px; font-weight: 700; color: var(--accent); letter-spacing: 0.6px;
+      margin-bottom: 12px; word-break: break-all;
     }
     .loader-box {
-      background: #050b16; border: 1px solid rgba(139, 92, 246, 0.35); border-radius: 12px;
-      padding: 11px 13px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
-      color: #c4b5fd; word-break: break-all; margin-bottom: 14px;
+      background: rgba(5, 11, 22, 0.85); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 12px;
+      padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 11.2px;
+      color: #e2e8f0; word-break: break-all; margin-bottom: 12px;
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 12px; }
     .btn {
       flex: 1; min-width: 155px; display: inline-flex; align-items: center; justify-content: center;
       gap: 7px; padding: 12px 15px; border-radius: 12px; border: none; font-family: inherit;
-      font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none;
+      font-size: 12.8px; font-weight: 800; cursor: pointer; text-decoration: none; transition: transform 0.15s;
     }
-    .btn-primary { background: var(--grad); color: #04101d; }
-    .btn-ghost { background: rgba(255, 255, 255, 0.06); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.28); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--btn-grad); color: #fff; box-shadow: 0 6px 20px var(--accent-glow); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.07); color: #f1f5f9; border: 1px solid rgba(148, 163, 184, 0.32); }
     .vip-note {
-      padding: 11px 13px; border-radius: 13px; background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.35); font-size: 11.8px; color: #fde68a; line-height: 1.45;
+      padding: 10px 12px; border-radius: 13px; background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.38); font-size: 11.5px; color: #fde68a; line-height: 1.45;
     }
     #toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
       background: #0f1c32; color: #4ade80; border: 1px solid #22c55e; padding: 10px 18px;
-      border-radius: 999px; font-size: 12.5px; font-weight: 800; opacity: 0; transition: all 0.22s;
+      border-radius: 999px; font-size: 12.5px; font-weight: 800; opacity: 0; transition: all 0.22s; z-index: 50;
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
+  <div class="wall-bg" id="wallBg"></div>
   <div class="box">
     <div class="top">
       <a class="brand" href="index.html">
-        <img src="assets/flowfruit_logo_dark.png" alt="FlowFruit" />
-        <div>Zeno<span>Hub</span> × Flow<span>Fruit</span></div>
+        <img src="../app_logo.png" alt="FlowOp × ZenoHub" />
+        <div class="brand-title">ZenoHub × FlowHub <span style="font-size:11px;font-family:'Montserrat',sans-serif;color:var(--accent);font-weight:800;">v3.0</span></div>
       </a>
       <button class="lang-btn" id="langBtn" onclick="toggleLang()">🌐 EN</button>
     </div>
 
+    <div class="hero-anime" id="heroCard">
+      <span class="hero-tag">✨ FLOWOP LUXURY ANIME ENGINE</span>
+      <div class="hero-h2" id="heroTitle">Kimi no Na wa (Your Name)</div>
+      <div class="hero-p" id="heroSub">✨ Sao Chổi Tiamat &amp; Giao Diện Kính Mờ 60FPS Chuẩn FlowOp</div>
+    </div>
+
+    <div class="theme-bar" id="themeBar">
+      <button class="t-chip active" data-th="yourname" onclick="setTheme('yourname')">✨ Your Name</button>
+      <button class="t-chip" data-th="gojo" onclick="setTheme('gojo')">👁️ Gojo</button>
+      <button class="t-chip" data-th="goku_ui" onclick="setTheme('goku_ui')">⚡ Goku UI</button>
+      <button class="t-chip" data-th="onepiece" onclick="setTheme('onepiece')">👒 Luffy Gear 5</button>
+      <button class="t-chip" data-th="naruto" onclick="setTheme('naruto')">🍥 Naruto</button>
+      <button class="t-chip" data-th="akaza" onclick="setTheme('akaza')">❄️ Akaza</button>
+    </div>
+
     <span class="badge" id="badgeTxt">✓ KEY 24 GIỜ HỢP LỆ (1 THIẾT BỊ)</span>
-    <h1 id="titleTxt">Mã Key 24h ZenoHub / FlowHub Của Bạn</h1>
-    <p class="sub" id="subTxt">Copy mã Key bên dưới dán vào bảng <b>ZenoHub</b> trong Roblox (tự lưu 24 giờ, không cần nhập lại khi đổi server).</p>
+    <h1 id="titleTxt">Mã Key 24h ZenoHub × FlowHub Của Bạn</h1>
+    <p class="sub" id="subTxt">Copy mã Key bên dưới dán vào menu <b>ZenoHub v3.0</b> trong Roblox (tự động nạp hình nền Anime FlowOp &amp; lưu Key suốt 24 giờ).</p>
 
     <div class="key-box" id="keyDisplay">⏳ Đang cấp mã Key 24h...</div>
 
     <div class="actions">
       <button class="btn btn-primary" id="btnCopyKey" onclick="copyIssuedKey()">🔑 Copy Mã Key 24h</button>
-      <button class="btn btn-ghost" id="btnCopyLoader" onclick="copyLoader()">📜 Copy Script ZenoHub</button>
+      <button class="btn btn-ghost" id="btnCopyLoader" onclick="copyLoader()">📜 Copy Script ZenoHub v3.0</button>
     </div>
 
-    <div class="loader-box" id="loaderCode">loadstring(game:HttpGet("https://zslowcuong.github.io/bio/flowfruit/zenohub.lua"))()</div>
+    <div class="loader-box">loadstring(game:HttpGet("https://zslowcuong.github.io/bio/flowfruit/zenohub.lua"))()</div>
 
     <div class="vip-note" id="vipNote">
-      👑 <b>Mẹo:</b> Nếu bạn đã có mã <b>FlowFruit VIP Keyless (<code>FFVIP-...</code>)</b>, hãy dán thẳng mã VIP đó vào ZenoHub để mở khóa vĩnh viễn / theo tháng <b>0 giây không cần lấy Key 24h mỗi ngày</b>!
+      👑 <b>Mẹo:</b> Đã có mã <b>VIP Keyless (<code>FFVIP-...</code>)</b>? Dán thẳng mã VIP vào ZenoHub v3.0 để mở khóa <b>0 giây trọn đời / theo tháng</b> không cần lấy Key mỗi ngày!
       <a href="index.html#vip" style="color:#38bdf8;font-weight:800;margin-left:4px;">Xem gói VIP →</a>
     </div>
   </div>
@@ -119,30 +189,54 @@
     let issuedKey = '';
     let lang = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('flowfruit_lang') || ((navigator.language || '').toLowerCase().startsWith('vi') ? 'vi' : 'en')) === 'en' ? 'en' : 'vi';
 
+    const THEMES = {
+      yourname: { img: '../theme_yourname.jpg', accent: '#38bdf8', glow: 'rgba(56,189,248,0.42)', btn: 'linear-gradient(135deg,#0284c7,#db2777)', title: 'Kimi no Na wa (Your Name)', subVi: '✨ Sao Chổi Tiamat & Giao Diện Kính Mờ 60FPS Chuẩn FlowOp', subEn: '✨ Tiamat Comet Dusk & FlowOp 60FPS Glass Engine' },
+      gojo:     { img: '../theme_gojo.jpg',     accent: '#38bdf8', glow: 'rgba(56,189,248,0.52)', btn: 'linear-gradient(135deg,#0284c7,#6366f1)', title: 'Gojo Satoru • Vô Lượng Không Xứ', subVi: '👁️ Lục Nhãn Vô Hạ Hạn • Chú Thuật Sư Đỉnh Cao', subEn: '👁️ Unlimited Void Domain • Six Eyes Precision' },
+      goku_ui:  { img: '../theme_goku_ui.jpg',  accent: '#a5f3fc', glow: 'rgba(165,243,252,0.45)', btn: 'linear-gradient(135deg,#4f46e5,#06b6d4)', title: 'Goku • Bản Năng Vô Cực', subVi: '⚡ Ultra Instinct • Hào Quang Bạc Thần Thánh', subEn: '⚡ Autonomous Ultra Instinct • Silver Divine Aura' },
+      onepiece: { img: '../theme_onepiece.jpg', accent: '#facc15', glow: 'rgba(250,204,21,0.42)', btn: 'linear-gradient(135deg,#ca8a04,#e11d48)', title: 'Luffy Gear 5 • Thần Mặt Trời Nika', subVi: '🥁 Tiếng Trống Tự Do & Sấm Sét Hoàng Kim', subEn: '🥁 Drums of Liberation • Sun God Nika' },
+      naruto:   { img: '../theme_naruto.jpg',   accent: '#fb923c', glow: 'rgba(251,146,60,0.45)', btn: 'linear-gradient(135deg,#ea580c,#dc2626)', title: 'Naruto • Lục Đạo Hiền Nhân', subVi: '🔥 Hỏa Chí Bất Diệt & Chakra Cửu Vĩ Rực Cháy', subEn: '🔥 Six Paths Sage Mode • Golden Chakra' },
+      akaza:    { img: '../theme_akaza.jpg',    accent: '#f472b6', glow: 'rgba(244,114,182,0.45)', btn: 'linear-gradient(135deg,#db2777,#2563eb)', title: 'Akaza • Thượng Huyền Tam', subVi: '❄️ La Bàn Tuyết Sát • Giao Diện Đêm Huyền Ảo', subEn: '❄️ Destructive Death Compass • Midnight Neon' }
+    };
+    let curThemeKey = localStorage.getItem('zenohub_web_theme') || 'yourname';
+
+    function setTheme(k) {
+      const th = THEMES[k] || THEMES.yourname;
+      curThemeKey = k;
+      localStorage.setItem('zenohub_web_theme', k);
+      document.documentElement.style.setProperty('--accent', th.accent);
+      document.documentElement.style.setProperty('--accent-glow', th.glow);
+      document.documentElement.style.setProperty('--btn-grad', th.btn);
+      document.getElementById('wallBg').style.backgroundImage = `url('${th.img}')`;
+      document.getElementById('heroCard').style.backgroundImage = `url('${th.img}')`;
+      document.getElementById('heroTitle').textContent = th.title;
+      document.getElementById('heroSub').textContent = lang === 'en' ? th.subEn : th.subVi;
+      document.querySelectorAll('.t-chip').forEach(b => b.classList.toggle('active', b.dataset.th === k));
+    }
+
     const I18N = {
       vi: {
         langBtn: '🌐 EN',
         badge: '✓ KEY 24 GIỜ HỢP LỆ (1 THIẾT BỊ)',
-        title: 'Mã Key 24h ZenoHub / FlowHub Của Bạn',
-        sub: 'Copy mã Key bên dưới dán vào bảng <b>ZenoHub</b> trong Roblox (tự lưu 24 giờ, không cần nhập lại khi đổi server).',
+        title: 'Mã Key 24h ZenoHub × FlowHub Của Bạn',
+        sub: 'Copy mã Key bên dưới dán vào menu <b>ZenoHub v3.0</b> trong Roblox (tự động nạp hình nền Anime FlowOp &amp; lưu Key suốt 24 giờ).',
         loading: '⏳ Đang cấp mã Key 24h...',
         copyKey: '🔑 Copy Mã Key 24h',
-        copyLoader: '📜 Copy Script ZenoHub',
+        copyLoader: '📜 Copy Script ZenoHub v3.0',
         copiedKey: '✓ Đã copy mã Key 24h!',
-        copiedLoader: '✓ Đã copy Script ZenoHub!',
-        vip: '👑 <b>Mẹo:</b> Nếu có mã <b>VIP Keyless (<code>FFVIP-...</code>)</b>, dán thẳng mã đó vào ZenoHub để mở khóa 0 giây không cần lấy Key mỗi ngày! <a href="index.html#vip" style="color:#38bdf8;font-weight:800;">Xem VIP →</a>'
+        copiedLoader: '✓ Đã copy Script ZenoHub v3.0!',
+        vip: '👑 <b>Mẹo:</b> Đã có mã <b>VIP Keyless (<code>FFVIP-...</code>)</b>? Dán thẳng mã VIP vào ZenoHub v3.0 để mở khóa <b>0 giây</b> không cần lấy Key mỗi ngày! <a href="index.html#vip" style="color:#38bdf8;font-weight:800;">Xem VIP →</a>'
       },
       en: {
         langBtn: '🇻🇳 VI',
         badge: '✓ VALID 24-HOUR KEY (1 DEVICE)',
-        title: 'Your ZenoHub / FlowHub 24h Key',
-        sub: 'Copy the 24h Key below and paste it into the <b>ZenoHub</b> window inside Roblox (auto-saved for 24 hours across server hops).',
+        title: 'Your ZenoHub × FlowHub 24h Key',
+        sub: 'Copy the 24h Key below and paste it into <b>ZenoHub v3.0</b> inside Roblox (loads authentic FlowOp Anime wallpapers &amp; saves for 24h).',
         loading: '⏳ Generating your 24h Key...',
         copyKey: '🔑 Copy 24h Key',
-        copyLoader: '📜 Copy ZenoHub Loader',
-        copiedKey: '✓ Copied 24h Key to clipboard!',
-        copiedLoader: '✓ Copied ZenoHub Loader!',
-        vip: '👑 <b>Tip:</b> Have a <b>VIP Keyless code (<code>FFVIP-...</code>)</b>? Paste it directly into ZenoHub to unlock permanently with zero daily key! <a href="index.html?lang=en#vip" style="color:#38bdf8;font-weight:800;">View VIP →</a>'
+        copyLoader: '📜 Copy ZenoHub v3.0 Loader',
+        copiedKey: '✓ Copied 24h Key!',
+        copiedLoader: '✓ Copied ZenoHub v3.0 Loader!',
+        vip: '👑 <b>Tip:</b> Have a <b>VIP Keyless code (<code>FFVIP-...</code>)</b>? Paste it directly into ZenoHub v3.0 for <b>0-second</b> permanent access! <a href="index.html?lang=en#vip" style="color:#38bdf8;font-weight:800;">View VIP →</a>'
       }
     };
 
@@ -156,6 +250,7 @@
       document.getElementById('btnCopyLoader').textContent = t.copyLoader;
       document.getElementById('vipNote').innerHTML = t.vip;
       if (!issuedKey) document.getElementById('keyDisplay').textContent = t.loading;
+      setTheme(curThemeKey);
     }
 
     function toggleLang() {
@@ -180,14 +275,8 @@
       });
     }
 
-    function copyIssuedKey() {
-      if (!issuedKey) return;
-      copyRaw(issuedKey, I18N[lang].copiedKey);
-    }
-
-    function copyLoader() {
-      copyRaw(LOADER_STR, I18N[lang].copiedLoader);
-    }
+    function copyIssuedKey() { if (issuedKey) copyRaw(issuedKey, I18N[lang].copiedKey); }
+    function copyLoader() { copyRaw(LOADER_STR, I18N[lang].copiedLoader); }
 
     async function issueKey() {
       applyLang();

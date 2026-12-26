@@ -1453,21 +1453,87 @@
 
     <!-- TAB 2: SCRIPTS -->
     <section id="panel-scripts" class="hidden">
-      <!-- Featured Official ZenoHub × FlowFruit Multi-Game Loader Banner -->
-      <div id="zenoHubFeaturedBanner" style="margin-bottom:14px;padding:15px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(13,28,52,0.96),rgba(24,16,52,0.96));border:1.5px solid rgba(54,226,198,0.52);box-shadow:0 12px 32px rgba(2,6,23,0.5);">
+      <!-- Featured Official ZenoHub × FlowFruit Multi-Game Loader Banner + Interactive FlowOp Theme Simulator -->
+      <div id="zenoHubFeaturedBanner" style="margin-bottom:16px;padding:16px;border-radius:20px;background:linear-gradient(145deg,rgba(10,18,36,0.96),rgba(18,12,38,0.96));border:1.5px solid rgba(56,189,248,0.52);box-shadow:0 16px 40px rgba(2,6,23,0.65);">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:linear-gradient(135deg,#36e2c6,#38bdf8);color:#04101d;">⚡ OFFICIAL LOADER v2.0</span>
-            <strong id="zhBannerTitle" style="font-size:14.5px;color:#f8fafc;">ZenoHub × FlowFruit — 1 Script Tổng Hợp Đa Game Roblox (VI / EN)</strong>
+          <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
+            <img src="../app_logo.png" alt="FlowOp" style="width:28px;height:28px;border-radius:8px;border:1px solid #38bdf8;" />
+            <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:linear-gradient(135deg,#36e2c6,#38bdf8);color:#04101d;">⚡ FLOWOP ANIME EDITION v3.0</span>
+            <strong id="zhBannerTitle" style="font-size:14.5px;color:#f8fafc;">ZenoHub × FlowHub — Menu Đa Game Kính Mờ 8 Theme Anime FlowOp</strong>
           </div>
-          <span id="zhBannerSubTag" style="font-size:11px;font-weight:700;color:#7dd3fc;">Tự lưu Key 24h hoặc mở 0s bằng VIP Keyless</span>
+          <span id="zhBannerSubTag" style="font-size:11px;font-weight:700;color:#7dd3fc;">60FPS Tween • Tự lưu Key 24h hoặc mở 0s VIP</span>
         </div>
-        <div id="zhBannerDesc" style="font-size:12px;color:#cbd5e1;line-height:1.45;margin-bottom:10px;">
-          Dán trực tiếp dòng Loader bên dưới vào Executor (Delta X, Codex, Cryptic, Solara...) để mở menu tổng hợp <b>Blox Fruits (Event Giáng Sinh), Fisch, Dead Rails, Blue Lock Rivals, TSB, Steal An Egg</b> tự cập nhật mỗi ngày!
+        <div id="zhBannerDesc" style="font-size:12px;color:#cbd5e1;line-height:1.45;margin-bottom:11px;">
+          Tái sử dụng trực tiếp bộ <b>Hình Nền Anime &amp; Tối Ưu FPS 0°C của app FlowOp</b> ngay bên trong Roblox! Bấm thử các chủ đề bên dưới để trải nghiệm giao diện thật trong game:
         </div>
+
+        <!-- Live Interactive ZenoHub v3.0 In-Game Simulator -->
+        <div style="margin-bottom:12px;">
+          <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;" id="zhSimThemeChips">
+            <button type="button" class="chip active" data-zhth="yourname" onclick="setZenoSimTheme('yourname')">✨ Your Name</button>
+            <button type="button" class="chip" data-zhth="gojo" onclick="setZenoSimTheme('gojo')">👁️ Gojo Satoru</button>
+            <button type="button" class="chip" data-zhth="goku_ui" onclick="setZenoSimTheme('goku_ui')">⚡ Goku UI</button>
+            <button type="button" class="chip" data-zhth="onepiece" onclick="setZenoSimTheme('onepiece')">👒 Luffy Gear 5</button>
+            <button type="button" class="chip" data-zhth="naruto" onclick="setZenoSimTheme('naruto')">🍥 Naruto</button>
+            <button type="button" class="chip" data-zhth="akaza" onclick="setZenoSimTheme('akaza')">❄️ Akaza</button>
+          </div>
+
+          <div id="zhSimWindow" style="position:relative;border-radius:16px;overflow:hidden;border:1.5px solid #38bdf8;background:#081020;box-shadow:0 16px 38px rgba(0,0,0,0.75);transition:border-color 0.25s;">
+            <div id="zhSimWall" style="position:absolute;inset:0;background:url('../theme_yourname.jpg') center/cover no-repeat;opacity:0.26;transition:background-image 0.35s;"></div>
+            <!-- Simulated Roblox TopBar -->
+            <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:rgba(8,14,28,0.82);border-bottom:1px solid rgba(255,255,255,0.08);">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <img src="../app_logo.png" alt="Logo" style="width:24px;height:24px;border-radius:6px;border:1px solid #38bdf8;" id="zhSimLogo" />
+                <div>
+                  <div style="font-size:12.5px;font-weight:900;color:#fff;line-height:1.1;">ZenoHub × FlowHub</div>
+                  <div id="zhSimSubBrand" style="font-size:9px;font-weight:800;color:#38bdf8;">FLOWOP ANIME ENGINE v3.0 • MULTI-GAME</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:5px;align-items:center;">
+                <span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px;background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">✓ 60FPS GLASS</span>
+                <span style="font-size:10px;font-weight:800;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,0.08);color:#cbd5e1;">—</span>
+                <span style="font-size:10px;font-weight:800;padding:3px 7px;border-radius:6px;background:rgba(244,63,94,0.22);color:#fda4af;">✕</span>
+              </div>
+            </div>
+            <!-- Simulated Hero Anime Banner -->
+            <div style="position:relative;z-index:2;padding:10px 12px 12px;">
+              <div id="zhSimHero" style="position:relative;height:78px;border-radius:12px;overflow:hidden;border:1px solid rgba(56,189,248,0.45);background:url('../theme_yourname.jpg') center 35%/cover no-repeat;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:10px;transition:background-image 0.35s;">
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,18,0.18),rgba(4,8,18,0.82));"></div>
+                <div id="zhSimHeroTitle" style="position:relative;font-size:13.5px;font-weight:900;color:#fff;text-shadow:0 2px 6px #000;">Kimi no Na wa • Sao Chổi Tiamat</div>
+                <div id="zhSimHeroSub" style="position:relative;font-size:10.5px;color:#e2e8f0;">✨ Hoàng Hôn Kataware-doki &amp; Giao Diện Kính Mờ FlowOp</div>
+              </div>
+              <!-- Simulated Sidebar + Script Rows -->
+              <div style="display:grid;grid-template-columns:126px 1fr;gap:9px;">
+                <div style="background:rgba(9,15,28,0.82);border:1px solid rgba(148,163,184,0.16);border-radius:11px;padding:7px;display:flex;flex-direction:column;gap:5px;">
+                  <div id="zhSimActiveTab" style="padding:7px 8px;border-radius:8px;background:#38bdf8;color:#04101d;font-size:10.5px;font-weight:900;">📜 Kho Script</div>
+                  <div style="padding:7px 8px;border-radius:8px;background:rgba(255,255,255,0.04);color:#cbd5e1;font-size:10.5px;font-weight:700;">🎨 Theme FlowOp</div>
+                  <div style="padding:7px 8px;border-radius:8px;background:rgba(255,255,255,0.04);color:#cbd5e1;font-size:10.5px;font-weight:700;">⚡ Tối Ưu FPS 0°C</div>
+                  <div style="padding:7px 8px;border-radius:8px;background:rgba(255,255,255,0.04);color:#cbd5e1;font-size:10.5px;font-weight:700;">👑 Bản Quyền</div>
+                </div>
+                <div style="background:rgba(9,16,30,0.82);border:1px solid rgba(148,163,184,0.16);border-radius:11px;padding:8px;display:flex;flex-direction:column;gap:6px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:9px;background:rgba(16,34,58,0.88);border:1px solid rgba(56,189,248,0.35);">
+                    <div style="min-width:0;">
+                      <div style="font-size:11px;font-weight:800;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🟢 RealKid Hub — Event Giáng Sinh &amp; Auto Lv.3000</div>
+                      <div style="font-size:9.5px;color:#36e2c6;font-weight:700;">🎮 Blox Fruits • XMAS 26/12</div>
+                    </div>
+                    <span class="zhSimRunBtn" style="padding:5px 10px;border-radius:7px;background:#38bdf8;color:#04101d;font-size:10px;font-weight:900;flex-shrink:0;">▶ Chạy</span>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:9px;background:rgba(14,23,42,0.88);border:1px solid rgba(148,163,184,0.18);">
+                    <div style="min-width:0;">
+                      <div style="font-size:11px;font-weight:800;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Speed Hub X — Fisch / Dead Rails / Blue Lock / TSB</div>
+                      <div style="font-size:9.5px;color:#7dd3fc;font-weight:700;">🎮 Multi-Game Auto-Detect • AUTO 120 FPS</div>
+                    </div>
+                    <span class="zhSimRunBtn" style="padding:5px 10px;border-radius:7px;background:#38bdf8;color:#04101d;font-size:10px;font-weight:900;flex-shrink:0;">▶ Chạy</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div style="background:#040811;border:1px solid rgba(56,189,248,0.32);border-radius:11px;padding:9px 12px;font-family:var(--font-mono);font-size:11.8px;color:#36e2c6;word-break:break-all;margin-bottom:10px;">loadstring(game:HttpGet("https://zslowcuong.github.io/bio/flowfruit/zenohub.lua"))()</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" id="btnCopyZenoLoader" style="padding:9px 14px;font-size:12px;" onclick="copyText('loadstring(game:HttpGet(&quot;https://zslowcuong.github.io/bio/flowfruit/zenohub.lua&quot;))()', 'ZenoHub Loader')">📋 Copy ZenoHub Loader</button>
+          <button type="button" class="btn btn-primary" id="btnCopyZenoLoader" style="padding:9px 14px;font-size:12px;" onclick="copyText('loadstring(game:HttpGet(&quot;https://zslowcuong.github.io/bio/flowfruit/zenohub.lua&quot;))()', 'ZenoHub v3.0 Loader')">📋 Copy ZenoHub v3.0 Loader</button>
           <button type="button" class="btn btn-ghost" id="btnGetZenoKey24" style="padding:9px 14px;font-size:12px;border-color:rgba(54,226,198,0.45);color:#7dd3fc;" onclick="openScriptGate('zenohub-loader')">🔑 Lấy Mã Key 24h Miễn Phí</button>
           <button type="button" class="btn btn-vip" id="btnZenoVip" style="padding:9px 14px;font-size:12px;flex:0 0 auto;" onclick="switchTab('vip')">👑 VIP Keyless 0s</button>
         </div>
@@ -1859,6 +1925,38 @@
       renderExecutors();
       renderScripts();
       showToast(isEn() ? '🌐 Switched to English (Global)' : '🇻🇳 Đã chuyển sang Tiếng Việt');
+    }
+
+    const ZENO_SIM_THEMES = {
+      yourname: { img: '../theme_yourname.jpg', accent: '#38bdf8', title: 'Kimi no Na wa • Sao Chổi Tiamat', subVi: '✨ Hoàng Hôn Kataware-doki & Giao Diện Kính Mờ FlowOp', subEn: '✨ Tiamat Comet Dusk & FlowOp Cosmic Glass Engine' },
+      gojo:     { img: '../theme_gojo.jpg',     accent: '#38bdf8', title: 'Gojo Satoru • Lục Nhãn Vô Hạ Hạn', subVi: '👁️ Lãnh Địa Vô Lượng Không Xứ • Chú Thuật Sư Đỉnh Cao', subEn: '👁️ Unlimited Void Domain • Six Eyes Precision' },
+      goku_ui:  { img: '../theme_goku_ui.jpg',  accent: '#a5f3fc', title: 'Goku • Bản Năng Vô Cực (Ultra Instinct)', subVi: '⚡ Hào Quang Bạc Thần Thánh • Phản Xạ 0ms', subEn: '⚡ Autonomous Ultra Instinct • Silver Divine Aura' },
+      onepiece: { img: '../theme_onepiece.jpg', accent: '#facc15', title: 'Luffy Gear 5 • Thần Mặt Trời Nika', subVi: '🥁 Tiếng Trống Tự Do & Sấm Sét Hoàng Kim', subEn: '🥁 Drums of Liberation • Sun God Nika' },
+      naruto:   { img: '../theme_naruto.jpg',   accent: '#fb923c', title: 'Naruto • Lục Đạo Hiền Nhân', subVi: '🔥 Hỏa Chí Bất Diệt & Chakra Cửu Vĩ Rực Cháy', subEn: '🔥 Six Paths Sage Mode • Golden Chakra' },
+      akaza:    { img: '../theme_akaza.jpg',    accent: '#f472b6', title: 'Akaza • Thượng Huyền Tam Phá Hoại Sát', subVi: '❄️ La Bàn Tuyết Sát • Thượng Huyền Quỷ Nguyệt', subEn: '❄️ Destructive Death Compass • Upper Rank Three' }
+    };
+
+    function setZenoSimTheme(k) {
+      const th = ZENO_SIM_THEMES[k] || ZENO_SIM_THEMES.yourname;
+      const win = document.getElementById('zhSimWindow');
+      const wall = document.getElementById('zhSimWall');
+      const hero = document.getElementById('zhSimHero');
+      if (win) win.style.borderColor = th.accent;
+      if (wall) wall.style.backgroundImage = `url('${th.img}')`;
+      if (hero) {
+        hero.style.backgroundImage = `url('${th.img}')`;
+        hero.style.borderColor = th.accent;
+      }
+      const ht = document.getElementById('zhSimHeroTitle');
+      const hs = document.getElementById('zhSimHeroSub');
+      const sb = document.getElementById('zhSimSubBrand');
+      const at = document.getElementById('zhSimActiveTab');
+      if (ht) ht.textContent = th.title;
+      if (hs) hs.textContent = isEn() ? th.subEn : th.subVi;
+      if (sb) sb.style.color = th.accent;
+      if (at) at.style.background = th.accent;
+      document.querySelectorAll('.zhSimRunBtn').forEach(b => { b.style.background = th.accent; });
+      document.querySelectorAll('#zhSimThemeChips .chip').forEach(b => b.classList.toggle('active', b.dataset.zhth === k));
     }
 
     function updateRegionUi() {
