@@ -1354,6 +1354,7 @@
         <button class="nav-pill active" id="nav-executors" onclick="switchTab('executors')">⚡ Executors</button>
         <button class="nav-pill" id="nav-scripts" onclick="switchTab('scripts')">📜 Scripts</button>
         <button class="nav-pill vip-btn" id="nav-vip" onclick="openVipModal()">👑 VIP Keyless</button>
+        <button class="nav-pill" id="langToggleBtn" onclick="toggleLanguage()" title="Switch Language VI / EN" style="border-color:rgba(54,226,198,0.45);color:#36e2c6;">🌐 EN</button>
       </div>
     </div>
   </header>
@@ -1452,6 +1453,26 @@
 
     <!-- TAB 2: SCRIPTS -->
     <section id="panel-scripts" class="hidden">
+      <!-- Featured Official ZenoHub × FlowFruit Multi-Game Loader Banner -->
+      <div id="zenoHubFeaturedBanner" style="margin-bottom:14px;padding:15px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(13,28,52,0.96),rgba(24,16,52,0.96));border:1.5px solid rgba(54,226,198,0.52);box-shadow:0 12px 32px rgba(2,6,23,0.5);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:10px;font-weight:900;padding:3px 9px;border-radius:99px;background:linear-gradient(135deg,#36e2c6,#38bdf8);color:#04101d;">⚡ OFFICIAL LOADER v2.0</span>
+            <strong id="zhBannerTitle" style="font-size:14.5px;color:#f8fafc;">ZenoHub × FlowFruit — 1 Script Tổng Hợp Đa Game Roblox (VI / EN)</strong>
+          </div>
+          <span id="zhBannerSubTag" style="font-size:11px;font-weight:700;color:#7dd3fc;">Tự lưu Key 24h hoặc mở 0s bằng VIP Keyless</span>
+        </div>
+        <div id="zhBannerDesc" style="font-size:12px;color:#cbd5e1;line-height:1.45;margin-bottom:10px;">
+          Dán trực tiếp dòng Loader bên dưới vào Executor (Delta X, Codex, Cryptic, Solara...) để mở menu tổng hợp <b>Blox Fruits (Event Giáng Sinh), Fisch, Dead Rails, Blue Lock Rivals, TSB, Steal An Egg</b> tự cập nhật mỗi ngày!
+        </div>
+        <div style="background:#040811;border:1px solid rgba(56,189,248,0.32);border-radius:11px;padding:9px 12px;font-family:var(--font-mono);font-size:11.8px;color:#36e2c6;word-break:break-all;margin-bottom:10px;">loadstring(game:HttpGet("https://zslowcuong.github.io/bio/flowfruit/zenohub.lua"))()</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="btnCopyZenoLoader" style="padding:9px 14px;font-size:12px;" onclick="copyText('loadstring(game:HttpGet(&quot;https://zslowcuong.github.io/bio/flowfruit/zenohub.lua&quot;))()', 'ZenoHub Loader')">📋 Copy ZenoHub Loader</button>
+          <button type="button" class="btn btn-ghost" id="btnGetZenoKey24" style="padding:9px 14px;font-size:12px;border-color:rgba(54,226,198,0.45);color:#7dd3fc;" onclick="openScriptGate('zenohub-loader')">🔑 Lấy Mã Key 24h Miễn Phí</button>
+          <button type="button" class="btn btn-vip" id="btnZenoVip" style="padding:9px 14px;font-size:12px;flex:0 0 auto;" onclick="switchTab('vip')">👑 VIP Keyless 0s</button>
+        </div>
+      </div>
+
       <div class="filter-bar" style="margin-bottom:10px;">
         <div class="filter-chips" id="scriptPlatformFilters">
           <button class="chip active" data-splatform="all">📱 Tất cả thiết bị</button>
@@ -1683,7 +1704,8 @@
       game: 'all',
       onlyNoKey: false,
       query: '',
-      region: (navigator.language || '').toLowerCase().startsWith('vi') ? 'vn' : 'global',
+      lang: (new URLSearchParams(location.search).get('lang') || localStorage.getItem('flowfruit_lang') || ((navigator.language || '').toLowerCase().startsWith('vi') ? 'vi' : 'en')) === 'en' ? 'en' : 'vi',
+      region: ((new URLSearchParams(location.search).get('lang') || localStorage.getItem('flowfruit_lang') || (navigator.language || '')).toLowerCase().startsWith('vi')) ? 'vn' : 'global',
       vipKey: localStorage.getItem('flowfruit_vip_key') || '',
       vipMeta: null,
       activeOrder: null,
@@ -1726,11 +1748,124 @@
       document.getElementById('vipLogoutWrap').classList.toggle('hidden', !isVipActive());
     }
 
+    function isEn() {
+      return state.lang === 'en';
+    }
+
+    function t(vi, en) {
+      return isEn() ? en : vi;
+    }
+
+    const GAME_ICONS = {
+      'Blox Fruits': '🍎',
+      'Fisch': '🎣',
+      'Dead Rails': '🚂',
+      'Blue Lock Rivals': '⚽',
+      'The Strongest Battlegrounds': '⚔️',
+      'Steal An Egg': '🥚',
+      'Grow a Garden': '🌱',
+      'Anime Vanguards': '⚡'
+    };
+
+    function applyLanguageUi() {
+      document.documentElement.lang = isEn() ? 'en' : 'vi';
+      const lb = document.getElementById('langToggleBtn');
+      if (lb) lb.textContent = isEn() ? '🇻🇳 VI' : '🌐 EN';
+
+      const heroBadge = document.querySelector('.hero-badge');
+      if (heroBadge) heroBadge.textContent = t('⚡ CẬP NHẬT LIÊN TỤC 24/7 · ANDROID · PC · IOS', '⚡ UPDATED 24/7 · ANDROID · PC · IOS');
+
+      const heroH1 = document.querySelector('.hero h1');
+      if (heroH1) heroH1.innerHTML = isEn()
+        ? 'Verified <span class="grad">Roblox Scripts &amp; Executors</span><br />Fast — Clean — Multi-Game'
+        : 'Kho <span class="grad">Script &amp; Executor</span> Chuẩn<br />Tốc Độ Cao — An Toàn';
+
+      const heroP = document.querySelector('.hero p');
+      if (heroP) heroP.textContent = t(
+        'Kiểm tra trạng thái Executor Working theo thời gian thực, tải bản mới nhất chỉ 1 chạm và copy kho Script Blox Fruits, Fisch, Dead Rails, Blue Lock, TSB đã kiểm duyệt.',
+        'Real-time Working Executor status, 1-click latest builds, and verified scripts for Blox Fruits, Fisch, Dead Rails, Blue Lock Rivals, TSB & more.'
+      );
+
+      const gs = document.getElementById('globalSearch');
+      if (gs) gs.placeholder = t(
+        'Tìm Executor (Delta, Codex, Solara...) hoặc Script (Blox Fruits, Fisch, Dead Rails...)',
+        'Search Executors (Delta, Codex, Solara...) or Scripts (Blox Fruits, Fisch, Dead Rails...)'
+      );
+
+      const tgChip = document.getElementById('tgUpdateChip');
+      if (tgChip) tgChip.textContent = t('📢 Kênh Update', '📢 Update Channel');
+
+      const vipStrip = document.getElementById('vipQuickStrip');
+      if (vipStrip) {
+        if (isEn()) {
+          vipStrip.querySelector('div > div:first-child').textContent = '👑 Want instant 0-second access without daily gateways?';
+          vipStrip.querySelector('div > div:last-child').innerHTML = 'Activate <b>FlowFruit VIP Keyless</b> to unlock 100% direct script copy, ZenoHub 0s login &amp; direct Executor downloads.';
+          vipStrip.querySelector('button').textContent = '⚡ View VIP Keyless →';
+        } else {
+          vipStrip.querySelector('div > div:first-child').textContent = '👑 Lười vượt link? Mở VIP Keyless VietQR tự động 5 giây!';
+          vipStrip.querySelector('div > div:last-child').innerHTML = 'Chỉ từ <b>19.000đ/tuần · 49.000đ/tháng</b> — Copy thẳng 100% Script, mở ZenoHub 0s &amp; tải Executor tốc độ gốc không chờ đợi.';
+          vipStrip.querySelector('button').textContent = '⚡ Mở VIP 5 Giây →';
+        }
+      }
+
+      const zhTitle = document.getElementById('zhBannerTitle');
+      if (zhTitle) zhTitle.textContent = t(
+        'ZenoHub × FlowFruit — 1 Script Tổng Hợp Đa Game Roblox (VI / EN)',
+        'ZenoHub × FlowFruit — Official All-In-One Multi-Game Roblox Hub (EN / VI)'
+      );
+      const zhTag = document.getElementById('zhBannerSubTag');
+      if (zhTag) zhTag.textContent = t('Tự lưu Key 24h hoặc mở 0s bằng VIP Keyless', 'Auto-saves 24h Key or instant 0s with VIP Keyless');
+      const zhDesc = document.getElementById('zhBannerDesc');
+      if (zhDesc) zhDesc.innerHTML = t(
+        'Dán trực tiếp dòng Loader bên dưới vào Executor (Delta X, Codex, Cryptic, Solara...) để mở menu tổng hợp <b>Blox Fruits (Event Giáng Sinh), Fisch, Dead Rails, Blue Lock Rivals, TSB, Steal An Egg</b> tự cập nhật mỗi ngày!',
+        'Paste the Loader below into your Executor (Delta X, Codex, Cryptic, Solara...) to launch our auto-updated hub for <b>Blox Fruits (Christmas Event), Fisch, Dead Rails, Blue Lock Rivals, TSB &amp; Steal An Egg</b>!'
+      );
+      const btnZL = document.getElementById('btnCopyZenoLoader');
+      if (btnZL) btnZL.textContent = t('📋 Copy ZenoHub Loader', '📋 Copy ZenoHub Loader');
+      const btnZK = document.getElementById('btnGetZenoKey24');
+      if (btnZK) btnZK.textContent = t('🔑 Lấy Mã Key 24h Miễn Phí', '🔑 Get Free 24h Key');
+      const btnZV = document.getElementById('btnZenoVip');
+      if (btnZV) btnZV.textContent = t('👑 VIP Keyless 0s', '👑 VIP Keyless 0s');
+
+      const liveTitle = document.querySelector('.live-status-title');
+      if (liveTitle) liveTitle.textContent = t('🟢 Bảng Trạng Thái Executor Live', '🟢 Live Executor Status Board');
+
+      const guideToggle = document.querySelector('.gate-guide-toggle span:first-child');
+      if (guideToggle) guideToggle.textContent = t(
+        '📺 Xem hướng dẫn lấy nhanh 15 giây (Tránh bấm nhầm quảng cáo)',
+        '📺 Quick 15-Second Unlock Guide (Avoid Pop-up Ads)'
+      );
+      const guideBox = document.getElementById('gateGuideBox');
+      if (guideBox) {
+        guideBox.innerHTML = isEn()
+          ? '<b style="color:#36e2c6;">Easy 1-gateway unlock in 15 seconds:</b><ol><li>Complete the quick community steps above (wait <b>8 seconds</b> each) then click the green <b>Unlock</b> button.</li><li>On the next page: <b>ignore pop-up ads</b> (if a new ad tab opens, simply close it and return to the gateway tab).</li><li>Wait for the timer and click <b>Continue / Get Link</b> in the center to get your <b>Script / Key / Direct File</b> immediately!</li></ol>'
+          : '<b style="color:#36e2c6;">Mẹo vượt cổng cực dễ — chỉ 1 cổng duy nhất, 15 giây là xong:</b><ol><li>Hoàn thành các nút xác nhận ở trên (chờ đếm đủ <b>8 giây</b>) rồi bấm nút xanh <b>Mở Khóa</b>.</li><li>Ở trang tiếp theo: <b>không bấm vào quảng cáo pop-up</b> (nếu nhảy tab lạ thì đóng tab đó quay lại trang cũ).</li><li>Chờ đếm giây xong và bấm đúng nút <b>Tiếp Tục / Get Link</b> ở giữa màn hình để nhận <b>Script / Mã Key / File tải gốc</b> ngay!</li></ol>';
+      }
+
+      updateRegionUi();
+      updateVipUi();
+    }
+
+    function toggleLanguage() {
+      state.lang = isEn() ? 'vi' : 'en';
+      state.region = isEn() ? 'global' : 'vn';
+      localStorage.setItem('flowfruit_lang', state.lang);
+      const nextUrl = new URL(location.href);
+      if (isEn()) nextUrl.searchParams.set('lang', 'en');
+      else nextUrl.searchParams.delete('lang');
+      history.replaceState(null, '', nextUrl.pathname + nextUrl.search + location.hash);
+      applyLanguageUi();
+      renderGameFilters();
+      renderExecutors();
+      renderScripts();
+      showToast(isEn() ? '🌐 Switched to English (Global)' : '🇻🇳 Đã chuyển sang Tiếng Việt');
+    }
+
     function updateRegionUi() {
       const el = document.getElementById('regionBtn');
       el.innerHTML = state.region === 'vn'
-        ? '🇻🇳 Server: <strong>Việt Nam</strong>'
-        : '🌐 Server: <strong>Quốc Tế</strong>';
+        ? (isEn() ? '🇻🇳 Server: <strong>Vietnam</strong>' : '🇻🇳 Server: <strong>Việt Nam</strong>')
+        : (isEn() ? '🌐 Server: <strong>Global</strong>' : '🌐 Server: <strong>Quốc Tế</strong>');
     }
 
     function toggleRegion() {
@@ -1867,8 +2002,13 @@
     function renderGameFilters() {
       const games = [...new Set(state.scripts.map(s => s.game))];
       const el = document.getElementById('gameFilters');
-      el.innerHTML = `<button class="chip ${state.game === 'all' ? 'active' : ''}" data-game="all">Tất cả Game</button>` +
-        games.map(g => `<button class="chip ${state.game === g ? 'active' : ''}" data-game="${escapeHtml(g)}">${escapeHtml(g)}</button>`).join('');
+      const allLabel = t('🔥 Tất cả Game', '🔥 All Games');
+      el.innerHTML = `<button class="chip ${state.game === 'all' ? 'active' : ''}" data-game="all">${allLabel} (${state.scripts.length})</button>` +
+        games.map(g => {
+          const ic = GAME_ICONS[g] || '🎮';
+          const cnt = state.scripts.filter(x => x.game === g).length;
+          return `<button class="chip ${state.game === g ? 'active' : ''}" data-game="${escapeHtml(g)}">${ic} ${escapeHtml(g)} (${cnt})</button>`;
+        }).join('');
       el.querySelectorAll('.chip').forEach(btn => {
         btn.onclick = () => {
           state.game = btn.dataset.game;
@@ -1886,47 +2026,52 @@
         if (state.scriptPlatform !== 'all' && !plats.includes(state.scriptPlatform)) return false;
         if (state.game !== 'all' && s.game !== state.game) return false;
         if (state.onlyNoKey && s.keyRequired) return false;
-        if (q && !(s.title + ' ' + s.game + ' ' + s.tags.join(' ') + ' ' + s.features.join(' ')).toLowerCase().includes(q)) return false;
+        const blob = (s.title + ' ' + (s.titleEn || '') + ' ' + s.game + ' ' + s.tags.join(' ') + ' ' + s.features.join(' ') + ' ' + (s.featuresEn || []).join(' ')).toLowerCase();
+        if (q && !blob.includes(q)) return false;
         return true;
       });
 
       if (!list.length) {
-        grid.innerHTML = '<div class="empty-state">Không tìm thấy Script phù hợp. Thử chọn game khác hoặc tắt lọc No Key.</div>';
+        grid.innerHTML = `<div class="empty-state">${t('Không tìm thấy Script phù hợp. Thử chọn game khác hoặc tắt lọc No Key.', 'No matching scripts found. Try another game tab or clear filters.')}</div>`;
         return;
       }
 
       const vip = isVipActive();
       grid.innerHTML = list.map(s => {
-        const dlUrl = state.region === 'vn' ? (s.downloadUrlVn || s.downloadUrlGlobal) : (s.downloadUrlGlobal || s.downloadUrlVn);
-        const dlBtnLabel = state.region === 'vn' ? '⬇ Tải Script' : '⬇ Get Script';
+        const dispTitle = (isEn() && s.titleEn) ? s.titleEn : s.title;
+        const dispFeats = (isEn() && Array.isArray(s.featuresEn) && s.featuresEn.length) ? s.featuresEn : s.features;
+        const dlBtnLabel = isEn()
+          ? (s.id === 'zenohub-loader' ? '🔑 Get Free 24h Key' : '⬇ Get Script')
+          : (s.id === 'zenohub-loader' ? '🔑 Lấy Key 24h' : '⬇ Tải Script');
+        const usesLabel = isEn() ? `${Number(s.copies).toLocaleString('en-US')} uses` : `${Number(s.copies).toLocaleString('vi-VN')} lượt dùng`;
         return `
           <article class="card">
-            ${s.imageUrl ? `<div class="card-cover"><img src="${escapeHtml(s.imageUrl)}" alt="${escapeHtml(s.title)}" loading="lazy" /></div>` : ''}
+            ${s.imageUrl ? `<div class="card-cover"><img src="${escapeHtml(s.imageUrl)}" alt="${escapeHtml(dispTitle)}" loading="lazy" /></div>` : ''}
             <div class="card-top">
               <div class="card-title-wrap">
-                <div class="card-title">${escapeHtml(s.title)}</div>
-                <div class="card-sub">🎮 ${escapeHtml(s.game)} · 🕒 ${escapeHtml(s.updatedAt)} · 📋 ${Number(s.copies).toLocaleString('vi-VN')} lượt dùng</div>
+                <div class="card-title">${escapeHtml(dispTitle)}</div>
+                <div class="card-sub">${GAME_ICONS[s.game] || '🎮'} ${escapeHtml(s.game)} · 🕒 ${escapeHtml(s.updatedAt)} · 📋 ${usesLabel}</div>
               </div>
               <span class="tag ${vip ? 'mint' : (s.keyRequired ? 'amber' : 'mint')}">${vip ? 'VIP UNLOCKED' : (s.keyRequired ? 'KEY 24H' : 'NO KEY')}</span>
             </div>
             <div class="meta-row">
               ${(Array.isArray(s.platforms) && s.platforms.length ? s.platforms : ['Android', 'iOS', 'PC']).map(p => `<span class="tag purple">${p === 'Android' ? '🤖 Android' : p === 'iOS' ? '🍎 iOS' : '💻 PC'}</span>`).join('')}
-              ${s.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+              ${s.tags.map(tg => `<span class="tag">${escapeHtml(tg)}</span>`).join('')}
             </div>
             <ul class="feature-list">
-              ${s.features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
+              ${dispFeats.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
             </ul>
             ${vip
               ? `<div class="code-box">${escapeHtml(s.code)}</div>`
               : `<div class="locked-script-box">
-                   <div>🔒 <strong>Script đã được ẩn</strong> — Bấm tải hoặc mở khóa trực tiếp bằng VIP Keyless</div>
+                   <div>🔒 <strong>${t('Script đã được bảo vệ', 'Script Protected')}</strong> — ${t('Bấm tải hoặc mở khóa 0s bằng VIP Keyless', 'Click Get Script or unlock instantly with VIP Keyless')}</div>
                  </div>`
             }
             <div class="card-actions">
               ${vip
-                ? `<button class="btn btn-primary" onclick="copyScript('${escapeHtml(s.id)}')">📋 Copy Script (VIP 1-Chạm)</button>`
+                ? `<button class="btn btn-primary" onclick="copyScript('${escapeHtml(s.id)}')">📋 ${t('Copy Script (VIP 1-Chạm)', 'Copy Script (1-Click VIP)')}</button>`
                 : `<button class="btn btn-primary" onclick="openScriptGate('${escapeHtml(s.id)}')">${dlBtnLabel}</button>
-                   <button class="btn btn-vip" style="flex:0 0 auto;" onclick="switchTab('vip')" title="Mở khóa toàn bộ Script &amp; Executor không cần làm bước">👑 VIP</button>`
+                   <button class="btn btn-vip" style="flex:0 0 auto;" onclick="switchTab('vip')" title="VIP Keyless">👑 VIP</button>`
               }
             </div>
           </article>
@@ -2002,8 +2147,10 @@
       nextUrl.searchParams.set('script', s.id);
       history.replaceState(null, '', nextUrl.pathname + nextUrl.search);
 
+      const dispTitle = (isEn() && s.titleEn) ? s.titleEn : s.title;
+      const dispFeats = (isEn() && Array.isArray(s.featuresEn) && s.featuresEn.length) ? s.featuresEn : (s.features || []);
       document.getElementById('gateGameBadge').textContent = `🎮 ${s.game} · ${s.keyRequired ? 'KEY 24H' : 'NO KEY'}`;
-      document.getElementById('gateScriptTitle').textContent = s.title;
+      document.getElementById('gateScriptTitle').textContent = dispTitle;
       const covWrap = document.getElementById('gateCoverWrap');
       const covImg = document.getElementById('gateCoverImg');
       if (s.imageUrl) {
@@ -2012,15 +2159,15 @@
       } else {
         covWrap.classList.add('hidden');
       }
-      document.getElementById('gateFeatures').innerHTML = (s.features || []).map(f => `<li>${escapeHtml(f)}</li>`).join('');
+      document.getElementById('gateFeatures').innerHTML = dispFeats.map(f => `<li>${escapeHtml(f)}</li>`).join('');
 
       const soc = (state.config && state.config.social) || {};
       const hasLike = Boolean(resolveActiveLikeVideoUrl());
-      document.getElementById('lbl-tiktok').textContent = '1. ' + (soc.tiktokLabel || 'Follow TikTok');
-      document.getElementById('lbl-youtube').textContent = '2. ' + (soc.youtubeLabel || 'Đăng ký kênh YouTube');
-      document.getElementById('lbl-like').textContent = '3. Like Video YouTube vừa xem';
+      document.getElementById('lbl-tiktok').textContent = '1. ' + (isEn() ? 'Follow TikTok (@xxd5974)' : (soc.tiktokLabel || 'Follow TikTok'));
+      document.getElementById('lbl-youtube').textContent = '2. ' + (isEn() ? 'Subscribe YouTube Channel' : (soc.youtubeLabel || 'Đăng ký kênh YouTube'));
+      document.getElementById('lbl-like').textContent = isEn() ? '3. Like the YouTube Video' : '3. Like Video YouTube vừa xem';
       document.getElementById('step-like').classList.toggle('hidden', !hasLike);
-      document.getElementById('lbl-telegram').textContent = (hasLike ? '4. ' : '3. ') + (soc.telegramLabel || 'Vào nhóm Telegram FlowFruit (Thông báo)');
+      document.getElementById('lbl-telegram').textContent = (hasLike ? '4. ' : '3. ') + (isEn() ? 'Join FlowFruit Telegram Channel' : (soc.telegramLabel || 'Vào nhóm Telegram FlowFruit (Thông báo)'));
       document.getElementById('step-telegram').classList.remove('hidden');
 
       const vip = isVipActive();
@@ -2153,16 +2300,16 @@
         row.classList.toggle('next-active', !done && k === nextStepKey);
         if (done) {
           btn.className = 'gate-step-btn done';
-          btn.textContent = '✓ Đã xác nhận';
+          btn.textContent = t('✓ Đã xác nhận', '✓ Verified');
           btn.disabled = true;
         } else if (!state.socialTimers[k]) {
           btn.className = 'gate-step-btn';
-          btn.textContent = 'Thực hiện';
+          btn.textContent = t('Thực hiện', 'Open');
           btn.disabled = false;
         }
       });
 
-      document.getElementById('gateProgressLabel').textContent = `${doneCount}/${total} bước`;
+      document.getElementById('gateProgressLabel').textContent = isEn() ? `${doneCount}/${total} steps` : `${doneCount}/${total} bước`;
       document.getElementById('gateProgressFill').style.width = `${Math.round((doneCount / total) * 100)}%`;
 
       const finalBtn = document.getElementById('gateFinalBtn');
@@ -2171,13 +2318,13 @@
       if (ready) {
         finalBtn.disabled = false;
         finalBtn.textContent = state.gateMode === 'executor'
-          ? '🚀 Mở Khóa & Tải Executor Ngay'
-          : '🚀 Mở Khóa & Lấy Script Ngay';
+          ? t('🚀 Mở Khóa & Tải Executor Ngay', '🚀 Unlock & Download Executor Now')
+          : t('🚀 Mở Khóa & Lấy Script / Key Ngay', '🚀 Unlock & Get Script / 24h Key Now');
       } else {
         finalBtn.disabled = true;
         finalBtn.textContent = state.gateMode === 'executor'
-          ? `🔒 Hoàn thành ${total} bước trên để mở khóa link tải (${doneCount}/${total})`
-          : `🔒 Hoàn thành ${total} bước trên để mở khóa Script (${doneCount}/${total})`;
+          ? t(`🔒 Hoàn thành ${total} bước trên để mở khóa link tải (${doneCount}/${total})`, `🔒 Complete ${total} steps above to unlock download (${doneCount}/${total})`)
+          : t(`🔒 Hoàn thành ${total} bước trên để mở khóa Script (${doneCount}/${total})`, `🔒 Complete ${total} steps above to unlock Script (${doneCount}/${total})`);
       }
       return { doneCount, total, nextStepKey };
     }
@@ -2220,13 +2367,13 @@
       }, 1000);
     }
 
-    function proceedGateDownload() {
+    async function proceedGateDownload() {
       const reqSteps = getRequiredGateSteps();
       const doneAll = reqSteps.every(k => Boolean(state.socialDone[k]));
       if (state.gateMode === 'executor') {
         if (!state.activeExecutor) return;
         if (!doneAll && !isVipActive()) {
-          showToast(`Vui lòng hoàn thành đủ ${reqSteps.length} bước xác nhận trước`);
+          showToast(t(`Vui lòng hoàn thành đủ ${reqSteps.length} bước xác nhận trước`, `Please complete all ${reqSteps.length} steps first`));
           return;
         }
         const e = state.activeExecutor;
@@ -2238,10 +2385,23 @@
       }
       if (!state.activeScript) return;
       if (!doneAll && !isVipActive()) {
-        showToast(`Vui lòng hoàn thành đủ ${reqSteps.length} bước xác nhận trước`);
+        showToast(t(`Vui lòng hoàn thành đủ ${reqSteps.length} bước xác nhận trước`, `Please complete all ${reqSteps.length} steps first`));
         return;
       }
       const s = state.activeScript;
+      if (s.useDynamicHubGate) {
+        try {
+          const r = await fetch(`${getApiBase()}?action=hub_gate_url`);
+          const d = await r.json();
+          if (d && d.success) {
+            const targetGate = state.region === 'vn' ? (d.vnUrl || s.downloadUrlVn) : (d.globalUrl || d.vnUrl || s.downloadUrlGlobal);
+            if (targetGate) {
+              window.open(targetGate, '_blank', 'noopener');
+              return;
+            }
+          }
+        } catch {}
+      }
       const dlUrl = state.region === 'vn' ? (s.downloadUrlVn || s.downloadUrlGlobal) : (s.downloadUrlGlobal || s.downloadUrlVn);
       window.open(dlUrl, '_blank', 'noopener');
     }
@@ -2466,8 +2626,7 @@
           document.getElementById('crossPromo').classList.add('hidden');
         }
 
-        updateRegionUi();
-        updateVipUi();
+        applyLanguageUi();
         renderGameFilters();
         renderExecutors();
         renderScripts();
@@ -2477,8 +2636,18 @@
           verifyKeyWithServer(state.vipKey, true);
         }
 
-        // Direct deep-link support: ?script=... or ?executor=...
+        // Direct deep-link support: ?script=..., ?game=..., or ?executor=...
         const params = new URLSearchParams(location.search);
+        const directGame = params.get('game');
+        if (directGame) {
+          const matchedG = state.scripts.find(x => x.gameSlug === directGame || x.game.toLowerCase() === directGame.toLowerCase());
+          if (matchedG) {
+            state.game = matchedG.game;
+            switchTab('scripts');
+            renderGameFilters();
+            renderScripts();
+          }
+        }
         const directScriptId = params.get('script');
         const directExecId = params.get('executor');
         if (directScriptId && state.scripts.some(x => x.id === directScriptId)) {

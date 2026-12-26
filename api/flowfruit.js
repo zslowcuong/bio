@@ -43,6 +43,120 @@ function generateVipKey() {
   return `FFVIP-${seg()}-${seg()}-${seg()}`;
 }
 
+function getHubHmacSecret() {
+  return String(process.env.SEPAY_API_KEY || process.env.FLOWFRUIT_ADMIN_PASSWORD || 'flowfruit_zenohub_24h_secret_2026').trim();
+}
+
+function generateSigned24hHubKey(expiresAtUtc) {
+  const exp36 = Math.floor(expiresAtUtc / 1000).toString(36).toUpperCase();
+  const nonce = crypto.randomBytes(2).toString('hex').toUpperCase();
+  const sig = crypto.createHmac('sha256', getHubHmacSecret())
+    .update(`${exp36}:${nonce}`)
+    .digest('hex')
+    .slice(0, 6)
+    .toUpperCase();
+  return `ZH24-${exp36}-${nonce}-${sig}`;
+}
+
+function verifySigned24hHubKeyFormat(rawKey) {
+  const m = String(rawKey || '').trim().toUpperCase().match(/^ZH24-([A-Z0-9]+)-([A-F0-9]{4})-([A-F0-9]{6})$/);
+  if (!m) return null;
+  const [, exp36, nonce, sig] = m;
+  const expected = crypto.createHmac('sha256', getHubHmacSecret())
+    .update(`${exp36}:${nonce}`)
+    .digest('hex')
+    .slice(0, 6)
+    .toUpperCase();
+  if (sig !== expected) return null;
+  const expSec = parseInt(exp36, 36);
+  if (!Number.isFinite(expSec) || expSec <= 0) return null;
+  return expSec * 1000;
+}
+
+const DEFAULT_HUB_SCRIPTS = [
+  {
+    id: 'bf-realkid-xmas',
+    game: 'Blox Fruits',
+    placeIds: [2753915549, 4442272183, 7449423635],
+    titleVi: 'RealKid Hub — Event Giáng Sinh & Auto Lv.3000',
+    titleEn: 'RealKid Hub — Christmas Event & Auto Lv.3000',
+    badge: 'XMAS 26/12',
+    loaderUrl: 'https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua',
+  },
+  {
+    id: 'bf-yin-hub',
+    game: 'Blox Fruits',
+    placeIds: [2753915549, 4442272183, 7449423635],
+    titleVi: 'YIN HUB — Auto Farm, Raid, Leviathan & Đảo Tiền Sử',
+    titleEn: 'YIN HUB — Auto Farm, Raid, Leviathan & Prehistoric',
+    badge: 'NO KEY',
+    loaderUrl: 'https://cdn.luaprotect.dev/u/650e68/nbRQ5w751LxOVVqr',
+  },
+  {
+    id: 'bf-realkid-kaitun',
+    game: 'Blox Fruits',
+    placeIds: [2753915549, 4442272183, 7449423635],
+    titleVi: 'RealKid Kaitun Full (CDK, Skull Guitar, Race V4)',
+    titleEn: 'RealKid Full Kaitun (CDK, Skull Guitar, Race V4)',
+    badge: 'KAITUN',
+    loaderUrl: 'https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/kaitun.lua',
+  },
+  {
+    id: 'bf-realkid-levi',
+    game: 'Blox Fruits',
+    placeIds: [2753915549, 4442272183, 7449423635],
+    titleVi: 'RealKid Kaitun Leviathan & Sea Event Sea 3',
+    titleEn: 'RealKid Leviathan & Sea Event Hunter',
+    badge: 'LEVIATHAN',
+    loaderUrl: 'https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/kaitunlevi.lua',
+  },
+  {
+    id: 'fisch-speedhub',
+    game: 'Fisch',
+    placeIds: [16732694052],
+    titleVi: 'Speed Hub X — Fisch Auto Cast, Reel & Sell All',
+    titleEn: 'Speed Hub X — Fisch Auto Cast, Reel & Sell All',
+    badge: 'FISCH HOT',
+    loaderUrl: 'https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua',
+  },
+  {
+    id: 'deadrails-speedhub',
+    game: 'Dead Rails',
+    placeIds: [116495829188952, 70876832253163],
+    titleVi: 'Speed Hub X — Dead Rails Auto Bonds, Win & ESP',
+    titleEn: 'Speed Hub X — Dead Rails Auto Bonds, Win & ESP',
+    badge: 'DEAD RAILS',
+    loaderUrl: 'https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua',
+  },
+  {
+    id: 'bluelock-alchemy',
+    game: 'Blue Lock Rivals',
+    placeIds: [18668065416],
+    titleVi: 'Speed Hub X — Blue Lock Rivals Auto Goal & Stamina',
+    titleEn: 'Speed Hub X — Blue Lock Rivals Auto Goal & Stamina',
+    badge: 'BLUE LOCK',
+    loaderUrl: 'https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua',
+  },
+  {
+    id: 'tsb-phantasm',
+    game: 'The Strongest Battlegrounds',
+    placeIds: [10449761463],
+    titleVi: 'Speed Hub X — TSB Auto Block, Combo & No Dash Cooldown',
+    titleEn: 'Speed Hub X — TSB Auto Block, Combo & Fast Dash',
+    badge: 'TSB PVP',
+    loaderUrl: 'https://raw.githubusercontent.com/AhmadV99/Speed-Hub-X/main/Speed%20Hub%20X.lua',
+  },
+  {
+    id: 'sae-realkid',
+    game: 'Steal An Egg',
+    placeIds: [],
+    titleVi: 'RealKid Main — Steal An Egg Full Auto Farm',
+    titleEn: 'RealKid Main — Steal An Egg Full Auto Farm',
+    badge: 'STEAL EGG',
+    loaderUrl: 'https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua',
+  },
+];
+
 async function completeFlowFruitOrder(order, txId, source) {
   const nowUtc = Date.now();
   const plan = FF_PLANS[order.planCode] || FF_PLANS.WEEK;
@@ -415,6 +529,169 @@ export default async function handler(req, res) {
       }
 
       return res.status(200).json({ success: true, valid: false, error: 'Mã VIP Key không tồn tại.' });
+    }
+
+    // ==================== ZENOHUB / FLOWHUB 24H KEY & VIP KEYLESS ENDPOINTS ====================
+    if (action === 'hub_gate_url') {
+      // Auto-creates & caches 1 single Link4m pointing to hubkey.html if LINK4M_API_TOKEN is set
+      let cached = await dbGetJson('flowfruit:zenohub_gate_v1', null);
+      const destUrl = 'https://zslowcuong.github.io/bio/flowfruit/hubkey.html';
+      if (!cached || !cached.vnUrl) {
+        let vnUrl = '';
+        const token = String(process.env.LINK4M_API_TOKEN || '').trim();
+        if (token) {
+          try {
+            const apiUrl = `https://link4m.co/api-shorten/v2?api=${encodeURIComponent(token)}&url=${encodeURIComponent(destUrl)}`;
+            const r = await fetch(apiUrl);
+            const data = await r.json();
+            if (data?.status === 'success' && data?.shortenedUrl) {
+              vnUrl = data.shortenedUrl;
+              cached = { vnUrl, globalUrl: vnUrl, updatedAtUtc: Date.now() };
+              await dbSetJson('flowfruit:zenohub_gate_v1', cached);
+            }
+          } catch {}
+        }
+      }
+      return res.status(200).json({
+        success: true,
+        vnUrl: cached?.vnUrl || 'https://link4m.org/VWJqda',
+        globalUrl: cached?.globalUrl || cached?.vnUrl || 'https://link4m.org/VWJqda',
+        destUrl,
+      });
+    }
+
+    if (action === 'issue_hub_key') {
+      const clientIp = getClientIp(req);
+      const rl = await checkRateLimit(`ff_hub24:${clientIp}`, 10, 3600);
+      if (!rl.allowed) {
+        return res.status(429).json({
+          success: false,
+          error: `Bạn đã lấy Key quá nhiều lần, vui lòng thử lại sau ${Math.ceil(rl.retryAfterSec / 60)} phút.`,
+        });
+      }
+      const nowUtc = Date.now();
+      const expiresAtUtc = nowUtc + 24 * 3600 * 1000;
+      const key = generateSigned24hHubKey(expiresAtUtc);
+      const rec = {
+        key,
+        tier: 'FREE_24H',
+        ipHash: crypto.createHash('sha256').update(clientIp).digest('hex').slice(0, 16),
+        hwid: '',
+        createdAtUtc: nowUtc,
+        expiresAtUtc,
+      };
+      await dbHsetJson('flowfruit:hub24h_map', key, rec);
+      return res.status(200).json({
+        success: true,
+        key,
+        tier: 'FREE_24H',
+        hours: 24,
+        expiresAtUtc,
+      });
+    }
+
+    if (action === 'verify_hub_key') {
+      const rawKey = String(req.query?.key || body.key || '').trim().toUpperCase();
+      const hwid = String(req.query?.hwid || body.hwid || '').trim().slice(0, 64);
+      if (!rawKey) {
+        return res.status(200).json({ success: true, valid: false, error: 'Missing key / Vui lòng nhập mã Key.' });
+      }
+      const nowUtc = Date.now();
+
+      // 1. VIP Keyless (FFVIP-...)
+      const vipRec = await dbHgetJson('flowfruit:keys_map', rawKey);
+      if (vipRec) {
+        if (vipRec.expiresAtUtc && nowUtc > Number(vipRec.expiresAtUtc)) {
+          return res.status(200).json({ success: true, valid: false, expired: true, error: 'VIP Key expired / Mã VIP đã hết hạn.' });
+        }
+        return res.status(200).json({
+          success: true,
+          valid: true,
+          tier: 'VIP',
+          key: vipRec.key,
+          planName: vipRec.planName || 'FlowFruit VIP Keyless',
+          isLifetime: Boolean(vipRec.isLifetime),
+          expiresAtUtc: vipRec.expiresAtUtc,
+          scripts: DEFAULT_HUB_SCRIPTS,
+        });
+      }
+
+      // 2. FlowAI All-in-One Combo or FlowEngine PRO Lifetime 500K
+      const aiRec = await dbHgetJson('flowai:keys_map', rawKey);
+      if (aiRec && (aiRec.isAllInOne || aiRec.planCode === 'ALL_IN_ONE')) {
+        if (!aiRec.expiresAtUtc || nowUtc <= Number(aiRec.expiresAtUtc)) {
+          return res.status(200).json({
+            success: true,
+            valid: true,
+            tier: 'VIP',
+            key: rawKey,
+            planName: 'Combo Web VIP Vĩnh Viễn',
+            isLifetime: true,
+            expiresAtUtc: aiRec.expiresAtUtc,
+            scripts: DEFAULT_HUB_SCRIPTS,
+          });
+        }
+      }
+      if (rawKey.startsWith('FLOWALL-PRO-')) {
+        const revoked = (await dbGetJson('flowly:revoked_keys', [])) || [];
+        const proMap = await dbHgetJson('flowly:issued_keys_map', rawKey);
+        if (!revoked.includes(rawKey) && proMap && proMap.isLifetime) {
+          return res.status(200).json({
+            success: true,
+            valid: true,
+            tier: 'VIP',
+            key: rawKey,
+            planName: 'FlowEngine Lifetime All-in-One',
+            isLifetime: true,
+            expiresAtUtc: proMap.expiresAtUtc || (nowUtc + 36500 * 86400 * 1000),
+            scripts: DEFAULT_HUB_SCRIPTS,
+          });
+        }
+      }
+
+      // 3. Free 24h ZenoHub Key (ZH24-...) with 1-device HWID bind
+      const signedExpUtc = verifySigned24hHubKeyFormat(rawKey);
+      const dbHub = await dbHgetJson('flowfruit:hub24h_map', rawKey);
+      const expUtc = dbHub?.expiresAtUtc ? Number(dbHub.expiresAtUtc) : signedExpUtc;
+      if (expUtc) {
+        if (nowUtc > expUtc) {
+          return res.status(200).json({
+            success: true,
+            valid: false,
+            expired: true,
+            error: 'Key 24h đã hết hạn — vui lòng lấy Key 24h mới trên FlowFruit!',
+          });
+        }
+        if (dbHub && hwid) {
+          if (dbHub.hwid && dbHub.hwid !== hwid) {
+            return res.status(200).json({
+              success: true,
+              valid: false,
+              error: 'Key 24h này đã gắn với thiết bị khác — vui lòng tự lấy Key miễn phí riêng của bạn!',
+            });
+          }
+          if (!dbHub.hwid) {
+            dbHub.hwid = hwid;
+            await dbHsetJson('flowfruit:hub24h_map', rawKey, dbHub);
+          }
+        }
+        return res.status(200).json({
+          success: true,
+          valid: true,
+          tier: 'FREE_24H',
+          key: rawKey,
+          planName: 'ZenoHub Free 24h Key',
+          isLifetime: false,
+          expiresAtUtc: expUtc,
+          scripts: DEFAULT_HUB_SCRIPTS,
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        valid: false,
+        error: 'Invalid Key / Mã Key không đúng (Hãy lấy mã ZH24-... hoặc nhập FFVIP-...).',
+      });
     }
 
     return res.status(400).json({ success: false, error: 'Unsupported action' });
