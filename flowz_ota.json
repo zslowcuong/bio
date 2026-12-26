@@ -3,17 +3,17 @@
     "hotfix_version":  7,
     "hotfix_name":  "Web Bio / Cổng VIP PRO (Đã tắt cập nhật tự động trong app)",
     "updated_at":  "2026-12-27",
-    "latest_version_code":  146,
-    "latest_version_name":  "4.4.1",
-    "sha256":  "09229a4c9ab51623e9873bf0812e3db11feae3ba9fc818c62127d2f044d7fc0b",
+    "latest_version_code":  147,
+    "latest_version_name":  "4.4.2",
+    "sha256":  "9b28758df9dd37393ac313360007ba449f248c4be46cc3455476200d2411e067",
     "min_apk_version_code":  0,
     "force_apk_update":  false,
     "direct_apk_url":  "",
     "fallback_apk_url":  "",
     "announcement":  {
-                         "id":  "ota-441-aim-awm-ui-menu-edras-light",
-                         "title":  "Cập Nhật Mới FlowZ v4.4.1",
-                         "message":  "Fix 5 lỗi thực chiến: Kéo Tâm AI phá khóa ngực gần/xa, Vùng Macro AWM ra đạn 100%, sửa mất chữ toàn bộ Trigger/Target, fix vuốt menu khi bật Flo/AI Aim \u0026 Edras Dạng Thần 40% CDR ấn Đánh Thường.",
+                         "id":  "ota-442-ballistic-red-awm-guard-holdloop",
+                         "title":  "Cập Nhật Mới FlowZ v4.4.2",
+                         "message":  "Kéo Tâm 1 Nhích Bật Đầu Full Đỏ + Tự Ngắt Bảo Vệ Tâm AWM (0 lệch ngắm) + Fix Vùng AWM T7 hết kẹt cam ra đạn 100% + Thêm mới Dạng 3: Giữ Đè Nút Bắn Tự Lặp Full AWM Flash/Bunny.",
                          "show_popup":  false
                      },
     "aim_presets":  [

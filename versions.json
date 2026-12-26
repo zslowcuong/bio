@@ -1,18 +1,18 @@
 {
     "flowz":  {
                   "package":  "com.nebula.hnx",
-                  "versionCode":  146,
-                  "versionName":  "4.4.1",
+                  "versionCode":  147,
+                  "versionName":  "4.4.2",
                   "minSdk":  30,
-                  "bytes":  21384920,
+                  "bytes":  21401304,
                   "size":  "20.4 MiB",
-                  "sha256":  "09229a4c9ab51623e9873bf0812e3db11feae3ba9fc818c62127d2f044d7fc0b",
+                  "sha256":  "9b28758df9dd37393ac313360007ba449f248c4be46cc3455476200d2411e067",
                   "certificate":  "f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb",
-                  "version":  "4.4.1",
-                  "changelog":  "FlowZ v4.4.1 (5 Bản Vá Thực Chiến + Edras Dạng Thần 40% CDR): 1) Kéo Tâm AI phá khóa ngực mạnh cho cả gần \u0026 xa, ghim đầu + chống rơi 620ms; 2) Fix Vùng Macro AWM (T7) ra đạn 100% không đổi súng rỗng \u0026 hỗ trợ đủ 5 kiểu AWM; 3) Sửa triệt để lỗi mất chữ/chữ nhỏ toàn bộ Trigger \u0026 Target (CircleFrameLayout stadium pill 9.5sp bold); 4) Fix 100% lỗi vuốt menu bị đóng khi bật Macro Flo / Kéo Tâm AI; 5) Macro Edras Cancel Dạng Thần (Màu Vàng • 40% CDR) đặt trực tiếp lên Đánh Thường (không chạm Biến Hóa).",
+                  "version":  "4.4.2",
+                  "changelog":  "FlowZ v4.4.2 (Kéo Tâm 1 Nhích Full Đỏ + Bảo Vệ Tâm AWM + Dạng 3 AWM Giữ Tự Lặp): 1) Thuật toán Ballistic Head-Snap 1 nhích nhẹ trên nút bắn bật thẳng lên đầu Full Đỏ + khóa trần đầu \u0026 chống rơi 650ms, bỏ phạt DPI trên máy 2K 600dpi (iQOO Neo 11); 2) Chế độ Tự Ngắt Khi AWM + nút chuyển nhanh 🎯AWM trên Pill nổi giữ tâm ngắm AWM chuẩn 1:1 không bị kéo lệch; 3) Fix dứt điểm Vùng Macro AWM T7 (blockTouch=true hết kẹt cam + chu kỳ Mở Ngắm → Bắn → Đổi Súng 100% ra đạn); 4) Thêm mới Dạng 3: Giữ Đè Nút Bắn Tự Lặp Full Macro AWM Flash/Bunny vừa di tâm theo địch vừa tự xả liên hoàn.",
                   "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowz",
                   "vip_update_url":  "https://zslowcuong.github.io/bio/?dl=flowz\u0026tier=vip30h#download",
-                  "clientBuild":  146,
+                  "clientBuild":  147,
                   "released":  "2026-12-27"
               },
     "flowoptimize":  {
