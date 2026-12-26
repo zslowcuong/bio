@@ -385,10 +385,10 @@ OrbTextFallback.BackgroundTransparency = 1
 OrbTextFallback.Font = Enum.Font.GothamBlack
 OrbTextFallback.TextSize = 13
 OrbTextFallback.TextColor3 = Color3.fromRGB(56, 189, 248)
-OrbTextFallback.Text = "Flow"
+OrbTextFallback.Text = "Zeno"
 OrbTextFallback.Parent = OrbBtn
 
-loadFlowOpAssetAsync("app_logo.png", function(assetId)
+loadFlowOpAssetAsync("zenohub_logo.png", function(assetId)
     if assetId then
         OrbLogo.Image = assetId
         OrbTextFallback.Visible = false
@@ -454,7 +454,7 @@ TopLogo.ZIndex = 6
 TopLogo.Parent = TopBar
 round(TopLogo, 8)
 local TopLogoStroke = stroke(TopLogo, currentTheme.accent, 1.2, 0.2)
-loadFlowOpAssetAsync("app_logo.png", function(id)
+loadFlowOpAssetAsync("zenohub_logo.png", function(id)
     if id then TopLogo.Image = id end
 end)
 
