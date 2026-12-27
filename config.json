@@ -147,8 +147,8 @@
     "flowoptimize":  {
                          "release_date":  "2026-12-27",
                          "name":  "FlowOptimize HyperCore",
-                         "version":  "v4.2.5",
-                         "version_code":  56,
+                         "version":  "v4.2.6",
+                         "version_code":  57,
                          "min_version_code":  13,
                          "force_update":  false,
                          "update_url":  "https://zslowcuong.github.io/bio/?dl=flowoptimize\u0026tier=vip30h#download",
@@ -156,9 +156,9 @@
                          "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowoptimize",
                          "download_url":  "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
                          "package":  "com.example.gameoptimizer",
-                         "changelog":  "FlowOp v4.2.5 (Hoàn Thiện Chip Q2/Q3 iQOO 120–144 FPS — Hết Hỏi Cài Lại Helper \u0026 Không Nhảy Game): 1) Sửa triệt để vòng lặp hỏi cài lại Q-Chip Helper mỗi lần bấm 144 FPS trên OriginOS 7; 2) Dò quyền ghi thật + tự cấp 4 lớp appops Shizuku + nút 1 chạm Cấp Quyền Helper; 3) Giữ chặt game đã chọn (Liên Quân / Free Fire); 4) Thêm lối tắt Chip Q2 120–144 FPS ngay trong F+, giữ trọn Theme Anime, Medium 0°C \u0026 Crazy Mode.",
-                         "destination_apk":  "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=56",
-                         "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D56",
+                         "changelog":  "FlowOp v4.2.6 (Chỉnh Unlock 90/120/144 FPS Tùy Thích + Cửa Sổ Nổi FPS Trực Tiếp Trước/Sau): 1) Đủ 4 mốc 90/120/144/144+ FPS Chip Q2/Q3 + thanh kéo chỉnh FPS tùy thích theo max Hz máy; 2) Cửa sổ nổi kính mờ tinh tế theo dõi FPS thật Trước/Sau + biểu đồ live + đổi nhanh 90/120/144 ngay trong game; 3) Giữ trọn Theme Anime trên đầu, Medium 0°C \u0026 Crazy Mode.",
+                         "destination_apk":  "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=57",
+                         "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D57",
                          "direct_apk":  "FlowOptimize.apk"
                      },
     "flows":  {
