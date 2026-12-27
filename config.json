@@ -147,8 +147,8 @@
     "flowoptimize":  {
                          "release_date":  "2026-12-27",
                          "name":  "FlowOptimize HyperCore",
-                         "version":  "v4.2.3",
-                         "version_code":  54,
+                         "version":  "v4.2.4",
+                         "version_code":  55,
                          "min_version_code":  13,
                          "force_update":  false,
                          "update_url":  "https://zslowcuong.github.io/bio/?dl=flowoptimize\u0026tier=vip30h#download",
@@ -157,8 +157,8 @@
                          "download_url":  "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
                          "package":  "com.example.gameoptimizer",
                          "changelog":  "FlowOp v4.1.2 (Intro 2K 60fps Siêu Nét): Nâng cấp video Intro mở đầu chuẩn 2K 2560×1440 @ 60fps sắc nét cho màn 2K/4K, giữ trọn nhận diện 10 hệ ROM (Nội địa \u0026 Chính hãng), 145+ rác hãng, Medium 0°C \u0026 Crazy Mode Auto-Debloat.",
-                         "destination_apk":  "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=54",
-                         "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D54",
+                         "destination_apk":  "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=55",
+                         "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D55",
                          "direct_apk":  "FlowOptimize.apk"
                      },
     "flows":  {
