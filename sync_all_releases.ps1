@@ -1,4 +1,4 @@
-﻿# Universal FlowEngine Ecosystem Release Sync Script
+# Universal FlowEngine Ecosystem Release Sync Script
 # Automatically syncs ALL signed APKs -> release.json, versions.json, config.json, flowz_ota.json, index.html, vip.html, Desktop, and iQOO folder!
 param(
     [switch]$SkipDesktopCopy
@@ -61,6 +61,15 @@ foreach ($sp in $apkSpecs) {
         $entry.sha256 = $sha
         $entry.clientBuild = $vc
         $entry.released = $today
+        $apkDirectUrl = "https://zslowcuong.github.io/bio/$($sp.File)"
+        if ($entry.PSObject.Properties['apk_url']) {
+            $entry.apk_url = $apkDirectUrl
+        } else {
+            $entry | Add-Member -NotePropertyName 'apk_url' -NotePropertyValue $apkDirectUrl
+        }
+        if (-not $entry.PSObject.Properties['direct_update']) {
+            $entry | Add-Member -NotePropertyName 'direct_update' -NotePropertyValue $true
+        }
     }
 
     # Update config.json entry (and flowextra alias for flowmax)

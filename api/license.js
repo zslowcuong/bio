@@ -890,7 +890,7 @@ export default async function handler(req, res) {
         });
       }
 
-      const activeKeyRevoked = Boolean(activeKey && revokedKeys.includes(activeKey));
+      let activeKeyRevoked = Boolean(activeKey && revokedKeys.includes(activeKey));
 
       // Check if this HWID (or legacyHwid, same physical device widevineHash, or already-held valid PRO activeKey) has an issued non-revoked PRO key in server DB
       const issuedKeys = await loadAndNormalizeIssuedKeys();
@@ -1048,6 +1048,19 @@ export default async function handler(req, res) {
             await dbHsetJson('flowly:keys_map', String(matchingPro.key).toUpperCase(), matchingPro);
           }
         }
+      }
+
+      // Post-Update Key Policy (Server-side reinforcement):
+      // - PRO buyers (matchingPro != null): 100% PROTECTED & auto-synced across every update!
+      // - Free VIP 30H users (-VIP- key bound to an older versionCode): invalidated on newer versionCode so they re-GetKey once.
+      if (!matchingPro && !activeKeyRevoked && activeKey && /-VIP-/i.test(activeKey) && appVersionCode > 0) {
+        try {
+          const vipHash24Chk = sha256Hex(activeKey).slice(0, 24);
+          const seenVipChk = await dbGetJsonEx(`flowly:vip_seen:${vipHash24Chk}`, null);
+          if (seenVipChk && Number(seenVipChk.boundVersionCode || 0) > 0 && appVersionCode > Number(seenVipChk.boundVersionCode)) {
+            activeKeyRevoked = true;
+          }
+        } catch (_) {}
       }
 
       const effectiveTrialRemainingMs = trialEnabled ? Math.max(0, (record.trialEndUtc || 0) - serverNowUtc) : 0;
@@ -1656,10 +1669,21 @@ export default async function handler(req, res) {
             serverNowUtc,
           });
         }
+        if (prevVip && Number(prevVip.boundVersionCode || 0) > 0 && appVersionCode > 0 && appVersionCode > Number(prevVip.boundVersionCode)) {
+          return res.status(403).json({
+            success: false,
+            error: 'VIP_KEY_OLD_VERSION',
+            reason: '🔄 Bạn vừa cập nhật lên bản mới! Mã Key VIP 30H của bản cũ đã hết hiệu lực — vui lòng bấm Lấy Key Mới (30H) cho bản này (Khách Key PRO được tự động giữ nguyên bản quyền).',
+            serverNowUtc,
+          });
+        }
         if (prevVip && Number(prevVip.expiryUtcMs || 0) > 0) {
           finalExpiryMs = Math.min(finalExpiryMs, Number(prevVip.expiryUtcMs));
+          if (!Number(prevVip.boundVersionCode || 0) && appVersionCode > 0) {
+            await dbSetJsonEx(`flowly:vip_seen:${vipHash24}`, { ...prevVip, boundVersionCode: appVersionCode }, 36 * 3600);
+          }
         } else {
-          await dbSetJsonEx(`flowly:vip_seen:${vipHash24}`, { expiryUtcMs: finalExpiryMs, hwid, appId }, 36 * 3600);
+          await dbSetJsonEx(`flowly:vip_seen:${vipHash24}`, { expiryUtcMs: finalExpiryMs, hwid, appId, boundVersionCode: appVersionCode || 0 }, 36 * 3600);
         }
       }
 
