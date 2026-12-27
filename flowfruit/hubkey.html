@@ -278,14 +278,36 @@
     function copyIssuedKey() { if (issuedKey) copyRaw(issuedKey, I18N[lang].copiedKey); }
     function copyLoader() { copyRaw(LOADER_STR, I18N[lang].copiedLoader); }
 
+    function readCachedHubKey() {
+      try {
+        const raw = localStorage.getItem('zenohub_24h_issued_v2');
+        if (raw) {
+          const obj = JSON.parse(raw);
+          if (obj && obj.key && Number(obj.exp || 0) > Date.now()) return obj;
+        }
+      } catch (_) {}
+      const sKey = sessionStorage.getItem('zenohub_24h_issued');
+      const sTk = sessionStorage.getItem('zenohub_24h_tk') || '';
+      const sExp = Number(sessionStorage.getItem('zenohub_24h_exp') || 0);
+      if (sKey && sExp > Date.now()) return { key: sKey, tk: sTk, exp: sExp };
+      return null;
+    }
+
+    function saveCachedHubKey(key, tk, exp) {
+      try { localStorage.setItem('zenohub_24h_issued_v2', JSON.stringify({ key, tk, exp })); } catch (_) {}
+      try {
+        sessionStorage.setItem('zenohub_24h_issued', key);
+        sessionStorage.setItem('zenohub_24h_tk', tk);
+        sessionStorage.setItem('zenohub_24h_exp', String(exp));
+      } catch (_) {}
+    }
+
     async function issueKey() {
       applyLang();
       const tk = (new URLSearchParams(location.search).get('tk') || '').trim();
-      const cached = sessionStorage.getItem('zenohub_24h_issued');
-      const cachedTk = sessionStorage.getItem('zenohub_24h_tk') || '';
-      const cachedExp = Number(sessionStorage.getItem('zenohub_24h_exp') || 0);
-      if (cached && cachedExp > Date.now() && (!tk || tk === cachedTk)) {
-        issuedKey = cached;
+      const cached = readCachedHubKey();
+      if (cached && (!tk || tk === cached.tk)) {
+        issuedKey = cached.key;
         document.getElementById('keyDisplay').textContent = issuedKey;
         return;
       }
@@ -301,9 +323,8 @@
         const d = await r.json();
         if (d.success && d.key) {
           issuedKey = d.key;
-          sessionStorage.setItem('zenohub_24h_issued', d.key);
-          sessionStorage.setItem('zenohub_24h_tk', tk);
-          sessionStorage.setItem('zenohub_24h_exp', String(d.expiresAtUtc || (Date.now() + 86400000)));
+          const expTs = Number(d.expiresAtUtc || (Date.now() + 86400000));
+          saveCachedHubKey(d.key, tk, expTs);
           document.getElementById('keyDisplay').textContent = issuedKey;
         } else if (r.status === 403 && Number(d.waitRemainingSec || 0) > 0) {
           let left = Math.min(18, Math.ceil(Number(d.waitRemainingSec)));

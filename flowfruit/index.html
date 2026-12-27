@@ -1691,6 +1691,15 @@
 
         <button class="btn btn-primary" id="gateFinalBtn" style="width:100%; padding:13px;" disabled onclick="proceedGateDownload()">🔒 Hoàn thành 3 bước trên để mở khóa Script (0/3)</button>
 
+        <div id="gateSaveHint" style="margin-top:8px; padding:8px 10px; border-radius:10px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.32); font-size:11px; color:#a7f3d0; line-height:1.45;">
+          💾 <b>Tự lưu tiến trình 24h:</b> Thoát tab quay lại <b>không bị làm lại từ đầu</b>.<br />
+          <span style="color:#fde68a;">💡 Mẹo lấy mã Link4m trên ĐT: Khi tìm mã trên Google hãy <b>mở Tab mới trên Chrome/Safari</b> (đừng đóng tab Link4m &amp; đừng dùng trình duyệt trong app YouTube!).</span>
+          <div id="gateInAppWarn" class="hidden" style="margin-top:6px; padding-top:6px; border-top:1px dashed rgba(251,191,36,0.35); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <span style="color:#fca5a5; font-weight:700;">⚠️ Bạn đang ở trình duyệt trong App — dễ bị tải lại trang!</span>
+            <button type="button" class="copy-mini" style="background:rgba(56,189,248,0.2); border-color:#38bdf8; color:#e0f2fe; padding:5px 9px;" onclick="copyText(location.href, 'link trang để dán vào Chrome/Safari')">📋 Copy Link mở Chrome</button>
+          </div>
+        </div>
+
         <button type="button" class="gate-guide-toggle" onclick="toggleGateGuide()">
           <span>📺 Xem hướng dẫn lấy nhanh 15 giây (Tránh bấm nhầm quảng cáo)</span>
           <span id="gateGuideArrow">▼</span>
@@ -2242,13 +2251,133 @@
       return hasLike ? ['tiktok', 'youtube', 'like', 'telegram'] : ['tiktok', 'youtube', 'telegram'];
     }
 
-    function resetSocialGate() {
+    const SOCIAL_GATE_STORE_KEY = 'flowfruit_social_gate_v2';
+    const SOCIAL_GATE_TTL_MS = 24 * 60 * 60 * 1000;
+
+    function getStepStorageKey(stepKey) {
+      if (stepKey === 'like') {
+        const vUrl = resolveActiveLikeVideoUrl();
+        const vidMatch = vUrl.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{6,15})/);
+        return 'like:' + (vidMatch ? vidMatch[1] : (vUrl || 'default'));
+      }
+      return stepKey;
+    }
+
+    function readSocialGateStore() {
+      try {
+        const raw = localStorage.getItem(SOCIAL_GATE_STORE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        const now = Date.now();
+        const done = {};
+        const pending = {};
+        if (parsed && parsed.done && typeof parsed.done === 'object') {
+          Object.keys(parsed.done).forEach(k => {
+            if (Number(parsed.done[k]) > now) done[k] = Number(parsed.done[k]);
+          });
+        }
+        if (parsed && parsed.pending && typeof parsed.pending === 'object') {
+          Object.keys(parsed.pending).forEach(k => {
+            const p = parsed.pending[k];
+            if (p && Number(p.startedAt) > 0 && (now - Number(p.startedAt)) < 30 * 60 * 1000) {
+              pending[k] = { startedAt: Number(p.startedAt), waitSec: Number(p.waitSec || 8) };
+            }
+          });
+        }
+        return { done, pending };
+      } catch (_) {
+        return { done: {}, pending: {} };
+      }
+    }
+
+    function writeSocialGateStore(store) {
+      try {
+        localStorage.setItem(SOCIAL_GATE_STORE_KEY, JSON.stringify(store));
+      } catch (_) {}
+    }
+
+    function isInAppWebView() {
+      const ua = navigator.userAgent || '';
+      return /FBAN|FBAV|Instagram|Line\/|Zalo|Musical_ly|TikTok|Bytedance|YouTube|; wv\)/i.test(ua);
+    }
+
+    function stopSocialTimersOnly() {
       Object.keys(state.socialTimers).forEach(k => {
         clearInterval(state.socialTimers[k]);
         delete state.socialTimers[k];
       });
-      state.socialDone = {};
     }
+
+    function syncPendingSocialSteps(showDoneToast = false) {
+      const store = readSocialGateStore();
+      const now = Date.now();
+      let changed = false;
+      const newlyDone = [];
+      const reqSteps = getRequiredGateSteps();
+
+      state.socialDone = {};
+      reqSteps.forEach(stepKey => {
+        const sk = getStepStorageKey(stepKey);
+        if (store.done[sk] && store.done[sk] > now) {
+          state.socialDone[stepKey] = true;
+          if (store.pending[sk]) { delete store.pending[sk]; changed = true; }
+          return;
+        }
+        const p = store.pending[sk];
+        if (p) {
+          const leftMs = (p.startedAt + p.waitSec * 1000) - now;
+          if (leftMs <= 0) {
+            store.done[sk] = now + SOCIAL_GATE_TTL_MS;
+            delete store.pending[sk];
+            state.socialDone[stepKey] = true;
+            newlyDone.push(stepKey);
+            changed = true;
+            if (state.socialTimers[stepKey]) {
+              clearInterval(state.socialTimers[stepKey]);
+              delete state.socialTimers[stepKey];
+            }
+          } else {
+            const btn = document.getElementById('btn-' + stepKey);
+            if (btn) {
+              btn.className = 'gate-step-btn waiting';
+              btn.disabled = true;
+              btn.textContent = `⏳ Chờ ${Math.ceil(leftMs / 1000)}s...`;
+            }
+            if (!state.socialTimers[stepKey]) {
+              state.socialTimers[stepKey] = setInterval(() => syncPendingSocialSteps(true), 350);
+            }
+          }
+        }
+      });
+
+      if (changed) writeSocialGateStore(store);
+
+      const modal = document.getElementById('scriptGateModal');
+      if (modal && modal.classList.contains('open') && !isVipActive()) {
+        const status = refreshGateStepsUi();
+        if (showDoneToast && newlyDone.length > 0) {
+          const lastDone = newlyDone[newlyDone.length - 1];
+          showToast(t('✓ Đã xác nhận xong bước ' + lastDone.toUpperCase() + ' (đã tự lưu 24h)', '✓ Verified ' + lastDone.toUpperCase() + ' (saved 24h)'));
+          const targetEl = status && status.nextStepKey
+            ? document.getElementById('step-' + status.nextStepKey)
+            : document.getElementById('gateFinalBtn');
+          if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+      }
+    }
+
+    function resetSocialGate() {
+      // ONLY clear active interval handles — NEVER wipe localStorage progress when closing/switching tabs!
+      stopSocialTimersOnly();
+      syncPendingSocialSteps(false);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) syncPendingSocialSteps(true);
+    });
+    window.addEventListener('focus', () => syncPendingSocialSteps(true));
+    window.addEventListener('pageshow', () => syncPendingSocialSteps(false));
 
     function openScriptGate(scriptId) {
       const s = state.scripts.find(x => x.id === scriptId);
@@ -2288,9 +2417,12 @@
       const vip = isVipActive();
       document.getElementById('gateVipUnlocked').classList.toggle('hidden', !vip);
       document.getElementById('gateFreeWrap').classList.toggle('hidden', vip);
+      const inAppEl = document.getElementById('gateInAppWarn');
+      if (inAppEl) inAppEl.classList.toggle('hidden', !isInAppWebView());
       if (vip) {
         document.getElementById('gateVipCode').textContent = s.code;
       } else {
+        syncPendingSocialSteps(false);
         refreshGateStepsUi();
       }
       document.getElementById('scriptGateModal').classList.add('open');
@@ -2334,6 +2466,9 @@
 
       document.getElementById('gateVipUnlocked').classList.add('hidden');
       document.getElementById('gateFreeWrap').classList.remove('hidden');
+      const inAppEl = document.getElementById('gateInAppWarn');
+      if (inAppEl) inAppEl.classList.toggle('hidden', !isInAppWebView());
+      syncPendingSocialSteps(false);
       refreshGateStepsUi();
       document.getElementById('scriptGateModal').classList.add('open');
     }
@@ -2445,7 +2580,8 @@
     }
 
     function runSocialStep(stepKey) {
-      if (state.socialDone[stepKey] || state.socialTimers[stepKey]) return;
+      syncPendingSocialSteps(false);
+      if (state.socialDone[stepKey]) return;
       const soc = (state.config && state.config.social) || {};
       const tg = (state.config && state.config.telegram) || {};
       const urls = {
@@ -2454,32 +2590,17 @@
         like: resolveActiveLikeVideoUrl() || soc.youtube || 'https://www.youtube.com/@ZenoTV_Roblox',
         telegram: soc.telegram || tg.updateChannel || 'https://t.me/+ch906taJ5w9iNjY1'
       };
+
+      const waitSec = Number(soc.waitSeconds || 8);
+      const sk = getStepStorageKey(stepKey);
+      const store = readSocialGateStore();
+      if (!store.pending[sk]) {
+        store.pending[sk] = { startedAt: Date.now(), waitSec };
+        writeSocialGateStore(store);
+      }
+
       window.open(urls[stepKey], '_blank', 'noopener');
-
-      let left = Number(soc.waitSeconds || 8);
-      const btn = document.getElementById('btn-' + stepKey);
-      btn.className = 'gate-step-btn waiting';
-      btn.disabled = true;
-      btn.textContent = `⏳ Chờ ${left}s...`;
-
-      state.socialTimers[stepKey] = setInterval(() => {
-        left--;
-        if (left <= 0) {
-          clearInterval(state.socialTimers[stepKey]);
-          delete state.socialTimers[stepKey];
-          state.socialDone[stepKey] = true;
-          const status = refreshGateStepsUi();
-          showToast('✓ Đã xác nhận xong bước ' + stepKey.toUpperCase());
-          const targetEl = status && status.nextStepKey
-            ? document.getElementById('step-' + status.nextStepKey)
-            : document.getElementById('gateFinalBtn');
-          if (targetEl && typeof targetEl.scrollIntoView === 'function') {
-            targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
-        } else {
-          btn.textContent = `⏳ Chờ ${left}s...`;
-        }
-      }, 1000);
+      syncPendingSocialSteps(false);
     }
 
     async function proceedGateDownload() {

@@ -499,12 +499,29 @@
             try { sessionStorage.setItem('flow_getkey_hwid', rawHwidParam); } catch (_) { }
         } else {
             try {
-                const cached = sessionStorage.getItem('flow_getkey_hwid') || '';
+                let cached = sessionStorage.getItem('flow_getkey_hwid') || '';
+                if (!cached) {
+                    const lastMeta = JSON.parse(localStorage.getItem('flow_last_getkey') || '{}');
+                    if (lastMeta && lastMeta.hwid) cached = String(lastMeta.hwid);
+                }
                 if (cached) document.getElementById('hwidInput').value = cached;
             } catch (_) { }
         }
 
-        let isTiktokVerified = false;
+        const TK_GATE_KEY = 'flow_tiktok_gate_v1';
+        function loadTiktokGateVerified() {
+            try {
+                const st = JSON.parse(localStorage.getItem(TK_GATE_KEY) || '{}');
+                const now = Date.now();
+                if (Number(st.verifiedUntil || 0) > now) return true;
+                if (Number(st.startedAt || 0) > 0 && (now - Number(st.startedAt)) >= 8000 && (now - Number(st.startedAt)) < 30 * 60 * 1000) {
+                    localStorage.setItem(TK_GATE_KEY, JSON.stringify({ verifiedUntil: now + 12 * 60 * 60 * 1000 }));
+                    return true;
+                }
+            } catch (_) { }
+            return false;
+        }
+        let isTiktokVerified = loadTiktokGateVerified();
         let gatewayTimer = null;
 
         function selectApp(appId) {
@@ -657,11 +674,12 @@
 
             // Do NOT issue gateway ticket until TikTok 8s step completes (prevents pre-aging/skipping Link4m!)
             setGwStatus('', 'info');
+            const startedAt = Date.now();
+            try { localStorage.setItem(TK_GATE_KEY, JSON.stringify({ startedAt })); } catch (_) { }
             window.open('https://www.tiktok.com/@xxd5974', '_blank', 'noopener,noreferrer');
             btn.disabled = true;
             btn.style.opacity = '0.82';
             btn.style.pointerEvents = 'none';
-            const startedAt = Date.now();
             const updateWaitText = () => {
                 const leftSec = Math.max(0, Math.ceil((8000 - (Date.now() - startedAt)) / 1000));
                 if (leftSec > 0) {
@@ -674,6 +692,7 @@
                         activeCountdownSync = null;
                     }
                     isTiktokVerified = true;
+                    try { localStorage.setItem(TK_GATE_KEY, JSON.stringify({ verifiedUntil: Date.now() + 12 * 60 * 60 * 1000 })); } catch (_) { }
                     setBtnReadyState(true);
                 }
             };
@@ -791,6 +810,7 @@
 
         selectApp(currentAppId);
         syncShopCtaHref();
+        setBtnReadyState(isTiktokVerified);
     </script>
 </body>
 
