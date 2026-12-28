@@ -1,4 +1,4 @@
-# Universal FlowEngine Ecosystem Release Sync Script
+﻿# Universal FlowEngine Ecosystem Release Sync Script
 # Automatically syncs ALL signed APKs -> release.json, versions.json, config.json, flowz_ota.json, index.html, vip.html, Desktop, and iQOO folder!
 param(
     [switch]$SkipDesktopCopy
@@ -19,7 +19,9 @@ $apkSpecs = @(
     @{ Key='flowmax';      File='FlowMax.apk';       IqooPrefix='FlowMax_';       HasV=$true  },
     @{ Key='flowspace';    File='FlowSpacePlus.apk'; IqooPrefix='FlowSpacePlus_'; HasV=$true  },
     @{ Key='flowflo';      File='FlowFlo.apk';       IqooPrefix='FlowFlo_';       HasV=$true  },
-    @{ Key='flownet';      File='FlowNetVPN.apk';    IqooPrefix='FlowNetVPN_';    HasV=$true  }
+    @{ Key='flownet';      File='FlowNetVPN.apk';    IqooPrefix='FlowNetVPN_';    HasV=$true  },
+    @{ Key='flowdrop';     File='FlowDrop.apk';      IqooPrefix='FlowDrop_';      HasV=$true  },
+    @{ Key='flowafk';      File='FlowAFK.apk';       IqooPrefix='FlowAFK_';       HasV=$true  }
 )
 
 $relPath = Join-Path $bio 'release.json'
@@ -97,7 +99,7 @@ foreach ($sp in $apkSpecs) {
     if (-not $SkipDesktopCopy) {
         Copy-Item -LiteralPath $apkPath -Destination (Join-Path $desk $sp.File) -Force
         if (Test-Path -LiteralPath $iqoo) {
-            if ($sp.Key -in @('flowz','flowoptimize','flows','flowmax','flowspace')) {
+            if ($sp.Key -in @('flowz','flowoptimize','flows','flowmax','flowspace','flowdrop','flowafk')) {
                 Get-ChildItem -LiteralPath $iqoo -Filter "$($sp.IqooPrefix)*.apk" -ErrorAction SilentlyContinue | Remove-Item -Force
                 $verTag = if ($sp.HasV) { $vn } else { $vn.TrimStart('v') }
                 $iqooFile = Join-Path $iqoo "$($sp.IqooPrefix)$verTag.apk"
@@ -133,7 +135,9 @@ $bentoBadgeMap = @(
     @{ Key='flowmax';      Card='b-flowmax'   },
     @{ Key='flows';        Card='b-flows'     },
     @{ Key='flowflo';      Card='b-flowflo'   },
-    @{ Key='flownet';      Card='b-flownet'   }
+    @{ Key='flownet';      Card='b-flownet'   },
+    @{ Key='flowdrop';     Card='b-flowdrop'  },
+    @{ Key='flowafk';      Card='b-flowafk'   }
 )
 foreach ($bm in $bentoBadgeMap) {
     if ($summary.ContainsKey($bm.Key)) {
@@ -157,6 +161,12 @@ if ($summary.ContainsKey('flowmax')) {
 }
 if ($summary.ContainsKey('flowspace')) {
     $idx = [regex]::Replace($idx, 'FlowSpacePlus\.apk\?v=[A-Za-z0-9_]+', "FlowSpacePlus.apk?v=$($summary['flowspace'].vc)")
+}
+if ($summary.ContainsKey('flowdrop')) {
+    $idx = [regex]::Replace($idx, 'FlowDrop\.apk\?v=[A-Za-z0-9_]+', "FlowDrop.apk?v=$($summary['flowdrop'].vc)")
+}
+if ($summary.ContainsKey('flowafk')) {
+    $idx = [regex]::Replace($idx, 'FlowAFK\.apk\?v=[A-Za-z0-9_]+', "FlowAFK.apk?v=$($summary['flowafk'].vc)")
 }
 [System.IO.File]::WriteAllText($idxPath, $idx, $utf8NoBom)
 
