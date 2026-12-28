@@ -182,8 +182,8 @@
     "flowz":  {
                   "release_date":  "2026-12-29",
                   "name":  "FlowZ",
-                  "version":  "v4.5.1",
-                  "version_code":  151,
+                  "version":  "v4.5.2",
+                  "version_code":  152,
                   "min_version_code":  118,
                   "force_update":  false,
                   "update_url":  "https://zslowcuong.github.io/bio/?dl=flowz\u0026tier=vip30h#download",
@@ -191,9 +191,9 @@
                   "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowz",
                   "download_url":  "https://zslowcuong.github.io/bio/?dl=flowz#download",
                   "package":  "com.nebula.hnx",
-                  "changelog":  "FlowZ v4.5.1 (Fix Triệt Để Keo Tròn 360° Siêu Tốc 1–100 Keo Không Ngắt Quãng + Nền 4K Menu HUD + Nút Tròn X/Y): 1) Sửa lỗi Keo 360° xoay 1 lúc bị ngắt bằng vùng xoay nửa phải tách 100% joystick + nối vòng 21ms + chọn 1–100 keo hoặc Liên tục siêu tốc (~37–42 keo/giây); 2) Giữ trọn bộ Nền Video 4K trong Menu HUD, Nút Tròn X/Y, Quét AI 1 chạm mượt, Fix AWM Giữ Tự Lặp & Việt hóa 100%.",
-                  "destination_apk":  "https://zslowcuong.github.io/bio/FlowZ.apk?v=151",
-                  "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D151",
+                  "changelog":  "FlowZ v4.5.2 (Trọn Bộ 4 Macro Bom Keo Thế Hệ Mới + Đổi Macro Nhanh 1 Chạm + Auto Keo Buông Bắn): 1) Spam Keo Nhìn Xung Quanh (xoay cam tự do 360°) với công tắc Thủ Công (Giữ) & Tự Động (Buông tay); 2) Auto Bơm Keo Khi Buông Nút Bắn + Tự Đổi Ô Súng 1; 3) Bơm Keo 1 Chạm Cơ Bản siêu tốc; 4) Tối ưu Trung Tâm Macro Bom Keo 4 kiểu + Thanh Đổi Macro Nhanh chuyển nóng Bom Keo & AWM trong 1 chạm.",
+                  "destination_apk":  "https://zslowcuong.github.io/bio/FlowZ.apk?v=152",
+                  "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D152",
                   "direct_apk":  "FlowZ.apk"
               },
     "flowspace":  {
