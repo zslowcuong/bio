@@ -182,8 +182,8 @@
     "flowz":  {
                   "release_date":  "2026-12-29",
                   "name":  "FlowZ",
-                  "version":  "v4.5.0",
-                  "version_code":  150,
+                  "version":  "v4.5.1",
+                  "version_code":  151,
                   "min_version_code":  118,
                   "force_update":  false,
                   "update_url":  "https://zslowcuong.github.io/bio/?dl=flowz\u0026tier=vip30h#download",
@@ -191,9 +191,9 @@
                   "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowz",
                   "download_url":  "https://zslowcuong.github.io/bio/?dl=flowz#download",
                   "package":  "com.nebula.hnx",
-                  "changelog":  "FlowZ v4.5.0 (Nền Video 4K Menu HUD + Nút Tròn X/Y + Việt Hóa 100% + Fix Full AWM \u0026 Keo Tròn 360°): 1) Đưa nền video Anime Red Eye 60fps vào thẳng Menu HUD trong game \u0026 tinh gọn màn hình chính; 2) Quét Máy \u0026 Kéo Tâm AI 1 chạm mượt, thêm Nút Tròn X/Y nổi & khóa chống tụt tâm đầu; 3) Sửa triệt để AWM Giữ Tự Lặp & Vùng AWM ra đạn 100% cả 2 cây; 4) Sửa kéo nút KEO 360° trong HUD, xoay mượt 200Hz \u0026 chọn số lượng keo (Liên tục / 2–6 quả); 5) Việt hóa 100% \u0026 thêm nút hướng dẫn (?) cho mọi chức năng.",
-                  "destination_apk":  "https://zslowcuong.github.io/bio/FlowZ.apk?v=150",
-                  "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D150",
+                  "changelog":  "FlowZ v4.5.1 (Fix Triệt Để Keo Tròn 360° Siêu Tốc 1–100 Keo Không Ngắt Quãng + Nền 4K Menu HUD + Nút Tròn X/Y): 1) Sửa lỗi Keo 360° xoay 1 lúc bị ngắt bằng vùng xoay nửa phải tách 100% joystick + nối vòng 21ms + chọn 1–100 keo hoặc Liên tục siêu tốc (~37–42 keo/giây); 2) Giữ trọn bộ Nền Video 4K trong Menu HUD, Nút Tròn X/Y, Quét AI 1 chạm mượt, Fix AWM Giữ Tự Lặp & Việt hóa 100%.",
+                  "destination_apk":  "https://zslowcuong.github.io/bio/FlowZ.apk?v=151",
+                  "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D151",
                   "direct_apk":  "FlowZ.apk"
               },
     "flowspace":  {
