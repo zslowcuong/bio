@@ -182,8 +182,8 @@
     "flowz":  {
                   "release_date":  "2026-12-29",
                   "name":  "FlowZ",
-                  "version":  "v4.5.2",
-                  "version_code":  152,
+                  "version":  "v4.5.3",
+                  "version_code":  153,
                   "min_version_code":  118,
                   "force_update":  false,
                   "update_url":  "https://zslowcuong.github.io/bio/?dl=flowz\u0026tier=vip30h#download",
@@ -191,9 +191,9 @@
                   "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowz",
                   "download_url":  "https://zslowcuong.github.io/bio/?dl=flowz#download",
                   "package":  "com.nebula.hnx",
-                  "changelog":  "FlowZ v4.5.2 (Trọn Bộ 4 Macro Bom Keo Thế Hệ Mới + Đổi Macro Nhanh 1 Chạm + Auto Keo Buông Bắn): 1) Spam Keo Nhìn Xung Quanh (xoay cam tự do 360°) với công tắc Thủ Công (Giữ) & Tự Động (Buông tay); 2) Auto Bơm Keo Khi Buông Nút Bắn + Tự Đổi Ô Súng 1; 3) Bơm Keo 1 Chạm Cơ Bản siêu tốc; 4) Tối ưu Trung Tâm Macro Bom Keo 4 kiểu + Thanh Đổi Macro Nhanh chuyển nóng Bom Keo & AWM trong 1 chạm.",
-                  "destination_apk":  "https://zslowcuong.github.io/bio/FlowZ.apk?v=152",
-                  "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D152",
+                  "changelog":  "FlowZ v4.5.3 (Fix Triệt Để Kẹt Cảm Ứng, Vuốt Lên & Loạn Cảm Ứng + 4 Macro Bom Keo): 1) Vá kẹt ngón / loạn cảm ứng ở tầng nhân (ACTION_CANCEL khi đóng grab, chống trùng POINTER_DOWN, gửi ACTION_UP chuẩn khi đồng bộ, sync xoay màn hình 0ms); 2) Mở thông cử chỉ vuốt lên thanh điều hướng & màn hình dọc + trần kéo tâm an toàn không chạm status bar OriginOS; 3) Tạm dừng 0ms khi bung Đổi Macro Nhanh & Nút X/Y + chống bấm nhầm Auto Keo Buông Bắn.",
+                  "destination_apk":  "https://zslowcuong.github.io/bio/FlowZ.apk?v=153",
+                  "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D153",
                   "direct_apk":  "FlowZ.apk"
               },
     "flowspace":  {
