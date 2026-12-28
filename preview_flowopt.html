@@ -860,6 +860,46 @@
             <button class="chip-btn" onclick="setTheme('dragonball', this)">⚡ Dragon Ball</button>
         </div>
 
+        <!-- ⚡ LIVE PREVIEW: UNLOCK 90/120/144 FPS TÙY CHỈNH & CỬA SỔ NỔI FPS TRƯỚC/SAU (v4.2.8) -->
+        <div class="card" style="border-color: rgba(251, 191, 36, 0.52); background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(30, 27, 75, 0.92));">
+            <div class="section-label">
+                <span style="color: #fde68a;">⚡ Unlock 90 / 120 / 144 FPS (Chip Q2 • 0% Đụng File Game)</span>
+                <span class="sub" style="color: #34d399;">v4.2.8 MỚI</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:12px;background:rgba(6,12,26,0.92);border:1px solid rgba(56,189,248,0.42);margin-bottom:9px;">
+                <div style="text-align:center;">
+                    <div style="font-size:8px;font-weight:800;color:#94a3b8;">TRƯỚC</div>
+                    <div style="font-size:15px;font-weight:900;color:#e2e8f0;">60</div>
+                </div>
+                <div style="font-size:15px;font-weight:900;color:#fbbf24;">▸</div>
+                <div style="flex:1;">
+                    <div style="display:flex;align-items:baseline;gap:5px;">
+                        <span id="prevAfterFps" style="font-size:20px;font-weight:900;color:#fbbf24;">144</span>
+                        <span style="font-size:10px;font-weight:800;color:#cbd5e1;">FPS</span>
+                        <span id="prevDeltaFps" style="font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:99px;background:#fbbf24;color:#0f172a;">+84</span>
+                    </div>
+                    <div id="prevFpsMeta" style="font-size:9.5px;color:#94a3b8;font-weight:700;">Q2 • 72→144 • 144Hz · Khung nổi đo trực tiếp</div>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;">
+                <button type="button" onclick="prevSetFps(60,'GỐC • 60Hz','#38bdf8','')" style="padding:7px 2px;border-radius:9px;border:1px solid #38bdf8;background:rgba(15,23,42,0.9);color:#bae6fd;font-size:10px;font-weight:800;cursor:pointer;">Gốc</button>
+                <button type="button" onclick="prevSetFps(90,'Q2 • 45→90 • 90Hz','#2dd4bf','+30')" style="padding:7px 2px;border-radius:9px;border:1px solid #2dd4bf;background:rgba(15,23,42,0.9);color:#99f6e4;font-size:10px;font-weight:800;cursor:pointer;">90</button>
+                <button type="button" onclick="prevSetFps(120,'Q2 • 60→120 • 120Hz','#34d399','+60')" style="padding:7px 2px;border-radius:9px;border:1px solid #10b981;background:rgba(15,23,42,0.9);color:#6ee7b7;font-size:10px;font-weight:800;cursor:pointer;">120</button>
+                <button type="button" onclick="prevSetFps(144,'Q2 • 72→144 • 144Hz','#fbbf24','+84')" style="padding:7px 2px;border-radius:9px;border:1px solid #fbbf24;background:rgba(120,53,15,0.6);color:#fef08a;font-size:10px;font-weight:900;cursor:pointer;">144</button>
+                <button type="button" onclick="prevSetFps(144,'Q2 ALT • 72→144+ • 144Hz','#c084fc','+84')" style="padding:7px 2px;border-radius:9px;border:1px solid #a855f7;background:rgba(76,29,149,0.5);color:#e9d5ff;font-size:10px;font-weight:900;cursor:pointer;">144+</button>
+            </div>
+            <script>
+                window.prevSetFps = function(val, meta, col, delta) {
+                    var a = document.getElementById('prevAfterFps');
+                    var d = document.getElementById('prevDeltaFps');
+                    var m = document.getElementById('prevFpsMeta');
+                    if (a) { a.textContent = val; a.style.color = col; }
+                    if (d) { d.style.display = delta ? 'inline-block' : 'none'; d.textContent = delta; d.style.background = col; }
+                    if (m) m.textContent = meta + ' · Báo cáo ổn định 99%';
+                };
+            </script>
+        </div>
+
         <!-- Quick Emergency Universal Recovery Card: Sửa Lỗi Gemini, Drive, Camera & Quản Lý App -->
         <div class="card" style="border-color: rgba(16, 185, 129, 0.45); background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(15, 23, 42, 0.95));">
             <div class="section-label">

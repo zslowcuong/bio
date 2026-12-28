@@ -5,6 +5,7 @@
     "vercel_api_base":  "https://bio-seven-nu.vercel.app",
     "api_token":  "6ae77b1c1473a714b32b2a3a",
     "tiktok":  "https://www.tiktok.com/@xxd5974",
+    "tiktok_secondary":  "https://www.tiktok.com/@flowengine.tech",
     "telegram":  "https://t.me/+dtVBEzwuN2Q4NmI9",
     "telegram_bot":  "https://t.me/FlowCSKH_bot",
     "wait_seconds":  8,
@@ -145,10 +146,10 @@
                                       }
                       },
     "flowoptimize":  {
-                         "release_date":  "2026-12-27",
+                         "release_date":  "2026-12-28",
                          "name":  "FlowOptimize HyperCore",
-                         "version":  "v4.2.7",
-                         "version_code":  58,
+                         "version":  "v4.2.8",
+                         "version_code":  59,
                          "min_version_code":  13,
                          "force_update":  false,
                          "update_url":  "https://zslowcuong.github.io/bio/?dl=flowoptimize\u0026tier=vip30h#download",
@@ -156,13 +157,13 @@
                          "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowoptimize",
                          "download_url":  "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
                          "package":  "com.example.gameoptimizer",
-                         "changelog":  "FlowOp v4.2.7 (Cập Nhật Trực Tiếp 0 Vượt Link + Chính Sách Key PRO / VIP 30H + Unlock 90/120/144 FPS \u0026 Cửa Sổ Nổi FPS): 1) Tích hợp bộ tải \u0026 cài bản cập nhật trực tiếp ngay trong app (xác thực SHA-256, không cần vượt link tải APK); 2) Khách Key PRO tự động giữ nguyên 100% bản quyền qua mọi bản cập nhật, khách Free VIP 30H Get Key lại 1 lần sau update; 3) Giữ trọn Unlock 90/120/144 FPS Chip Q2 tùy thích, Cửa Sổ Nổi FPS Trực Tiếp Trước/Sau, Medium 0°C \u0026 Crazy Mode.",
-                         "destination_apk":  "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=58",
-                         "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D58",
+                         "changelog":  "FlowOp v4.2.8 (Siêu Gọn -40% Chỉ 28 MiB + Báo Cáo FPS Sau Trận + Combo FlowZ): 1) Lọc sạch 18.7 MB thư viện x86 thừa giúp tải nhanh gấp đôi qua 4G; 2) Nâng cấp Cửa sổ nổi FPS thêm nút Báo Cáo Trận Đấu (📊 copy nhanh FPS TB / thấp nhất / độ ổn định / nhiệt pin); 3) Giữ nguyên cờ Chip Q2 144 FPS khi chuyển sang FlowZ HUD + Cập nhật trực tiếp SHA-256.",
+                         "destination_apk":  "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=59",
+                         "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D59",
                          "direct_apk":  "FlowOptimize.apk"
                      },
     "flows":  {
-                  "release_date":  "2026-12-27",
+                  "release_date":  "2026-12-28",
                   "name":  "FlowS Gamer Tuner",
                   "version":  "v3.2.8",
                   "version_code":  28,
@@ -179,7 +180,7 @@
                   "direct_apk":  "FlowS.apk"
               },
     "flowz":  {
-                  "release_date":  "2026-12-27",
+                  "release_date":  "2026-12-28",
                   "name":  "FlowZ",
                   "version":  "v4.4.3",
                   "version_code":  148,
@@ -196,19 +197,19 @@
                   "direct_apk":  "FlowZ.apk"
               },
     "flowspace":  {
-                      "release_date":  "2026-12-27",
+                      "release_date":  "2026-12-28",
                       "name":  "FlowSpace+ PRO Hub",
-                      "version":  "v1.0.4",
-                      "version_code":  5,
+                      "version":  "v1.0.5",
+                      "version_code":  6,
                       "min_version_code":  1,
                       "force_update":  false,
                       "update_url":  "https://zslowcuong.github.io/bio/vip.html",
                       "vip_update_url":  "https://zslowcuong.github.io/bio/vip.html",
                       "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html",
-                      "download_url":  "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=5",
+                      "download_url":  "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=6",
                       "package":  "vn.flowengine.flowspace",
-                      "changelog":  "FlowSpace+ v1.0.4 (Logo Nền Trắng Đồng Bộ FlowEngine · R8 · HMAC VIP_V1 · 1.7 MiB): Đổi toàn bộ icon FlowSpace+ sang nền trắng đồng bộ FlowOp/FlowZ/FlowMax/FlowS, giữ trọn R8 + SHA-256 + chống MITM HMAC VIP_V1, tự báo cập nhật \u0026 tự điền HWID Widevine.",
-                      "destination_apk":  "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=5",
+                      "changelog":  "FlowSpace+ v1.0.5 (Kho 6 App PRO 0s + Chống Xung Đột Thông Minh): 1) Nâng cấp kho tải trực tiếp 0s gồm 4 app lõi + kệ Tiện Ích PRO (FlowFlo Pro, FlowNet VPN, Shizuku-Next); 2) Tự chống trùng nút nổi giữa FlowZ \u0026 FlowFlo, miễn trừ FlowNet VPN giữ Ping thấp và giữ nguyên Chip Q2 144 FPS của FlowOp khi mở FlowZ; 3) Logo nền trắng đồng bộ, R8 + HMAC VIP_V1.",
+                      "destination_apk":  "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=6",
                       "direct_apk":  "FlowSpacePlus.apk"
                   },
     "flowcore":  {
@@ -333,10 +334,10 @@
                     "direct_apk":  "SetEdit++.apk"
                 },
     "flowmax":  {
-                    "release_date":  "2026-12-27",
+                    "release_date":  "2026-12-28",
                     "name":  "FlowMax Ultra Hardware Suite",
-                    "version":  "v3.6.9",
-                    "version_code":  34,
+                    "version":  "v3.6.10",
+                    "version_code":  35,
                     "min_version_code":  14,
                     "force_update":  false,
                     "update_url":  "https://zslowcuong.github.io/bio/?dl=flowmax\u0026tier=vip30h#download",
@@ -344,9 +345,9 @@
                     "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowmax",
                     "download_url":  "https://zslowcuong.github.io/bio/?dl=flowmax#download",
                     "package":  "com.flowextra.optimizer",
-                    "changelog":  "FlowMax v3.6.9 (Cập Nhật Trực Tiếp 0 Vượt Link + Chính Sách Key PRO / VIP 30H): 1) Hỗ trợ tải \u0026 cài bản cập nhật trực tiếp ngay trong app với xác thực SHA-256 (không vượt link tải APK); 2) Khách Key PRO tự động giữ nguyên 100% bản quyền sau cập nhật, gói Free VIP 30H Get Key lại 1 lần để vào bản mới; 3) Giữ trọn R8 Anti-Crack, Eco/Turbo/Titan, 8 Module Shizuku \u0026 tự tắt ngầm 3 app còn lại.",
-                    "destination_apk":  "https://zslowcuong.github.io/bio/FlowMax.apk?v=34",
-                    "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D34",
+                    "changelog":  "FlowMax v3.6.10 (Chuẩn Android 15/16 targetSdk 35 + Edge-to-Edge): 1) Nâng lên compileSdk/targetSdk 35 với bảo vệ tai thỏ \u0026 thanh cử chỉ Android 15/16 chuẩn iQOO Neo 11 / OriginOS; 2) Sửa tiêu đề hiển thị đúng phiên bản động trong app; 3) Giữ trọn R8 Anti-Crack, Snapshot gốc 1:1 \u0026 Cập nhật trực tiếp không vượt link.",
+                    "destination_apk":  "https://zslowcuong.github.io/bio/FlowMax.apk?v=35",
+                    "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D35",
                     "direct_apk":  "FlowMax.apk"
                 },
     "global_maintenance":  {
@@ -425,8 +426,8 @@
                     },
     "flowextra":  {
                       "name":  "FlowMax Ultra Hardware Suite",
-                      "version":  "v3.6.9",
-                      "version_code":  34,
+                      "version":  "v3.6.10",
+                      "version_code":  35,
                       "min_version_code":  14,
                       "force_update":  false,
                       "update_url":  "https://zslowcuong.github.io/bio/?dl=flowmax\u0026tier=vip30h#download",
@@ -434,9 +435,9 @@
                       "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowmax",
                       "download_url":  "https://zslowcuong.github.io/bio/?dl=flowmax#download",
                       "package":  "com.flowextra.optimizer",
-                      "changelog":  "FlowMax v3.6.8 (Chống Crack R8 + XOR Salt + Intro 2K 60fps): Bật mã hóa R8 chống dịch ngược, che khóa xác thực XOR, đồng bộ cổng VIP/FlowSpace+ \u0026 giữ trọn Eco/Turbo/Titan, 8 Module Shizuku, tự tắt ngầm 3 app còn lại.",
-                      "destination_apk":  "https://zslowcuong.github.io/bio/FlowMax.apk?v=34",
-                      "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D34",
+                      "changelog":  "FlowMax v3.6.10 (Chuẩn Android 15/16 targetSdk 35 + Edge-to-Edge): 1) Nâng lên compileSdk/targetSdk 35 với bảo vệ tai thỏ \u0026 thanh cử chỉ Android 15/16 chuẩn iQOO Neo 11 / OriginOS; 2) Sửa tiêu đề hiển thị đúng phiên bản động trong app; 3) Giữ trọn R8 Anti-Crack, Snapshot gốc 1:1 \u0026 Cập nhật trực tiếp không vượt link.",
+                      "destination_apk":  "https://zslowcuong.github.io/bio/FlowMax.apk?v=35",
+                      "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D35",
                       "direct_apk":  "FlowMax.apk"
                   }
 }
