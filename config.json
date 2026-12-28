@@ -180,10 +180,10 @@
                   "direct_apk":  "FlowS.apk"
               },
     "flowz":  {
-                  "release_date":  "2026-12-28",
+                  "release_date":  "2026-12-29",
                   "name":  "FlowZ",
-                  "version":  "v4.4.4",
-                  "version_code":  149,
+                  "version":  "v4.5.0",
+                  "version_code":  150,
                   "min_version_code":  118,
                   "force_update":  false,
                   "update_url":  "https://zslowcuong.github.io/bio/?dl=flowz\u0026tier=vip30h#download",
@@ -191,9 +191,9 @@
                   "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowz",
                   "download_url":  "https://zslowcuong.github.io/bio/?dl=flowz#download",
                   "package":  "com.nebula.hnx",
-                  "changelog":  "FlowZ v4.4.4 (Tích Hợp Unlock 90/120/144 FPS iQOO Chip Q2 + Nền Động Anime Red Eye 60fps + Giao Diện Smooth Fade 120fps): 1) Port trọn bộ Unlock FPS Chip Q2 (90/120/144/144+ \u0026 Thanh kéo tùy chỉnh) + Cửa sổ nổi đo FPS Trước/Sau + Trả Màn Gốc vào thẳng Menu chính \u0026 Menu nổi HUD của FlowZ; 2) Thêm Nền Động Anime Red Eye 60fps mượt mà (tự tắt nền 0% CPU khi vào game, bật/tắt 1 chạm); 3) Đồng bộ Font BeVietnamPro ổn định sắc nét + hiệu ứng chuyển Tab Smooth Fade 120Hz/144Hz.",
-                  "destination_apk":  "https://zslowcuong.github.io/bio/FlowZ.apk?v=149",
-                  "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D149",
+                  "changelog":  "FlowZ v4.5.0 (Nền Video 4K Menu HUD + Nút Tròn X/Y + Việt Hóa 100% + Fix Full AWM \u0026 Keo Tròn 360°): 1) Đưa nền video Anime Red Eye 60fps vào thẳng Menu HUD trong game \u0026 tinh gọn màn hình chính; 2) Quét Máy \u0026 Kéo Tâm AI 1 chạm mượt, thêm Nút Tròn X/Y nổi & khóa chống tụt tâm đầu; 3) Sửa triệt để AWM Giữ Tự Lặp & Vùng AWM ra đạn 100% cả 2 cây; 4) Sửa kéo nút KEO 360° trong HUD, xoay mượt 200Hz \u0026 chọn số lượng keo (Liên tục / 2–6 quả); 5) Việt hóa 100% \u0026 thêm nút hướng dẫn (?) cho mọi chức năng.",
+                  "destination_apk":  "https://zslowcuong.github.io/bio/FlowZ.apk?v=150",
+                  "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D150",
                   "direct_apk":  "FlowZ.apk"
               },
     "flowspace":  {
