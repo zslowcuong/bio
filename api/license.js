@@ -42,6 +42,7 @@ import {
   signCheckinResponse,
   signProKey,
   signVerifyVipResponse,
+  signVipKey,
   verifyGatewayTicket,
   verifySignedKeyFormat,
 } from './_shared.js';
@@ -101,7 +102,7 @@ export default async function handler(req, res) {
     if (action === 'init_gateway') {
       const rawAppParam = String(req.query?.appId || req.query?.app || body.appId || body.app || '').trim();
       const targetAppId = normalizeAppId(rawAppParam.toLowerCase());
-      const validSingleApps = ['flowoptimize', 'flows', 'flowmax', 'flowz', 'flowcore', 'flowkey'];
+      const validSingleApps = ['flowoptimize', 'flows', 'flowmax', 'flowz', 'flowdrop', 'flowafk', 'flowflo', 'flownet', 'flowcore', 'flowkey'];
       if (!rawAppParam || !targetAppId || !validSingleApps.includes(targetAppId)) {
         return res.status(400).json({
           success: false,
@@ -173,7 +174,7 @@ export default async function handler(req, res) {
       }
       const normalizedRawApp = rawAppParam.toLowerCase();
       const targetAppId = normalizeAppId(normalizedRawApp);
-      const validSingleApps = ['flowoptimize', 'flows', 'flowmax', 'flowz', 'flowcore', 'flowkey'];
+      const validSingleApps = ['flowoptimize', 'flows', 'flowmax', 'flowz', 'flowdrop', 'flowafk', 'flowflo', 'flownet', 'flowcore', 'flowkey'];
       if (!targetAppId || !validSingleApps.includes(targetAppId)) {
         return res.status(400).json({
           success: false,
@@ -315,6 +316,183 @@ export default async function handler(req, res) {
         ...mintPayload,
         serverNowUtc,
         ...status,
+      });
+    }
+
+    // 1C) Action: claim_first_trial — One-time 30H Free First-Launch Experience (100% Server HWID + Widevine Locked, Anti-Reset, HMAC ACT_V1 Signed)
+    if (action === 'claim_first_trial') {
+      const rawAppParam = String(req.query?.appId || req.query?.app || body.appId || body.app || '').trim();
+      const targetAppId = normalizeAppId(rawAppParam.toLowerCase());
+      const validTrialApps = ['flowoptimize', 'flows', 'flowmax', 'flowz', 'flowdrop', 'flowafk', 'flowflo', 'flownet', 'flowcore', 'flowkey'];
+      if (!rawAppParam || !targetAppId || !validTrialApps.includes(targetAppId)) {
+        return res.status(400).json({
+          success: false,
+          error: 'INVALID_APP_ID',
+          reason: 'Ứng dụng không hợp lệ để mở khóa 30h trải nghiệm đầu tiên!',
+          serverNowUtc,
+        });
+      }
+
+      const targetHwid = normalizeHwid(req.query?.hwid || body.hwid);
+      const targetLegacy = normalizeHwid(req.query?.legacyHwid || body.legacyHwid);
+      const targetWdv = String(req.query?.widevineHash || body.widevineHash || '').trim().toUpperCase().replace(/[^A-F0-9]/g, '').slice(0, 32);
+      const trialVc = Math.max(0, Number(req.query?.appVersionCode || body.appVersionCode || 0) || 0);
+      const trialModel = String(req.query?.deviceModel || body.deviceModel || '').trim().slice(0, 80);
+
+      const badHwids = new Set(['UNKNOWN', 'NULL', 'NONE', 'TEST', '1234', '12345', 'DEFAULT', 'EMULATOR', 'FLOWZ', 'FLOWOP']);
+      if (!targetHwid || targetHwid.length < 6 || badHwids.has(targetHwid)) {
+        return res.status(400).json({
+          success: false,
+          error: 'INVALID_HWID',
+          reason: 'Mã thiết bị (HWID) không hợp lệ — không thể cấp 30h trải nghiệm!',
+          serverNowUtc,
+        });
+      }
+
+      const rlIp = await checkRateLimit(`first30h_ip:${clientIp}`, 14, 86400);
+      if (!rlIp.allowed) {
+        return res.status(429).json({
+          success: false,
+          error: 'RATE_LIMITED',
+          reason: `Quá nhiều yêu cầu trải nghiệm từ mạng này. Vui lòng thử lại sau ${rlIp.retryAfterSec}s.`,
+          serverNowUtc,
+        });
+      }
+
+      const keyByHwid = `flowly:first30h:${targetAppId}:${targetHwid}`;
+      const keyByLegacy = targetLegacy && targetLegacy.length >= 6 && targetLegacy !== targetHwid
+        ? `flowly:first30h:${targetAppId}:${targetLegacy}`
+        : null;
+      const keyByWdv = targetWdv && targetWdv.length >= 8
+        ? `flowly:first30h_wdv:${targetAppId}:${targetWdv}`
+        : null;
+
+      const [recH, recL, recW] = await Promise.all([
+        dbGetJson(keyByHwid, null),
+        keyByLegacy ? dbGetJson(keyByLegacy, null) : Promise.resolve(null),
+        keyByWdv ? dbGetJson(keyByWdv, null) : Promise.resolve(null),
+      ]);
+      const existing = recW || recH || recL || null;
+      const targetApp = APPS[targetAppId];
+
+      if (existing && Number(existing.expiryUtcMs || 0) > 0) {
+        const origExp = Number(existing.expiryUtcMs);
+        // Backfill cross-indexes so wiping app data / switching AID never leaks a second trial
+        if (!recH) await dbSetJson(keyByHwid, existing);
+        if (keyByLegacy && !recL) await dbSetJson(keyByLegacy, existing);
+        if (keyByWdv && !recW) await dbSetJson(keyByWdv, existing);
+
+        if (origExp <= serverNowUtc) {
+          return res.status(200).json({
+            success: false,
+            alreadyUsed: true,
+            firstTrialUsed: true,
+            firstTrialAvailable: false,
+            error: 'FIRST_TRIAL_ALREADY_USED',
+            reason: `🎁 Thiết bị này đã sử dụng hết 30 giờ trải nghiệm miễn phí lần đầu cho ${targetApp.name}! Vui lòng bấm Lấy Key VIP 30H (miễn phí) hoặc mua Key PRO.`,
+            serverNowUtc,
+          });
+        }
+
+        // Still inside the original 30h window (e.g. user reinstalled) -> restore exact original remaining time without extending!
+        const origKey = String(existing.key || signVipKey(targetAppId, targetHwid, Math.floor(origExp / 1000)));
+        const actSig = signActivateResponse({
+          appId: targetAppId,
+          hwid: targetHwid,
+          serverNowUtc,
+          clientNonce,
+          tier: 'VIP_FREE',
+          key: origKey,
+          plan: 'TRIAL30H',
+          expiryUtcMs: origExp,
+          isAllApps: false,
+        });
+        return res.status(200).json({
+          success: true,
+          alreadyClaimed: true,
+          firstTrialUsed: true,
+          firstTrialAvailable: false,
+          tier: 'VIP_FREE',
+          appId: targetAppId,
+          isAllApps: false,
+          hwid: targetHwid,
+          key: origKey,
+          plan: 'TRIAL30H',
+          expiryUtcMs: origExp,
+          serverNowUtc,
+          clientNonce,
+          respSig: actSig,
+          message: `✅ Đã khôi phục thời gian còn lại của gói 30h trải nghiệm đầu tiên cho ${targetApp.name}!`,
+        });
+      }
+
+      // First-time claim on this physical device for this app -> issue genuine server-signed 30H key!
+      const expiryUtcMs = serverNowUtc + 30 * 3600 * 1000;
+      const expirySec = Math.floor(expiryUtcMs / 1000);
+      const trialKey = signVipKey(targetAppId, targetHwid, expirySec);
+      const trialHash24 = sha256Hex(trialKey).slice(0, 24);
+
+      const newRec = {
+        key: trialKey,
+        appId: targetAppId,
+        hwid: targetHwid,
+        legacyHwid: targetLegacy || '',
+        widevineHash: targetWdv || '',
+        deviceModel: trialModel,
+        claimedAtUtc: serverNowUtc,
+        expiryUtcMs,
+        appVersionCode: trialVc,
+      };
+
+      await Promise.all([
+        dbSetJson(keyByHwid, newRec),
+        keyByLegacy ? dbSetJson(keyByLegacy, newRec) : Promise.resolve(),
+        keyByWdv ? dbSetJson(keyByWdv, newRec) : Promise.resolve(),
+        dbSetJsonEx(`flowly:vip_minted:${trialHash24}`, {
+          key: trialKey,
+          appId: targetAppId,
+          hwid: targetHwid,
+          expiryUtcMs,
+          mintedAtUtc: serverNowUtc,
+          isFirstTrial30h: true,
+        }, 36 * 3600),
+        dbSetJsonEx(`flowly:vip_seen:${trialHash24}`, {
+          expiryUtcMs,
+          hwid: targetHwid,
+          appId: targetAppId,
+          boundVersionCode: trialVc,
+          isFirstTrial30h: true,
+        }, 36 * 3600),
+      ]);
+
+      const actSig = signActivateResponse({
+        appId: targetAppId,
+        hwid: targetHwid,
+        serverNowUtc,
+        clientNonce,
+        tier: 'VIP_FREE',
+        key: trialKey,
+        plan: 'TRIAL30H',
+        expiryUtcMs,
+        isAllApps: false,
+      });
+
+      return res.status(200).json({
+        success: true,
+        firstTrialClaimedNow: true,
+        firstTrialUsed: true,
+        firstTrialAvailable: false,
+        tier: 'VIP_FREE',
+        appId: targetAppId,
+        isAllApps: false,
+        hwid: targetHwid,
+        key: trialKey,
+        plan: 'TRIAL30H',
+        expiryUtcMs,
+        serverNowUtc,
+        clientNonce,
+        respSig: actSig,
+        message: `🎁 Đã mở khóa 30 Giờ Trải Nghiệm Miễn Phí lần đầu cho ${targetApp.name}!`,
       });
     }
 
@@ -1068,6 +1246,19 @@ export default async function handler(req, res) {
       const respTrialEnd = trialEnabled ? record.trialEndUtc : 0;
       const respSyncedKey = matchingPro ? String(matchingPro.key || '') : '';
       const respSyncedExpiry = matchingPro ? Number(matchingPro.expiryUtcMs || 0) : 0;
+
+      // Check one-time 30h first-launch trial status on server (HWID + legacyHwid + Widevine locked)
+      let firstTrialRec = null;
+      try {
+        const ftCalls = [
+          dbGetJson(`flowly:first30h:${appId}:${hwid}`, null),
+          (legacyHwid && legacyHwid !== hwid) ? dbGetJson(`flowly:first30h:${appId}:${legacyHwid}`, null) : Promise.resolve(null),
+          (widevineHash && widevineHash.length >= 8) ? dbGetJson(`flowly:first30h_wdv:${appId}:${widevineHash}`, null) : Promise.resolve(null),
+        ];
+        const [ftH, ftL, ftW] = await Promise.all(ftCalls);
+        firstTrialRec = ftW || ftH || ftL || null;
+      } catch (_) {}
+
       const respSig = signCheckinResponse({
         appId,
         hwid,
@@ -1093,6 +1284,9 @@ export default async function handler(req, res) {
         trialStartUtc: respTrialStart,
         trialEndUtc: respTrialEnd,
         trialRemainingMs: effectiveTrialRemainingMs,
+        firstTrialAvailable: !firstTrialRec,
+        firstTrialUsed: Boolean(firstTrialRec),
+        firstTrialExpiryUtc: firstTrialRec ? Number(firstTrialRec.expiryUtcMs || 0) : 0,
         lastResetId: record.lastResetId || '',
         resetAppliedNow,
         activeKeyRevoked,

@@ -343,6 +343,18 @@
                 <button type="button" onclick="retryForApp('flows')"
                     style="padding:8px;border-radius:10px;border:1px solid #10b981;background:rgba(16,185,129,0.2);color:#a7f3d0;font-weight:800;font-size:12px;cursor:pointer;">⚡
                     FlowS</button>
+                <button type="button" onclick="retryForApp('flowdrop')"
+                    style="padding:8px;border-radius:10px;border:1px solid #0ea5e9;background:rgba(14,165,233,0.2);color:#bae6fd;font-weight:800;font-size:12px;cursor:pointer;">💧
+                    FlowDrop</button>
+                <button type="button" onclick="retryForApp('flowafk')"
+                    style="padding:8px;border-radius:10px;border:1px solid #10b981;background:rgba(16,185,129,0.2);color:#a7f3d0;font-weight:800;font-size:12px;cursor:pointer;">🌙
+                    FlowAFK</button>
+                <button type="button" onclick="retryForApp('flowflo')"
+                    style="padding:8px;border-radius:10px;border:1px solid #f472b6;background:rgba(244,114,182,0.2);color:#fbcfe8;font-weight:800;font-size:12px;cursor:pointer;">🌹
+                    FlowFlo</button>
+                <button type="button" onclick="retryForApp('flownet')"
+                    style="padding:8px;border-radius:10px;border:1px solid #34d399;background:rgba(52,211,153,0.2);color:#a7f3d0;font-weight:800;font-size:12px;cursor:pointer;">🛡️
+                    FlowNet</button>
                 <button type="button" onclick="retryForApp('flowkey')"
                     style="grid-column:span 2;padding:8px;border-radius:10px;border:1px solid #f59e0b;background:rgba(245,158,11,0.2);color:#fde68a;font-weight:800;font-size:12px;cursor:pointer;">🖱️
                     FlowKey PC (Keymapper)</button>
@@ -413,7 +425,11 @@
             flowultra: { id: 'flowmax', name: 'FlowMax', prefix: 'FLOWMAX', scheme: 'flowmax', pkg: 'com.flowextra.optimizer', logo: 'flowmax_logo.png' },
             flowextra: { id: 'flowmax', name: 'FlowMax', prefix: 'FLOWMAX', scheme: 'flowmax', pkg: 'com.flowextra.optimizer', logo: 'flowmax_logo.png' },
             flowcore: { id: 'flowcore', name: 'FlowCore', prefix: 'FLOWCORE', scheme: 'flowcore', pkg: 'com.flowcore.brain', logo: 'app_logo.png' },
-            flowkey: { id: 'flowkey', name: 'FlowKey PC', prefix: 'FLOWKEY', scheme: 'flowkey', pkg: 'com.flowly.flowkey.pc', logo: 'icon_keymapper.png' }
+            flowkey: { id: 'flowkey', name: 'FlowKey PC', prefix: 'FLOWKEY', scheme: 'flowkey', pkg: 'com.flowly.flowkey.pc', logo: 'icon_keymapper.png' },
+            flowdrop: { id: 'flowdrop', name: 'FlowDrop', prefix: 'FLOWDROP', scheme: 'flowdrop', pkg: 'vn.flowengine.flowdrop', logo: 'icon_flowdrop.png' },
+            flowafk: { id: 'flowafk', name: 'FlowAFK', prefix: 'FLOWAFK', scheme: 'flowafk', pkg: 'vn.flowengine.flowafk', logo: 'icon_flowafk.png' },
+            flowflo: { id: 'flowflo', name: 'FlowFlo Pro', prefix: 'FLOWFLO', scheme: 'flowflo', pkg: 'vn.flowengine.flowflo', logo: 'icon_flowflo.png' },
+            flownet: { id: 'flownet', name: 'FlowNet VPN', prefix: 'FLOWNET', scheme: 'flownet', pkg: 'vn.flowengine.flownet', logo: 'icon_flownet.png' }
         };
 
         function normalizeClientAppId(raw) {
@@ -425,6 +441,10 @@
             if (s === 'flowz' || s === 'com.flows.flowz' || s === 'com.nebula.hnx') return 'flowz';
             if (s === 'flowcore' || s === 'com.flowcore.brain' || s === 'com.flowengine.core') return 'flowcore';
             if (s === 'flowkey' || s === 'flowkeypc' || s === 'keymapper' || s === 'com.flowly.flowkey.pc') return 'flowkey';
+            if (s === 'flowdrop' || s === 'vn.flowengine.flowdrop') return 'flowdrop';
+            if (s === 'flowafk' || s === 'vn.flowengine.flowafk') return 'flowafk';
+            if (s === 'flowflo' || s === 'flowflopro' || s === 'vn.flowengine.flowflo') return 'flowflo';
+            if (s === 'flownet' || s === 'flownetvpn' || s === 'vn.flowengine.flownet') return 'flownet';
             return APPS[s] ? APPS[s].id : '';
         }
 

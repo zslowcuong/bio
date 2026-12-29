@@ -116,6 +116,38 @@ export const APPS = {
     package: 'com.flowly.flowkey.pc',
     scheme: 'flowkey',
   },
+  flowdrop: {
+    id: 'flowdrop',
+    name: 'FlowDrop',
+    prefix: 'FLOWDROP',
+    salt: 'FLOWLY_2026_FLOWDROP_SALT_27C4',
+    package: 'vn.flowengine.flowdrop',
+    scheme: 'flowdrop',
+  },
+  flowafk: {
+    id: 'flowafk',
+    name: 'FlowAFK',
+    prefix: 'FLOWAFK',
+    salt: 'FLOWLY_2026_FLOWAFK_SALT_63E2',
+    package: 'vn.flowengine.flowafk',
+    scheme: 'flowafk',
+  },
+  flowflo: {
+    id: 'flowflo',
+    name: 'FlowFlo Pro',
+    prefix: 'FLOWFLO',
+    salt: 'FLOWLY_2026_FLOWFLO_SALT_89A1',
+    package: 'vn.flowengine.flowflo',
+    scheme: 'flowflo',
+  },
+  flownet: {
+    id: 'flownet',
+    name: 'FlowNet VPN',
+    prefix: 'FLOWNET',
+    salt: 'FLOWLY_2026_FLOWNET_SALT_54D8',
+    package: 'vn.flowengine.flownet',
+    scheme: 'flownet',
+  },
 };
 
 export function normalizeAppId(raw) {
@@ -127,6 +159,10 @@ export function normalizeAppId(raw) {
   if (s === 'flowz' || s === 'com.flows.flowz' || s === 'com.nebula.hnx') return 'flowz';
   if (s === 'flowcore' || s === 'com.flowcore.brain' || s === 'com.flowengine.core') return 'flowcore';
   if (s === 'flowkey' || s === 'flowkeypc' || s === 'keymapper' || s === 'com.flowly.flowkey.pc') return 'flowkey';
+  if (s === 'flowdrop' || s === 'vn.flowengine.flowdrop') return 'flowdrop';
+  if (s === 'flowafk' || s === 'vn.flowengine.flowafk') return 'flowafk';
+  if (s === 'flowflo' || s === 'flowflopro' || s === 'vn.flowengine.flowflo') return 'flowflo';
+  if (s === 'flownet' || s === 'flownetvpn' || s === 'vn.flowengine.flownet') return 'flownet';
   return 'all';
 }
 
