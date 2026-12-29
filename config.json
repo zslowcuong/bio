@@ -1,477 +1,477 @@
 {
-    "project":  "Flow Ecosystem (FlowOptimize, FlowS, FlowUltra \u0026 FlowExtra)",
-    "copyright":  "© Bản quyền thuộc về Flowly Engine",
-    "free_forever":  false,
-    "vercel_api_base":  "https://bio-seven-nu.vercel.app",
-    "api_token":  "6ae77b1c1473a714b32b2a3a",
-    "tiktok":  "https://www.tiktok.com/@xxd5974",
-    "tiktok_secondary":  "https://www.tiktok.com/@flowengine.tech",
-    "telegram":  "https://t.me/+dtVBEzwuN2Q4NmI9",
-    "telegram_bot":  "https://t.me/FlowCSKH_bot",
-    "wait_seconds":  8,
-    "revoked_keys":  [
-                         "FLOWALL-PRO-OPPO_95CEA305-LIFE-EAD6-95D7C8A0",
-                         "FLOWEXTRA-PRO-OPPO_95CEA305-LIFE-A524-90ED55FC"
-                     ],
-    "event_keys":  {
-                       "flowoptimize":  {
-                                            "active":  false,
-                                            "key_sha256":  "",
-                                            "duration_hours":  24,
-                                            "expires_at_utc":  0,
-                                            "title":  "Sự Kiện PRO FlowOptimize",
-                                            "notice":  "Nhận mã Key Event FlowOptimize tại Admin Dashboard hoặc Nhóm Telegram"
-                                        },
-                       "flows":  {
-                                     "active":  false,
-                                     "key_sha256":  "",
-                                     "duration_hours":  24,
-                                     "expires_at_utc":  0,
-                                     "title":  "Sự Kiện PRO FlowS",
-                                     "notice":  "Nhận mã Key Event FlowS tại Admin Dashboard hoặc Nhóm Telegram"
-                                 },
-                       "flowmax":  {
-                                       "active":  false,
-                                       "key_sha256":  "",
-                                       "duration_hours":  24,
-                                       "expires_at_utc":  0,
-                                       "title":  "Sự Kiện PRO FlowMax",
-                                       "notice":  "Nhận mã Key Event FlowMax tại Admin Dashboard hoặc Nhóm Telegram"
-                                   },
-                       "flowultra":  {
-                                         "active":  false,
-                                         "key_sha256":  "",
-                                         "duration_hours":  24,
-                                         "expires_at_utc":  0,
-                                         "title":  "Sự Kiện PRO FlowUltra",
-                                         "notice":  "Nhận mã Key Event FlowUltra tại Admin Dashboard hoặc Nhóm Telegram"
-                                     },
-                       "flowextra":  {
-                                         "active":  false,
-                                         "key_sha256":  "",
-                                         "duration_hours":  24,
-                                         "expires_at_utc":  0,
-                                         "title":  "Sự Kiện PRO FlowExtra",
-                                         "notice":  "Nhận mã Key Event FlowExtra tại Admin Dashboard hoặc Nhóm Telegram"
-                                     },
-                       "flowz":  {
-                                     "active":  false,
-                                     "key_sha256":  "",
-                                     "duration_hours":  24,
-                                     "expires_at_utc":  0,
-                                     "title":  "Sự Kiện PRO FlowZ",
-                                     "notice":  "Nhận mã Key Event FlowZ tại Admin Dashboard hoặc Nhóm Telegram"
-                                 },
-                       "flowcore":  {
-                                        "active":  false,
-                                        "key_sha256":  "",
-                                        "duration_hours":  24,
-                                        "expires_at_utc":  0,
-                                        "title":  "Sự Kiện PRO FlowCore Brain AI",
-                                        "notice":  "Nhận mã Key Event FlowCore tại Admin Dashboard hoặc Nhóm Telegram"
-                                    },
-                       "flowkey":  {
-                                       "active":  false,
-                                       "key_sha256":  "",
-                                       "duration_hours":  24,
-                                       "expires_at_utc":  0,
-                                       "title":  "Sự Kiện PRO FlowKey PC",
-                                       "notice":  "Nhận mã Key Event FlowKey PC tại Admin Dashboard hoặc Nhóm Telegram"
-                                   }
-                   },
-    "global_resets":  {
-                          "flowoptimize":  {
-                                               "active":  false,
-                                               "resetId":  "",
-                                               "duration_hours":  72,
-                                               "title":  "",
-                                               "notice":  "",
-                                               "triggered_at_utc":  0
-                                           },
-                          "flows":  {
-                                        "active":  false,
-                                        "resetId":  "",
-                                        "duration_hours":  72,
-                                        "title":  "",
-                                        "notice":  "",
-                                        "triggered_at_utc":  0
-                                    },
-                          "flowmax":  {
-                                          "active":  false,
-                                          "resetId":  "",
-                                          "duration_hours":  72,
-                                          "title":  "",
-                                          "notice":  "",
-                                          "triggered_at_utc":  0
-                                      },
-                          "flowultra":  {
-                                            "active":  false,
-                                            "resetId":  "",
-                                            "duration_hours":  72,
-                                            "title":  "",
-                                            "notice":  "",
-                                            "triggered_at_utc":  0
-                                        },
-                          "flowextra":  {
-                                            "active":  false,
-                                            "resetId":  "",
-                                            "duration_hours":  72,
-                                            "title":  "",
-                                            "notice":  "",
-                                            "triggered_at_utc":  0
-                                        },
-                          "flowz":  {
-                                        "active":  false,
-                                        "resetId":  "",
-                                        "duration_hours":  72,
-                                        "title":  "",
-                                        "notice":  "",
-                                        "triggered_at_utc":  0
-                                    },
-                          "flowcore":  {
-                                           "active":  false,
-                                           "resetId":  "",
-                                           "duration_hours":  72,
-                                           "title":  "",
-                                           "notice":  "",
-                                           "triggered_at_utc":  0
-                                       },
-                          "flowkey":  {
-                                          "active":  false,
-                                          "resetId":  "",
-                                          "duration_hours":  72,
-                                          "title":  "",
-                                          "notice":  "",
-                                          "triggered_at_utc":  0
-                                      }
-                      },
-    "flowoptimize":  {
-                         "release_date":  "2026-12-28",
-                         "name":  "FlowOptimize HyperCore",
-                         "version":  "v4.2.8",
-                         "version_code":  59,
-                         "min_version_code":  13,
-                         "force_update":  false,
-                         "update_url":  "https://zslowcuong.github.io/bio/?dl=flowoptimize\u0026tier=vip30h#download",
-                         "vip_update_url":  "https://zslowcuong.github.io/bio/?dl=flowoptimize\u0026tier=vip30h#download",
-                         "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowoptimize",
-                         "download_url":  "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
-                         "package":  "com.example.gameoptimizer",
-                         "changelog":  "FlowOp v4.2.8 (Siêu Gọn -40% Chỉ 28 MiB + Báo Cáo FPS Sau Trận + Combo FlowZ): 1) Lọc sạch 18.7 MB thư viện x86 thừa giúp tải nhanh gấp đôi qua 4G; 2) Nâng cấp Cửa sổ nổi FPS thêm nút Báo Cáo Trận Đấu (📊 copy nhanh FPS TB / thấp nhất / độ ổn định / nhiệt pin); 3) Giữ nguyên cờ Chip Q2 144 FPS khi chuyển sang FlowZ HUD + Cập nhật trực tiếp SHA-256.",
-                         "destination_apk":  "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=59",
-                         "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D59",
-                         "direct_apk":  "FlowOptimize.apk"
-                     },
-    "flows":  {
-                  "release_date":  "2026-12-28",
-                  "name":  "FlowS Gamer Tuner",
-                  "version":  "v3.2.8",
-                  "version_code":  28,
-                  "min_version_code":  8,
-                  "force_update":  false,
-                  "update_url":  "https://zslowcuong.github.io/bio/?dl=flows\u0026tier=vip30h#download",
-                  "vip_update_url":  "https://zslowcuong.github.io/bio/?dl=flows\u0026tier=vip30h#download",
-                  "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flows",
-                  "download_url":  "https://zslowcuong.github.io/bio/?dl=flows#download",
-                  "package":  "com.flows.gaming",
-                  "changelog":  "FlowS v3.2.8 (Cập Nhật Trực Tiếp 0 Vượt Link + Chính Sách Key PRO / VIP 30H): 1) Hỗ trợ tải \u0026 cài bản cập nhật trực tiếp ngay trong app với xác thực SHA-256 (không vượt link tải APK); 2) Khách Key PRO tự động giữ nguyên 100% bản quyền sau cập nhật, gói Free VIP 30H Get Key lại 1 lần để vào bản mới; 3) Giữ trọn Intro 2K 60fps, hạ Scale 60%–100%, mở khóa 90/120Hz \u0026 tự tắt ngầm 3 app còn lại.",
-                  "destination_apk":  "https://zslowcuong.github.io/bio/FlowS.apk?v=28",
-                  "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowS.apk%3Fv%3D28",
-                  "direct_apk":  "FlowS.apk"
-              },
-    "flowz":  {
-                  "release_date":  "2026-12-29",
-                  "name":  "FlowZ",
-                  "version":  "v4.5.3",
-                  "version_code":  153,
-                  "min_version_code":  118,
-                  "force_update":  false,
-                  "update_url":  "https://zslowcuong.github.io/bio/?dl=flowz\u0026tier=vip30h#download",
-                  "vip_update_url":  "https://zslowcuong.github.io/bio/?dl=flowz\u0026tier=vip30h#download",
-                  "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowz",
-                  "download_url":  "https://zslowcuong.github.io/bio/?dl=flowz#download",
-                  "package":  "com.nebula.hnx",
-                  "changelog":  "FlowZ v4.5.3 (Fix Triệt Để Kẹt Cảm Ứng, Vuốt Lên & Loạn Cảm Ứng + 4 Macro Bom Keo): 1) Vá kẹt ngón / loạn cảm ứng ở tầng nhân (ACTION_CANCEL khi đóng grab, chống trùng POINTER_DOWN, gửi ACTION_UP chuẩn khi đồng bộ, sync xoay màn hình 0ms); 2) Mở thông cử chỉ vuốt lên thanh điều hướng & màn hình dọc + trần kéo tâm an toàn không chạm status bar OriginOS; 3) Tạm dừng 0ms khi bung Đổi Macro Nhanh & Nút X/Y + chống bấm nhầm Auto Keo Buông Bắn.",
-                  "destination_apk":  "https://zslowcuong.github.io/bio/FlowZ.apk?v=153",
-                  "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D153",
-                  "direct_apk":  "FlowZ.apk"
-              },
-    "flowspace":  {
-                      "release_date":  "2026-12-28",
-                      "name":  "FlowSpace+ PRO Hub",
-                      "version":  "v1.0.6",
-                      "version_code":  7,
-                      "min_version_code":  1,
-                      "force_update":  false,
-                      "update_url":  "https://zslowcuong.github.io/bio/vip.html",
-                      "vip_update_url":  "https://zslowcuong.github.io/bio/vip.html",
-                      "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html",
-                      "download_url":  "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=7",
-                      "package":  "vn.flowengine.flowspace",
-                      "changelog":  "FlowSpace+ v1.0.6 (Kho 8 App PRO All-in-One 0s + FlowDrop + FlowAFK): 1) Nâng cấp kho tải trực tiếp 0s tích hợp đầy đủ 8 app chính chủ: FlowOp, FlowZ v4.4.4, FlowMax, FlowS, FlowDrop v1.0.0, FlowAFK v1.0.0, FlowFlo Pro, FlowNet VPN; 2) Giữ nguyên chống xung đột thông minh 0°C, logo nền trắng đồng bộ, R8 + HMAC VIP_V1.",
-                      "destination_apk":  "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=7",
-                      "direct_apk":  "FlowSpacePlus.apk"
-                  },
-    "flowcore":  {
-                     "name":  "FlowCore Brain AI",
-                     "version":  "v3.7.0",
-                     "version_code":  370,
-                     "min_version_code":  1,
-                     "force_update":  false,
-                     "update_url":  "https://zslowcuong.github.io/bio/?dl=flowcore#download",
-                     "vip_update_url":  "https://zslowcuong.github.io/bio/?dl=flowcore#download",
-                     "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowcore",
-                     "download_url":  "https://zslowcuong.github.io/bio/?dl=flowcore#download",
-                     "package":  "com.flowcore.brain",
-                     "changelog":  "FlowCore Brain AI v3.7.0: Trung tâm kích hoạt 1 chạm toàn hệ sinh thái FlowLink All-in-One, đồng bộ Key FLOWALL tức thì, Auto-Restore thông minh, DEX2OAT \u0026 Cập nhật OTA trực tiếp.",
-                     "destination_apk":  "https://zslowcuong.github.io/bio/FlowCore.apk?v=370",
-                     "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowCore.apk%3Fv%3D370",
-                     "direct_apk":  "FlowCore.apk"
-                 },
-    "flowultra":  {
-                      "name":  "FlowUltra HyperCore",
-                      "version":  "v3.7.0",
-                      "version_code":  37,
-                      "min_version_code":  1,
-                      "force_update":  false,
-                      "update_url":  "https://zslowcuong.github.io/bio/?dl=flowmax#download",
-                      "vip_update_url":  "https://zslowcuong.github.io/bio/?dl=flowmax#download",
-                      "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowmax",
-                      "download_url":  "https://zslowcuong.github.io/bio/FlowUltra.apk?v=370",
-                      "package":  "com.flows.flowultra",
-                      "changelog":  "FlowUltra v3.7.0: Đồng bộ chuẩn chữ ký HyperCore v3.7.0, Cầu nối FlowLink All-in-One, Trợ lý Shizuku Wi-Fi \u0026 OTA 1 chạm.",
-                      "destination_apk":  "https://zslowcuong.github.io/bio/FlowUltra.apk?v=370",
-                      "direct_apk":  "FlowUltra.apk"
-                  },
-    "flowkey":  {
-                    "name":  "FlowKey PC Pro",
-                    "version":  "v2.0.0",
-                    "version_code":  200,
-                    "min_version_code":  1,
-                    "force_update":  false,
-                    "update_url":  "https://zslowcuong.github.io/bio/",
-                    "vip_update_url":  "https://zslowcuong.github.io/bio/getkey.html?app=flowkey",
-                    "pro_update_url":  "https://zslowcuong.github.io/bio/shop.html?app=flowkey",
-                    "download_url":  "https://zslowcuong.github.io/bio/",
-                    "package":  "com.flowly.flowkey.pc",
-                    "changelog":  "FlowKey PC v2.0.0: Giao diện Esports mới, đóng gói EXE độc lập, đồng bộ GetKey VIP 30h \u0026 Key PRO qua Flowly Engine."
-                },
-    "tools_store":  {
-                        "brotx":  {
-                                      "name":  "BrotX Optimizer v10 🔥",
-                                      "tag":  "HOT \u0026 NEW",
-                                      "desc":  "Bản nâng cấp v10.0.0 — Bung xung CPU/GPU, dọn dẹp UAD \u0026 tối ưu gaming qua Shizuku/ADB",
-                                      "file":  "BrotX-v10.apk",
-                                      "gofile":  "https://gofile.io/d/RaSXG0aV",
-                                      "destination_apk":  "https://zslowcuong.github.io/bio/BrotX-v10.apk",
-                                      "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FBrotX-v10.apk"
-                                  },
-                        "shizuku":  {
-                                        "name":  "Shizuku Official 🐱",
-                                        "tag":  "BẮT BUỘC",
-                                        "desc":  "Chạy ứng dụng tối ưu không cần Root qua ADB Shell UID 2000",
-                                        "file":  "Shizuku.apk",
-                                        "gofile":  "https://gofile.io/d/DkhZ4xaM",
-                                        "destination_apk":  "https://zslowcuong.github.io/bio/Shizuku.apk",
-                                        "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FShizuku.apk"
-                                    },
-                        "shizukunext":  {
-                                            "name":  "Shizuku-Next ⚡",
-                                            "tag":  "WATCHDOG 24/7",
-                                            "desc":  "Watchdog tự động hồi sinh kết nối \u0026 hỗ trợ ADB Modules",
-                                            "file":  "Shizuku-Next.apk",
-                                            "gofile":  "https://gofile.io/d/AdqIc0Gp",
-                                            "destination_apk":  "https://zslowcuong.github.io/bio/Shizuku-Next.apk",
-                                            "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FShizuku-Next.apk"
-                                        },
-                        "toolpc":  {
-                                       "name":  "Tool Kích Hoạt Shizuku (PC) 💻",
-                                       "tag":  "1-CLICK",
-                                       "desc":  "Tự động cài đặt driver và kích hoạt Shizuku qua cáp USB",
-                                       "file":  "TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat",
-                                       "gofile":  "https://raw.githubusercontent.com/zslowcuong/bio/main/TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat",
-                                       "destination_apk":  "https://raw.githubusercontent.com/zslowcuong/bio/main/TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat",
-                                       "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A//raw.githubusercontent.com/zslowcuong/bio/main/TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat"
-                                   },
-                        "voidadb":  {
-                                        "name":  "VOID ADB VIE 🔥",
-                                        "tag":  "HOT APP",
-                                        "desc":  "Siêu công cụ Void ADB Việt Hóa 100% • Mod By FlowEngine ép xung GPU \u0026 tối ưu Shizuku",
-                                        "file":  "VOID_ADB_VIE.apk",
-                                        "gofile":  "https://zslowcuong.github.io/bio/VOID_ADB_VIE.apk",
-                                        "destination_apk":  "https://zslowcuong.github.io/bio/VOID_ADB_VIE.apk",
-                                        "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FVOID_ADB_VIE.apk"
-                                    },
-                        "setedit":  {
-                                        "name":  "SetEdit++ 🔥",
-                                        "tag":  "DATABASE EDITOR",
-                                        "desc":  "Công cụ chỉnh sửa thông số bảng System, Secure \u0026 Global Database mạnh mẽ",
-                                        "file":  "SetEdit++.apk",
-                                        "gofile":  "https://zslowcuong.github.io/bio/SetEdit++.apk",
-                                        "destination_apk":  "https://zslowcuong.github.io/bio/SetEdit++.apk",
-                                        "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FSetEdit%2B%2B.apk"
-                                    },
-                        "flowmod":  {
-                                        "name":  "FlowMod v18.5 Anime ✨",
-                                        "tag":  "HOT • ANIME EDITION",
-                                        "desc":  "Turbo Game Booster \u0026 Custom Mod Pack giao diện Anime cho Liên Quân, PUBG \u0026 Gaming Android",
-                                        "file":  "FlowMod.apk",
-                                        "version":  "v18.5",
-                                        "version_code":  185,
-                                        "package":  "com.modaov.turbogamebooster",
-                                        "gofile":  "https://zslowcuong.github.io/bio/FlowMod.apk?v=185",
-                                        "destination_apk":  "https://zslowcuong.github.io/bio/FlowMod.apk?v=185",
-                                        "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMod.apk%3Fv%3D185"
-                                    }
-                    },
-    "trial_enabled":  false,
-    "trial_duration_hours":  0,
-    "setedit":  {
-                    "name":  "SetEdit++ (Settings Database Editor)",
-                    "version":  "v1.0.0",
-                    "version_code":  18,
-                    "destination_apk":  "https://zslowcuong.github.io/bio/SetEdit++.apk",
-                    "direct_apk":  "SetEdit++.apk"
-                },
-    "flowmax":  {
-                    "release_date":  "2026-12-28",
-                    "name":  "FlowMax Ultra Hardware Suite",
-                    "version":  "v3.6.10",
-                    "version_code":  35,
-                    "min_version_code":  14,
-                    "force_update":  false,
-                    "update_url":  "https://zslowcuong.github.io/bio/?dl=flowmax\u0026tier=vip30h#download",
-                    "vip_update_url":  "https://zslowcuong.github.io/bio/?dl=flowmax\u0026tier=vip30h#download",
-                    "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowmax",
-                    "download_url":  "https://zslowcuong.github.io/bio/?dl=flowmax#download",
-                    "package":  "com.flowextra.optimizer",
-                    "changelog":  "FlowMax v3.6.10 (Chuẩn Android 15/16 targetSdk 35 + Edge-to-Edge): 1) Nâng lên compileSdk/targetSdk 35 với bảo vệ tai thỏ \u0026 thanh cử chỉ Android 15/16 chuẩn iQOO Neo 11 / OriginOS; 2) Sửa tiêu đề hiển thị đúng phiên bản động trong app; 3) Giữ trọn R8 Anti-Crack, Snapshot gốc 1:1 \u0026 Cập nhật trực tiếp không vượt link.",
-                    "destination_apk":  "https://zslowcuong.github.io/bio/FlowMax.apk?v=35",
-                    "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D35",
-                    "direct_apk":  "FlowMax.apk"
-                },
-    "global_maintenance":  {
-                               "active":  false,
-                               "title":  "🛑 HỆ THỐNG FLOWENGINE ĐANG BẢO TRÌ \u0026 NÂNG CẤP V3.0.1",
-                               "notice":  "Hệ sinh thái FlowEngine đang tạm dừng để bảo trì máy chủ và nâng cấp tính năng mới. Người dùng vui lòng cập nhật phiên bản mới nhất bên dưới:",
-                               "vip_download_url":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2F",
-                               "pro_download_url":  "https://zslowcuong.github.io/bio/",
-                               "allow_dismiss":  false,
-                               "updated_at_utc":  0
-                           },
-    "maintenance":  {
-                        "all":  {
-                                    "active":  false,
-                                    "title":  "🛑 HỆ THỐNG FLOWENGINE ĐANG BẢO TRÌ \u0026 NÂNG CẤP V3.0.1",
-                                    "notice":  "Hệ sinh thái FlowEngine đang tạm dừng để bảo trì máy chủ và nâng cấp tính năng mới. Người dùng vui lòng cập nhật phiên bản mới nhất bên dưới:",
-                                    "vip_download_url":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2F",
-                                    "pro_download_url":  "https://zslowcuong.github.io/bio/",
-                                    "allow_dismiss":  false,
-                                    "updated_at_utc":  0
-                                },
-                        "flowmax":  {
-                                        "active":  false,
-                                        "title":  "🛑 THÔNG BÁO BẢO TRÌ \u0026 NÂNG CẤP FLOWMAX V3.0.1",
-                                        "notice":  "Ứng dụng FlowMax đang tạm ngưng hoạt động để vá lỗi và nâng cấp GPU Turbo 360Hz. Vui lòng tải phiên bản mới nhất bên dưới:",
-                                        "vip_download_url":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk",
-                                        "pro_download_url":  "https://zslowcuong.github.io/bio/FlowMax.apk",
-                                        "allow_dismiss":  false,
-                                        "updated_at_utc":  0
-                                    },
-                        "flowoptimize":  {
-                                             "active":  false,
-                                             "title":  "🛑 THÔNG BÁO BẢO TRÌ \u0026 NÂNG CẤP FLOWOPTIMIZE V2.5.0",
-                                             "notice":  "FlowOptimize đang tạm ngưng để nâng cấp thuật toán tự dọn RAM ngầm không hiện thông báo và bảo vệ nhiệt độ máy. Vui lòng cập nhật ngay:",
-                                             "vip_download_url":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk",
-                                             "pro_download_url":  "https://zslowcuong.github.io/bio/FlowOptimize.apk",
-                                             "allow_dismiss":  false,
-                                             "updated_at_utc":  0
-                                         },
-                        "flows":  {
-                                      "active":  false,
-                                      "title":  "🛑 THÔNG BÁO BẢO TRÌ \u0026 NÂNG CẤP FLOWS V2.5.0",
-                                      "notice":  "FlowS đang bảo trì nâng cấp chế độ Crazy Mode cực đại và tối ưu mượt mà không nóng máy. Vui lòng tải bản vá lỗi mới:",
-                                      "vip_download_url":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowS.apk",
-                                      "pro_download_url":  "https://zslowcuong.github.io/bio/FlowS.apk",
-                                      "allow_dismiss":  false,
-                                      "updated_at_utc":  0
-                                  },
-                        "flowz":  {
-                                      "active":  false,
-                                      "title":  "🛑 THÔNG BÁO BẢO TRÌ \u0026 NÂNG CẤP FLOWZ VIP V3.0.1",
-                                      "notice":  "FlowZ VIP đang bảo trì nâng cấp nút chỉnh sơ đồ kéo thả độ nhạy và menu đóng mở linh hoạt. Vui lòng tải bản cập nhật mới nhất:",
-                                      "vip_download_url":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk",
-                                      "pro_download_url":  "https://zslowcuong.github.io/bio/FlowZ.apk",
-                                      "allow_dismiss":  false,
-                                      "updated_at_utc":  0
-                                  },
-                        "flowcore":  {
-                                         "active":  false,
-                                         "title":  "🛑 THÔNG BÁO BẢO TRÌ \u0026 NÂNG CẤP FLOWCORE BRAIN",
-                                         "notice":  "FlowCore Brain AI đang nâng cấp hệ thống điều phối 5 app chống xung đột và tối ưu pin ColorOS/HyperOS. Vui lòng cập nhật ngay:",
-                                         "vip_download_url":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowCore.apk",
-                                         "pro_download_url":  "https://zslowcuong.github.io/bio/FlowCore.apk",
-                                         "allow_dismiss":  false,
-                                         "updated_at_utc":  0
-                                     },
-                        "flowkey":  {
-                                        "active":  false,
-                                        "title":  "🛑 THÔNG BÁO BẢO TRÌ \u0026 NÂNG CẤP FLOWKEY PC",
-                                        "notice":  "FlowKey PC đang nâng cấp hệ thống điều khiển USB Keymapper 0ms. Vui lòng cập nhật phiên bản mới:",
-                                        "vip_download_url":  "https://zslowcuong.github.io/bio/getkey.html?app=flowkey",
-                                        "pro_download_url":  "https://zslowcuong.github.io/bio/",
-                                        "allow_dismiss":  false,
-                                        "updated_at_utc":  0
-                                    }
-                    },
-    "flowextra":  {
-                      "name":  "FlowMax Ultra Hardware Suite",
-                      "version":  "v3.6.10",
-                      "version_code":  35,
-                      "min_version_code":  14,
-                      "force_update":  false,
-                      "update_url":  "https://zslowcuong.github.io/bio/?dl=flowmax\u0026tier=vip30h#download",
-                      "vip_update_url":  "https://zslowcuong.github.io/bio/?dl=flowmax\u0026tier=vip30h#download",
-                      "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowmax",
-                      "download_url":  "https://zslowcuong.github.io/bio/?dl=flowmax#download",
-                      "package":  "com.flowextra.optimizer",
-                      "changelog":  "FlowMax v3.6.10 (Chuẩn Android 15/16 targetSdk 35 + Edge-to-Edge): 1) Nâng lên compileSdk/targetSdk 35 với bảo vệ tai thỏ \u0026 thanh cử chỉ Android 15/16 chuẩn iQOO Neo 11 / OriginOS; 2) Sửa tiêu đề hiển thị đúng phiên bản động trong app; 3) Giữ trọn R8 Anti-Crack, Snapshot gốc 1:1 \u0026 Cập nhật trực tiếp không vượt link.",
-                      "destination_apk":  "https://zslowcuong.github.io/bio/FlowMax.apk?v=35",
-                      "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D35",
-                      "direct_apk":  "FlowMax.apk"
-                  },
-    "flowdrop":  {
-                     "release_date":  "2026-12-28",
-                     "name":  "FlowDrop Mod Hub",
-                     "version":  "v1.0.0",
-                     "version_code":  1,
-                     "min_version_code":  1,
-                     "force_update":  false,
-                     "update_url":  "https://zslowcuong.github.io/bio/?dl=flowdrop#download",
-                     "vip_update_url":  "https://zslowcuong.github.io/bio/?dl=flowdrop#download",
-                     "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowdrop",
-                     "download_url":  "https://zslowcuong.github.io/bio/?dl=flowdrop#download",
-                     "package":  "vn.flowengine.flowdrop",
-                     "changelog":  "FlowDrop v1.0.0 (Liquid Glass 2027 • Cài Mod/Resource Pack Android 14–17+ 1 Chạm): 1) Cài gói .fpack / .zip trực tiếp vào Android/data qua Shizuku UID 2000 \u0026 USB Debugging PC; 2) Auto-Backup file gốc 1:1 \u0026 Trả Gốc sạch 100% trong 1 giây; 3) Hỗ trợ tự nhận diện 12+ game, tạo .fpack trên máy, R8 Anti-Crack \u0026 Cập nhật trực tiếp SHA-256.",
-                     "destination_apk":  "https://zslowcuong.github.io/bio/FlowDrop.apk?v=1",
-                     "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowDrop.apk%3Fv%3D1",
-                     "direct_apk":  "FlowDrop.apk"
-                 },
-    "flowafk":  {
-                    "release_date":  "2026-12-28",
-                    "name":  "FlowAFK Treo Game OLED",
-                    "version":  "v1.0.0",
-                    "version_code":  1,
-                    "min_version_code":  1,
-                    "force_update":  false,
-                    "update_url":  "https://zslowcuong.github.io/bio/?dl=flowafk#download",
-                    "vip_update_url":  "https://zslowcuong.github.io/bio/?dl=flowafk#download",
-                    "pro_update_url":  "https://zslowcuong.github.io/bio/vip.html?app=flowafk",
-                    "download_url":  "https://zslowcuong.github.io/bio/?dl=flowafk#download",
-                    "package":  "vn.flowengine.flowafk",
-                    "changelog":  "FlowAFK v1.0.0 (Treo Game Màn Đen OLED -70% Pin + Anti-AFK Roblox 20p): 1) Màn đen tuyệt đối #000000 OLED giảm độ sáng 1% \u0026 đồng hồ tự trôi chống burn-in; 2) Tự chạm ngẫu nhiên chống kick AFK 20 phút Roblox / Blox Fruits qua Shizuku; 3) Tự ngắt bảo vệ nhiệt độ \u0026 pin yếu, R8 Anti-Crack \u0026 Cập nhật trực tiếp SHA-256.",
-                    "destination_apk":  "https://zslowcuong.github.io/bio/FlowAFK.apk?v=1",
-                    "link4m":  "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a\u0026url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowAFK.apk%3Fv%3D1",
-                    "direct_apk":  "FlowAFK.apk"
-                }
+    "project": "Flow Ecosystem (FlowOptimize, FlowS, FlowUltra & FlowExtra)",
+    "copyright": "© Bản quyền thuộc về Flowly Engine",
+    "free_forever": false,
+    "vercel_api_base": "https://bio-seven-nu.vercel.app",
+    "api_token": "6ae77b1c1473a714b32b2a3a",
+    "tiktok": "https://www.tiktok.com/@xxd5974",
+    "tiktok_secondary": "https://www.tiktok.com/@flowengine.tech",
+    "telegram": "https://t.me/+dtVBEzwuN2Q4NmI9",
+    "telegram_bot": "https://t.me/FlowCSKH_bot",
+    "wait_seconds": 8,
+    "revoked_keys": [
+        "FLOWALL-PRO-OPPO_95CEA305-LIFE-EAD6-95D7C8A0",
+        "FLOWEXTRA-PRO-OPPO_95CEA305-LIFE-A524-90ED55FC"
+    ],
+    "event_keys": {
+        "flowoptimize": {
+            "active": false,
+            "key_sha256": "",
+            "duration_hours": 24,
+            "expires_at_utc": 0,
+            "title": "Sự Kiện PRO FlowOptimize",
+            "notice": "Nhận mã Key Event FlowOptimize tại Admin Dashboard hoặc Nhóm Telegram"
+        },
+        "flows": {
+            "active": false,
+            "key_sha256": "",
+            "duration_hours": 24,
+            "expires_at_utc": 0,
+            "title": "Sự Kiện PRO FlowS",
+            "notice": "Nhận mã Key Event FlowS tại Admin Dashboard hoặc Nhóm Telegram"
+        },
+        "flowmax": {
+            "active": false,
+            "key_sha256": "",
+            "duration_hours": 24,
+            "expires_at_utc": 0,
+            "title": "Sự Kiện PRO FlowMax",
+            "notice": "Nhận mã Key Event FlowMax tại Admin Dashboard hoặc Nhóm Telegram"
+        },
+        "flowultra": {
+            "active": false,
+            "key_sha256": "",
+            "duration_hours": 24,
+            "expires_at_utc": 0,
+            "title": "Sự Kiện PRO FlowUltra",
+            "notice": "Nhận mã Key Event FlowUltra tại Admin Dashboard hoặc Nhóm Telegram"
+        },
+        "flowextra": {
+            "active": false,
+            "key_sha256": "",
+            "duration_hours": 24,
+            "expires_at_utc": 0,
+            "title": "Sự Kiện PRO FlowExtra",
+            "notice": "Nhận mã Key Event FlowExtra tại Admin Dashboard hoặc Nhóm Telegram"
+        },
+        "flowz": {
+            "active": false,
+            "key_sha256": "",
+            "duration_hours": 24,
+            "expires_at_utc": 0,
+            "title": "Sự Kiện PRO FlowZ",
+            "notice": "Nhận mã Key Event FlowZ tại Admin Dashboard hoặc Nhóm Telegram"
+        },
+        "flowcore": {
+            "active": false,
+            "key_sha256": "",
+            "duration_hours": 24,
+            "expires_at_utc": 0,
+            "title": "Sự Kiện PRO FlowCore Brain AI",
+            "notice": "Nhận mã Key Event FlowCore tại Admin Dashboard hoặc Nhóm Telegram"
+        },
+        "flowkey": {
+            "active": false,
+            "key_sha256": "",
+            "duration_hours": 24,
+            "expires_at_utc": 0,
+            "title": "Sự Kiện PRO FlowKey PC",
+            "notice": "Nhận mã Key Event FlowKey PC tại Admin Dashboard hoặc Nhóm Telegram"
+        }
+    },
+    "global_resets": {
+        "flowoptimize": {
+            "active": false,
+            "resetId": "",
+            "duration_hours": 72,
+            "title": "",
+            "notice": "",
+            "triggered_at_utc": 0
+        },
+        "flows": {
+            "active": false,
+            "resetId": "",
+            "duration_hours": 72,
+            "title": "",
+            "notice": "",
+            "triggered_at_utc": 0
+        },
+        "flowmax": {
+            "active": false,
+            "resetId": "",
+            "duration_hours": 72,
+            "title": "",
+            "notice": "",
+            "triggered_at_utc": 0
+        },
+        "flowultra": {
+            "active": false,
+            "resetId": "",
+            "duration_hours": 72,
+            "title": "",
+            "notice": "",
+            "triggered_at_utc": 0
+        },
+        "flowextra": {
+            "active": false,
+            "resetId": "",
+            "duration_hours": 72,
+            "title": "",
+            "notice": "",
+            "triggered_at_utc": 0
+        },
+        "flowz": {
+            "active": false,
+            "resetId": "",
+            "duration_hours": 72,
+            "title": "",
+            "notice": "",
+            "triggered_at_utc": 0
+        },
+        "flowcore": {
+            "active": false,
+            "resetId": "",
+            "duration_hours": 72,
+            "title": "",
+            "notice": "",
+            "triggered_at_utc": 0
+        },
+        "flowkey": {
+            "active": false,
+            "resetId": "",
+            "duration_hours": 72,
+            "title": "",
+            "notice": "",
+            "triggered_at_utc": 0
+        }
+    },
+    "flowoptimize": {
+        "release_date": "2026-12-30",
+        "name": "FlowOptimize HyperCore",
+        "version": "v4.3.0",
+        "version_code": 60,
+        "min_version_code": 13,
+        "force_update": false,
+        "update_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize&tier=vip30h#download",
+        "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize&tier=vip30h#download",
+        "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowoptimize",
+        "download_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
+        "package": "com.example.gameoptimizer",
+        "changelog": "FlowOp v4.3.0 (🎁 Free 30H Trải Nghiệm Lần Đầu + Vá Toàn Diện Anti-Crack 6 Lớp + Unlock 90/120/144 FPS Chip Q2): 1) Thêm nút 🎁 Mở Khóa 30H Trải Nghiệm Miễn Phí Lần Đầu 1 chạm ngay khi mở app (xác thực server Widevine HWID chống reset); 2) Vá toàn diện bảo mật chống crack: loại bỏ hoàn toàn cửa hậu kích hoạt offline KeyGen, mã hóa XOR 100% khóa bí mật trong DEX, khóa TracerPid + /proc/self/maps + sPackageManager + Proxy.NO_PROXY & siết chặt R8; 3) Giữ trọn Unlock 90/120/144 FPS Chip Q2, Cửa sổ nổi FPS Trước/Sau + Báo Cáo Trận Đấu & Cập nhật trực tiếp SHA-256.",
+        "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=60",
+        "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D60",
+        "direct_apk": "FlowOptimize.apk"
+    },
+    "flows": {
+        "release_date": "2026-12-30",
+        "name": "FlowS Gamer Tuner",
+        "version": "v3.3.0",
+        "version_code": 29,
+        "min_version_code": 8,
+        "force_update": false,
+        "update_url": "https://zslowcuong.github.io/bio/?dl=flows&tier=vip30h#download",
+        "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flows&tier=vip30h#download",
+        "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flows",
+        "download_url": "https://zslowcuong.github.io/bio/?dl=flows#download",
+        "package": "com.flows.gaming",
+        "changelog": "FlowS v3.3.0 (🎁 Free 30H Trải Nghiệm Lần Đầu + Vá Toàn Diện Anti-Crack 6 Lớp + Hạ Scale 60%–100%): 1) Thêm nút 🎁 Mở Khóa 30H Trải Nghiệm Miễn Phí Lần Đầu 1 chạm gắn server Widevine HWID; 2) Vá triệt để bảo mật chống crack: gỡ bỏ hoàn toàn nhánh kích hoạt offline KeyGen, mã hóa XOR 100% chuỗi bí mật, bổ sung TracerPid + /proc/self/maps + chống hook PM + Proxy.NO_PROXY & siết R8; 3) Giữ trọn Intro 2K 60fps, Scale độ phân giải riêng từng game & Mở khóa 90/120Hz.",
+        "destination_apk": "https://zslowcuong.github.io/bio/FlowS.apk?v=29",
+        "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowS.apk%3Fv%3D29",
+        "direct_apk": "FlowS.apk"
+    },
+    "flowz": {
+        "release_date": "2026-12-30",
+        "name": "FlowZ",
+        "version": "v4.5.4",
+        "version_code": 154,
+        "min_version_code": 118,
+        "force_update": false,
+        "update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
+        "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
+        "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
+        "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
+        "package": "com.nebula.hnx",
+        "changelog": "FlowZ v4.5.4 (🎁 Free 30H Trải Nghiệm Lần Đầu + Vá Bảo Mật Anti-Crack + Trọn Bộ 4 Macro Bom Keo & Fix Cảm Ứng): 1) Thêm nút 🎁 Mở Khóa 30H Trải Nghiệm Miễn Phí Lần Đầu ngay màn hình chào & khung nhập Key (xác thực server Widevine HWID, 0 vượt link lần đầu); 2) Siết chặt Anti-Crack (TracerPid, /proc/self/maps, chống proxy PM, Proxy.NO_PROXY, 16KB page align); 3) Giữ trọn bản vá kẹt/loạn cảm ứng tầng nhân, mở thông vuốt lên & màn hình dọc, 4 Macro Bom Keo (Spam Nhìn Tự Do • Auto Buông Bắn • 1 Chạm • 360°), Đổi Macro Nhanh 0ms & Nền 4K.",
+        "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=154",
+        "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D154",
+        "direct_apk": "FlowZ.apk"
+    },
+    "flowspace": {
+        "release_date": "2026-12-30",
+        "name": "FlowSpace+ PRO Hub",
+        "version": "v1.0.7",
+        "version_code": 8,
+        "min_version_code": 1,
+        "force_update": false,
+        "update_url": "https://zslowcuong.github.io/bio/vip.html",
+        "vip_update_url": "https://zslowcuong.github.io/bio/vip.html",
+        "pro_update_url": "https://zslowcuong.github.io/bio/vip.html",
+        "download_url": "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=8",
+        "package": "vn.flowengine.flowspace",
+        "changelog": "FlowSpace+ v1.0.7 (👑 Quà Tặng Độc Quyền Key PRO • Kho 8 App 0s + Anti-Crack 6 Lớp): 1) Nâng cấp bảo mật 6 lớp chống crack (FLAG_DEBUGGABLE, TracerPid, /proc/self/maps chống Frida/LSPosed, chống giả mạo PackageManager, Proxy.NO_PROXY trên verify_vip, HMAC VIP_V1); 2) Kho tải trực tiếp 0s trọn bộ 8 app mới nhất (FlowOp v4.3.0, FlowZ 4.5.4, FlowMax v3.7.0, FlowS v3.3.0, FlowDrop v1.1.0, FlowAFK v1.1.0, FlowFlo v1.1.0, FlowNet VPN v1.2.0); 3) Độc quyền tặng kèm khách hàng đã sở hữu Key PRO.",
+        "destination_apk": "https://zslowcuong.github.io/bio/FlowSpacePlus.apk?v=8",
+        "direct_apk": "FlowSpacePlus.apk"
+    },
+    "flowcore": {
+        "name": "FlowCore Brain AI",
+        "version": "v3.7.0",
+        "version_code": 370,
+        "min_version_code": 1,
+        "force_update": false,
+        "update_url": "https://zslowcuong.github.io/bio/?dl=flowcore#download",
+        "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowcore#download",
+        "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowcore",
+        "download_url": "https://zslowcuong.github.io/bio/?dl=flowcore#download",
+        "package": "com.flowcore.brain",
+        "changelog": "FlowCore Brain AI v3.7.0: Trung tâm kích hoạt 1 chạm toàn hệ sinh thái FlowLink All-in-One, đồng bộ Key FLOWALL tức thì, Auto-Restore thông minh, DEX2OAT & Cập nhật OTA trực tiếp.",
+        "destination_apk": "https://zslowcuong.github.io/bio/FlowCore.apk?v=370",
+        "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowCore.apk%3Fv%3D370",
+        "direct_apk": "FlowCore.apk"
+    },
+    "flowultra": {
+        "name": "FlowUltra HyperCore",
+        "version": "v3.7.0",
+        "version_code": 37,
+        "min_version_code": 1,
+        "force_update": false,
+        "update_url": "https://zslowcuong.github.io/bio/?dl=flowmax#download",
+        "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowmax#download",
+        "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowmax",
+        "download_url": "https://zslowcuong.github.io/bio/FlowUltra.apk?v=370",
+        "package": "com.flows.flowultra",
+        "changelog": "FlowUltra v3.7.0: Đồng bộ chuẩn chữ ký HyperCore v3.7.0, Cầu nối FlowLink All-in-One, Trợ lý Shizuku Wi-Fi & OTA 1 chạm.",
+        "destination_apk": "https://zslowcuong.github.io/bio/FlowUltra.apk?v=370",
+        "direct_apk": "FlowUltra.apk"
+    },
+    "flowkey": {
+        "name": "FlowKey PC Pro",
+        "version": "v2.0.0",
+        "version_code": 200,
+        "min_version_code": 1,
+        "force_update": false,
+        "update_url": "https://zslowcuong.github.io/bio/",
+        "vip_update_url": "https://zslowcuong.github.io/bio/getkey.html?app=flowkey",
+        "pro_update_url": "https://zslowcuong.github.io/bio/shop.html?app=flowkey",
+        "download_url": "https://zslowcuong.github.io/bio/",
+        "package": "com.flowly.flowkey.pc",
+        "changelog": "FlowKey PC v2.0.0: Giao diện Esports mới, đóng gói EXE độc lập, đồng bộ GetKey VIP 30h & Key PRO qua Flowly Engine."
+    },
+    "tools_store": {
+        "brotx": {
+            "name": "BrotX Optimizer v10 🔥",
+            "tag": "HOT & NEW",
+            "desc": "Bản nâng cấp v10.0.0 — Bung xung CPU/GPU, dọn dẹp UAD & tối ưu gaming qua Shizuku/ADB",
+            "file": "BrotX-v10.apk",
+            "gofile": "https://gofile.io/d/RaSXG0aV",
+            "destination_apk": "https://zslowcuong.github.io/bio/BrotX-v10.apk",
+            "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FBrotX-v10.apk"
+        },
+        "shizuku": {
+            "name": "Shizuku Official 🐱",
+            "tag": "BẮT BUỘC",
+            "desc": "Chạy ứng dụng tối ưu không cần Root qua ADB Shell UID 2000",
+            "file": "Shizuku.apk",
+            "gofile": "https://gofile.io/d/DkhZ4xaM",
+            "destination_apk": "https://zslowcuong.github.io/bio/Shizuku.apk",
+            "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FShizuku.apk"
+        },
+        "shizukunext": {
+            "name": "Shizuku-Next ⚡",
+            "tag": "WATCHDOG 24/7",
+            "desc": "Watchdog tự động hồi sinh kết nối & hỗ trợ ADB Modules",
+            "file": "Shizuku-Next.apk",
+            "gofile": "https://gofile.io/d/AdqIc0Gp",
+            "destination_apk": "https://zslowcuong.github.io/bio/Shizuku-Next.apk",
+            "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FShizuku-Next.apk"
+        },
+        "toolpc": {
+            "name": "Tool Kích Hoạt Shizuku (PC) 💻",
+            "tag": "1-CLICK",
+            "desc": "Tự động cài đặt driver và kích hoạt Shizuku qua cáp USB",
+            "file": "TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat",
+            "gofile": "https://raw.githubusercontent.com/zslowcuong/bio/main/TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat",
+            "destination_apk": "https://raw.githubusercontent.com/zslowcuong/bio/main/TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat",
+            "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A//raw.githubusercontent.com/zslowcuong/bio/main/TU_DONG_KICH_HOAT_SHIZUKU_VA_CAI_APP.bat"
+        },
+        "voidadb": {
+            "name": "VOID ADB VIE 🔥",
+            "tag": "HOT APP",
+            "desc": "Siêu công cụ Void ADB Việt Hóa 100% • Mod By FlowEngine ép xung GPU & tối ưu Shizuku",
+            "file": "VOID_ADB_VIE.apk",
+            "gofile": "https://zslowcuong.github.io/bio/VOID_ADB_VIE.apk",
+            "destination_apk": "https://zslowcuong.github.io/bio/VOID_ADB_VIE.apk",
+            "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FVOID_ADB_VIE.apk"
+        },
+        "setedit": {
+            "name": "SetEdit++ 🔥",
+            "tag": "DATABASE EDITOR",
+            "desc": "Công cụ chỉnh sửa thông số bảng System, Secure & Global Database mạnh mẽ",
+            "file": "SetEdit++.apk",
+            "gofile": "https://zslowcuong.github.io/bio/SetEdit++.apk",
+            "destination_apk": "https://zslowcuong.github.io/bio/SetEdit++.apk",
+            "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FSetEdit%2B%2B.apk"
+        },
+        "flowmod": {
+            "name": "FlowMod v18.5 Anime ✨",
+            "tag": "HOT • ANIME EDITION",
+            "desc": "Turbo Game Booster & Custom Mod Pack giao diện Anime cho Liên Quân, PUBG & Gaming Android",
+            "file": "FlowMod.apk",
+            "version": "v18.5",
+            "version_code": 185,
+            "package": "com.modaov.turbogamebooster",
+            "gofile": "https://zslowcuong.github.io/bio/FlowMod.apk?v=185",
+            "destination_apk": "https://zslowcuong.github.io/bio/FlowMod.apk?v=185",
+            "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMod.apk%3Fv%3D185"
+        }
+    },
+    "trial_enabled": false,
+    "trial_duration_hours": 0,
+    "setedit": {
+        "name": "SetEdit++ (Settings Database Editor)",
+        "version": "v1.0.0",
+        "version_code": 18,
+        "destination_apk": "https://zslowcuong.github.io/bio/SetEdit++.apk",
+        "direct_apk": "SetEdit++.apk"
+    },
+    "flowmax": {
+        "release_date": "2026-12-30",
+        "name": "FlowMax Ultra Hardware Suite",
+        "version": "v3.7.0",
+        "version_code": 36,
+        "min_version_code": 14,
+        "force_update": false,
+        "update_url": "https://zslowcuong.github.io/bio/?dl=flowmax&tier=vip30h#download",
+        "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowmax&tier=vip30h#download",
+        "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowmax",
+        "download_url": "https://zslowcuong.github.io/bio/?dl=flowmax#download",
+        "package": "com.flowextra.optimizer",
+        "changelog": "FlowMax v3.7.0 (🎁 Free 30H Trải Nghiệm Lần Đầu + Bật R8 Obfuscation Toàn Phần + Anti-Crack 6 Lớp): 1) Thêm nút 🎁 Mở Khóa 30H Trải Nghiệm Miễn Phí Lần Đầu 1 chạm gắn server Widevine HWID; 2) Vá triệt để bảo mật chống crack: gỡ bỏ nhánh KeyGen offline, mã hóa XOR 100% salt bí mật, bật mã hóa tên lớp R8 (-repackageclasses) + shrinkResources, khóa TracerPid + /proc/self/maps + sPackageManager + Proxy.NO_PROXY; 3) Giữ trọn chuẩn Android 15/16 targetSdk 35, 3 chế độ Eco/Turbo/Titan & Rollback gốc 100%.",
+        "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=36",
+        "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D36",
+        "direct_apk": "FlowMax.apk"
+    },
+    "global_maintenance": {
+        "active": false,
+        "title": "🛑 HỆ THỐNG FLOWENGINE ĐANG BẢO TRÌ & NÂNG CẤP V3.0.1",
+        "notice": "Hệ sinh thái FlowEngine đang tạm dừng để bảo trì máy chủ và nâng cấp tính năng mới. Người dùng vui lòng cập nhật phiên bản mới nhất bên dưới:",
+        "vip_download_url": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2F",
+        "pro_download_url": "https://zslowcuong.github.io/bio/",
+        "allow_dismiss": false,
+        "updated_at_utc": 0
+    },
+    "maintenance": {
+        "all": {
+            "active": false,
+            "title": "🛑 HỆ THỐNG FLOWENGINE ĐANG BẢO TRÌ & NÂNG CẤP V3.0.1",
+            "notice": "Hệ sinh thái FlowEngine đang tạm dừng để bảo trì máy chủ và nâng cấp tính năng mới. Người dùng vui lòng cập nhật phiên bản mới nhất bên dưới:",
+            "vip_download_url": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2F",
+            "pro_download_url": "https://zslowcuong.github.io/bio/",
+            "allow_dismiss": false,
+            "updated_at_utc": 0
+        },
+        "flowmax": {
+            "active": false,
+            "title": "🛑 THÔNG BÁO BẢO TRÌ & NÂNG CẤP FLOWMAX V3.0.1",
+            "notice": "Ứng dụng FlowMax đang tạm ngưng hoạt động để vá lỗi và nâng cấp GPU Turbo 360Hz. Vui lòng tải phiên bản mới nhất bên dưới:",
+            "vip_download_url": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk",
+            "pro_download_url": "https://zslowcuong.github.io/bio/FlowMax.apk",
+            "allow_dismiss": false,
+            "updated_at_utc": 0
+        },
+        "flowoptimize": {
+            "active": false,
+            "title": "🛑 THÔNG BÁO BẢO TRÌ & NÂNG CẤP FLOWOPTIMIZE V2.5.0",
+            "notice": "FlowOptimize đang tạm ngưng để nâng cấp thuật toán tự dọn RAM ngầm không hiện thông báo và bảo vệ nhiệt độ máy. Vui lòng cập nhật ngay:",
+            "vip_download_url": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk",
+            "pro_download_url": "https://zslowcuong.github.io/bio/FlowOptimize.apk",
+            "allow_dismiss": false,
+            "updated_at_utc": 0
+        },
+        "flows": {
+            "active": false,
+            "title": "🛑 THÔNG BÁO BẢO TRÌ & NÂNG CẤP FLOWS V2.5.0",
+            "notice": "FlowS đang bảo trì nâng cấp chế độ Crazy Mode cực đại và tối ưu mượt mà không nóng máy. Vui lòng tải bản vá lỗi mới:",
+            "vip_download_url": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowS.apk",
+            "pro_download_url": "https://zslowcuong.github.io/bio/FlowS.apk",
+            "allow_dismiss": false,
+            "updated_at_utc": 0
+        },
+        "flowz": {
+            "active": false,
+            "title": "🛑 THÔNG BÁO BẢO TRÌ & NÂNG CẤP FLOWZ VIP V3.0.1",
+            "notice": "FlowZ VIP đang bảo trì nâng cấp nút chỉnh sơ đồ kéo thả độ nhạy và menu đóng mở linh hoạt. Vui lòng tải bản cập nhật mới nhất:",
+            "vip_download_url": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk",
+            "pro_download_url": "https://zslowcuong.github.io/bio/FlowZ.apk",
+            "allow_dismiss": false,
+            "updated_at_utc": 0
+        },
+        "flowcore": {
+            "active": false,
+            "title": "🛑 THÔNG BÁO BẢO TRÌ & NÂNG CẤP FLOWCORE BRAIN",
+            "notice": "FlowCore Brain AI đang nâng cấp hệ thống điều phối 5 app chống xung đột và tối ưu pin ColorOS/HyperOS. Vui lòng cập nhật ngay:",
+            "vip_download_url": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowCore.apk",
+            "pro_download_url": "https://zslowcuong.github.io/bio/FlowCore.apk",
+            "allow_dismiss": false,
+            "updated_at_utc": 0
+        },
+        "flowkey": {
+            "active": false,
+            "title": "🛑 THÔNG BÁO BẢO TRÌ & NÂNG CẤP FLOWKEY PC",
+            "notice": "FlowKey PC đang nâng cấp hệ thống điều khiển USB Keymapper 0ms. Vui lòng cập nhật phiên bản mới:",
+            "vip_download_url": "https://zslowcuong.github.io/bio/getkey.html?app=flowkey",
+            "pro_download_url": "https://zslowcuong.github.io/bio/",
+            "allow_dismiss": false,
+            "updated_at_utc": 0
+        }
+    },
+    "flowextra": {
+        "name": "FlowMax Ultra Hardware Suite",
+        "version": "v3.7.0",
+        "version_code": 36,
+        "min_version_code": 14,
+        "force_update": false,
+        "update_url": "https://zslowcuong.github.io/bio/?dl=flowmax&tier=vip30h#download",
+        "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowmax&tier=vip30h#download",
+        "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowmax",
+        "download_url": "https://zslowcuong.github.io/bio/?dl=flowmax#download",
+        "package": "com.flowextra.optimizer",
+        "changelog": "FlowMax v3.7.0 (🎁 Free 30H Trải Nghiệm Lần Đầu + Bật R8 Obfuscation Toàn Phần + Anti-Crack 6 Lớp): 1) Thêm nút 🎁 Mở Khóa 30H Trải Nghiệm Miễn Phí Lần Đầu 1 chạm gắn server Widevine HWID; 2) Vá triệt để bảo mật chống crack: gỡ bỏ nhánh KeyGen offline, mã hóa XOR 100% salt bí mật, bật mã hóa tên lớp R8 (-repackageclasses) + shrinkResources, khóa TracerPid + /proc/self/maps + sPackageManager + Proxy.NO_PROXY; 3) Giữ trọn chuẩn Android 15/16 targetSdk 35, 3 chế độ Eco/Turbo/Titan & Rollback gốc 100%.",
+        "destination_apk": "https://zslowcuong.github.io/bio/FlowMax.apk?v=36",
+        "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowMax.apk%3Fv%3D36",
+        "direct_apk": "FlowMax.apk"
+    },
+    "flowdrop": {
+        "release_date": "2026-12-30",
+        "name": "FlowDrop Mod Hub",
+        "version": "v1.1.0",
+        "version_code": 2,
+        "min_version_code": 1,
+        "force_update": false,
+        "update_url": "https://zslowcuong.github.io/bio/?dl=flowdrop#download",
+        "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowdrop#download",
+        "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowdrop",
+        "download_url": "https://zslowcuong.github.io/bio/?dl=flowdrop#download",
+        "package": "vn.flowengine.flowdrop",
+        "changelog": "FlowDrop v1.1.0 (Minecraft Bedrock Shader/RP/BP + PUBG Mobile .pak/Config + 🎁 Free 30H Lần Đầu + Anti-Crack 6 Lớp): 1) Hỗ trợ cài 1 chạm Minecraft Bedrock (.mcpack, .mcaddon giải nén lồng nhau, .mcworld, Shader RenderDragon/Deferred, Resource Pack, Behavior Pack tự nhận manifest.json) & PUBG Mobile / BGMI (.pak, Active.sav, UserCustom.ini vào đúng Paks/SaveGames/Config); 2) Tặng ngay nút 🎁 Mở Khóa 30H Trải Nghiệm Miễn Phí Lần Đầu gắn server Widevine HWID ngay khi mở app; 3) Hỗ trợ 16 tựa game, vá lọc ký tự đặc biệt đường dẫn, Auto-Backup 1:1 & Trả Gốc sạch 100% trong 1 giây, khóa bảo mật Anti-Crack 6 lớp + Proxy.NO_PROXY.",
+        "destination_apk": "https://zslowcuong.github.io/bio/FlowDrop.apk?v=2",
+        "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowDrop.apk%3Fv%3D2",
+        "direct_apk": "FlowDrop.apk"
+    },
+    "flowafk": {
+        "release_date": "2026-12-30",
+        "name": "FlowAFK Treo Game OLED",
+        "version": "v1.1.0",
+        "version_code": 2,
+        "min_version_code": 1,
+        "force_update": false,
+        "update_url": "https://zslowcuong.github.io/bio/?dl=flowafk#download",
+        "vip_update_url": "https://zslowcuong.github.io/bio/?dl=flowafk#download",
+        "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowafk",
+        "download_url": "https://zslowcuong.github.io/bio/?dl=flowafk#download",
+        "package": "vn.flowengine.flowafk",
+        "changelog": "FlowAFK v1.1.0 (🎁 Free 30H Trải Nghiệm Lần Đầu + Hệ Thống Key Toàn Hệ Sinh Thái + Anti-Crack 6 Lớp): 1) Tích hợp nút 🎁 Mở Khóa 30H Trải Nghiệm Miễn Phí Lần Đầu gắn server Widevine HWID ngay khi mở app + đồng bộ Key PRO/VIP 30H (flowafk://unlock); 2) Khóa bảo mật Anti-Crack 6 lớp (Chữ ký APK, TracerPid, /proc/self/maps chống Frida/LSPosed, chống giả mạo PackageManager, Proxy.NO_PROXY, HMAC ACT_V1/RESP_V1); 3) Giữ trọn Màn Đen OLED #000000 (-70% Pin), Chống Văng AFK Roblox 20p & Tự Ngắt Chống Nóng.",
+        "destination_apk": "https://zslowcuong.github.io/bio/FlowAFK.apk?v=2",
+        "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowAFK.apk%3Fv%3D2",
+        "direct_apk": "FlowAFK.apk"
+    }
 }
