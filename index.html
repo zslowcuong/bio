@@ -529,25 +529,16 @@
             font-size: 12.5px;
             color: #94a3b8;
         }
-        /* === PREMIUM BENTO GLASSMORPHIC DOWNLOAD SHOWCASE (v2) === */
-        .bento-4apps-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
+        /* === PREMIUM VERTICAL GLASSMORPHIC DOWNLOAD SHOWCASE (v3 — PC & MOBILE PERFECT) === */
+        .bento-4apps-grid,
+        .companion-bento-grid,
+        .combo-packages-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
             width: 100%;
-            max-width: 920px;
-            margin: 0 auto 28px;
-        }
-        .companion-bento-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-            width: 100%;
-            max-width: 920px;
-            margin: 0 auto 22px;
-        }
-        .companion-bento-grid .bento-app-card.b-comp-amber {
-            grid-column: 1 / -1;
+            max-width: 820px;
+            margin: 0 auto 26px;
         }
 
         .bento-app-card {
@@ -558,28 +549,28 @@
             width: 100%;
             background: linear-gradient(155deg, rgba(19, 30, 56, 0.94) 0%, rgba(9, 15, 29, 0.98) 100%);
             border: 1.5px solid rgba(56, 189, 248, 0.28);
-            border-radius: 22px;
-            padding: 18px 18px 16px;
+            border-radius: 18px;
+            padding: 14px 18px;
             display: flex;
-            flex-direction: column;
-            align-items: stretch;
+            flex-direction: row;
+            align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 16px;
             position: relative;
             overflow: hidden;
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 12px 32px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, opacity 0.24s ease, box-shadow 0.26s ease;
+            box-shadow: 0 10px 28px rgba(2, 6, 23, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, opacity 0.24s ease, box-shadow 0.24s ease;
         }
         /* Top signature neon bar + radial spotlight */
         .bento-app-card::before {
             content: "";
             position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, transparent 0%, var(--card-accent) 50%, transparent 100%);
-            opacity: 0.85;
+            top: 0; left: 0; bottom: 0;
+            width: 3.5px;
+            background: linear-gradient(180deg, transparent 0%, var(--card-accent) 50%, transparent 100%);
+            opacity: 0.9;
             pointer-events: none;
         }
         .bento-app-card::after {
@@ -587,94 +578,94 @@
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(260px circle at 12% 10%, var(--card-glow), transparent 65%),
-                radial-gradient(300px circle at var(--mx) var(--my), var(--card-glow), transparent 70%);
-            opacity: 0.55;
+                radial-gradient(240px circle at 6% 50%, var(--card-glow), transparent 68%),
+                radial-gradient(280px circle at var(--mx) var(--my), var(--card-glow), transparent 72%);
+            opacity: 0.5;
             pointer-events: none;
             transition: opacity 0.25s ease;
         }
-        .bento-app-card:hover::after { opacity: 1; }
+        .bento-app-card:hover::after { opacity: 0.95; }
         .bento-app-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-2px);
             border-color: var(--card-accent);
-            box-shadow: 0 18px 42px rgba(2, 6, 23, 0.72), 0 0 28px var(--card-glow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            box-shadow: 0 14px 34px rgba(2, 6, 23, 0.68), 0 0 24px var(--card-glow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
         }
-        .bento-app-card:active { transform: translateY(-1px) scale(0.99); }
-        .bento-app-card.dimmed { opacity: 0.32; transform: scale(0.98); filter: saturate(0.6); }
-        .bento-app-card.morph-collapsed { opacity: 0.26; transform: scale(0.96); filter: blur(0.3px) saturate(0.5); }
+        .bento-app-card:active { transform: translateY(0) scale(0.995); }
+        .bento-app-card.dimmed { opacity: 0.32; transform: scale(0.985); filter: saturate(0.6); }
+        .bento-app-card.morph-collapsed { opacity: 0.26; transform: scale(0.975); filter: blur(0.3px) saturate(0.5); }
         .bento-app-card.highlighted,
         .bento-app-card.morph-focus {
-            transform: translateY(-4px) scale(1.015);
+            transform: translateY(-2px) scale(1.01);
             border-color: var(--card-accent);
-            box-shadow: 0 18px 42px rgba(2, 6, 23, 0.7), 0 0 32px var(--card-glow);
+            box-shadow: 0 14px 34px rgba(2, 6, 23, 0.68), 0 0 26px var(--card-glow);
         }
 
         /* Signature color themes per card */
         .bento-app-card.b-flowspace { --card-accent: #10b981; --card-glow: rgba(16, 185, 129, 0.34); border-color: rgba(16, 185, 129, 0.58); background: linear-gradient(155deg, rgba(10, 34, 34, 0.96) 0%, rgba(9, 15, 29, 0.98) 100%); }
-        .bento-app-card.b-flowflo { --card-accent: #f472b6; --card-glow: rgba(244, 114, 182, 0.28); border-color: rgba(244, 114, 182, 0.50); }
-        .bento-app-card.b-flownet { --card-accent: #34d399; --card-glow: rgba(16, 185, 129, 0.28); border-color: rgba(52, 211, 153, 0.50); }
-        .bento-app-card.b-flowdrop { --card-accent: #38bdf8; --card-glow: rgba(56, 189, 248, 0.34); border-color: rgba(56, 189, 248, 0.58); }
-        .bento-app-card.b-flowafk { --card-accent: #10b981; --card-glow: rgba(16, 185, 129, 0.34); border-color: rgba(16, 185, 129, 0.58); }
+        .bento-app-card.b-flowflo { --card-accent: #f472b6; --card-glow: rgba(244, 114, 182, 0.28); border-color: rgba(244, 114, 182, 0.48); }
+        .bento-app-card.b-flownet { --card-accent: #34d399; --card-glow: rgba(16, 185, 129, 0.28); border-color: rgba(52, 211, 153, 0.48); }
+        .bento-app-card.b-flowdrop { --card-accent: #38bdf8; --card-glow: rgba(56, 189, 248, 0.34); border-color: rgba(56, 189, 248, 0.54); }
+        .bento-app-card.b-flowafk { --card-accent: #10b981; --card-glow: rgba(16, 185, 129, 0.34); border-color: rgba(16, 185, 129, 0.54); }
         .bento-app-card.b-flowz   { --card-accent: #c084fc; --card-glow: rgba(168, 85, 247, 0.28); border-color: rgba(192, 132, 252, 0.48); }
         .bento-app-card.b-flowopt { --card-accent: #f472b6; --card-glow: rgba(236, 72, 153, 0.26); border-color: rgba(244, 114, 182, 0.46); }
         .bento-app-card.b-flows   { --card-accent: #4ade80; --card-glow: rgba(34, 197, 94, 0.25);  border-color: rgba(74, 222, 128, 0.44); }
         .bento-app-card.b-flowmax { --card-accent: #38bdf8; --card-glow: rgba(56, 189, 248, 0.28); border-color: rgba(56, 189, 248, 0.48); }
-        .bento-app-card.b-flowmod { --card-accent: #ec4899; --card-glow: rgba(236, 72, 153, 0.28); border-color: rgba(236, 72, 153, 0.50); }
-        .bento-app-card.b-comp-sky     { --card-accent: #38bdf8; --card-glow: rgba(56, 189, 248, 0.2);  border-color: rgba(56, 189, 248, 0.36); padding: 15px 16px; }
-        .bento-app-card.b-comp-indigo  { --card-accent: #818cf8; --card-glow: rgba(129, 140, 248, 0.2); border-color: rgba(129, 140, 248, 0.36); padding: 15px 16px; }
-        .bento-app-card.b-comp-red     { --card-accent: #f87171; --card-glow: rgba(248, 113, 113, 0.2); border-color: rgba(248, 113, 113, 0.36); padding: 15px 16px; }
-        .bento-app-card.b-comp-purple  { --card-accent: #c084fc; --card-glow: rgba(192, 132, 252, 0.2); border-color: rgba(192, 132, 252, 0.36); padding: 15px 16px; }
-        .bento-app-card.b-comp-emerald { --card-accent: #34d399; --card-glow: rgba(52, 211, 153, 0.2);  border-color: rgba(52, 211, 153, 0.36); padding: 15px 16px; }
-        .bento-app-card.b-comp-amber   { --card-accent: #fbbf24; --card-glow: rgba(251, 191, 36, 0.22); border-color: rgba(251, 191, 36, 0.5); border-style: dashed; padding: 16px 18px; }
+        .bento-app-card.b-flowmod { --card-accent: #ec4899; --card-glow: rgba(236, 72, 153, 0.28); border-color: rgba(236, 72, 153, 0.48); }
+        .bento-app-card.b-comp-sky     { --card-accent: #38bdf8; --card-glow: rgba(56, 189, 248, 0.2);  border-color: rgba(56, 189, 248, 0.36); padding: 13px 16px; }
+        .bento-app-card.b-comp-indigo  { --card-accent: #818cf8; --card-glow: rgba(129, 140, 248, 0.2); border-color: rgba(129, 140, 248, 0.36); padding: 13px 16px; }
+        .bento-app-card.b-comp-red     { --card-accent: #f87171; --card-glow: rgba(248, 113, 113, 0.2); border-color: rgba(248, 113, 113, 0.36); padding: 13px 16px; }
+        .bento-app-card.b-comp-purple  { --card-accent: #c084fc; --card-glow: rgba(192, 132, 252, 0.2); border-color: rgba(192, 132, 252, 0.36); padding: 13px 16px; }
+        .bento-app-card.b-comp-emerald { --card-accent: #34d399; --card-glow: rgba(52, 211, 153, 0.2);  border-color: rgba(52, 211, 153, 0.36); padding: 13px 16px; }
+        .bento-app-card.b-comp-amber   { --card-accent: #fbbf24; --card-glow: rgba(251, 191, 36, 0.22); border-color: rgba(251, 191, 36, 0.5); border-style: dashed; padding: 13px 16px; }
 
         .pill-app-main {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 14px;
             min-width: 0;
-            flex: 1;
+            flex: 1 1 auto;
             position: relative;
             z-index: 2;
         }
         .bento-4apps-grid .bento-icon {
-            width: 58px;
-            height: 58px;
-            border-radius: 16px;
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
             object-fit: cover;
             flex-shrink: 0;
             border: 2px solid var(--card-accent);
             background: #0b1324;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 16px var(--card-glow);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 14px var(--card-glow);
         }
         .bento-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
             object-fit: cover;
             flex-shrink: 0;
             border: 1.8px solid rgba(255, 255, 255, 0.28);
             background: #0f172a;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
         }
         .bento-emoji-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
             flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
+            font-size: 21px;
             background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(180, 83, 9, 0.32));
             border: 1.8px solid rgba(251, 191, 36, 0.6);
-            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.22);
+            box-shadow: 0 5px 14px rgba(245, 158, 11, 0.22);
         }
         .pill-app-copy {
             min-width: 0;
             flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 4px;
         }
         .pill-title-row {
             display: flex;
@@ -684,12 +675,12 @@
             flex-wrap: wrap;
         }
         .bento-4apps-grid .bento-name {
-            font-size: 18px;
+            font-size: 16.5px;
             font-weight: 900;
-            letter-spacing: -0.3px;
+            letter-spacing: -0.2px;
         }
         .bento-name {
-            font-size: 15.5px;
+            font-size: 15px;
             font-weight: 900;
             color: #fff;
             line-height: 1.2;
@@ -697,19 +688,19 @@
         .bento-ver {
             display: inline-flex;
             align-items: center;
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 800;
-            padding: 3px 9px;
+            padding: 2.5px 8px;
             border-radius: 999px;
             flex-shrink: 0;
             line-height: 1.25;
             letter-spacing: 0.2px;
         }
         .pill-app-sub {
-            font-size: 12.5px;
+            font-size: 12.2px;
             font-weight: 500;
             color: #cbd5e1;
-            line-height: 1.48;
+            line-height: 1.45;
             white-space: normal;
             overflow: visible;
         }
@@ -717,41 +708,45 @@
             display: flex;
             flex-direction: row;
             align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 7px;
+            flex-wrap: nowrap;
+            flex-shrink: 0;
             position: relative;
             z-index: 2;
-            padding-top: 12px;
-            border-top: 1px solid rgba(148, 163, 184, 0.14);
+            padding-top: 0;
+            border-top: none;
         }
         .btn-bento-dl-sub {
-            flex: 1 1 115px;
-            border-radius: 13px;
-            padding: 10px 16px;
+            flex: 0 0 auto;
+            min-width: 104px;
+            border-radius: 12px;
+            padding: 9px 15px;
             font-family: var(--font-main);
-            font-size: 13px;
+            font-size: 12.8px;
             font-weight: 800;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
             background: rgba(255, 255, 255, 0.1);
             border: 1.2px solid rgba(148, 163, 184, 0.42);
             color: #ffffff;
             white-space: nowrap;
             text-decoration: none;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
             transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
         }
         .btn-bento-dl-sub:hover {
-            transform: translateY(-2px);
+            transform: translateY(-1.5px);
             filter: brightness(1.12);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 18px var(--card-glow);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 16px var(--card-glow);
         }
         .btn-bento-dl-sub.sub-pink    { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); border-color: rgba(249, 168, 212, 0.55); color: #fff; }
         .btn-bento-dl-sub.sub-green   { background: linear-gradient(135deg, #22c55e 0%, #15803d 100%); border-color: rgba(134, 239, 172, 0.55); color: #fff; }
         .btn-bento-dl-sub.sub-sky     { background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%); border-color: rgba(125, 211, 252, 0.55); color: #fff; }
+        .btn-bento-dl-sub.sub-blue    { background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%); border-color: rgba(147, 197, 253, 0.6); color: #fff; }
         .btn-bento-dl-sub.sub-red     { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); border-color: rgba(252, 165, 165, 0.55); color: #fff; }
         .btn-bento-dl-sub.sub-purple  { background: linear-gradient(135deg, #a855f7 0%, #6d28d9 100%); border-color: rgba(216, 180, 254, 0.55); color: #fff; }
         .btn-bento-dl-sub.sub-emerald { background: linear-gradient(135deg, #10b981 0%, #047857 100%); border-color: rgba(110, 231, 183, 0.55); color: #fff; }
@@ -760,10 +755,10 @@
         .btn-bento-mini {
             background: rgba(15, 23, 42, 0.78);
             border: 1px solid rgba(148, 163, 184, 0.28);
-            border-radius: 12px;
-            padding: 9px 12px;
+            border-radius: 11px;
+            padding: 8.5px 11px;
             font-family: var(--font-main);
-            font-size: 12px;
+            font-size: 11.8px;
             font-weight: 700;
             color: #e2e8f0;
             cursor: pointer;
@@ -776,35 +771,417 @@
 
         #download .bento-app-card .bento-actions .fe-meta {
             width: auto;
-            min-height: 36px;
-            padding: 6px 11px;
-            border-radius: 11px;
-            border: 1px solid rgba(148, 163, 184, 0.24);
+            min-height: 34px;
+            padding: 5px 9px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.22);
             background: rgba(6, 11, 22, 0.78);
-            font-size: 11px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #94a3b8;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* === CURATED APP PACKAGES / POWER COMBOS === */
+        .combo-section-wrap {
+            width: 100%;
+            max-width: 820px;
+            margin: 6px auto 28px;
+            scroll-margin-top: 120px;
+            box-sizing: border-box;
+        }
+        .combo-filter-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin: 0 auto 14px;
+        }
+        .combo-filter-pill {
+            padding: 7px 13px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            background: rgba(15, 23, 42, 0.78);
+            color: #cbd5e1;
+            font-family: var(--font-main);
+            font-size: 11.8px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .combo-filter-pill:hover {
+            border-color: rgba(56, 189, 248, 0.6);
+            color: #fff;
+        }
+        .combo-filter-pill.active {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(168, 85, 247, 0.28));
+            border-color: #38bdf8;
+            color: #fff;
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+        }
+        .combo-pkg-card {
+            --pkg-accent: #38bdf8;
+            --pkg-glow: rgba(56, 189, 248, 0.25);
+            width: 100%;
+            background: linear-gradient(145deg, rgba(18, 28, 54, 0.96) 0%, rgba(8, 14, 28, 0.98) 100%);
+            border: 1.5px solid rgba(56, 189, 248, 0.36);
+            border-radius: 18px;
+            padding: 15px 18px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .combo-pkg-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, transparent 0%, var(--pkg-accent) 50%, transparent 100%);
+            pointer-events: none;
+        }
+        .combo-pkg-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--pkg-accent);
+            box-shadow: 0 16px 36px rgba(2, 6, 23, 0.72), 0 0 26px var(--pkg-glow);
+        }
+        .combo-pkg-card.pkg-hidden { display: none !important; }
+        .combo-pkg-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        .combo-icon-stack {
+            display: grid;
+            grid-template-columns: repeat(2, 26px);
+            gap: 4px;
+            padding: 5px;
+            border-radius: 14px;
+            background: rgba(6, 11, 24, 0.85);
+            border: 1.5px solid var(--pkg-accent);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), 0 0 14px var(--pkg-glow);
+            flex-shrink: 0;
+        }
+        .combo-icon-stack img {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            object-fit: cover;
+            background: #0f172a;
+            display: block;
+        }
+        .combo-pkg-copy {
+            min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .combo-pkg-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .combo-pkg-title {
+            font-size: 15.8px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
+        }
+        .combo-pkg-badge {
+            font-size: 9.8px;
+            font-weight: 800;
+            padding: 2.5px 8px;
+            border-radius: 999px;
+            letter-spacing: 0.25px;
+            white-space: nowrap;
+        }
+        .combo-pkg-desc {
+            font-size: 12px;
+            color: #cbd5e1;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+        }
+        .combo-recipe-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-top: 2px;
+        }
+        .combo-app-chip {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #e2e8f0;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.26);
+            padding: 2.5px 8px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+        .combo-plus {
+            font-size: 10.5px;
+            font-weight: 900;
+            color: var(--pkg-accent);
+        }
+        .combo-pkg-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .btn-combo-open {
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1.2px solid rgba(255, 255, 255, 0.26);
+            font-family: var(--font-main);
+            font-size: 12.6px;
+            font-weight: 900;
+            color: #fff;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+        .btn-combo-open:hover { transform: translateY(-1.5px); filter: brightness(1.1); }
+        .combo-count-note {
+            font-size: 10.5px;
             font-weight: 700;
             color: #94a3b8;
             white-space: nowrap;
         }
 
+        /* === COMBO PACKAGE MODAL === */
+        #comboPackageModalOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 20, 0.86);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 9500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+        #comboPackageModalOverlay.active { display: flex; }
+        .combo-modal-box {
+            width: 100%;
+            max-width: 580px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: linear-gradient(160deg, rgba(16, 26, 50, 0.98), rgba(7, 13, 27, 0.99));
+            border: 1.5px solid rgba(56, 189, 248, 0.48);
+            border-radius: 22px;
+            padding: 20px 18px 18px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 36px rgba(56, 189, 248, 0.18);
+            position: relative;
+        }
+        .combo-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(15, 23, 42, 0.85);
+            color: #e2e8f0;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .combo-modal-close:hover { background: rgba(239, 68, 68, 0.25); border-color: #f87171; color: #fff; }
+        .combo-progress-wrap {
+            margin: 12px 0 14px;
+            padding: 10px 12px;
+            border-radius: 13px;
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+        .combo-progress-bar {
+            height: 7px;
+            border-radius: 99px;
+            background: rgba(148, 163, 184, 0.2);
+            overflow: hidden;
+            margin-top: 7px;
+        }
+        .combo-progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #38bdf8, #10b981);
+            transition: width 0.3s ease;
+        }
+        .combo-step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .combo-step-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 12px;
+            border-radius: 14px;
+            background: rgba(12, 20, 38, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            transition: border-color 0.2s ease;
+        }
+        .combo-step-row.done {
+            border-color: rgba(16, 185, 129, 0.55);
+            background: rgba(6, 36, 30, 0.45);
+        }
+        .combo-step-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+        .combo-step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.18);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #7dd3fc;
+            font-size: 11px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .combo-step-row.done .combo-step-num {
+            background: rgba(16, 185, 129, 0.24);
+            border-color: #34d399;
+            color: #6ee7b7;
+        }
+        .combo-step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            object-fit: cover;
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            flex-shrink: 0;
+        }
+        .combo-step-btn {
+            padding: 8px 13px;
+            border-radius: 10px;
+            border: 1px solid rgba(125, 211, 252, 0.5);
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            color: #fff;
+            font-family: var(--font-main);
+            font-size: 11.8px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .combo-step-row.done .combo-step-btn {
+            background: linear-gradient(135deg, #10b981, #047857);
+            border-color: rgba(110, 231, 183, 0.55);
+        }
+
         .companion-section-wrap {
-            margin-top: 30px;
-            padding-top: 26px;
+            margin-top: 28px;
+            padding-top: 24px;
             border-top: 1px dashed rgba(56, 189, 248, 0.28);
         }
 
-        @media (max-width: 720px) {
+        @media (max-width: 680px) {
             .bento-4apps-grid,
-            .companion-bento-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
+            .companion-bento-grid,
+            .combo-packages-stack {
+                gap: 11px;
             }
             .bento-app-card {
-                border-radius: 20px;
-                padding: 15px 14px;
+                flex-direction: column;
+                align-items: stretch;
+                border-radius: 18px;
+                padding: 14px 14px 13px;
+                gap: 11px;
+            }
+            .bento-app-card::before {
+                top: 0; left: 0; right: 0; bottom: auto;
+                width: auto; height: 3px;
+                background: linear-gradient(90deg, transparent 0%, var(--card-accent) 50%, transparent 100%);
+            }
+            .pill-app-main {
+                align-items: flex-start;
                 gap: 12px;
             }
-            .bento-4apps-grid .bento-icon { width: 52px; height: 52px; }
+            .bento-4apps-grid .bento-icon { width: 48px; height: 48px; border-radius: 13px; }
+            .bento-icon, .bento-emoji-icon { width: 44px; height: 44px; border-radius: 12px; }
+            .bento-4apps-grid .bento-name { font-size: 16px; }
+            .pill-app-sub { font-size: 11.8px; line-height: 1.44; }
+            .bento-actions {
+                justify-content: stretch;
+                flex-wrap: wrap;
+                padding-top: 10px;
+                border-top: 1px solid rgba(148, 163, 184, 0.14);
+                gap: 7px;
+            }
+            .btn-bento-dl-sub {
+                flex: 1 1 120px;
+                min-height: 40px;
+                padding: 9px 14px;
+            }
+            .btn-bento-mini {
+                min-height: 40px;
+                padding: 9px 11px;
+            }
+            .combo-pkg-card {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 14px 14px 13px;
+                gap: 12px;
+            }
+            .combo-pkg-card::before {
+                top: 0; left: 0; right: 0; bottom: auto;
+                width: auto; height: 3px;
+                background: linear-gradient(90deg, transparent 0%, var(--pkg-accent) 50%, transparent 100%);
+            }
+            .combo-pkg-left { align-items: flex-start; gap: 10px; }
+            .combo-icon-stack {
+                grid-template-columns: repeat(2, 22px);
+                gap: 3px;
+                padding: 4px;
+                border-radius: 12px;
+            }
+            .combo-icon-stack img { width: 22px; height: 22px; border-radius: 6px; }
+            .combo-pkg-title { font-size: 14.4px; }
+            .combo-pkg-desc { font-size: 11.6px; }
+            .combo-pkg-right {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 6px;
+                padding-top: 10px;
+                border-top: 1px solid rgba(148, 163, 184, 0.14);
+            }
+            .btn-combo-open { width: 100%; min-height: 40px; }
+            .combo-count-note { text-align: center; }
+            .combo-step-row { flex-direction: column; align-items: stretch; gap: 9px; }
+            .combo-step-btn { width: 100%; min-height: 38px; text-align: center; }
         }
 
         /* 4-App Live Preview Tabs & Morph Frame */
@@ -4796,7 +5173,7 @@
             </div>
 
             <!-- Banner FlowAI WebADB Remote Optimizer -->
-            <a href="ai/" data-flowai-link style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;text-decoration:none;margin:0 0 18px;padding:15px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(14,165,233,0.14),rgba(99,102,241,0.16),rgba(16,185,129,0.12));border:1px solid rgba(56,189,248,0.42);box-shadow:0 8px 24px rgba(14,165,233,0.12);">
+            <a href="ai/" data-flowai-link style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;text-decoration:none;width:100%;max-width:820px;margin:0 auto 24px;padding:15px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(14,165,233,0.14),rgba(99,102,241,0.16),rgba(16,185,129,0.12));border:1px solid rgba(56,189,248,0.42);box-shadow:0 8px 24px rgba(14,165,233,0.12);">
                 <div style="display:flex;align-items:center;gap:13px;min-width:240px;flex:1;">
                     <div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#0284c7,#6366f1);display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:0 0 14px rgba(56,189,248,0.35);flex-shrink:0;">🤖</div>
                     <div>
@@ -4809,6 +5186,206 @@
                 </div>
                 <div style="padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#041322;font-size:12px;font-weight:900;white-space:nowrap;">Mở FlowAI WebADB ➔</div>
             </a>
+
+            <!-- 📦 APP PACKAGES — GÓI COMBO TỐI ƯU CỰC MẠNH -->
+            <div class="combo-section-wrap" id="combo-packages">
+                <div class="core-section-header" style="margin-bottom:12px;">
+                    <div class="section-pill-heading" style="color:#fde68a;">📦 GÓI COMBO TỐI ƯU CỰC MẠNH (APP PACKAGES)</div>
+                    <div class="section-pill-subhead">Chọn sẵn bộ app kết hợp mạnh nhất theo mục tiêu — cài đúng thứ tự Bước 1 → 4, không xung đột 0°C</div>
+                </div>
+
+                <div class="combo-filter-row" role="tablist" aria-label="Lọc gói combo tối ưu">
+                    <button type="button" class="combo-filter-pill active" onclick="filterComboPackages('all', this)">✨ Tất Cả (6 Gói)</button>
+                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('optimize', this)">🔥 Full Optimize</button>
+                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('mod', this)">💧 Mod &amp; Shader</button>
+                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('vpn', this)">🛡️ VPN &amp; Ping</button>
+                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('lowend', this)">⚡ Máy Yếu</button>
+                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('game', this)">⚔️ LQ &amp; Roblox</button>
+                </div>
+
+                <div class="combo-packages-stack">
+                    <!-- Package 1: FULL OPTIMIZE + 144 FPS + MACRO -->
+                    <div class="combo-pkg-card" data-pkg-cat="optimize" style="--pkg-accent:#c084fc;--pkg-glow:rgba(168,85,247,0.34);border-color:rgba(192,132,252,0.52);">
+                        <div class="combo-pkg-left">
+                            <div class="combo-icon-stack">
+                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
+                                <img src="flowz_logo.png" alt="FlowZ" loading="lazy">
+                                <img src="icon_voidadb.png" alt="VOID ADB" loading="lazy">
+                                <img src="icon_shizukunext.png" alt="Shizuku-Next" loading="lazy">
+                            </div>
+                            <div class="combo-pkg-copy">
+                                <div class="combo-pkg-title-row">
+                                    <span class="combo-pkg-title">🔥 Gói Full Optimize + 144 FPS + Macro</span>
+                                    <span class="combo-pkg-badge" style="background:rgba(168,85,247,0.24);color:#f3e8ff;border:1px solid rgba(192,132,252,0.55);">MẠNH NHẤT • BEST COMBO</span>
+                                </div>
+                                <div class="combo-pkg-desc">Unlock 90/120/144 FPS Chip Q2 + Dọn RAM Crazy Mode 0% văng + 4 Macro Bom Keo/AWM + Ép xung GPU SurfaceFlinger.</div>
+                                <div class="combo-recipe-row">
+                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowZ VIP</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">VOID ADB VIE</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">Shizuku-Next</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combo-pkg-right">
+                            <button type="button" class="btn-combo-open" onclick="openComboModal('full_optimize')" style="background:linear-gradient(135deg,#a855f7,#ec4899);">📦 Mở Gói (4 App)</button>
+                            <span class="combo-count-note">Chuẩn FF &amp; Liên Quân</span>
+                        </div>
+                    </div>
+
+                    <!-- Package 2: MOD SKIN, SHADER BEDROCK & PUBG PACK -->
+                    <div class="combo-pkg-card" data-pkg-cat="mod" style="--pkg-accent:#38bdf8;--pkg-glow:rgba(56,189,248,0.34);border-color:rgba(56,189,248,0.52);">
+                        <div class="combo-pkg-left">
+                            <div class="combo-icon-stack">
+                                <img src="icon_flowdrop.png?v=1" alt="FlowDrop" loading="lazy">
+                                <img src="icon_flowmod.png?v=2" alt="FlowMod Anime" loading="lazy">
+                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
+                                <img src="icon_shizukunext.png" alt="Shizuku-Next" loading="lazy">
+                            </div>
+                            <div class="combo-pkg-copy">
+                                <div class="combo-pkg-title-row">
+                                    <span class="combo-pkg-title">💧 Gói Mod Skin, Shader Bedrock &amp; PUBG Pack</span>
+                                    <span class="combo-pkg-badge" style="background:rgba(56,189,248,0.22);color:#bae6fd;border:1px solid rgba(56,189,248,0.55);">ANDROID 14–17+ • TRẢ GỐC 1S</span>
+                                </div>
+                                <div class="combo-pkg-desc">Cài 1 chạm Shader/RP Minecraft Bedrock (.mcpack/.mcaddon), PUBG (.pak/Config), Mod Skin Anime Liên Quân/FF &amp; giữ mượt FPS.</div>
+                                <div class="combo-recipe-row">
+                                    <span class="combo-app-chip">FlowDrop</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowMod Anime</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">Shizuku-Next</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combo-pkg-right">
+                            <button type="button" class="btn-combo-open" onclick="openComboModal('mod_pack')" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);">📦 Mở Gói (4 App)</button>
+                            <span class="combo-count-note">Auto-Backup 1:1</span>
+                        </div>
+                    </div>
+
+                    <!-- Package 3: VPN GAMING & PING 25-40MS -->
+                    <div class="combo-pkg-card" data-pkg-cat="vpn" style="--pkg-accent:#10b981;--pkg-glow:rgba(16,185,129,0.34);border-color:rgba(52,211,153,0.52);">
+                        <div class="combo-pkg-left">
+                            <div class="combo-icon-stack">
+                                <img src="icon_flownet.png?v=2" alt="FlowNet VPN" loading="lazy">
+                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
+                                <img src="icon_shizuwall.png" alt="ShizuWall" loading="lazy">
+                                <img src="icon_wgtunnel.png" alt="WGTunnel" loading="lazy">
+                            </div>
+                            <div class="combo-pkg-copy">
+                                <div class="combo-pkg-title-row">
+                                    <span class="combo-pkg-title">🛡️ Gói VPN Gaming &amp; Khóa Ping 25–40ms</span>
+                                    <span class="combo-pkg-badge" style="background:rgba(16,185,129,0.22);color:#a7f3d0;border:1px solid rgba(52,211,153,0.55);">CHỐNG GIẬT PING 199MS</span>
+                                </div>
+                                <div class="combo-pkg-desc">Lọc chuẩn tuyến UDP VN/SG 25–40ms + Tắt quét sóng nền Wi-Fi/BLE + Tường lửa chặn ngầm 0% pin &amp; WireGuard dự phòng.</div>
+                                <div class="combo-recipe-row">
+                                    <span class="combo-app-chip">FlowNet VPN</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">ShizuWall</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">WGTunnel</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">NetMonster</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combo-pkg-right">
+                            <button type="button" class="btn-combo-open" onclick="openComboModal('vpn_ping')" style="background:linear-gradient(135deg,#10b981,#0284c7);">📦 Mở Gói (5 App)</button>
+                            <span class="combo-count-note">Ping Phẳng 25–40ms</span>
+                        </div>
+                    </div>
+
+                    <!-- Package 4: CỨU MÁY YẾU RAM 3-4GB -->
+                    <div class="combo-pkg-card" data-pkg-cat="lowend" style="--pkg-accent:#f59e0b;--pkg-glow:rgba(245,158,11,0.3);border-color:rgba(251,191,36,0.48);">
+                        <div class="combo-pkg-left">
+                            <div class="combo-icon-stack">
+                                <img src="flowmax_logo.png" alt="FlowMax" loading="lazy">
+                                <img src="flows_logo.png" alt="FlowS" loading="lazy">
+                                <img src="icon_brotx.png" alt="BrotX V10" loading="lazy">
+                                <img src="icon_setedit.png" alt="SetEdit++" loading="lazy">
+                            </div>
+                            <div class="combo-pkg-copy">
+                                <div class="combo-pkg-title-row">
+                                    <span class="combo-pkg-title">⚡ Gói Cứu Máy Yếu RAM 3–4GB &amp; Chống Văng Game</span>
+                                    <span class="combo-pkg-badge" style="background:rgba(245,158,11,0.2);color:#fde68a;border:1px solid rgba(251,191,36,0.52);">+35% FPS • MÁT MÁY</span>
+                                </div>
+                                <div class="combo-pkg-desc">Titan Mode giải phóng RAM + Hạ Scale 65–85% riêng từng game + Bung xung BrotX V10 + Tinh chỉnh độ nhạy bảng System/Global.</div>
+                                <div class="combo-recipe-row">
+                                    <span class="combo-app-chip">FlowMax</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowS</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">BrotX V10</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">SetEdit++</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">Shizuku</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combo-pkg-right">
+                            <button type="button" class="btn-combo-open" onclick="openComboModal('low_end')" style="background:linear-gradient(135deg,#f59e0b,#ea580c);">📦 Mở Gói (5 App)</button>
+                            <span class="combo-count-note">Hồi Sinh Máy Cũ</span>
+                        </div>
+                    </div>
+
+                    <!-- Package 5: LIÊN QUÂN PRO (MÚA FLO + EDRAS + 144 FPS) -->
+                    <div class="combo-pkg-card" data-pkg-cat="game" style="--pkg-accent:#f472b6;--pkg-glow:rgba(244,114,182,0.3);border-color:rgba(244,114,182,0.48);">
+                        <div class="combo-pkg-left">
+                            <div class="combo-icon-stack">
+                                <img src="icon_flowflo.png?v=2" alt="FlowFlo Pro" loading="lazy">
+                                <img src="flowz_logo.png" alt="FlowZ" loading="lazy">
+                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
+                                <img src="icon_shizukunext.png" alt="Shizuku-Next" loading="lazy">
+                            </div>
+                            <div class="combo-pkg-copy">
+                                <div class="combo-pkg-title-row">
+                                    <span class="combo-pkg-title">🌹 Gói Liên Quân Pro — Múa Flo • Edras • 144 FPS</span>
+                                    <span class="combo-pkg-badge" style="background:rgba(244,114,182,0.22);color:#fbcfe8;border:1px solid rgba(244,114,182,0.52);">LEO RANK LIÊN QUÂN</span>
+                                </div>
+                                <div class="combo-pkg-desc">Độ nhạy Múa Florentino (+5 • 400ms) + Macro Bán Đồ 0.2s + Macro Edras Cancel + Unlock 120/144 FPS Chip Q2 mượt combat tổng.</div>
+                                <div class="combo-recipe-row">
+                                    <span class="combo-app-chip">FlowFlo Pro</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowZ VIP</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">Shizuku-Next</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combo-pkg-right">
+                            <button type="button" class="btn-combo-open" onclick="openComboModal('lq_pro')" style="background:linear-gradient(135deg,#ec4899,#9333ea);">📦 Mở Gói (4 App)</button>
+                            <span class="combo-count-note">Chuẩn Top Flo / Edras</span>
+                        </div>
+                    </div>
+
+                    <!-- Package 6: TREO FARM ROBLOX / BLOX FRUITS QUA ĐÊM -->
+                    <div class="combo-pkg-card" data-pkg-cat="game" style="--pkg-accent:#34d399;--pkg-glow:rgba(16,185,129,0.3);border-color:rgba(52,211,153,0.48);">
+                        <div class="combo-pkg-left">
+                            <div class="combo-icon-stack">
+                                <img src="icon_flowafk.png?v=1" alt="FlowAFK" loading="lazy">
+                                <img src="flows_logo.png" alt="FlowS" loading="lazy">
+                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
+                                <img src="icon_shizukunext.png" alt="Shizuku-Next" loading="lazy">
+                            </div>
+                            <div class="combo-pkg-copy">
+                                <div class="combo-pkg-title-row">
+                                    <span class="combo-pkg-title">🌙 Gói Treo Farm Roblox / Blox Fruits Qua Đêm (0°C)</span>
+                                    <span class="combo-pkg-badge" style="background:rgba(16,185,129,0.22);color:#6ee7b7;border:1px solid rgba(52,211,153,0.52);">-70% PIN • CHỐNG KICK 20P</span>
+                                </div>
+                                <div class="combo-pkg-desc">Màn đen OLED tắt điểm ảnh chống burn-in + Chạm ngẫu nhiên chống văng AFK 20 phút + Hạ độ phân giải 60% mát máy cả đêm.</div>
+                                <div class="combo-recipe-row">
+                                    <span class="combo-app-chip">FlowAFK</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowS</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">Shizuku-Next</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combo-pkg-right">
+                            <button type="button" class="btn-combo-open" onclick="openComboModal('roblox_afk')" style="background:linear-gradient(135deg,#10b981,#059669);">📦 Mở Gói (4 App)</button>
+                            <span class="combo-count-note">Treo Đêm Không Nóng</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="core-section-header" style="margin-top:8px;">
+                <div class="section-pill-heading">📱 TẢI LẺ TỪNG ỨNG DỤNG FLOWENGINE (9 APP CHÍNH CHỦ)</div>
+                <div class="section-pill-subhead">Bố cục dọc rõ ràng cho cả PC &amp; Điện thoại • 🎁 Tặng Free 30H Lần Đầu • 100% No Root</div>
+            </div>
 
             <div class="bento-4apps-grid">
 
@@ -5099,7 +5676,7 @@
             </div>
 
             <!-- 🛡️ KIỂM CHỨNG AN TOÀN & MINH BẠCH KỸ THUẬT (UY TÍN FLOWENGINE) -->
-            <div id="trust-verify" style="margin-top:22px;padding:18px 18px;border-radius:20px;background:linear-gradient(155deg,rgba(15,23,42,0.92),rgba(11,22,40,0.96));border:1px solid rgba(56,189,248,0.34);box-shadow:0 12px 32px rgba(2,6,23,0.45);">
+            <div id="trust-verify" style="width:100%;max-width:820px;margin:22px auto 0;padding:18px 18px;border-radius:20px;background:linear-gradient(155deg,rgba(15,23,42,0.92),rgba(11,22,40,0.96));border:1px solid rgba(56,189,248,0.34);box-shadow:0 12px 32px rgba(2,6,23,0.45);">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
                     <div>
                         <div style="font-size:15px;font-weight:900;color:#f8fafc;letter-spacing:0.2px;">🛡️ Kiểm Chứng An Toàn &amp; Minh Bạch Kỹ Thuật</div>
@@ -9653,7 +10230,8 @@ settings put secure multi_press_timeout 200</code></pre>
             const modal = document.getElementById('unlockDownloadModal');
             if (modal) {
                 modal.classList.remove('active');
-                document.body.style.overflow = '';
+                const comboOpen = document.getElementById('comboPackageModalOverlay')?.classList.contains('active');
+                document.body.style.overflow = comboOpen ? 'hidden' : '';
             }
             clearAllUnlockTimers();
         }
@@ -11732,6 +12310,7 @@ settings put secure multi_press_timeout 200</code></pre>
             if (e.key === 'Escape') {
                 closeAppModal();
                 closeUnlockModal();
+                if (typeof closeComboModal === 'function') closeComboModal();
             }
         });
 
@@ -12074,6 +12653,201 @@ settings put secure multi_press_timeout 200</code></pre>
       renderSensi();
     }
   } catch (e) {}
+})();
+</script>
+    <!-- 📦 COMBO APP PACKAGE MODAL -->
+    <div id="comboPackageModalOverlay" onclick="if(event.target.id==='comboPackageModalOverlay') closeComboModal();">
+        <div class="combo-modal-box" role="dialog" aria-modal="true" aria-labelledby="comboModalTitle">
+            <button type="button" class="combo-modal-close" onclick="closeComboModal()" aria-label="Đóng">✕</button>
+            <div style="display:flex;align-items:center;gap:10px;padding-right:38px;">
+                <span id="comboModalBadge" style="font-size:10.5px;font-weight:900;padding:3px 10px;border-radius:99px;background:rgba(56,189,248,0.2);color:#bae6fd;border:1px solid rgba(56,189,248,0.45);">📦 COMBO PACKAGE</span>
+            </div>
+            <h3 id="comboModalTitle" style="font-size:18px;font-weight:900;color:#fff;margin-top:8px;line-height:1.3;">Gói Combo</h3>
+            <p id="comboModalDesc" style="font-size:12.2px;color:#cbd5e1;margin-top:5px;line-height:1.5;"></p>
+
+            <div class="combo-progress-wrap">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.8px;font-weight:800;color:#e2e8f0;">
+                    <span id="comboProgressText">Tiến độ cài gói: 0/4 App</span>
+                    <button type="button" onclick="resetComboProgress()" style="background:none;border:none;color:#94a3b8;font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline;">Đặt lại tiến độ</button>
+                </div>
+                <div class="combo-progress-bar"><div id="comboProgressFill" class="combo-progress-fill"></div></div>
+            </div>
+
+            <div id="comboStepList" class="combo-step-list"></div>
+
+            <div style="margin-top:14px;padding:12px 13px;border-radius:14px;background:linear-gradient(135deg,rgba(16,185,129,0.16),rgba(6,78,59,0.32));border:1px solid rgba(52,211,153,0.45);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <div style="flex:1;min-width:190px;">
+                    <div style="font-size:12px;font-weight:900;color:#6ee7b7;">👑 Muốn tải cả gói 0s chờ (Không vượt link)?</div>
+                    <div style="font-size:11px;color:#cbd5e1;margin-top:2px;">Thành viên PRO được tặng kèm <b>FlowSpace+</b> tải trực tiếp trọn bộ 8 app trong 1 chạm.</div>
+                </div>
+                <a href="vip.html" style="padding:8px 13px;border-radius:10px;background:linear-gradient(135deg,#10b981,#059669);color:#03150e;font-size:11.8px;font-weight:900;text-decoration:none;white-space:nowrap;">⚡ Cổng PRO VIP ➔</a>
+            </div>
+        </div>
+    </div>
+
+<script>
+(function(){
+  const FLOW_COMBO_PACKAGES = {
+    full_optimize: {
+      badge: '🔥 BEST SELLER • FULL OPTIMIZE',
+      title: 'Gói Full Optimize + 144 FPS + Macro Cực Mạnh',
+      desc: 'Bộ 4 app mạnh nhất hệ sinh thái: cấp quyền Shizuku 24/7, mở khóa 90/120/144 FPS + dọn RAM Crazy Mode chống văng, bật 4 Macro Bom Keo/AWM và ép xung GPU bổ trợ.',
+      steps: [
+        { id: 'shizukunext', name: 'Shizuku-Next', icon: 'icon_shizukunext.png', role: 'Bước 1 (Bắt buộc): Cấp quyền ADB UID 2000 & tự giữ kết nối 24/7.' },
+        { id: 'flowoptimize', name: 'FlowOp v4.3.1', icon: 'app_logo.png', role: 'Bước 2: Unlock 90/120/144 FPS Chip Q2 + Dọn RAM Crazy Mode 0% văng (Free 30H đầu).' },
+        { id: 'flowz', name: 'FlowZ VIP 4.5.4', icon: 'flowz_logo.png', role: 'Bước 3: Quét AI kéo tâm + 4 Macro Bom Keo & AWM HUD 4K (Free 30H đầu).' },
+        { id: 'voidadb', name: 'VOID ADB VIE', icon: 'icon_voidadb.png', role: 'Bước 4: Ép xung GPU & tinh chỉnh SurfaceFlinger bổ trợ mượt combat.' }
+      ]
+    },
+    mod_pack: {
+      badge: '💧 ANDROID 14–17+ • MOD & SHADER PACK',
+      title: 'Gói Mod Skin, Shader Minecraft Bedrock & PUBG Pack',
+      desc: 'Cài 1 chạm gói .mcpack / .mcaddon / .mcworld (Shader RenderDragon, Resource Pack), PUBG .pak / Active.sav và Mod Skin Anime Liên Quân — tự sao lưu & Trả Gốc sạch trong 1 giây.',
+      steps: [
+        { id: 'shizukunext', name: 'Shizuku-Next', icon: 'icon_shizukunext.png', role: 'Bước 1 (Bắt buộc): Mở khóa ghi thư mục Android/data trên Android 14–17+.' },
+        { id: 'flowdrop', name: 'FlowDrop v1.1.0', icon: 'icon_flowdrop.png?v=1', role: 'Bước 2: Cài 1 chạm Shader/RP Bedrock, PUBG .pak/Config & Auto-Backup Trả Gốc 1s.' },
+        { id: 'flowmod', name: 'FlowMod Anime v18.5', icon: 'icon_flowmod.png?v=2', role: 'Bước 3: Kho Mod Pack Anime Liên Quân / PUBG & Turbo Booster tích hợp.' },
+        { id: 'flowoptimize', name: 'FlowOp v4.3.1', icon: 'app_logo.png', role: 'Bước 4: Dọn RAM & giữ khung hình ổn định khi bật Shader/Mod đồ họa nặng.' }
+      ]
+    },
+    vpn_ping: {
+      badge: '🛡️ PING 25–40MS • CHỐNG NHẢY 199MS',
+      title: 'Gói VPN Gaming & Khóa Ổn Định Mạng 25–40ms',
+      desc: 'Combo tối ưu đường truyền toàn diện: định tuyến UDP riêng cho Game, tắt quét sóng nền Wi-Fi/BLE, chặn 100% app nền ăn mạng bằng tường lửa 0% pin & đo băng tần thực.',
+      steps: [
+        { id: 'flownet', name: 'FlowNet VPN v1.2.0', icon: 'icon_flownet.png?v=2', role: 'Bước 1: Kéo thả lọc chuẩn máy chủ UDP VN/SG 25–40ms, Split-Tunnel chỉ đi Game.' },
+        { id: 'flowoptimize', name: 'FlowOp v4.3.1', icon: 'app_logo.png', role: 'Bước 2: Bật Khóa Ping Wi-Fi (tắt quét Wi-Fi/BLE nền chống vọt 199ms).' },
+        { id: 'shizuwall', name: 'ShizuWall', icon: 'icon_shizuwall.png', role: 'Bước 3: Tường lửa Shizuku chặn TikTok/Facebook/Shopee chạy mạng ngầm (0% pin).' },
+        { id: 'wgtunnel', name: 'WGTunnel', icon: 'icon_wgtunnel.png', role: 'Bước 4 (Dự phòng): Hầm WireGuard siêu nhẹ khi đứt cáp quang quốc tế.' },
+        { id: 'netmonster', name: 'NetMonster', icon: 'icon_netmonster.png', role: 'Bước 5 (Kiểm tra): Soi cường độ sóng 4G/5G & băng tần tốt nhất trước khi leo rank.' }
+      ]
+    },
+    low_end: {
+      badge: '⚡ CỨU MÁY YẾU • RAM 3–4GB',
+      title: 'Gói Cứu Máy Yếu RAM 3–4GB & Chống Văng Game',
+      desc: 'Chuyên trị máy đời cũ, máy RAM 3–4GB giật lag & hay văng khi combat: dọn RAM sâu Titan Mode, hạ độ phân giải riêng từng game mà không làm mờ chữ ngoài màn hình.',
+      steps: [
+        { id: 'shizuku', name: 'Shizuku Gốc', icon: 'icon_shizuku.png', role: 'Bước 1 (Bắt buộc): Nền tảng ADB UID 2000 nhẹ nhất cho máy RAM 3–4GB.' },
+        { id: 'flowmax', name: 'FlowMax v3.7.0', icon: 'flowmax_logo.png', role: 'Bước 2: Bật chế độ Titan Cứu Máy Yếu + 8 Module Shizuku dọn RAM triệt để.' },
+        { id: 'flows', name: 'FlowS v3.3.0', icon: 'flows_logo.png', role: 'Bước 3: Hạ Scale 65%–85% riêng từng game tăng ngay 25–35% FPS mượt mà.' },
+        { id: 'brotx', name: 'BrotX V10', icon: 'icon_brotx.png', role: 'Bước 4: Chống tụt xung CPU/GPU & tối ưu biên dịch UAD Shader.' },
+        { id: 'setedit', name: 'SetEdit++', icon: 'icon_setedit.png', role: 'Bước 5: Tinh chỉnh bảng System/Secure/Global giảm trễ cảm ứng.' }
+      ]
+    },
+    lq_pro: {
+      badge: '🌹 LIÊN QUÂN PRO • FLO & EDRAS',
+      title: 'Gói Liên Quân Pro — Múa Flo • Macro Edras • 144 FPS',
+      desc: 'Trọn bộ công cụ leo rank Liên Quân chuyên sâu: độ nhạy múa Florentino chuẩn 1:1 không lệch Joystick, Macro bán đồ 0.2s, Macro Edras Cancel và mở khóa 120–144 FPS.',
+      steps: [
+        { id: 'shizukunext', name: 'Shizuku-Next', icon: 'icon_shizukunext.png', role: 'Bước 1 (Bắt buộc): Giữ kết nối UID 2000 ổn định suốt chuỗi trận rank.' },
+        { id: 'flowflo', name: 'FlowFlo Pro v1.1.0', icon: 'icon_flowflo.png?v=2', role: 'Bước 2: Độ nhạy Múa Florentino (+5 • 400ms) + Nút nổi Macro Bán Đồ 0.2s.' },
+        { id: 'flowz', name: 'FlowZ VIP 4.5.4', icon: 'flowz_logo.png', role: 'Bước 3: Bật Macro Edras Cancel 40% hồi chiêu & HUD nổi tùy chỉnh.' },
+        { id: 'flowoptimize', name: 'FlowOp v4.3.1', icon: 'app_logo.png', role: 'Bước 4: Unlock 120–144 FPS Chip Q2 + Medium Mode 0°C mượt combat tổng.' }
+      ]
+    },
+    roblox_afk: {
+      badge: '🌙 ROBLOX / BLOX FRUITS • TREO ĐÊM 0°C',
+      title: 'Gói Treo Farm Roblox / Blox Fruits Qua Đêm (-70% Pin)',
+      desc: 'Treo farm qua đêm an toàn tuyệt đối: màn hình đen OLED #000000 chống burn-in, tự chạm chống kick AFK 20 phút, hạ độ phân giải 60% giảm nhiệt tối đa.',
+      steps: [
+        { id: 'shizukunext', name: 'Shizuku-Next', icon: 'icon_shizukunext.png', role: 'Bước 1 (Bắt buộc): Cấp quyền gửi thao tác chạm ngẫu nhiên chống kick AFK.' },
+        { id: 'flowafk', name: 'FlowAFK v1.1.0', icon: 'icon_flowafk.png?v=1', role: 'Bước 2: Bật Màn Đen OLED (-70% pin) + Chống văng AFK 20p & tự ngắt khi nóng.' },
+        { id: 'flows', name: 'FlowS v3.3.0', icon: 'flows_logo.png', role: 'Bước 3: Hạ Scale Roblox xuống 60% giúp giảm 40% tải GPU & nhiệt máy cả đêm.' },
+        { id: 'flowoptimize', name: 'FlowOp v4.3.1', icon: 'app_logo.png', role: 'Bước 4: Chạy Medium Mode 0°C dọn sạch app nền & khóa Wi-Fi ổn định.' }
+      ]
+    }
+  };
+
+  let activeComboKey = null;
+  const STORAGE_KEY = 'flow_combo_done_v1';
+
+  function loadComboDone() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function saveComboDone(obj) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (_) {}
+  }
+
+  window.filterComboPackages = function(cat, btn) {
+    document.querySelectorAll('.combo-filter-pill').forEach(p => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('.combo-pkg-card').forEach(card => {
+      const match = (cat === 'all' || card.getAttribute('data-pkg-cat') === cat);
+      card.classList.toggle('pkg-hidden', !match);
+    });
+  };
+
+  function renderComboSteps(key) {
+    const pkg = FLOW_COMBO_PACKAGES[key];
+    if (!pkg) return;
+    const doneMap = loadComboDone();
+    const pkgDone = doneMap[key] || {};
+    let doneCount = 0;
+    const list = document.getElementById('comboStepList');
+    if (!list) return;
+    list.innerHTML = pkg.steps.map((st, idx) => {
+      const isDone = !!pkgDone[st.id];
+      if (isDone) doneCount++;
+      return `<div class="combo-step-row ${isDone ? 'done' : ''}">
+        <div class="combo-step-left">
+          <div class="combo-step-num">${isDone ? '✓' : (idx + 1)}</div>
+          <img src="${st.icon}" alt="${st.name}" class="combo-step-icon" onerror="this.src='app_logo.png'">
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:13.5px;font-weight:900;color:#fff;line-height:1.25;">${st.name}</div>
+            <div style="font-size:11.3px;color:#cbd5e1;margin-top:2px;line-height:1.4;">${st.role}</div>
+          </div>
+        </div>
+        <button type="button" class="combo-step-btn" onclick="triggerComboStepDownload('${key}','${st.id}')">${isDone ? '✅ Tải Lại' : ('⬇️ Tải Bước ' + (idx + 1))}</button>
+      </div>`;
+    }).join('');
+    const total = pkg.steps.length;
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+    const pt = document.getElementById('comboProgressText');
+    const pf = document.getElementById('comboProgressFill');
+    if (pt) pt.textContent = `Tiến độ cài gói: ${doneCount}/${total} App (${pct}%)`;
+    if (pf) pf.style.width = pct + '%';
+  }
+
+  window.openComboModal = function(key) {
+    const pkg = FLOW_COMBO_PACKAGES[key];
+    if (!pkg) return;
+    activeComboKey = key;
+    document.getElementById('comboModalBadge').textContent = pkg.badge;
+    document.getElementById('comboModalTitle').textContent = pkg.title;
+    document.getElementById('comboModalDesc').textContent = pkg.desc;
+    renderComboSteps(key);
+    const ov = document.getElementById('comboPackageModalOverlay');
+    if (ov) {
+      ov.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+  };
+
+  window.closeComboModal = function() {
+    const ov = document.getElementById('comboPackageModalOverlay');
+    if (ov) ov.classList.remove('active');
+    const unlockOpen = document.getElementById('unlockDownloadModal')?.classList.contains('active');
+    if (!unlockOpen) document.body.style.overflow = '';
+  };
+
+  window.triggerComboStepDownload = function(pkgKey, appId) {
+    const doneMap = loadComboDone();
+    if (!doneMap[pkgKey]) doneMap[pkgKey] = {};
+    doneMap[pkgKey][appId] = Date.now();
+    saveComboDone(doneMap);
+    renderComboSteps(pkgKey);
+    if (typeof openUnlockModal === 'function') {
+      openUnlockModal(appId);
+    }
+  };
+
+  window.resetComboProgress = function() {
+    if (!activeComboKey) return;
+    const doneMap = loadComboDone();
+    delete doneMap[activeComboKey];
+    saveComboDone(doneMap);
+    renderComboSteps(activeComboKey);
+  };
 })();
 </script>
 </body>
