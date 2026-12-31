@@ -1103,9 +1103,10 @@
         }
 
         .companion-section-wrap {
-            margin-top: 28px;
-            padding-top: 24px;
-            border-top: 1px dashed rgba(56, 189, 248, 0.28);
+            margin-top: 4px;
+            margin-bottom: 26px;
+            padding-bottom: 24px;
+            border-bottom: 1px dashed rgba(56, 189, 248, 0.28);
         }
 
         @media (max-width: 680px) {
@@ -5157,16 +5158,6 @@
 <dialog id="feDetails" aria-labelledby="feTitle">
 <header><strong id="feTitle">So sánh</strong><button type="button" id="feClose">Đóng</button></header>
 <div id="feContent"></div></dialog>
-            <div class="need-filter-bar-wrap">
-                <div class="need-filter-bar" role="tablist" aria-label="Chọn nhanh ứng dụng theo nhu cầu">
-                    <span class="need-morph-pill" id="needMorphIndicator" aria-hidden="true"></span>
-                    <button type="button" class="need-chip active" onclick="filterCoreApps('all', this)">✨ Tất Cả App</button>
-                    <button type="button" class="need-chip" onclick="filterCoreApps('combat', this)">🎯 Chiến FF • HUD &amp; Kéo Tâm</button>
-                    <button type="button" class="need-chip" onclick="filterCoreApps('cool', this)">❄️ Máy Nóng • Hạ Nhiệt 24/7</button>
-                    <button type="button" class="need-chip" onclick="filterCoreApps('fps', this)">⚡ Tụt FPS • Cứu Máy Yếu</button>
-                </div>
-            </div>
-
             <div class="core-section-header">
                 <div class="section-pill-heading">🔥 HỆ SINH THÁI FLOWENGINE (9 APP CHÍNH CHỦ)</div>
                 <div class="section-pill-subhead">Bấm Tải ngay hoặc chọn 📱 Xem trước giao diện • 100% No Root • Ultra-Safe 0°C</div>
@@ -5187,203 +5178,136 @@
                 <div style="padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#818cf8);color:#041322;font-size:12px;font-weight:900;white-space:nowrap;">Mở FlowAI WebADB ➔</div>
             </a>
 
-            <!-- 📦 APP PACKAGES — GÓI COMBO TỐI ƯU CỰC MẠNH -->
-            <div class="combo-section-wrap" id="combo-packages">
-                <div class="core-section-header" style="margin-bottom:12px;">
-                    <div class="section-pill-heading" style="color:#fde68a;">📦 GÓI COMBO TỐI ƯU CỰC MẠNH (APP PACKAGES)</div>
-                    <div class="section-pill-subhead">Chọn sẵn bộ app kết hợp mạnh nhất theo mục tiêu — cài đúng thứ tự Bước 1 → 4, không xung đột 0°C</div>
+            <!-- Equal-Size Companion Apps Horizontal Stack -->
+            <div class="companion-section-wrap" id="companion-apps">
+                <div class="companion-section-header">
+                    <div class="section-pill-heading" style="color:#38bdf8;">🛠️ BƯỚC 1: NỀN TẢNG SHIZUKU &amp; APP BỔ TRỢ (BẮT BUỘC CÀI TRƯỚC)</div>
+                    <div class="section-pill-subhead">⚠️ Bắt buộc cài Shizuku đầu tiên để cấp quyền ADB UID 2000 (100% No Root) chạy toàn bộ ứng dụng bên dưới</div>
                 </div>
 
-                <div class="combo-filter-row" role="tablist" aria-label="Lọc gói combo tối ưu">
-                    <button type="button" class="combo-filter-pill active" onclick="filterComboPackages('all', this)">✨ Tất Cả (6 Gói)</button>
-                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('optimize', this)">🔥 Full Optimize</button>
-                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('mod', this)">💧 Mod &amp; Shader</button>
-                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('vpn', this)">🛡️ VPN &amp; Ping</button>
-                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('lowend', this)">⚡ Máy Yếu</button>
-                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('game', this)">⚔️ LQ &amp; Roblox</button>
-                </div>
-
-                <div class="combo-packages-stack">
-                    <!-- Package 1: FULL OPTIMIZE + 144 FPS + MACRO -->
-                    <div class="combo-pkg-card" data-pkg-cat="optimize" style="--pkg-accent:#c084fc;--pkg-glow:rgba(168,85,247,0.34);border-color:rgba(192,132,252,0.52);">
-                        <div class="combo-pkg-left">
-                            <div class="combo-icon-stack">
-                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
-                                <img src="flowz_logo.png" alt="FlowZ" loading="lazy">
-                                <img src="icon_voidadb.png" alt="VOID ADB" loading="lazy">
-                                <img src="icon_shizukunext.png" alt="Shizuku-Next" loading="lazy">
-                            </div>
-                            <div class="combo-pkg-copy">
-                                <div class="combo-pkg-title-row">
-                                    <span class="combo-pkg-title">🔥 Gói Full Optimize + 144 FPS + Macro</span>
-                                    <span class="combo-pkg-badge" style="background:rgba(168,85,247,0.24);color:#f3e8ff;border:1px solid rgba(192,132,252,0.55);">MẠNH NHẤT • BEST COMBO</span>
+                <div class="companion-bento-grid">
+                    <!-- 1. Shizuku-Next -->
+                    <div class="bento-app-card b-comp-sky">
+                        <div class="pill-app-main">
+                            <img src="icon_shizukunext.png" alt="Shizuku-Next" class="bento-icon" style="border-color:#38bdf8;" loading="lazy">
+                            <div class="pill-app-copy">
+                                <div class="pill-title-row">
+                                    <span class="bento-name" style="color:#bae6fd;">Shizuku-Next</span>
+                                    <span class="bento-ver" style="background:rgba(56,189,248,0.18);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4);">WATCHDOG 24/7</span>
                                 </div>
-                                <div class="combo-pkg-desc">Unlock 90/120/144 FPS Chip Q2 + Dọn RAM Crazy Mode 0% văng + 4 Macro Bom Keo/AWM + Ép xung GPU SurfaceFlinger.</div>
-                                <div class="combo-recipe-row">
-                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">FlowZ VIP</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">VOID ADB VIE</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">Shizuku-Next</span>
-                                </div>
+                                <div class="pill-app-sub">🛡️ Tự giữ kết nối ADB UID 2000 ổn định trên ColorOS / HyperOS</div>
                             </div>
                         </div>
-                        <div class="combo-pkg-right">
-                            <button type="button" class="btn-combo-open" onclick="openComboModal('full_optimize')" style="background:linear-gradient(135deg,#a855f7,#ec4899);">📦 Mở Gói (4 App)</button>
-                            <span class="combo-count-note">Chuẩn FF &amp; Liên Quân</span>
+                        <div class="bento-actions">
+                            <button type="button" onclick="openUnlockModal('shizukunext')" class="btn-bento-dl-sub sub-sky">⬇️ Tải</button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('shizukunext')" title="Chi tiết &amp; Hướng dẫn">📖</button>
                         </div>
                     </div>
 
-                    <!-- Package 2: MOD SKIN, SHADER BEDROCK & PUBG PACK -->
-                    <div class="combo-pkg-card" data-pkg-cat="mod" style="--pkg-accent:#38bdf8;--pkg-glow:rgba(56,189,248,0.34);border-color:rgba(56,189,248,0.52);">
-                        <div class="combo-pkg-left">
-                            <div class="combo-icon-stack">
-                                <img src="icon_flowdrop.png?v=1" alt="FlowDrop" loading="lazy">
-                                <img src="icon_flowmod.png?v=2" alt="FlowMod Anime" loading="lazy">
-                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
-                                <img src="icon_shizukunext.png" alt="Shizuku-Next" loading="lazy">
-                            </div>
-                            <div class="combo-pkg-copy">
-                                <div class="combo-pkg-title-row">
-                                    <span class="combo-pkg-title">💧 Gói Mod Skin, Shader Bedrock &amp; PUBG Pack</span>
-                                    <span class="combo-pkg-badge" style="background:rgba(56,189,248,0.22);color:#bae6fd;border:1px solid rgba(56,189,248,0.55);">ANDROID 14–17+ • TRẢ GỐC 1S</span>
+                    <!-- 2. Shizuku Gốc -->
+                    <div class="bento-app-card b-comp-indigo">
+                        <div class="pill-app-main">
+                            <img src="icon_shizuku.png" alt="Shizuku Gốc" class="bento-icon" style="border-color:#818cf8;" loading="lazy">
+                            <div class="pill-app-copy">
+                                <div class="pill-title-row">
+                                    <span class="bento-name" style="color:#c7d2fe;">Shizuku Gốc</span>
+                                    <span class="bento-ver" style="background:rgba(129,140,248,0.18);color:#a5b4fc;border:1px solid rgba(129,140,248,0.42);">UID 2000</span>
                                 </div>
-                                <div class="combo-pkg-desc">Cài 1 chạm Shader/RP Minecraft Bedrock (.mcpack/.mcaddon), PUBG (.pak/Config), Mod Skin Anime Liên Quân/FF &amp; giữ mượt FPS.</div>
-                                <div class="combo-recipe-row">
-                                    <span class="combo-app-chip">FlowDrop</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">FlowMod Anime</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">Shizuku-Next</span>
-                                </div>
+                                <div class="pill-app-sub">🐱 Nền tảng cấp quyền chuẩn Rikka cho Android 10–17 No Root</div>
                             </div>
                         </div>
-                        <div class="combo-pkg-right">
-                            <button type="button" class="btn-combo-open" onclick="openComboModal('mod_pack')" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);">📦 Mở Gói (4 App)</button>
-                            <span class="combo-count-note">Auto-Backup 1:1</span>
+                        <div class="bento-actions">
+                            <button type="button" onclick="openUnlockModal('shizuku')" class="btn-bento-dl-sub sub-sky" style="border-color:rgba(129,140,248,0.55);color:#c7d2fe;">⬇️ Tải</button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('shizuku')" title="Chi tiết &amp; Hướng dẫn">📖</button>
                         </div>
                     </div>
 
-                    <!-- Package 3: VPN GAMING & PING 25-40MS -->
-                    <div class="combo-pkg-card" data-pkg-cat="vpn" style="--pkg-accent:#10b981;--pkg-glow:rgba(16,185,129,0.34);border-color:rgba(52,211,153,0.52);">
-                        <div class="combo-pkg-left">
-                            <div class="combo-icon-stack">
-                                <img src="icon_flownet.png?v=2" alt="FlowNet VPN" loading="lazy">
-                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
-                                <img src="icon_shizuwall.png" alt="ShizuWall" loading="lazy">
-                                <img src="icon_wgtunnel.png" alt="WGTunnel" loading="lazy">
-                            </div>
-                            <div class="combo-pkg-copy">
-                                <div class="combo-pkg-title-row">
-                                    <span class="combo-pkg-title">🛡️ Gói VPN Gaming &amp; Khóa Ping 25–40ms</span>
-                                    <span class="combo-pkg-badge" style="background:rgba(16,185,129,0.22);color:#a7f3d0;border:1px solid rgba(52,211,153,0.55);">CHỐNG GIẬT PING 199MS</span>
+                    <!-- 3. BrotX V10 -->
+                    <div class="bento-app-card b-comp-red">
+                        <div class="pill-app-main">
+                            <img src="icon_brotx.png" alt="BrotX V10" class="bento-icon" style="border-color:#f87171;" loading="lazy">
+                            <div class="pill-app-copy">
+                                <div class="pill-title-row">
+                                    <span class="bento-name" style="color:#fecaca;">BrotX V10</span>
+                                    <span class="bento-ver" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(248,113,113,0.45);">V10 MỚI</span>
                                 </div>
-                                <div class="combo-pkg-desc">Lọc chuẩn tuyến UDP VN/SG 25–40ms + Tắt quét sóng nền Wi-Fi/BLE + Tường lửa chặn ngầm 0% pin &amp; WireGuard dự phòng.</div>
-                                <div class="combo-recipe-row">
-                                    <span class="combo-app-chip">FlowNet VPN</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">ShizuWall</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">WGTunnel</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">NetMonster</span>
-                                </div>
+                                <div class="pill-app-sub">🔥 Bung xung CPU/GPU, chống tụt xung &amp; tối ưu UAD Shader</div>
                             </div>
                         </div>
-                        <div class="combo-pkg-right">
-                            <button type="button" class="btn-combo-open" onclick="openComboModal('vpn_ping')" style="background:linear-gradient(135deg,#10b981,#0284c7);">📦 Mở Gói (5 App)</button>
-                            <span class="combo-count-note">Ping Phẳng 25–40ms</span>
+                        <div class="bento-actions">
+                            <button type="button" onclick="openUnlockModal('brotx')" class="btn-bento-dl-sub sub-red">⬇️ Tải</button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('brotx')" title="Chi tiết &amp; Hướng dẫn">📖</button>
                         </div>
                     </div>
 
-                    <!-- Package 4: CỨU MÁY YẾU RAM 3-4GB -->
-                    <div class="combo-pkg-card" data-pkg-cat="lowend" style="--pkg-accent:#f59e0b;--pkg-glow:rgba(245,158,11,0.3);border-color:rgba(251,191,36,0.48);">
-                        <div class="combo-pkg-left">
-                            <div class="combo-icon-stack">
-                                <img src="flowmax_logo.png" alt="FlowMax" loading="lazy">
-                                <img src="flows_logo.png" alt="FlowS" loading="lazy">
-                                <img src="icon_brotx.png" alt="BrotX V10" loading="lazy">
-                                <img src="icon_setedit.png" alt="SetEdit++" loading="lazy">
-                            </div>
-                            <div class="combo-pkg-copy">
-                                <div class="combo-pkg-title-row">
-                                    <span class="combo-pkg-title">⚡ Gói Cứu Máy Yếu RAM 3–4GB &amp; Chống Văng Game</span>
-                                    <span class="combo-pkg-badge" style="background:rgba(245,158,11,0.2);color:#fde68a;border:1px solid rgba(251,191,36,0.52);">+35% FPS • MÁT MÁY</span>
+                    <!-- 4. VOID ADB VIE -->
+                    <div class="bento-app-card b-comp-purple">
+                        <div class="pill-app-main">
+                            <img src="icon_voidadb.png" alt="VOID ADB VIE" class="bento-icon" style="border-color:#c084fc;" loading="lazy">
+                            <div class="pill-app-copy">
+                                <div class="pill-title-row">
+                                    <span class="bento-name" style="color:#e9d5ff;">VOID ADB VIE</span>
+                                    <span class="bento-ver" style="background:rgba(168,85,247,0.2);color:#d8b4fe;border:1px solid rgba(192,132,252,0.45);">VIỆT HÓA 100%</span>
                                 </div>
-                                <div class="combo-pkg-desc">Titan Mode giải phóng RAM + Hạ Scale 65–85% riêng từng game + Bung xung BrotX V10 + Tinh chỉnh độ nhạy bảng System/Global.</div>
-                                <div class="combo-recipe-row">
-                                    <span class="combo-app-chip">FlowMax</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">FlowS</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">BrotX V10</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">SetEdit++</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">Shizuku</span>
-                                </div>
+                                <div class="pill-app-sub">⚡ Ép xung GPU, khóa Max FPS &amp; tinh chỉnh SurfaceFlinger</div>
                             </div>
                         </div>
-                        <div class="combo-pkg-right">
-                            <button type="button" class="btn-combo-open" onclick="openComboModal('low_end')" style="background:linear-gradient(135deg,#f59e0b,#ea580c);">📦 Mở Gói (5 App)</button>
-                            <span class="combo-count-note">Hồi Sinh Máy Cũ</span>
+                        <div class="bento-actions">
+                            <button type="button" onclick="openUnlockModal('voidadb')" class="btn-bento-dl-sub sub-purple">⬇️ Tải</button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('voidadb')" title="Chi tiết &amp; Hướng dẫn">📖</button>
                         </div>
                     </div>
 
-                    <!-- Package 5: LIÊN QUÂN PRO (MÚA FLO + EDRAS + 144 FPS) -->
-                    <div class="combo-pkg-card" data-pkg-cat="game" style="--pkg-accent:#f472b6;--pkg-glow:rgba(244,114,182,0.3);border-color:rgba(244,114,182,0.48);">
-                        <div class="combo-pkg-left">
-                            <div class="combo-icon-stack">
-                                <img src="icon_flowflo.png?v=2" alt="FlowFlo Pro" loading="lazy">
-                                <img src="flowz_logo.png" alt="FlowZ" loading="lazy">
-                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
-                                <img src="icon_shizukunext.png" alt="Shizuku-Next" loading="lazy">
-                            </div>
-                            <div class="combo-pkg-copy">
-                                <div class="combo-pkg-title-row">
-                                    <span class="combo-pkg-title">🌹 Gói Liên Quân Pro — Múa Flo • Edras • 144 FPS</span>
-                                    <span class="combo-pkg-badge" style="background:rgba(244,114,182,0.22);color:#fbcfe8;border:1px solid rgba(244,114,182,0.52);">LEO RANK LIÊN QUÂN</span>
+                    <!-- 5. SetEdit++ -->
+                    <div class="bento-app-card b-comp-emerald">
+                        <div class="pill-app-main">
+                            <img src="icon_setedit.png" alt="SetEdit++" class="bento-icon" style="border-color:#34d399;" loading="lazy">
+                            <div class="pill-app-copy">
+                                <div class="pill-title-row">
+                                    <span class="bento-name" style="color:#a7f3d0;">SetEdit++</span>
+                                    <span class="bento-ver" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(52,211,153,0.45);">DB EDITOR</span>
                                 </div>
-                                <div class="combo-pkg-desc">Độ nhạy Múa Florentino (+5 • 400ms) + Macro Bán Đồ 0.2s + Macro Edras Cancel + Unlock 120/144 FPS Chip Q2 mượt combat tổng.</div>
-                                <div class="combo-recipe-row">
-                                    <span class="combo-app-chip">FlowFlo Pro</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">FlowZ VIP</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">Shizuku-Next</span>
-                                </div>
+                                <div class="pill-app-sub">⚙️ Chỉnh bảng System/Secure/Global mở nhạy &amp; giảm trễ</div>
                             </div>
                         </div>
-                        <div class="combo-pkg-right">
-                            <button type="button" class="btn-combo-open" onclick="openComboModal('lq_pro')" style="background:linear-gradient(135deg,#ec4899,#9333ea);">📦 Mở Gói (4 App)</button>
-                            <span class="combo-count-note">Chuẩn Top Flo / Edras</span>
+                        <div class="bento-actions">
+                            <button type="button" onclick="openUnlockModal('setedit')" class="btn-bento-dl-sub sub-emerald">⬇️ Tải</button>
+                            <button type="button" class="btn-bento-mini" onclick="openAppModal('setedit')" title="Chi tiết &amp; Hướng dẫn">📖</button>
                         </div>
                     </div>
 
-                    <!-- Package 6: TREO FARM ROBLOX / BLOX FRUITS QUA ĐÊM -->
-                    <div class="combo-pkg-card" data-pkg-cat="game" style="--pkg-accent:#34d399;--pkg-glow:rgba(16,185,129,0.3);border-color:rgba(52,211,153,0.48);">
-                        <div class="combo-pkg-left">
-                            <div class="combo-icon-stack">
-                                <img src="icon_flowafk.png?v=1" alt="FlowAFK" loading="lazy">
-                                <img src="flows_logo.png" alt="FlowS" loading="lazy">
-                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
-                                <img src="icon_shizukunext.png" alt="Shizuku-Next" loading="lazy">
-                            </div>
-                            <div class="combo-pkg-copy">
-                                <div class="combo-pkg-title-row">
-                                    <span class="combo-pkg-title">🌙 Gói Treo Farm Roblox / Blox Fruits Qua Đêm (0°C)</span>
-                                    <span class="combo-pkg-badge" style="background:rgba(16,185,129,0.22);color:#6ee7b7;border:1px solid rgba(52,211,153,0.52);">-70% PIN • CHỐNG KICK 20P</span>
+                    <!-- 6. +30 App Tối Ưu Khác -->
+                    <div class="bento-app-card b-comp-amber">
+                        <div class="pill-app-main">
+                            <div class="bento-emoji-icon">📦</div>
+                            <div class="pill-app-copy">
+                                <div class="pill-title-row">
+                                    <span class="bento-name" style="color:#fde68a;">+30 App Tối Ưu Khác</span>
+                                    <span class="bento-ver" style="background:rgba(245,158,11,0.2);color:#fcd34d;border:1px solid rgba(251,191,36,0.45);">KHO MỞ RỘNG</span>
                                 </div>
-                                <div class="combo-pkg-desc">Màn đen OLED tắt điểm ảnh chống burn-in + Chạm ngẫu nhiên chống văng AFK 20 phút + Hạ độ phân giải 60% mát máy cả đêm.</div>
-                                <div class="combo-recipe-row">
-                                    <span class="combo-app-chip">FlowAFK</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">FlowS</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
-                                    <span class="combo-app-chip">Shizuku-Next</span>
-                                </div>
+                                <div class="pill-app-sub">🚀 Canta • Hail • ShizuWall • Brevent &amp; script ADB sẵn dùng</div>
                             </div>
                         </div>
-                        <div class="combo-pkg-right">
-                            <button type="button" class="btn-combo-open" onclick="openComboModal('roblox_afk')" style="background:linear-gradient(135deg,#10b981,#059669);">📦 Mở Gói (4 App)</button>
-                            <span class="combo-count-note">Treo Đêm Không Nóng</span>
+                        <div class="bento-actions">
+                            <a href="#tools" class="btn-bento-dl-sub sub-amber">⬇️ Khám Phá</a>
+                            <a href="#tools" class="btn-bento-mini" title="Xem Toàn Bộ Danh Sách">📋</a>
                         </div>
                     </div>
                 </div>
             </div>
 
+            <div class="need-filter-bar-wrap">
+                <div class="need-filter-bar" role="tablist" aria-label="Chọn nhanh ứng dụng theo nhu cầu">
+                    <span class="need-morph-pill" id="needMorphIndicator" aria-hidden="true"></span>
+                    <button type="button" class="need-chip active" onclick="filterCoreApps('all', this)">✨ Tất Cả App</button>
+                    <button type="button" class="need-chip" onclick="filterCoreApps('combat', this)">🎯 Chiến FF • HUD &amp; Kéo Tâm</button>
+                    <button type="button" class="need-chip" onclick="filterCoreApps('cool', this)">❄️ Máy Nóng • Hạ Nhiệt 24/7</button>
+                    <button type="button" class="need-chip" onclick="filterCoreApps('fps', this)">⚡ Tụt FPS • Cứu Máy Yếu</button>
+                </div>
+            </div>
+
             <div class="core-section-header" style="margin-top:8px;">
-                <div class="section-pill-heading">📱 TẢI LẺ TỪNG ỨNG DỤNG FLOWENGINE (9 APP CHÍNH CHỦ)</div>
+                <div class="section-pill-heading">📱 BƯỚC 2: TẢI LẺ TỪNG ỨNG DỤNG FLOWENGINE (9 APP CHÍNH CHỦ)</div>
                 <div class="section-pill-subhead">Bố cục dọc rõ ràng cho cả PC &amp; Điện thoại • 🎁 Tặng Free 30H Lần Đầu • 100% No Root</div>
             </div>
 
@@ -5557,431 +5481,16 @@
 
             </div>
 
-            <!-- Equal-Size Companion Apps Horizontal Stack -->
-            <div class="companion-section-wrap" id="companion-apps">
-                <div class="companion-section-header">
-                    <div class="section-pill-heading" style="color:#38bdf8;">🛠️ NỀN TẢNG SHIZUKU &amp; APP BỔ TRỢ (MIỄN PHÍ)</div>
-                    <div class="section-pill-subhead">Kích thước &amp; bố cục đồng bộ 100% No Root • Cài Shizuku trước để mở khóa full quyền</div>
-                </div>
-
-                <div class="companion-bento-grid">
-                    <!-- 1. Shizuku-Next -->
-                    <div class="bento-app-card b-comp-sky">
-                        <div class="pill-app-main">
-                            <img src="icon_shizukunext.png" alt="Shizuku-Next" class="bento-icon" style="border-color:#38bdf8;" loading="lazy">
-                            <div class="pill-app-copy">
-                                <div class="pill-title-row">
-                                    <span class="bento-name" style="color:#bae6fd;">Shizuku-Next</span>
-                                    <span class="bento-ver" style="background:rgba(56,189,248,0.18);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4);">WATCHDOG 24/7</span>
-                                </div>
-                                <div class="pill-app-sub">🛡️ Tự giữ kết nối ADB UID 2000 ổn định trên ColorOS / HyperOS</div>
-                            </div>
-                        </div>
-                        <div class="bento-actions">
-                            <button type="button" onclick="openUnlockModal('shizukunext')" class="btn-bento-dl-sub sub-sky">⬇️ Tải</button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('shizukunext')" title="Chi tiết &amp; Hướng dẫn">📖</button>
-                        </div>
-                    </div>
-
-                    <!-- 2. Shizuku Gốc -->
-                    <div class="bento-app-card b-comp-indigo">
-                        <div class="pill-app-main">
-                            <img src="icon_shizuku.png" alt="Shizuku Gốc" class="bento-icon" style="border-color:#818cf8;" loading="lazy">
-                            <div class="pill-app-copy">
-                                <div class="pill-title-row">
-                                    <span class="bento-name" style="color:#c7d2fe;">Shizuku Gốc</span>
-                                    <span class="bento-ver" style="background:rgba(129,140,248,0.18);color:#a5b4fc;border:1px solid rgba(129,140,248,0.42);">UID 2000</span>
-                                </div>
-                                <div class="pill-app-sub">🐱 Nền tảng cấp quyền chuẩn Rikka cho Android 10–17 No Root</div>
-                            </div>
-                        </div>
-                        <div class="bento-actions">
-                            <button type="button" onclick="openUnlockModal('shizuku')" class="btn-bento-dl-sub sub-sky" style="border-color:rgba(129,140,248,0.55);color:#c7d2fe;">⬇️ Tải</button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('shizuku')" title="Chi tiết &amp; Hướng dẫn">📖</button>
-                        </div>
-                    </div>
-
-                    <!-- 3. BrotX V10 -->
-                    <div class="bento-app-card b-comp-red">
-                        <div class="pill-app-main">
-                            <img src="icon_brotx.png" alt="BrotX V10" class="bento-icon" style="border-color:#f87171;" loading="lazy">
-                            <div class="pill-app-copy">
-                                <div class="pill-title-row">
-                                    <span class="bento-name" style="color:#fecaca;">BrotX V10</span>
-                                    <span class="bento-ver" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(248,113,113,0.45);">V10 MỚI</span>
-                                </div>
-                                <div class="pill-app-sub">🔥 Bung xung CPU/GPU, chống tụt xung &amp; tối ưu UAD Shader</div>
-                            </div>
-                        </div>
-                        <div class="bento-actions">
-                            <button type="button" onclick="openUnlockModal('brotx')" class="btn-bento-dl-sub sub-red">⬇️ Tải</button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('brotx')" title="Chi tiết &amp; Hướng dẫn">📖</button>
-                        </div>
-                    </div>
-
-                    <!-- 4. VOID ADB VIE -->
-                    <div class="bento-app-card b-comp-purple">
-                        <div class="pill-app-main">
-                            <img src="icon_voidadb.png" alt="VOID ADB VIE" class="bento-icon" style="border-color:#c084fc;" loading="lazy">
-                            <div class="pill-app-copy">
-                                <div class="pill-title-row">
-                                    <span class="bento-name" style="color:#e9d5ff;">VOID ADB VIE</span>
-                                    <span class="bento-ver" style="background:rgba(168,85,247,0.2);color:#d8b4fe;border:1px solid rgba(192,132,252,0.45);">VIỆT HÓA 100%</span>
-                                </div>
-                                <div class="pill-app-sub">⚡ Ép xung GPU, khóa Max FPS &amp; tinh chỉnh SurfaceFlinger</div>
-                            </div>
-                        </div>
-                        <div class="bento-actions">
-                            <button type="button" onclick="openUnlockModal('voidadb')" class="btn-bento-dl-sub sub-purple">⬇️ Tải</button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('voidadb')" title="Chi tiết &amp; Hướng dẫn">📖</button>
-                        </div>
-                    </div>
-
-                    <!-- 5. SetEdit++ -->
-                    <div class="bento-app-card b-comp-emerald">
-                        <div class="pill-app-main">
-                            <img src="icon_setedit.png" alt="SetEdit++" class="bento-icon" style="border-color:#34d399;" loading="lazy">
-                            <div class="pill-app-copy">
-                                <div class="pill-title-row">
-                                    <span class="bento-name" style="color:#a7f3d0;">SetEdit++</span>
-                                    <span class="bento-ver" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(52,211,153,0.45);">DB EDITOR</span>
-                                </div>
-                                <div class="pill-app-sub">⚙️ Chỉnh bảng System/Secure/Global mở nhạy &amp; giảm trễ</div>
-                            </div>
-                        </div>
-                        <div class="bento-actions">
-                            <button type="button" onclick="openUnlockModal('setedit')" class="btn-bento-dl-sub sub-emerald">⬇️ Tải</button>
-                            <button type="button" class="btn-bento-mini" onclick="openAppModal('setedit')" title="Chi tiết &amp; Hướng dẫn">📖</button>
-                        </div>
-                    </div>
-
-                    <!-- 6. +30 App Tối Ưu Khác -->
-                    <div class="bento-app-card b-comp-amber">
-                        <div class="pill-app-main">
-                            <div class="bento-emoji-icon">📦</div>
-                            <div class="pill-app-copy">
-                                <div class="pill-title-row">
-                                    <span class="bento-name" style="color:#fde68a;">+30 App Tối Ưu Khác</span>
-                                    <span class="bento-ver" style="background:rgba(245,158,11,0.2);color:#fcd34d;border:1px solid rgba(251,191,36,0.45);">KHO MỞ RỘNG</span>
-                                </div>
-                                <div class="pill-app-sub">🚀 Canta • Hail • ShizuWall • Brevent &amp; script ADB sẵn dùng</div>
-                            </div>
-                        </div>
-                        <div class="bento-actions">
-                            <a href="#tools" class="btn-bento-dl-sub sub-amber">⬇️ Khám Phá</a>
-                            <a href="#tools" class="btn-bento-mini" title="Xem Toàn Bộ Danh Sách">📋</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 🛡️ KIỂM CHỨNG AN TOÀN & MINH BẠCH KỸ THUẬT (UY TÍN FLOWENGINE) -->
-            <div id="trust-verify" style="width:100%;max-width:820px;margin:22px auto 0;padding:18px 18px;border-radius:20px;background:linear-gradient(155deg,rgba(15,23,42,0.92),rgba(11,22,40,0.96));border:1px solid rgba(56,189,248,0.34);box-shadow:0 12px 32px rgba(2,6,23,0.45);">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-                    <div>
-                        <div style="font-size:15px;font-weight:900;color:#f8fafc;letter-spacing:0.2px;">🛡️ Kiểm Chứng An Toàn &amp; Minh Bạch Kỹ Thuật</div>
-                        <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Đặt chữ <b style="color:#6ee7b7;">UY TÍN</b> lên hàng đầu — công khai chữ ký APK gốc, mã SHA-256 đối chiếu &amp; sao lưu khôi phục 1:1 cho mọi thiết bị Android.</div>
-                    </div>
-                    <span style="font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(16,185,129,0.16);color:#6ee7b7;border:1px solid rgba(52,211,153,0.42);">✓ ĐỒNG BỘ TRỰC TIẾP TỪ RELEASE.JSON</span>
-                </div>
-
-                <!-- Cam kết 4 Không -->
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px;margin-bottom:14px;">
-                    <div style="padding:10px 12px;border-radius:12px;background:rgba(16,185,129,0.08);border:1px solid rgba(52,211,153,0.26);">
-                        <div style="font-size:12px;font-weight:800;color:#6ee7b7;">1. Không can thiệp file game</div>
-                        <div style="font-size:11px;color:#cbd5e1;margin-top:3px;line-height:1.4;">100% chỉ cấu hình Android hợp lệ &amp; chuỗi chạm UI, không đọc/ghi bộ nhớ game (0% ban acc).</div>
-                    </div>
-                    <div style="padding:10px 12px;border-radius:12px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.26);">
-                        <div style="font-size:12px;font-weight:800;color:#7dd3fc;">2. Không ép xung / tắt nhiệt</div>
-                        <div style="font-size:11px;color:#cbd5e1;margin-top:3px;line-height:1.4;">Chặn triệt để <code style="color:#e0f2fe;">setprop</code>, <code style="color:#e0f2fe;">SurfaceFlinger</code> &amp; tắt thermal — giữ máy mát chuẩn 0°C.</div>
-                    </div>
-                    <div style="padding:10px 12px;border-radius:12px;background:rgba(168,85,247,0.08);border:1px solid rgba(192,132,252,0.26);">
-                        <div style="font-size:12px;font-weight:800;color:#d8b4fe;">3. Điều chỉnh Hz/FPS minh bạch theo phần cứng</div>
-                        <div style="font-size:11px;color:#cbd5e1;margin-top:3px;line-height:1.4;">Mặc định giữ nguyên 100% Hz gốc; chỉ Unlock 90/120/144 FPS khi bạn chủ động chọn &amp; có Snapshot khôi phục gốc 1:1.</div>
-                    </div>
-                    <div style="padding:10px 12px;border-radius:12px;background:rgba(244,114,182,0.08);border:1px solid rgba(244,114,182,0.26);">
-                        <div style="font-size:12px;font-weight:800;color:#f9a8d4;">4. Không chạy ngầm sau khi thoát</div>
-                        <div style="font-size:11px;color:#cbd5e1;margin-top:3px;line-height:1.4;">Không tạo dịch vụ nền ngốn pin; giải phóng 100% RAM ngay khi đóng ứng dụng hoặc dừng nhạc.</div>
-                    </div>
-                </div>
-
-                <!-- Chứng chỉ ký số chính chủ -->
-                <div style="padding:10px 12px;border-radius:12px;background:rgba(2,6,23,0.55);border:1px dashed rgba(148,163,184,0.35);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-                    <div style="font-size:11.2px;color:#cbd5e1;line-height:1.45;">
-                        <b style="color:#e2e8f0;">🔐 Chữ ký APK chính chủ FlowEngine (Signer SHA-256):</b><br>
-                        <code style="font-size:10.5px;color:#7dd3fc;word-break:break-all;font-family:monospace;">f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb</code>
-                    </div>
-                    <button type="button" onclick="navigator.clipboard?.writeText('f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb').then(()=>{this.textContent='✓ Đã copy';setTimeout(()=>{this.textContent='Copy chữ ký';},1500);})" style="padding:6px 11px;border-radius:9px;border:1px solid rgba(56,189,248,0.45);background:rgba(14,165,233,0.14);color:#bae6fd;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;">Copy chữ ký</button>
-                </div>
-
-                <!-- Bảng SHA-256 từng APK tự động đọc từ release.json -->
-                <div id="feTrustShaGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;"></div>
-            </div>
-
-        </section>
-
-        <!-- ==================== 2.5 LIVE INTERACTIVE 4-APP WEB PREVIEW STUDIO ==================== -->
-        <section class="preview-trigger-wrap" id="preview" style="margin-top: 6px; margin-bottom: 26px;">
-            <button type="button" class="btn-morph-preview is-open" id="btnTogglePreview" onclick="togglePreviewAccordion()">
-                <div class="preview-btn-left">
-                    <span>📱</span>
-                    <span>Trải Nghiệm Trực Tiếp Giao Diện 4 App Ngay Trên Web</span>
-                    <span class="preview-live-badge">LIVE 4-APP SIMULATOR</span>
-                </div>
-                <span class="preview-chevron" id="previewChevron">▼</span>
-            </button>
-
-            <div class="preview-collapsible-wrapper expanded" id="previewCollapsible">
-                <div class="preview-inner-box">
-                    <!-- 4-App Switcher Grid (2x2 on mobile, 4-col on desktop) with Sliding Elastic Morph Pill -->
-                    <div class="preview-4tabs-grid" id="previewTabsGrid" data-app="flowz">
-                        <span id="previewMorphIndicator" class="preview-morph-pill" aria-hidden="true"></span>
-                        <button type="button" class="preview-tab-btn active flowz" id="tabBtnFlowZ" onclick="switchPreviewApp('flowz')">
-                            🌠 FlowZ (HUD &amp; Macro)
-                        </button>
-                        <button type="button" class="preview-tab-btn flowopt" id="tabBtnFlowOpt" onclick="switchPreviewApp('flowopt')">
-                            🌸 FlowOp (AI Mát Máy)
-                        </button>
-                        <button type="button" class="preview-tab-btn flows" id="tabBtnFlowS" onclick="switchPreviewApp('flows')">
-                            ⚡ FlowS (Hạ Phân Giải)
-                        </button>
-                        <button type="button" class="preview-tab-btn flowmax" id="tabBtnFlowMax" onclick="switchPreviewApp('flowmax')">
-                            🔥 FlowMax (Cứu Máy Yếu)
-                        </button>
-                    </div>
-
-                    <!-- Dynamic Positioning & Direct Download / Buy Bar for Currently Previewed App -->
-                    <div class="preview-recommend-bar">
-                        <div style="font-size:11.5px;color:#e2e8f0;line-height:1.4;flex:1;min-width:200px;" id="previewAppHint">
-                            🎯 <b>FlowZ VIP:</b> Hợp game thủ Free Fire / Liên Quân cần <b>Menu Nổi Game Space, Tâm Ảo, Macro Kéo Tâm &amp; Chặn Ping 999ms</b> ngay trong trận.
-                        </div>
-                        <div style="display:flex;gap:6px;flex-shrink:0;">
-                            <button type="button" id="previewDirectDlBtn" onclick="openUnlockModal('flowz')" style="background:linear-gradient(135deg,#a855f7,#6366f1);color:#fff;border:none;border-radius:9px;padding:7px 11px;font-size:11px;font-weight:800;cursor:pointer;">
-                                ⬇️ Tải FlowZ
-                            </button>
-                            <a id="previewShopBtn" href="shop.html?app=flowz" style="background:rgba(245,158,11,0.16);border:1px solid #f59e0b;color:#fde68a;text-decoration:none;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:800;">
-                                👑 Mua PRO
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Theme Switcher Chips (Works across FlowZ, FlowOp, FlowS) -->
-                    <div class="theme-chips-bar" id="previewThemeBar" style="display:flex;">
-                        <button class="theme-chip-btn active" id="chip-yourname" onclick="setPreviewTheme('yourname')">✨ Your Name</button>
-                        <button class="theme-chip-btn" id="chip-gojo" onclick="setPreviewTheme('gojo')">👁️ Gojo</button>
-                        <button class="theme-chip-btn" id="chip-naruto" onclick="setPreviewTheme('naruto')">🍥 Naruto</button>
-                        <button class="theme-chip-btn" id="chip-onepiece" onclick="setPreviewTheme('onepiece')">👒 One Piece</button>
-                        <button class="theme-chip-btn" id="chip-conan" onclick="setPreviewTheme('conan')">🔍 Conan</button>
-                        <button class="theme-chip-btn" id="chip-dragonball" onclick="setPreviewTheme('dragonball')">⚡ Dragon Ball</button>
-                    </div>
-
-                    <!-- Smartphone Mockup Frame -->
-                    <div class="phone-frame-container">
-                        <iframe id="previewIframe" src="preview_flowz.html" class="phone-iframe" title="Interactive 4-App Live Preview"></iframe>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== TOOL TRA ĐỘ NHẠY THEO DÒNG MÁY (FREE & SHAREABLE) ==================== -->
-        <section class="section-wrap reveal-pop" id="sensi-tool">
-            <div class="section-title-wrap">
-                <span class="section-badge" style="background:linear-gradient(135deg,rgba(236,72,153,0.22),rgba(56,189,248,0.22));border-color:rgba(244,114,182,0.5);color:#f9a8d4;">MIỄN PHÍ 100% • KHÔNG VƯỢT CỔNG</span>
-                <h2 class="section-title">🎯 Tra Độ Nhạy Chuẩn Theo Dòng Máy</h2>
-                <p class="section-desc">Chọn đúng hãng máy, Hz gốc &amp; tựa game — nhận ngay thông số Múa Florentino / Liên Quân / Free Fire chuẩn 0°C không lệch Joystick, chia sẻ thẳng cho bạn bè!</p>
-            </div>
-
-            <div class="sensi-tool-card">
-                <style>
-                    .sensi-tool-card {
-                        background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(9, 14, 28, 0.96));
-                        border: 1.5px solid rgba(244, 114, 182, 0.35);
-                        border-radius: 22px;
-                        padding: 20px;
-                        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38);
-                    }
-                    .sensi-controls {
-                        display: grid;
-                        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-                        gap: 12px;
-                        margin-bottom: 16px;
-                    }
-                    .sensi-field label {
-                        display: block;
-                        font-size: 11px;
-                        font-weight: 800;
-                        color: #93c5fd;
-                        letter-spacing: 0.4px;
-                        text-transform: uppercase;
-                        margin-bottom: 6px;
-                    }
-                    .sensi-select {
-                        width: 100%;
-                        padding: 11px 12px;
-                        border-radius: 12px;
-                        border: 1px solid rgba(148, 163, 184, 0.3);
-                        background: #060b16;
-                        color: #f8fafc;
-                        font-family: inherit;
-                        font-size: 13px;
-                        font-weight: 700;
-                        outline: none;
-                        cursor: pointer;
-                    }
-                    .sensi-select:focus { border-color: #f472b6; box-shadow: 0 0 0 2px rgba(244,114,182,0.2); }
-                    .sensi-hz-pills {
-                        display: grid;
-                        grid-template-columns: repeat(3, 1fr);
-                        gap: 6px;
-                    }
-                    .sensi-hz-btn {
-                        padding: 10px 6px;
-                        border-radius: 11px;
-                        border: 1px solid rgba(148, 163, 184, 0.28);
-                        background: rgba(15, 23, 42, 0.85);
-                        color: #cbd5e1;
-                        font-family: inherit;
-                        font-size: 12.5px;
-                        font-weight: 800;
-                        cursor: pointer;
-                        transition: all 0.16s ease;
-                    }
-                    .sensi-hz-btn.active {
-                        background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
-                        border-color: #7dd3fc;
-                        color: #fff;
-                        box-shadow: 0 6px 16px rgba(14, 165, 233, 0.3);
-                    }
-                    .sensi-result-head {
-                        display: flex;
-                        justify-content: space-between;
-                        align-items: center;
-                        gap: 10px;
-                        flex-wrap: wrap;
-                        padding: 10px 14px;
-                        border-radius: 12px;
-                        background: rgba(16, 185, 129, 0.1);
-                        border: 1px solid rgba(16, 185, 129, 0.35);
-                        margin-bottom: 12px;
-                        font-size: 12.5px;
-                        color: #a7f3d0;
-                        font-weight: 700;
-                    }
-                    .sensi-grid {
-                        display: grid;
-                        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-                        gap: 11px;
-                        margin-bottom: 14px;
-                    }
-                    .sensi-stat {
-                        padding: 13px 14px;
-                        border-radius: 14px;
-                        background: rgba(6, 11, 22, 0.78);
-                        border: 1px solid rgba(148, 163, 184, 0.18);
-                    }
-                    .sensi-stat-lbl {
-                        font-size: 10.8px;
-                        font-weight: 800;
-                        color: #94a3b8;
-                        text-transform: uppercase;
-                        letter-spacing: 0.35px;
-                    }
-                    .sensi-stat-val {
-                        font-size: 17px;
-                        font-weight: 900;
-                        color: #f8fafc;
-                        margin: 4px 0 3px;
-                    }
-                    .sensi-stat-tip {
-                        font-size: 11.4px;
-                        color: #cbd5e1;
-                        line-height: 1.45;
-                    }
-                    .sensi-actions {
-                        display: flex;
-                        flex-wrap: wrap;
-                        gap: 9px;
-                    }
-                    .sensi-cta-btn {
-                        flex: 1;
-                        min-width: 195px;
-                        display: inline-flex;
-                        align-items: center;
-                        justify-content: center;
-                        gap: 7px;
-                        padding: 12px 15px;
-                        border-radius: 13px;
-                        border: 1px solid rgba(148, 163, 184, 0.25);
-                        font-family: inherit;
-                        font-size: 12.5px;
-                        font-weight: 800;
-                        cursor: pointer;
-                        text-decoration: none;
-                        color: #fff;
-                        background: rgba(30, 41, 59, 0.9);
-                        transition: transform 0.16s ease, filter 0.16s ease;
-                    }
-                    .sensi-cta-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
-                    .sensi-cta-copy { background: linear-gradient(135deg, #0284c7, #06b6d4); border-color: #7dd3fc; }
-                    .sensi-cta-ai { background: linear-gradient(135deg, #059669, #10b981); border-color: #6ee7b7; }
-                    .sensi-cta-flo { background: linear-gradient(135deg, #db2777, #a855f7); border-color: #f9a8d4; }
-                    .sensi-note {
-                        margin-top: 10px;
-                        font-size: 11.5px;
-                        color: #94a3b8;
-                        text-align: center;
-                    }
-                </style>
-
-                <div class="sensi-controls">
-                    <div class="sensi-field">
-                        <label for="sensiBrand">📱 Hãng điện thoại</label>
-                        <select id="sensiBrand" class="sensi-select">
-                            <option value="oppo">OPPO / Realme / OnePlus</option>
-                            <option value="xiaomi">Xiaomi / Redmi / POCO</option>
-                            <option value="samsung">Samsung Galaxy</option>
-                            <option value="vivo">Vivo / iQOO</option>
-                            <option value="ios">iPhone / iPad (iOS)</option>
-                            <option value="other">Android Khác</option>
-                        </select>
-                    </div>
-                    <div class="sensi-field">
-                        <label>⚡ Màn hình (Hz gốc — không ép Hz)</label>
-                        <div class="sensi-hz-pills" id="sensiHzPills">
-                            <button type="button" class="sensi-hz-btn" data-hz="60">60Hz</button>
-                            <button type="button" class="sensi-hz-btn active" data-hz="90">90Hz</button>
-                            <button type="button" class="sensi-hz-btn" data-hz="120">120Hz+</button>
-                        </div>
-                    </div>
-                    <div class="sensi-field">
-                        <label for="sensiMode">🎮 Game &amp; Phong cách</label>
-                        <select id="sensiMode" class="sensi-select">
-                            <option value="flo">🌹 Múa Florentino (Chuẩn 1:1)</option>
-                            <option value="lq">⚔️ Liên Quân Leo Rank Mượt</option>
-                            <option value="ff">🔥 Free Fire Kéo Tâm Đầm</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="sensi-result-head">
-                    <span id="sensiSummaryTitle">🌹 Phác đồ Múa Florentino chuẩn — OPPO / Realme · 90Hz gốc</span>
-                    <span style="font-size:11px;color:#fde047;">❄️ An toàn 0°C · Không lệch Joystick</span>
-                </div>
-
-                <div class="sensi-grid" id="sensiOutputGrid"></div>
-
-                <div class="sensi-actions">
-                    <button type="button" class="sensi-cta-btn sensi-cta-copy" id="sensiCopyBtn">📋 Copy Bộ Thông Số Chia Sẻ</button>
-                    <a class="sensi-cta-btn sensi-cta-ai" id="sensiFlowAiLink" data-flowai-link href="ai/?brand=oppo&hz=90&mode=flo">🤖 Nạp Tự Động 1 Chạm Bằng FlowAI 0°C →</a>
-                    <a class="sensi-cta-btn sensi-cta-flo" href="#download">🌹 Mở App FlowFlo Múa Flo Riêng →</a>
-                </div>
-                <div class="sensi-note" id="sensiCopyStatus">Mẹo: Chụp màn hình bảng thông số này gửi bạn bè hoặc bấm Copy để dán ghi chú nhanh!</div>
-            </div>
         </section>
 
         <!-- ==================== BỘ CÔNG CỤ TỐI ƯU BỔ TRỢ (LINKBIO STYLE) ==================== -->
 
         <section class="linkbio-tools-section" id="tools">
+
+            <div class="core-section-header" style="margin-bottom:18px;">
+                <div class="section-pill-heading" style="color:#fbbf24;">⚡ BƯỚC 3: CÁC SET APP COMBO &amp; KHO TỐI ƯU MỞ RỘNG (SET 1 → SET 10)</div>
+                <div class="section-pill-subhead">Chọn từng Set công cụ chuyên sâu theo nhu cầu — 0% xung đột • Đã kích hoạt Shizuku ở Bước 1</div>
+            </div>
 
             <!-- SET 1: COMBO HOÀNG KIM (7 MẢNH GHÉP TỐI THƯỢNG — 0% XUNG ĐỘT) -->
 
@@ -7422,6 +6931,508 @@
         </section>
 
 
+
+
+        <!-- ==================== BƯỚC 4: GÓI COMBO TỐI ƯU (APP PACKAGES — DƯỚI CÙNG) ==================== -->
+        <section class="section-wrap" id="combo-packages-section" style="margin-top: 8px; padding-top: 26px; border-top: 1px dashed rgba(251, 191, 36, 0.32);">
+            <!-- 📦 APP PACKAGES — GÓI COMBO TỐI ƯU CỰC MẠNH -->
+            <div class="combo-section-wrap" id="combo-packages">
+                <div class="core-section-header" style="margin-bottom:12px;">
+                    <div class="section-pill-heading" style="color:#fde68a;">📦 BƯỚC 4: GÓI COMBO TỐI ƯU CỰC MẠNH (APP PACKAGES — 6 GÓI)</div>
+                    <div class="section-pill-subhead">Chọn sẵn bộ app kết hợp mạnh nhất theo mục tiêu — cài đúng thứ tự Bước 1 → 4, không xung đột 0°C</div>
+                </div>
+
+                <div class="combo-filter-row" role="tablist" aria-label="Lọc gói combo tối ưu">
+                    <button type="button" class="combo-filter-pill active" onclick="filterComboPackages('all', this)">✨ Tất Cả (6 Gói)</button>
+                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('optimize', this)">🔥 Full Optimize</button>
+                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('mod', this)">💧 Mod &amp; Shader</button>
+                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('vpn', this)">🛡️ VPN &amp; Ping</button>
+                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('lowend', this)">⚡ Máy Yếu</button>
+                    <button type="button" class="combo-filter-pill" onclick="filterComboPackages('game', this)">⚔️ LQ &amp; Roblox</button>
+                </div>
+
+                <div class="combo-packages-stack">
+                    <!-- Package 1: FULL OPTIMIZE + 144 FPS + MACRO -->
+                    <div class="combo-pkg-card" data-pkg-cat="optimize" style="--pkg-accent:#c084fc;--pkg-glow:rgba(168,85,247,0.34);border-color:rgba(192,132,252,0.52);">
+                        <div class="combo-pkg-left">
+                            <div class="combo-icon-stack">
+                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
+                                <img src="flowz_logo.png" alt="FlowZ" loading="lazy">
+                                <img src="icon_voidadb.png" alt="VOID ADB" loading="lazy">
+                                <img src="icon_shizukunext.png" alt="Shizuku-Next" loading="lazy">
+                            </div>
+                            <div class="combo-pkg-copy">
+                                <div class="combo-pkg-title-row">
+                                    <span class="combo-pkg-title">🔥 Gói Full Optimize + 144 FPS + Macro</span>
+                                    <span class="combo-pkg-badge" style="background:rgba(168,85,247,0.24);color:#f3e8ff;border:1px solid rgba(192,132,252,0.55);">MẠNH NHẤT • BEST COMBO</span>
+                                </div>
+                                <div class="combo-pkg-desc">Unlock 90/120/144 FPS Chip Q2 + Dọn RAM Crazy Mode 0% văng + 4 Macro Bom Keo/AWM + Ép xung GPU SurfaceFlinger.</div>
+                                <div class="combo-recipe-row">
+                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowZ VIP</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">VOID ADB VIE</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">Shizuku-Next</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combo-pkg-right">
+                            <button type="button" class="btn-combo-open" onclick="openComboModal('full_optimize')" style="background:linear-gradient(135deg,#a855f7,#ec4899);">📦 Mở Gói (4 App)</button>
+                            <span class="combo-count-note">Chuẩn FF &amp; Liên Quân</span>
+                        </div>
+                    </div>
+
+                    <!-- Package 2: MOD SKIN, SHADER BEDROCK & PUBG PACK -->
+                    <div class="combo-pkg-card" data-pkg-cat="mod" style="--pkg-accent:#38bdf8;--pkg-glow:rgba(56,189,248,0.34);border-color:rgba(56,189,248,0.52);">
+                        <div class="combo-pkg-left">
+                            <div class="combo-icon-stack">
+                                <img src="icon_flowdrop.png?v=1" alt="FlowDrop" loading="lazy">
+                                <img src="icon_flowmod.png?v=2" alt="FlowMod Anime" loading="lazy">
+                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
+                                <img src="icon_shizukunext.png" alt="Shizuku-Next" loading="lazy">
+                            </div>
+                            <div class="combo-pkg-copy">
+                                <div class="combo-pkg-title-row">
+                                    <span class="combo-pkg-title">💧 Gói Mod Skin, Shader Bedrock &amp; PUBG Pack</span>
+                                    <span class="combo-pkg-badge" style="background:rgba(56,189,248,0.22);color:#bae6fd;border:1px solid rgba(56,189,248,0.55);">ANDROID 14–17+ • TRẢ GỐC 1S</span>
+                                </div>
+                                <div class="combo-pkg-desc">Cài 1 chạm Shader/RP Minecraft Bedrock (.mcpack/.mcaddon), PUBG (.pak/Config), Mod Skin Anime Liên Quân/FF &amp; giữ mượt FPS.</div>
+                                <div class="combo-recipe-row">
+                                    <span class="combo-app-chip">FlowDrop</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowMod Anime</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">Shizuku-Next</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combo-pkg-right">
+                            <button type="button" class="btn-combo-open" onclick="openComboModal('mod_pack')" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);">📦 Mở Gói (4 App)</button>
+                            <span class="combo-count-note">Auto-Backup 1:1</span>
+                        </div>
+                    </div>
+
+                    <!-- Package 3: VPN GAMING & PING 25-40MS -->
+                    <div class="combo-pkg-card" data-pkg-cat="vpn" style="--pkg-accent:#10b981;--pkg-glow:rgba(16,185,129,0.34);border-color:rgba(52,211,153,0.52);">
+                        <div class="combo-pkg-left">
+                            <div class="combo-icon-stack">
+                                <img src="icon_flownet.png?v=2" alt="FlowNet VPN" loading="lazy">
+                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
+                                <img src="icon_shizuwall.png" alt="ShizuWall" loading="lazy">
+                                <img src="icon_wgtunnel.png" alt="WGTunnel" loading="lazy">
+                            </div>
+                            <div class="combo-pkg-copy">
+                                <div class="combo-pkg-title-row">
+                                    <span class="combo-pkg-title">🛡️ Gói VPN Gaming &amp; Khóa Ping 25–40ms</span>
+                                    <span class="combo-pkg-badge" style="background:rgba(16,185,129,0.22);color:#a7f3d0;border:1px solid rgba(52,211,153,0.55);">CHỐNG GIẬT PING 199MS</span>
+                                </div>
+                                <div class="combo-pkg-desc">Lọc chuẩn tuyến UDP VN/SG 25–40ms + Tắt quét sóng nền Wi-Fi/BLE + Tường lửa chặn ngầm 0% pin &amp; WireGuard dự phòng.</div>
+                                <div class="combo-recipe-row">
+                                    <span class="combo-app-chip">FlowNet VPN</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">ShizuWall</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">WGTunnel</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">NetMonster</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combo-pkg-right">
+                            <button type="button" class="btn-combo-open" onclick="openComboModal('vpn_ping')" style="background:linear-gradient(135deg,#10b981,#0284c7);">📦 Mở Gói (5 App)</button>
+                            <span class="combo-count-note">Ping Phẳng 25–40ms</span>
+                        </div>
+                    </div>
+
+                    <!-- Package 4: CỨU MÁY YẾU RAM 3-4GB -->
+                    <div class="combo-pkg-card" data-pkg-cat="lowend" style="--pkg-accent:#f59e0b;--pkg-glow:rgba(245,158,11,0.3);border-color:rgba(251,191,36,0.48);">
+                        <div class="combo-pkg-left">
+                            <div class="combo-icon-stack">
+                                <img src="flowmax_logo.png" alt="FlowMax" loading="lazy">
+                                <img src="flows_logo.png" alt="FlowS" loading="lazy">
+                                <img src="icon_brotx.png" alt="BrotX V10" loading="lazy">
+                                <img src="icon_setedit.png" alt="SetEdit++" loading="lazy">
+                            </div>
+                            <div class="combo-pkg-copy">
+                                <div class="combo-pkg-title-row">
+                                    <span class="combo-pkg-title">⚡ Gói Cứu Máy Yếu RAM 3–4GB &amp; Chống Văng Game</span>
+                                    <span class="combo-pkg-badge" style="background:rgba(245,158,11,0.2);color:#fde68a;border:1px solid rgba(251,191,36,0.52);">+35% FPS • MÁT MÁY</span>
+                                </div>
+                                <div class="combo-pkg-desc">Titan Mode giải phóng RAM + Hạ Scale 65–85% riêng từng game + Bung xung BrotX V10 + Tinh chỉnh độ nhạy bảng System/Global.</div>
+                                <div class="combo-recipe-row">
+                                    <span class="combo-app-chip">FlowMax</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowS</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">BrotX V10</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">SetEdit++</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">Shizuku</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combo-pkg-right">
+                            <button type="button" class="btn-combo-open" onclick="openComboModal('low_end')" style="background:linear-gradient(135deg,#f59e0b,#ea580c);">📦 Mở Gói (5 App)</button>
+                            <span class="combo-count-note">Hồi Sinh Máy Cũ</span>
+                        </div>
+                    </div>
+
+                    <!-- Package 5: LIÊN QUÂN PRO (MÚA FLO + EDRAS + 144 FPS) -->
+                    <div class="combo-pkg-card" data-pkg-cat="game" style="--pkg-accent:#f472b6;--pkg-glow:rgba(244,114,182,0.3);border-color:rgba(244,114,182,0.48);">
+                        <div class="combo-pkg-left">
+                            <div class="combo-icon-stack">
+                                <img src="icon_flowflo.png?v=2" alt="FlowFlo Pro" loading="lazy">
+                                <img src="flowz_logo.png" alt="FlowZ" loading="lazy">
+                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
+                                <img src="icon_shizukunext.png" alt="Shizuku-Next" loading="lazy">
+                            </div>
+                            <div class="combo-pkg-copy">
+                                <div class="combo-pkg-title-row">
+                                    <span class="combo-pkg-title">🌹 Gói Liên Quân Pro — Múa Flo • Edras • 144 FPS</span>
+                                    <span class="combo-pkg-badge" style="background:rgba(244,114,182,0.22);color:#fbcfe8;border:1px solid rgba(244,114,182,0.52);">LEO RANK LIÊN QUÂN</span>
+                                </div>
+                                <div class="combo-pkg-desc">Độ nhạy Múa Florentino (+5 • 400ms) + Macro Bán Đồ 0.2s + Macro Edras Cancel + Unlock 120/144 FPS Chip Q2 mượt combat tổng.</div>
+                                <div class="combo-recipe-row">
+                                    <span class="combo-app-chip">FlowFlo Pro</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowZ VIP</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">Shizuku-Next</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combo-pkg-right">
+                            <button type="button" class="btn-combo-open" onclick="openComboModal('lq_pro')" style="background:linear-gradient(135deg,#ec4899,#9333ea);">📦 Mở Gói (4 App)</button>
+                            <span class="combo-count-note">Chuẩn Top Flo / Edras</span>
+                        </div>
+                    </div>
+
+                    <!-- Package 6: TREO FARM ROBLOX / BLOX FRUITS QUA ĐÊM -->
+                    <div class="combo-pkg-card" data-pkg-cat="game" style="--pkg-accent:#34d399;--pkg-glow:rgba(16,185,129,0.3);border-color:rgba(52,211,153,0.48);">
+                        <div class="combo-pkg-left">
+                            <div class="combo-icon-stack">
+                                <img src="icon_flowafk.png?v=1" alt="FlowAFK" loading="lazy">
+                                <img src="flows_logo.png" alt="FlowS" loading="lazy">
+                                <img src="app_logo.png" alt="FlowOp" loading="lazy">
+                                <img src="icon_shizukunext.png" alt="Shizuku-Next" loading="lazy">
+                            </div>
+                            <div class="combo-pkg-copy">
+                                <div class="combo-pkg-title-row">
+                                    <span class="combo-pkg-title">🌙 Gói Treo Farm Roblox / Blox Fruits Qua Đêm (0°C)</span>
+                                    <span class="combo-pkg-badge" style="background:rgba(16,185,129,0.22);color:#6ee7b7;border:1px solid rgba(52,211,153,0.52);">-70% PIN • CHỐNG KICK 20P</span>
+                                </div>
+                                <div class="combo-pkg-desc">Màn đen OLED tắt điểm ảnh chống burn-in + Chạm ngẫu nhiên chống văng AFK 20 phút + Hạ độ phân giải 60% mát máy cả đêm.</div>
+                                <div class="combo-recipe-row">
+                                    <span class="combo-app-chip">FlowAFK</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowS</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">FlowOp</span><span class="combo-plus">+</span>
+                                    <span class="combo-app-chip">Shizuku-Next</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combo-pkg-right">
+                            <button type="button" class="btn-combo-open" onclick="openComboModal('roblox_afk')" style="background:linear-gradient(135deg,#10b981,#059669);">📦 Mở Gói (4 App)</button>
+                            <span class="combo-count-note">Treo Đêm Không Nóng</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🛡️ KIỂM CHỨNG AN TOÀN & MINH BẠCH KỸ THUẬT (UY TÍN FLOWENGINE) -->
+            <div id="trust-verify" style="width:100%;max-width:820px;margin:22px auto 0;padding:18px 18px;border-radius:20px;background:linear-gradient(155deg,rgba(15,23,42,0.92),rgba(11,22,40,0.96));border:1px solid rgba(56,189,248,0.34);box-shadow:0 12px 32px rgba(2,6,23,0.45);">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+                    <div>
+                        <div style="font-size:15px;font-weight:900;color:#f8fafc;letter-spacing:0.2px;">🛡️ Kiểm Chứng An Toàn &amp; Minh Bạch Kỹ Thuật</div>
+                        <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Đặt chữ <b style="color:#6ee7b7;">UY TÍN</b> lên hàng đầu — công khai chữ ký APK gốc, mã SHA-256 đối chiếu &amp; sao lưu khôi phục 1:1 cho mọi thiết bị Android.</div>
+                    </div>
+                    <span style="font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(16,185,129,0.16);color:#6ee7b7;border:1px solid rgba(52,211,153,0.42);">✓ ĐỒNG BỘ TRỰC TIẾP TỪ RELEASE.JSON</span>
+                </div>
+
+                <!-- Cam kết 4 Không -->
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px;margin-bottom:14px;">
+                    <div style="padding:10px 12px;border-radius:12px;background:rgba(16,185,129,0.08);border:1px solid rgba(52,211,153,0.26);">
+                        <div style="font-size:12px;font-weight:800;color:#6ee7b7;">1. Không can thiệp file game</div>
+                        <div style="font-size:11px;color:#cbd5e1;margin-top:3px;line-height:1.4;">100% chỉ cấu hình Android hợp lệ &amp; chuỗi chạm UI, không đọc/ghi bộ nhớ game (0% ban acc).</div>
+                    </div>
+                    <div style="padding:10px 12px;border-radius:12px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.26);">
+                        <div style="font-size:12px;font-weight:800;color:#7dd3fc;">2. Không ép xung / tắt nhiệt</div>
+                        <div style="font-size:11px;color:#cbd5e1;margin-top:3px;line-height:1.4;">Chặn triệt để <code style="color:#e0f2fe;">setprop</code>, <code style="color:#e0f2fe;">SurfaceFlinger</code> &amp; tắt thermal — giữ máy mát chuẩn 0°C.</div>
+                    </div>
+                    <div style="padding:10px 12px;border-radius:12px;background:rgba(168,85,247,0.08);border:1px solid rgba(192,132,252,0.26);">
+                        <div style="font-size:12px;font-weight:800;color:#d8b4fe;">3. Điều chỉnh Hz/FPS minh bạch theo phần cứng</div>
+                        <div style="font-size:11px;color:#cbd5e1;margin-top:3px;line-height:1.4;">Mặc định giữ nguyên 100% Hz gốc; chỉ Unlock 90/120/144 FPS khi bạn chủ động chọn &amp; có Snapshot khôi phục gốc 1:1.</div>
+                    </div>
+                    <div style="padding:10px 12px;border-radius:12px;background:rgba(244,114,182,0.08);border:1px solid rgba(244,114,182,0.26);">
+                        <div style="font-size:12px;font-weight:800;color:#f9a8d4;">4. Không chạy ngầm sau khi thoát</div>
+                        <div style="font-size:11px;color:#cbd5e1;margin-top:3px;line-height:1.4;">Không tạo dịch vụ nền ngốn pin; giải phóng 100% RAM ngay khi đóng ứng dụng hoặc dừng nhạc.</div>
+                    </div>
+                </div>
+
+                <!-- Chứng chỉ ký số chính chủ -->
+                <div style="padding:10px 12px;border-radius:12px;background:rgba(2,6,23,0.55);border:1px dashed rgba(148,163,184,0.35);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+                    <div style="font-size:11.2px;color:#cbd5e1;line-height:1.45;">
+                        <b style="color:#e2e8f0;">🔐 Chữ ký APK chính chủ FlowEngine (Signer SHA-256):</b><br>
+                        <code style="font-size:10.5px;color:#7dd3fc;word-break:break-all;font-family:monospace;">f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb</code>
+                    </div>
+                    <button type="button" onclick="navigator.clipboard?.writeText('f82368320d39f8ecbed8660fcf86b3c6f0615a29a29f5ff29ff7afd7bae8b8eb').then(()=>{this.textContent='✓ Đã copy';setTimeout(()=>{this.textContent='Copy chữ ký';},1500);})" style="padding:6px 11px;border-radius:9px;border:1px solid rgba(56,189,248,0.45);background:rgba(14,165,233,0.14);color:#bae6fd;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;">Copy chữ ký</button>
+                </div>
+
+                <!-- Bảng SHA-256 từng APK tự động đọc từ release.json -->
+                <div id="feTrustShaGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;"></div>
+            </div>
+
+        </section>
+
+        <!-- ==================== 2.5 LIVE INTERACTIVE 4-APP WEB PREVIEW STUDIO ==================== -->
+        <section class="preview-trigger-wrap" id="preview" style="margin-top: 6px; margin-bottom: 26px;">
+            <button type="button" class="btn-morph-preview is-open" id="btnTogglePreview" onclick="togglePreviewAccordion()">
+                <div class="preview-btn-left">
+                    <span>📱</span>
+                    <span>Trải Nghiệm Trực Tiếp Giao Diện 4 App Ngay Trên Web</span>
+                    <span class="preview-live-badge">LIVE 4-APP SIMULATOR</span>
+                </div>
+                <span class="preview-chevron" id="previewChevron">▼</span>
+            </button>
+
+            <div class="preview-collapsible-wrapper expanded" id="previewCollapsible">
+                <div class="preview-inner-box">
+                    <!-- 4-App Switcher Grid (2x2 on mobile, 4-col on desktop) with Sliding Elastic Morph Pill -->
+                    <div class="preview-4tabs-grid" id="previewTabsGrid" data-app="flowz">
+                        <span id="previewMorphIndicator" class="preview-morph-pill" aria-hidden="true"></span>
+                        <button type="button" class="preview-tab-btn active flowz" id="tabBtnFlowZ" onclick="switchPreviewApp('flowz')">
+                            🌠 FlowZ (HUD &amp; Macro)
+                        </button>
+                        <button type="button" class="preview-tab-btn flowopt" id="tabBtnFlowOpt" onclick="switchPreviewApp('flowopt')">
+                            🌸 FlowOp (AI Mát Máy)
+                        </button>
+                        <button type="button" class="preview-tab-btn flows" id="tabBtnFlowS" onclick="switchPreviewApp('flows')">
+                            ⚡ FlowS (Hạ Phân Giải)
+                        </button>
+                        <button type="button" class="preview-tab-btn flowmax" id="tabBtnFlowMax" onclick="switchPreviewApp('flowmax')">
+                            🔥 FlowMax (Cứu Máy Yếu)
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Positioning & Direct Download / Buy Bar for Currently Previewed App -->
+                    <div class="preview-recommend-bar">
+                        <div style="font-size:11.5px;color:#e2e8f0;line-height:1.4;flex:1;min-width:200px;" id="previewAppHint">
+                            🎯 <b>FlowZ VIP:</b> Hợp game thủ Free Fire / Liên Quân cần <b>Menu Nổi Game Space, Tâm Ảo, Macro Kéo Tâm &amp; Chặn Ping 999ms</b> ngay trong trận.
+                        </div>
+                        <div style="display:flex;gap:6px;flex-shrink:0;">
+                            <button type="button" id="previewDirectDlBtn" onclick="openUnlockModal('flowz')" style="background:linear-gradient(135deg,#a855f7,#6366f1);color:#fff;border:none;border-radius:9px;padding:7px 11px;font-size:11px;font-weight:800;cursor:pointer;">
+                                ⬇️ Tải FlowZ
+                            </button>
+                            <a id="previewShopBtn" href="shop.html?app=flowz" style="background:rgba(245,158,11,0.16);border:1px solid #f59e0b;color:#fde68a;text-decoration:none;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:800;">
+                                👑 Mua PRO
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Theme Switcher Chips (Works across FlowZ, FlowOp, FlowS) -->
+                    <div class="theme-chips-bar" id="previewThemeBar" style="display:flex;">
+                        <button class="theme-chip-btn active" id="chip-yourname" onclick="setPreviewTheme('yourname')">✨ Your Name</button>
+                        <button class="theme-chip-btn" id="chip-gojo" onclick="setPreviewTheme('gojo')">👁️ Gojo</button>
+                        <button class="theme-chip-btn" id="chip-naruto" onclick="setPreviewTheme('naruto')">🍥 Naruto</button>
+                        <button class="theme-chip-btn" id="chip-onepiece" onclick="setPreviewTheme('onepiece')">👒 One Piece</button>
+                        <button class="theme-chip-btn" id="chip-conan" onclick="setPreviewTheme('conan')">🔍 Conan</button>
+                        <button class="theme-chip-btn" id="chip-dragonball" onclick="setPreviewTheme('dragonball')">⚡ Dragon Ball</button>
+                    </div>
+
+                    <!-- Smartphone Mockup Frame -->
+                    <div class="phone-frame-container">
+                        <iframe id="previewIframe" src="preview_flowz.html" class="phone-iframe" title="Interactive 4-App Live Preview"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TOOL TRA ĐỘ NHẠY THEO DÒNG MÁY (FREE & SHAREABLE) ==================== -->
+        <section class="section-wrap reveal-pop" id="sensi-tool">
+            <div class="section-title-wrap">
+                <span class="section-badge" style="background:linear-gradient(135deg,rgba(236,72,153,0.22),rgba(56,189,248,0.22));border-color:rgba(244,114,182,0.5);color:#f9a8d4;">MIỄN PHÍ 100% • KHÔNG VƯỢT CỔNG</span>
+                <h2 class="section-title">🎯 Tra Độ Nhạy Chuẩn Theo Dòng Máy</h2>
+                <p class="section-desc">Chọn đúng hãng máy, Hz gốc &amp; tựa game — nhận ngay thông số Múa Florentino / Liên Quân / Free Fire chuẩn 0°C không lệch Joystick, chia sẻ thẳng cho bạn bè!</p>
+            </div>
+
+            <div class="sensi-tool-card">
+                <style>
+                    .sensi-tool-card {
+                        background: linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(9, 14, 28, 0.96));
+                        border: 1.5px solid rgba(244, 114, 182, 0.35);
+                        border-radius: 22px;
+                        padding: 20px;
+                        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38);
+                    }
+                    .sensi-controls {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+                        gap: 12px;
+                        margin-bottom: 16px;
+                    }
+                    .sensi-field label {
+                        display: block;
+                        font-size: 11px;
+                        font-weight: 800;
+                        color: #93c5fd;
+                        letter-spacing: 0.4px;
+                        text-transform: uppercase;
+                        margin-bottom: 6px;
+                    }
+                    .sensi-select {
+                        width: 100%;
+                        padding: 11px 12px;
+                        border-radius: 12px;
+                        border: 1px solid rgba(148, 163, 184, 0.3);
+                        background: #060b16;
+                        color: #f8fafc;
+                        font-family: inherit;
+                        font-size: 13px;
+                        font-weight: 700;
+                        outline: none;
+                        cursor: pointer;
+                    }
+                    .sensi-select:focus { border-color: #f472b6; box-shadow: 0 0 0 2px rgba(244,114,182,0.2); }
+                    .sensi-hz-pills {
+                        display: grid;
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: 6px;
+                    }
+                    .sensi-hz-btn {
+                        padding: 10px 6px;
+                        border-radius: 11px;
+                        border: 1px solid rgba(148, 163, 184, 0.28);
+                        background: rgba(15, 23, 42, 0.85);
+                        color: #cbd5e1;
+                        font-family: inherit;
+                        font-size: 12.5px;
+                        font-weight: 800;
+                        cursor: pointer;
+                        transition: all 0.16s ease;
+                    }
+                    .sensi-hz-btn.active {
+                        background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+                        border-color: #7dd3fc;
+                        color: #fff;
+                        box-shadow: 0 6px 16px rgba(14, 165, 233, 0.3);
+                    }
+                    .sensi-result-head {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        gap: 10px;
+                        flex-wrap: wrap;
+                        padding: 10px 14px;
+                        border-radius: 12px;
+                        background: rgba(16, 185, 129, 0.1);
+                        border: 1px solid rgba(16, 185, 129, 0.35);
+                        margin-bottom: 12px;
+                        font-size: 12.5px;
+                        color: #a7f3d0;
+                        font-weight: 700;
+                    }
+                    .sensi-grid {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                        gap: 11px;
+                        margin-bottom: 14px;
+                    }
+                    .sensi-stat {
+                        padding: 13px 14px;
+                        border-radius: 14px;
+                        background: rgba(6, 11, 22, 0.78);
+                        border: 1px solid rgba(148, 163, 184, 0.18);
+                    }
+                    .sensi-stat-lbl {
+                        font-size: 10.8px;
+                        font-weight: 800;
+                        color: #94a3b8;
+                        text-transform: uppercase;
+                        letter-spacing: 0.35px;
+                    }
+                    .sensi-stat-val {
+                        font-size: 17px;
+                        font-weight: 900;
+                        color: #f8fafc;
+                        margin: 4px 0 3px;
+                    }
+                    .sensi-stat-tip {
+                        font-size: 11.4px;
+                        color: #cbd5e1;
+                        line-height: 1.45;
+                    }
+                    .sensi-actions {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 9px;
+                    }
+                    .sensi-cta-btn {
+                        flex: 1;
+                        min-width: 195px;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 7px;
+                        padding: 12px 15px;
+                        border-radius: 13px;
+                        border: 1px solid rgba(148, 163, 184, 0.25);
+                        font-family: inherit;
+                        font-size: 12.5px;
+                        font-weight: 800;
+                        cursor: pointer;
+                        text-decoration: none;
+                        color: #fff;
+                        background: rgba(30, 41, 59, 0.9);
+                        transition: transform 0.16s ease, filter 0.16s ease;
+                    }
+                    .sensi-cta-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+                    .sensi-cta-copy { background: linear-gradient(135deg, #0284c7, #06b6d4); border-color: #7dd3fc; }
+                    .sensi-cta-ai { background: linear-gradient(135deg, #059669, #10b981); border-color: #6ee7b7; }
+                    .sensi-cta-flo { background: linear-gradient(135deg, #db2777, #a855f7); border-color: #f9a8d4; }
+                    .sensi-note {
+                        margin-top: 10px;
+                        font-size: 11.5px;
+                        color: #94a3b8;
+                        text-align: center;
+                    }
+                </style>
+
+                <div class="sensi-controls">
+                    <div class="sensi-field">
+                        <label for="sensiBrand">📱 Hãng điện thoại</label>
+                        <select id="sensiBrand" class="sensi-select">
+                            <option value="oppo">OPPO / Realme / OnePlus</option>
+                            <option value="xiaomi">Xiaomi / Redmi / POCO</option>
+                            <option value="samsung">Samsung Galaxy</option>
+                            <option value="vivo">Vivo / iQOO</option>
+                            <option value="ios">iPhone / iPad (iOS)</option>
+                            <option value="other">Android Khác</option>
+                        </select>
+                    </div>
+                    <div class="sensi-field">
+                        <label>⚡ Màn hình (Hz gốc — không ép Hz)</label>
+                        <div class="sensi-hz-pills" id="sensiHzPills">
+                            <button type="button" class="sensi-hz-btn" data-hz="60">60Hz</button>
+                            <button type="button" class="sensi-hz-btn active" data-hz="90">90Hz</button>
+                            <button type="button" class="sensi-hz-btn" data-hz="120">120Hz+</button>
+                        </div>
+                    </div>
+                    <div class="sensi-field">
+                        <label for="sensiMode">🎮 Game &amp; Phong cách</label>
+                        <select id="sensiMode" class="sensi-select">
+                            <option value="flo">🌹 Múa Florentino (Chuẩn 1:1)</option>
+                            <option value="lq">⚔️ Liên Quân Leo Rank Mượt</option>
+                            <option value="ff">🔥 Free Fire Kéo Tâm Đầm</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="sensi-result-head">
+                    <span id="sensiSummaryTitle">🌹 Phác đồ Múa Florentino chuẩn — OPPO / Realme · 90Hz gốc</span>
+                    <span style="font-size:11px;color:#fde047;">❄️ An toàn 0°C · Không lệch Joystick</span>
+                </div>
+
+                <div class="sensi-grid" id="sensiOutputGrid"></div>
+
+                <div class="sensi-actions">
+                    <button type="button" class="sensi-cta-btn sensi-cta-copy" id="sensiCopyBtn">📋 Copy Bộ Thông Số Chia Sẻ</button>
+                    <a class="sensi-cta-btn sensi-cta-ai" id="sensiFlowAiLink" data-flowai-link href="ai/?brand=oppo&hz=90&mode=flo">🤖 Nạp Tự Động 1 Chạm Bằng FlowAI 0°C →</a>
+                    <a class="sensi-cta-btn sensi-cta-flo" href="#download">🌹 Mở App FlowFlo Múa Flo Riêng →</a>
+                </div>
+                <div class="sensi-note" id="sensiCopyStatus">Mẹo: Chụp màn hình bảng thông số này gửi bạn bè hoặc bấm Copy để dán ghi chú nhanh!</div>
+            </div>
+        </section>
 
         <!-- ==================== CẨM NANG & QUY TRÌNH HƯỚNG DẪN TỐI ƯU TOÀN DIỆN A-Z ==================== -->
 
