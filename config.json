@@ -146,10 +146,10 @@
         }
     },
     "flowoptimize": {
-        "release_date": "2026-12-30",
+        "release_date": "2027-01-01",
         "name": "FlowOptimize HyperCore",
-        "version": "v4.3.1",
-        "version_code": 61,
+        "version": "v4.3.2",
+        "version_code": 62,
         "min_version_code": 13,
         "force_update": false,
         "update_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize&tier=vip30h#download",
@@ -157,9 +157,9 @@
         "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowoptimize",
         "download_url": "https://zslowcuong.github.io/bio/?dl=flowoptimize#download",
         "package": "com.example.gameoptimizer",
-        "changelog": "FlowOp v4.3.1 (Vá Triệt Để Lỗi Văng Crazy Mode + 🎁 Free 30H Lần Đầu + Anti-Crack 6 Lớp): 1) Khóa chặt WebView/Chrome/Shizuku/Lõi ROM vào danh sách bảo vệ không bao giờ bị force-stop, chỉ dọn app bên thứ 3 & bloat đã định danh; 2) Gỡ lệnh am kill-all gây văng nền, thêm ngưỡng bảo vệ RAM trống (≥900MB) & nhiệt độ (<40.5°C) cho ART AOT, bổ sung tự phục hồi WebView onRenderProcessGone chống văng 100%; 3) Giữ trọn Unlock 90/120/144 FPS Chip Q2, Cửa sổ nổi FPS Trước/Sau, nút 🎁 Free 30H Trải Nghiệm Lần Đầu & Anti-Crack 6 lớp.",
-        "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=61",
-        "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D61",
+        "changelog": "FlowOp v4.3.2 (Vá Triệt Để Lỗi Hiện 'Làm Mới Giao Diện' Gây Lag Giữa Trận + 0% Chèn Tiến Trình Nền): 1) Sửa triệt để cơ chế onRenderProcessGone khi chơi game nặng: lập tức giải phóng WebView nền để nhường 100% RAM/GPU cho game, tuyệt đối không hiện Toast hay tự recreate() chèn vào giữa trận; chỉ nạp lại giao diện êm mượt khi người dùng quay về FlowOp; 2) Bật RENDERER_PRIORITY_BOUND (waivedWhenNotVisible) chuẩn Android 8–16 & lọc bớt cập nhật thông báo nền; 3) Giữ trọn Unlock 90/120/144 FPS Chip Q2, Cửa sổ nổi FPS Trước/Sau, Crazy Mode 0% văng & 🎁 Free 30H Đầu.",
+        "destination_apk": "https://zslowcuong.github.io/bio/FlowOptimize.apk?v=62",
+        "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowOptimize.apk%3Fv%3D62",
         "direct_apk": "FlowOptimize.apk"
     },
     "flows": {
