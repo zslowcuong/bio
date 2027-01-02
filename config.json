@@ -182,8 +182,8 @@
     "flowz": {
         "release_date": "2027-01-02",
         "name": "FlowZ",
-        "version": "v4.5.5",
-        "version_code": 155,
+        "version": "v4.5.6",
+        "version_code": 156,
         "min_version_code": 118,
         "force_update": false,
         "update_url": "https://zslowcuong.github.io/bio/?dl=flowz&tier=vip30h#download",
@@ -191,9 +191,9 @@
         "pro_update_url": "https://zslowcuong.github.io/bio/vip.html?app=flowz",
         "download_url": "https://zslowcuong.github.io/bio/?dl=flowz#download",
         "package": "com.nebula.hnx",
-        "changelog": "FlowZ v4.5.5 (🎯 Quét AI 2 Chế Độ: Có Trợ Lực vs Thuần X/Y 0 Lệch Joystick & Kho Đồ • ⚔️ Macro Kính Vương Giả • 📱 Chuẩn Dòng Máy 4 Chế Độ): 1) Quét AI chia rõ 2 chế độ: Chế độ 1 (Có Trợ Lực Kéo Tâm lên đầu đỏ) & Chế độ 2 (Không Trợ Lực — Nhạy Thuần X & Y toàn màn hình, khóa bảo vệ 100% Joystick bên trái và thao tác kéo thả kho đồ Free Fire); 2) Bổ sung Macro Kính — Vương Giả Vinh Diệu / Honor of Kings (3 kiểu Phi Lôi Thần, 3 tốc độ, căn 4 nút kỹ năng trực quan); 3) Tích hợp Đề xuất chuẩn dòng máy 4 chế độ (Hạ GPU sâu Ax), nút [↩️ Khôi Phục Gốc] trên thanh thông báo, bảng Có Gì Mới & hướng dẫn tiếng Việt + Anti-Crack.",
-        "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=155",
-        "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D155",
+        "changelog": "FlowZ v4.5.6 (🔥 Macro Nhẹ Tâm Bỏ Qua Thân Lên Thẳng Đầu Đỏ • 🎯 Quét AI 2 Chế Độ 0 Lệch Joystick & Kho Đồ • ⚔️ Macro Kính Vương Giả): 1) Mới: Macro Nhẹ Tâm — Kéo 1 phát vượt thẳng lực hút thân (máu vàng) lên đúng vùng đầu (full đỏ) theo cơ chế 3 bước (Phá dính thân 4 nhịp mượt • Phanh mềm đúng tầm đầu chống lố lên trời • Khóa đỏ chống tụt 0.85 giây), chọn nhanh 3 mức Tầm Xa / Chuẩn Full Đỏ / Cận Chiến M1887 + bật tắt 1 chạm trên thanh Đổi Macro Nhanh; 2) Giữ trọn Quét AI 2 Chế Độ (Có Trợ Lực vs Nhạy Thuần X/Y bảo vệ 100% cần di chuyển bên trái & kéo thả kho đồ Free Fire) + Macro Kính Vương Giả Vinh Diệu + 4 kiểu Macro Bom Keo; 3) Tích hợp Đề xuất chuẩn dòng máy 4 chế độ (Hạ GPU sâu), nút [↩️ Khôi Phục Gốc] trên thanh thông báo, bảng Có Gì Mới + nút ? hướng dẫn tiếng Việt & Anti-Crack 6 lớp.",
+        "destination_apk": "https://zslowcuong.github.io/bio/FlowZ.apk?v=156",
+        "link4m": "https://link4m.co/st?api=6ae77b1c1473a714b32b2a3a&url=https%3A%2F%2Fzslowcuong.github.io%2Fbio%2FFlowZ.apk%3Fv%3D156",
         "direct_apk": "FlowZ.apk"
     },
     "flowspace": {
